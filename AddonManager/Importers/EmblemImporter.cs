@@ -68,7 +68,7 @@ public class EmblemImporter : LootImporter
                 {
                     Common.RecursiveBoxSearch(row, (anchorObject) => 
                     {
-                        var item = anchorObject.PathName.Replace("/tbc/", "/").Replace("/currency=", "").Replace("/item=", "").Replace("/?item=", "");
+                        var item = anchorObject.PathName.Replace("/forever/", "/").Replace("/currency=", "").Replace("/item=", "").Replace("/?item=", "");
                         var itemName = anchorObject.TextContent.Trim();
                         var itemId = 0;
                         var itemIdIndex = item.IndexOf("/");
@@ -154,7 +154,7 @@ public class EmblemImporter : LootImporter
         var currencyNumber = "";
         Common.RecursiveBoxSearch(currencyCell, (anchorObject) =>
             {
-                var item = anchorObject.PathName.Replace("/tbc/", "/").Replace("/currency=", "").Replace("/item=", "").Replace("/?item=", "");
+                var item = anchorObject.PathName.Replace("/forever/", "/").Replace("/currency=", "").Replace("/item=", "").Replace("/?item=", "");
 
                 var currencyIdIndex = item.IndexOf("/");
                 if (currencyIdIndex == -1)

@@ -87,7 +87,7 @@ public class PvPImporter : LootImporter
 
                 Common.RecursiveBoxSearch(row.Children[10], (anchorObject) =>
                 {
-                    var item = ((IHtmlAnchorElement)anchorObject).PathName.Replace("/tbc/", "/").Replace("/currency=", "").Replace("/item=", "");
+                    var item = ((IHtmlAnchorElement)anchorObject).PathName.Replace("/forever/", "/").Replace("/currency=", "").Replace("/item=", "");
 
                     var currencyIdIndex = item.IndexOf("/");
                     if (currencyIdIndex == -1)

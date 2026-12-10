@@ -342,8 +342,8 @@ public static class WowheadImporter
                 }
                 File.WriteAllText(Constants.CombinePath(Constants.ItemDbPath, @$"\ItemSlots.json"), JsonConvert.SerializeObject(itemSlots, Formatting.Indented));
 
-                if (!guide.Item2.ContainsKey(phaseNumber))
-                    guide.Item2.Add(phaseNumber, new List<EnchantSpec>());
+                if (!guide.Item1.ContainsKey(phaseNumber))
+                    guide.Item1.Add(phaseNumber, new List<EnchantSpec>());
                 // else
                 //     guide.Item2[phaseNumber].Clear();
 
@@ -356,17 +356,17 @@ public static class WowheadImporter
                 //     }
                 // }
 
-                if (!guide.Item3.ContainsKey(phaseNumber))
-                    guide.Item3.Add(phaseNumber, new List<ItemSpec>());
+                if (!guide.Item2.ContainsKey(phaseNumber))
+                    guide.Item2.Add(phaseNumber, new List<ItemSpec>());
                 else
-                    guide.Item3[phaseNumber].Clear();
-                guide.Item3[phaseNumber].AddRange(itemsAndEnchants.Item2.Values.ToList());
+                    guide.Item2[phaseNumber].Clear();
+                guide.Item2[phaseNumber].AddRange(itemsAndEnchants.Item2.Values.ToList());
 
-                WriteEnchantsInternal(guide.Item2[phaseNumber], logFunc);
-                WriteItemsInternal(guide.Item3[phaseNumber], logFunc);
+                WriteEnchantsInternal(guide.Item1[phaseNumber], logFunc);
+                WriteItemsInternal(guide.Item2[phaseNumber], logFunc);
                 ItemSpecFileManager.WriteItemSpec(Constants.CombinePath(Constants.AddonPath, $@"\Guides\{className.Replace(" ", "")}.lua"), 
                     classGuideMapping.ClassName, classGuideMapping.SpecName, classGuideMapping.ClassUri,
-                    guide.Item1, guide.Item2, guide.Item3);
+                    guide.Item1, guide.Item2);
             }
             else
             {
@@ -900,7 +900,7 @@ public static class WowheadImporter
                 {
                     Common.RecursiveBoxSearch(taughtItemElements[0].Children[2], (anchor) =>
                     {
-                        var item = anchor.PathName.Replace("/wotlk", "").Replace("/tbc/", "/").Replace("/item=", "").Replace("/spell=", "");
+                        var item = anchor.PathName.Replace("/wotlk", "").Replace("/forever/", "/").Replace("/item=", "").Replace("/spell=", "");
                         var itemIdIndex = item.IndexOf("/");
                         if (itemIdIndex == -1)
                             itemIdIndex = item.IndexOf("&");
@@ -939,7 +939,7 @@ public static class WowheadImporter
                 {
                     Common.RecursiveBoxSearch(usedByElements[0].Children[2], (anchor) =>
                     {
-                        var item = anchor.PathName.Replace("/wotlk", "").Replace("/tbc/", "/").Replace("/item=", "").Replace("/spell=", "");
+                        var item = anchor.PathName.Replace("/wotlk", "").Replace("/forever/", "/").Replace("/item=", "").Replace("/spell=", "");
                         var itemIdIndex = item.IndexOf("/");
                         if (itemIdIndex == -1)
                             itemIdIndex = item.IndexOf("&");

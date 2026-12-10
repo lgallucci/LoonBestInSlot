@@ -97,9 +97,9 @@ public partial class GuideImporterView : UserControl
 
             try
             {
-                foreach(var phase in guide.Item3.Keys)
+                foreach(var phase in guide.Item2.Keys)
                 {
-                    WowheadImporter.VerifyGuide(guide.Item3[phase].ToList());
+                    WowheadImporter.VerifyGuide(guide.Item2[phase].ToList());
                 }
 
                 ConsoleOut.Text += $"{className}, Verification Passed!" + Environment.NewLine;
