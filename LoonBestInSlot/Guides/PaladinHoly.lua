@@ -1,69 +1,95 @@
 function LBIS:LoadPaladinHoly()
-    local spec0 = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Holy"], "0", "https://www.wowhead.com/forever/guide/classes/paladin/holy/healer-talent-builds-pve")
-    local spec1 = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Holy"], "1", "https://www.wowhead.com/forever/guide/classes/paladin/holy/healer-talent-builds-pve")
-    
-    LBIS:AddEnchant(spec0, "24160", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --
-    LBIS:AddEnchant(spec0, "24420", LBIS.L["Shoulder"]) --
-    LBIS:AddEnchant(spec0, "20014", LBIS.L["Back"]) --
-    LBIS:AddEnchant(spec0, "20025", LBIS.L["Chest"]) --
-    LBIS:AddEnchant(spec0, "23802", LBIS.L["Wrist"]) --
-    LBIS:AddEnchant(spec0, "25079", LBIS.L["Hands"]) --
-    LBIS:AddEnchant(spec0, "13890", LBIS.L["Feet"]) --
-    LBIS:AddEnchant(spec0, "22750", LBIS.L["Main Hand"]) --
-    LBIS:AddEnchant(spec0, "13933", LBIS.L["Off Hand"]) --
+    local spec0 = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Holy"], "0", "https://www.wowhead.com/forever/guide/classes/paladin/holy/bis-gear")
 
-    LBIS:AddItem(spec0, "18490", LBIS.L["Head"], "BIS") --Insightful Hood
-    LBIS:AddItem(spec0, "18681", LBIS.L["Shoulder"], "BIS") --Burial Shawl
+    LBIS:AddEnchant(spec0, "1248636", LBIS.L["Two Hand"]) --Enchant 2H Weapon - Mighty Healing Power
+    LBIS:AddEnchant(spec0, "1248805", LBIS.L["Main Hand"]) --Enchant Weapon - Revelation
+    LBIS:AddEnchant(spec0, "1219579", LBIS.L["Off Hand"]) --Enchant Off-Hand - Wisdom
+    LBIS:AddEnchant(spec0, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
+    LBIS:AddEnchant(spec0, "1249058", LBIS.L["Neck"]) --Enchant Necklace - Healing Power
+    LBIS:AddEnchant(spec0, "20014", LBIS.L["Back"]) --Enchant Cloak - Greater Resistance
+    LBIS:AddEnchant(spec0, "20028", LBIS.L["Chest"]) --Enchant Chest - Major Intellect
+    LBIS:AddEnchant(spec0, "23802", LBIS.L["Wrist"]) --Enchant Bracer - Healing Power
+    LBIS:AddEnchant(spec0, "1254770", LBIS.L["Hands"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit
+
+    LBIS:AddItem(spec0, "252561", LBIS.L["Head"], "BIS") --Living Crown
+    LBIS:AddItem(spec0, "226981", LBIS.L["Head"], "Alt") --Soulforge Crown
+    LBIS:AddItem(spec0, "260212", LBIS.L["Head"], "Alt") --Bad Hat
+    LBIS:AddItem(spec0, "12960", LBIS.L["Head"], "Alt") --Tribal War Feathers
+    LBIS:AddItem(spec0, "18490", LBIS.L["Head"], "Alt") --Insightful Hood
+    LBIS:AddItem(spec0, "276434", LBIS.L["Head"], "Alt") --Black Guard Skullcap
+    LBIS:AddItem(spec0, "272855", LBIS.L["Shoulder"], "BIS") --Premier Luminous Shoulders
+    LBIS:AddItem(spec0, "226979", LBIS.L["Shoulder"], "Alt") --Soulforge Epaulets
+    LBIS:AddItem(spec0, "272107", LBIS.L["Shoulder"], "Alt") --Darkspear Mantle
+    LBIS:AddItem(spec0, "271957", LBIS.L["Shoulder"], "Alt") --Theramore Mantle
+    LBIS:AddItem(spec0, "12625", LBIS.L["Shoulder"], "Alt") --Dawnbringer Shoulders
+    LBIS:AddItem(spec0, "15061", LBIS.L["Shoulder"], "Alt") --Living Shoulders
+    LBIS:AddItem(spec0, "16695", LBIS.L["Shoulder"], "Alt") --Devout Mantle
+    LBIS:AddItem(spec0, "14548", LBIS.L["Shoulder"], "Alt") --Royal Cap Spaulders
+    LBIS:AddItem(spec0, "22405", LBIS.L["Shoulder"], "Alt") --Mantle of the Scarlet Crusade
     LBIS:AddItem(spec0, "18510", LBIS.L["Back"], "BIS") --Hide of the Wild
-    LBIS:AddItem(spec0, "13346", LBIS.L["Chest"], "BIS") --Robes of the Exalted
-    LBIS:AddItem(spec0, "18459", LBIS.L["Wrist"], "BIS") --Gallant's Wristguards
-    LBIS:AddItem(spec0, "18527", LBIS.L["Hands"], "BIS") --Harmonious Gauntlets
-    LBIS:AddItem(spec0, "19162", LBIS.L["Waist"], "BIS") --Corehound Belt
-    LBIS:AddItem(spec0, "18386", LBIS.L["Legs"], "BIS") --Padre's Trousers
-    LBIS:AddItem(spec0, "16472", LBIS.L["Feet"], "BIS") --Marshal's Lamellar Boots
+    LBIS:AddItem(spec0, "272413", LBIS.L["Back"], "Alt") --Drape of Recovery
+    LBIS:AddItem(spec0, "19526", LBIS.L["Back"], "Alt") --Battle Healer's Cloak
+    LBIS:AddItem(spec0, "19530", LBIS.L["Back"], "Alt") --Caretaker's Cape
+    LBIS:AddItem(spec0, "18389", LBIS.L["Back"], "Alt") --Cloak of the Cosmos
+    LBIS:AddItem(spec0, "276072", LBIS.L["Back"], "Alt") --Soulwoven Drape
+    LBIS:AddItem(spec0, "250601", LBIS.L["Chest"], "BIS") --Breastplate of Salvation
+    LBIS:AddItem(spec0, "280027", LBIS.L["Chest"], "Alt") --Crownroar Chestplate
+    LBIS:AddItem(spec0, "13346", LBIS.L["Chest"], "Alt") --Robes of the Exalted
+    LBIS:AddItem(spec0, "226984", LBIS.L["Chest"], "Alt") --Soulforge Embrace
+    LBIS:AddItem(spec0, "280013", LBIS.L["Chest"], "Alt") --Frostfang Mail Vest
+    LBIS:AddItem(spec0, "276399", LBIS.L["Chest"], "Alt") --Plate of the Scarlet Bastion
+    LBIS:AddItem(spec0, "13969", LBIS.L["Wrist"], "BIS") --Loomguard Armbraces
+    LBIS:AddItem(spec0, "226977", LBIS.L["Wrist"], "Alt") --Soulforge Bindings
+    LBIS:AddItem(spec0, "18525", LBIS.L["Wrist"], "Alt") --Bracers of Prosperity
+    LBIS:AddItem(spec0, "276884", LBIS.L["Wrist"], "Alt") --Verek's Loyal Wraps
+    LBIS:AddItem(spec0, "13958", LBIS.L["Wrist"], "Alt") --Wyrmthalak's Shackles
+    LBIS:AddItem(spec0, "273363", LBIS.L["Hands"], "BIS") --Premier Luminous Gauntlets
+    LBIS:AddItem(spec0, "18527", LBIS.L["Hands"], "Alt") --Harmonious Gauntlets
+    LBIS:AddItem(spec0, "226982", LBIS.L["Hands"], "Alt") --Soulforge Fists
+    LBIS:AddItem(spec0, "13244", LBIS.L["Hands"], "Alt") --Gilded Gauntlets
+    LBIS:AddItem(spec0, "13184", LBIS.L["Hands"], "Alt") --Fallbrush Handgrips
+    LBIS:AddItem(spec0, "14553", LBIS.L["Waist"], "BIS") --Sash of Mercy
+    LBIS:AddItem(spec0, "226978", LBIS.L["Waist"], "Alt") --Soulforge Cord
+    LBIS:AddItem(spec0, "272405", LBIS.L["Waist"], "Alt") --Redeemer's Waistcord
+    LBIS:AddItem(spec0, "18327", LBIS.L["Waist"], "Alt") --Whipvine Cord
+    LBIS:AddItem(spec0, "18391", LBIS.L["Waist"], "Alt") --Eyestalk Cord
+    LBIS:AddItem(spec0, "18702", LBIS.L["Waist"], "Alt") --Belt of the Ordained
+    LBIS:AddItem(spec0, "250600", LBIS.L["Legs"], "BIS") --Martyr's Legplates
+    LBIS:AddItem(spec0, "18386", LBIS.L["Legs"], "Alt") --Padre's Trousers
+    LBIS:AddItem(spec0, "18682", LBIS.L["Legs"], "Alt") --Ghoul Skin Leggings
+    LBIS:AddItem(spec0, "226980", LBIS.L["Legs"], "Alt") --Soulforge Leggings
+    LBIS:AddItem(spec0, "18390", LBIS.L["Legs"], "Alt") --Tanglemoss Leggings
+    LBIS:AddItem(spec0, "14522", LBIS.L["Legs"], "Alt") --Maelstrom Leggings
+    LBIS:AddItem(spec0, "13954", LBIS.L["Feet"], "BIS") --Verdant Footpads
+    LBIS:AddItem(spec0, "226983", LBIS.L["Feet"], "Alt") --Soulforge Treads
+    LBIS:AddItem(spec0, "18507", LBIS.L["Feet"], "Alt") --Boots of the Full Moon
+    LBIS:AddItem(spec0, "13282", LBIS.L["Feet"], "Alt") --Ogreseer Tower Boots
+    LBIS:AddItem(spec0, "22247", LBIS.L["Feet"], "Alt") --Faith Healer's Boots
     LBIS:AddItem(spec0, "18723", LBIS.L["Neck"], "BIS") --Animated Chain Necklace
-    LBIS:AddItem(spec0, "16058", LBIS.L["Ring"], "Alt") --Fordring's Seal
-    LBIS:AddItem(spec0, "18103", LBIS.L["Ring"], "Alt") --Band of Rumination
-    LBIS:AddItem(spec0, "22268", LBIS.L["Trinket"], "Alt") --Draconic Infused Emblem
-    LBIS:AddItem(spec0, "12930", LBIS.L["Trinket"], "Alt") --Briarwood Reed
-    LBIS:AddItem(spec0, "23454", LBIS.L["Main Hand"], "BIS") --Grand Marshal's Warhammer
-    LBIS:AddItem(spec0, "19312", LBIS.L["Off Hand"], "BIS") --Lei of the Lifegiver
-    LBIS:AddItem(spec0, "23201", LBIS.L["Ranged"], "BIS") --Libram of Divinity
-
-    LBIS:AddItem(spec1, "16955", LBIS.L["Head"], "BIS") --Judgement Crown
-    LBIS:AddItem(spec1, "12960", LBIS.L["Head"], "Alt") --Tribal War Feathers
-    LBIS:AddItem(spec1, "18810", LBIS.L["Shoulder"], "BIS") --Wild Growth Spaulders
-    LBIS:AddItem(spec1, "18720", LBIS.L["Shoulder"], "Alt") --Shroud of the Nathrezim
-    LBIS:AddItem(spec1, "14548", LBIS.L["Shoulder"], "Alt") --Royal Cap Spaulders
-    LBIS:AddItem(spec1, "15061", LBIS.L["Shoulder"], "Alt") --Living Shoulders
-    LBIS:AddItem(spec1, "13346", LBIS.L["Chest"], "BIS") --Robes of the Exalted
-    LBIS:AddItem(spec1, "19145", LBIS.L["Chest"], "Alt") --Robe of Volatile Power
-    LBIS:AddItem(spec1, "15047", LBIS.L["Chest"], "Alt") --Red Dragonscale Breastplate
-    LBIS:AddItem(spec1, "13969", LBIS.L["Wrist"], "BIS") --Loomguard Armbraces
-    LBIS:AddItem(spec1, "13107", LBIS.L["Wrist"], "Alt") --Magiskull Cuffs
-    LBIS:AddItem(spec1, "12554", LBIS.L["Hands"], "BIS") --Hands of the Exalted Herald
-    LBIS:AddItem(spec1, "13244", LBIS.L["Hands"], "Alt") --Gilded Gauntlets
-    LBIS:AddItem(spec1, "19162", LBIS.L["Waist"], "BIS") --Corehound Belt
-    LBIS:AddItem(spec1, "14553", LBIS.L["Waist"], "Alt") --Sash of Mercy
-    LBIS:AddItem(spec1, "18702", LBIS.L["Waist"], "Alt") --Belt of the Ordained
-    LBIS:AddItem(spec1, "18875", LBIS.L["Legs"], "BIS") --Salamander Scale Pants
-    LBIS:AddItem(spec1, "11841", LBIS.L["Legs"], "Alt") --Senior Designer's Pantaloons
-    LBIS:AddItem(spec1, "18682", LBIS.L["Legs"], "Alt") --Ghoul Skin Leggings
-    LBIS:AddItem(spec1, "13954", LBIS.L["Feet"], "BIS") --Verdant Footpads
-    LBIS:AddItem(spec1, "11822", LBIS.L["Feet"], "Alt") --Omnicast Boots
-    LBIS:AddItem(spec1, "18814", LBIS.L["Neck"], "BIS") --Choker of the Fire Lord
-    LBIS:AddItem(spec1, "18723", LBIS.L["Neck"], "Alt") --Animated Chain Necklace
-    LBIS:AddItem(spec1, "13141", LBIS.L["Neck"], "Alt") --Tooth of Gnarr
-    LBIS:AddItem(spec1, "19140", LBIS.L["Ring"], "BIS") --Cauterizing Band
-    LBIS:AddItem(spec1, "13178", LBIS.L["Ring"], "Alt") --Rosewine Circle
-    LBIS:AddItem(spec1, "16058", LBIS.L["Ring"], "Alt") --Fordring's Seal
-    LBIS:AddItem(spec1, "13143", LBIS.L["Ring"], "Alt") --Mark of the Dragon Lord
-    LBIS:AddItem(spec1, "17064", LBIS.L["Trinket"], "BIS") --Shard of the Scale
-    LBIS:AddItem(spec1, "12930", LBIS.L["Trinket"], "Alt") --Briarwood Reed
-    LBIS:AddItem(spec1, "11819", LBIS.L["Trinket"], "Alt") --Second Wind
-    LBIS:AddItem(spec1, "17103", LBIS.L["Main Hand"], "BIS") --Azuresong Mageblade
-    LBIS:AddItem(spec1, "17105", LBIS.L["Main Hand"], "Alt") --Aurastone Hammer
-    LBIS:AddItem(spec1, "11923", LBIS.L["Main Hand"], "Alt") --The Hammer of Grace
-    LBIS:AddItem(spec1, "17106", LBIS.L["Off Hand"], "BIS") --Malistar's Defender
-    LBIS:AddItem(spec1, "11928", LBIS.L["Off Hand"], "Alt") --Thaurissan's Royal Scepter
+    LBIS:AddItem(spec0, "1443", LBIS.L["Neck"], "Alt") --Jeweled Amulet of Cainwyn
+    LBIS:AddItem(spec0, "13960", LBIS.L["Neck"], "Alt") --Heart of the Fiend
+    LBIS:AddItem(spec0, "13141", LBIS.L["Neck"], "Alt") --Tooth of Gnarr
+    LBIS:AddItem(spec0, "16058", LBIS.L["Ring"], "BIS") --Fordring's Seal
+    LBIS:AddItem(spec0, "22334", LBIS.L["Ring"], "BIS") --Band of Mending
+    LBIS:AddItem(spec0, "272407", LBIS.L["Ring"], "Alt") --Blessed Band of Light
+    LBIS:AddItem(spec0, "13178", LBIS.L["Ring"], "Alt") --Rosewine Circle
+    LBIS:AddItem(spec0, "275740", LBIS.L["Ring"], "Alt") --Ring of Nature's Cycles
+    LBIS:AddItem(spec0, "272439", LBIS.L["Trinket"], "BIS") --Serenity Field
+    LBIS:AddItem(spec0, "18472", LBIS.L["Trinket"], "BIS") --Royal Seal of Eldre'Thalas
+    LBIS:AddItem(spec0, "11819", LBIS.L["Trinket"], "Alt") --Second Wind
+    LBIS:AddItem(spec0, "11832", LBIS.L["Trinket"], "Alt") --Burst of Knowledge
+    LBIS:AddItem(spec0, "18717", LBIS.L["Two Hand"], "BIS") --Hammer of the Grand Crusader
+    LBIS:AddItem(spec0, "276404", LBIS.L["Main Hand"], "Alt") --Masterwork Crimson Hammer
+    LBIS:AddItem(spec0, "22333", LBIS.L["Two Hand"], "Alt") --Hammer of Divine Might
+    LBIS:AddItem(spec0, "276069", LBIS.L["Two Hand"], "Alt") --Gravetoll Gavel
+    LBIS:AddItem(spec0, "19312", LBIS.L["Off Hand"], "Alt") --Lei of the Lifegiver
+    LBIS:AddItem(spec0, "15805", LBIS.L["Off Hand"], "Alt") --Penelope's Rose
+    LBIS:AddItem(spec0, "11928", LBIS.L["Off Hand"], "Alt") --Thaurissan's Royal Scepter
+    LBIS:AddItem(spec0, "18523", LBIS.L["Off Hand"], "Alt") --Brightly Glowing Stone
+    LBIS:AddItem(spec0, "276879", LBIS.L["Off Hand"], "Alt") --Backroom Bulwark
+    LBIS:AddItem(spec0, "276754", LBIS.L["Off Hand"], "Alt") --Sunderbark Vigil
+    LBIS:AddItem(spec0, "14528", LBIS.L["Off Hand"], "Alt") --Rattlecage Buckler
+    LBIS:AddItem(spec0, "272436", LBIS.L["Ranged"], "BIS") --Libram of Economy
+    LBIS:AddItem(spec0, "228175", LBIS.L["Ranged"], "Alt") --Libram of Holy Alacrity
+    LBIS:AddItem(spec0, "23201", LBIS.L["Ranged"], "Alt") --Libram of Divinity
 end
