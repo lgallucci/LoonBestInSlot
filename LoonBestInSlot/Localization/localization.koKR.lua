@@ -160,6 +160,7 @@ if GetLocale() == "koKR" then
   LBIS.L["Dreamwalker Wristguards"] = "꿈나그네 손목보호구";
   LBIS.L["Drill the Drillmaster"] = "훈련교관 처치";
   LBIS.L["Drop"] = "획득";
+  LBIS.L["Dungeons"] = "던전";
   LBIS.L["Dungeon Token"] = "토큰";
   LBIS.L["Earthshatter Girdle"] = "지축이동의 벨트";
   LBIS.L["Earthshatter Headpiece"] = "지축이동의 투구";

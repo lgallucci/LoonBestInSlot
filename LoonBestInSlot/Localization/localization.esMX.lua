@@ -159,6 +159,7 @@ if GetLocale() == "esMX" then
   LBIS.L["Dreamwalker Wristguards"] = "Los guardamuñecas Caminasueños";
   LBIS.L["Drill the Drillmaster"] = "Acaba con el maestro de maniobras";
   LBIS.L["Drop"] = "Botín";
+  LBIS.L["Dungeons"] = "Mazmorras";
   LBIS.L["Dungeon Token"] = "Ficha de mazmorra";
   LBIS.L["Earthshatter Girdle"] = "La faja Rompeterra";
   LBIS.L["Earthshatter Headpiece"] = "La celada Rompeterra";

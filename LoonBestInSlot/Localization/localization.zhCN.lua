@@ -160,6 +160,7 @@ if GetLocale() == "zhCN" then
   LBIS.L["Dreamwalker Wristguards"] = "梦游者腕甲";
   LBIS.L["Drill the Drillmaster"] = "教官祖罗克";
   LBIS.L["Drop"] = "掉落";
+  LBIS.L["Dungeons"] = "地下城";
 --  LBIS.L["Dungeon Token"] = "";
   LBIS.L["Earthshatter Girdle"] = "碎地者束带";
   LBIS.L["Earthshatter Headpiece"] = "碎地者头饰";

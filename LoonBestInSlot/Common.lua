@@ -219,7 +219,7 @@ end
 --- Opts:
 ---     name (string): Name of the dropdown (lowercase)
 ---     parent (Frame): Parent frame of the dropdown.
----     items (Table): String table of the dropdown options.
+---     items (Table): Strings or tables with name and items for a submenu.
 ---     defaultVal (String): String value for the dropdown to default to (empty otherwise).
 ---     changeFunc (Function): A custom function to be called, after selecting a dropdown option.
 function LBIS:CreateDropdown(opts, width)
@@ -229,13 +229,25 @@ function LBIS:CreateDropdown(opts, width)
     dropdown:SetWidth(width)
     dropdown:SetDefaultText(selected)
     dropdown:SetupMenu(function(_, root)
-        for _, value in ipairs(opts.items) do
-            root:CreateRadio(value, function(option)
+        local function addRadio(menu, value)
+            menu:CreateRadio(value, function(option)
                 return option == selected
             end, function(option)
                 selected = option
                 opts.changeFunc(dropdown, option)
             end, value)
+        end
+
+        for _, value in ipairs(opts.items) do
+            if type(value) == "table" then
+                local submenu = root:CreateButton(value.name)
+                submenu:SetScrollMode(400)
+                for _, option in ipairs(value.items) do
+                    addRadio(submenu, option)
+                end
+            else
+                addRadio(root, value)
+            end
         end
     end)
 
@@ -647,13 +659,28 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
     return (46 + (count * 10));
 end
 
+local zoneAliases = {
+    [LBIS.L["Blackrock Spire"]] = { LBIS.L["Lower Blackrock Spire"], LBIS.L["Upper Blackrock Spire"] },
+    [LBIS.L["Scholomance"]] = { LBIS.L["Darkmaster Gandling - Scholomance"] },
+    [LBIS.L["Stratholme"]] = { LBIS.L["Stratholme Live"] },
+};
+
 function LBIS:IsInZone(specItem)
     local zone, _ = gsub(gsub(specItem.SourceLocation, "%(25H%)", "(25)"), "%(10H%)", "(10)")
 
     if LBISSettings.SelectedZone == LBIS.L["All"] then
         return true;
-    elseif strfind(zone, gsub(gsub(LBISSettings.SelectedZone, "%(", "%%%("), "%)", "%%%)")) ~= nil then
+    elseif strfind(zone, LBISSettings.SelectedZone, 1, true) ~= nil then
         return true;
+    end
+
+    local aliases = zoneAliases[LBISSettings.SelectedZone];
+    if aliases then
+        for _, alias in ipairs(aliases) do
+            if zone == alias then
+                return true;
+            end
+        end
     end
     return false;
 end

@@ -160,6 +160,7 @@ if GetLocale() == "ruRU" then
   LBIS.L["Dreamwalker Wristguards"] = "Накулачники сновидца";
   LBIS.L["Drill the Drillmaster"] = "Перемастерить мастера";
   LBIS.L["Drop"] = "Добыча";
+  LBIS.L["Dungeons"] = "Подземелья";
 --  LBIS.L["Dungeon Token"] = "";
   LBIS.L["Earthshatter Girdle"] = "Ремень Землекрушителя";
   LBIS.L["Earthshatter Headpiece"] = "Головной убор Землекрушителя";

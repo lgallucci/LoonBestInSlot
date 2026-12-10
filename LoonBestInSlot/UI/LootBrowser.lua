@@ -390,13 +390,45 @@ local function createDropDowns(window)
     window.SourceDropDown:SetPoint("TOPLEFT", window, 450, -45);
 
     local function getZoneItems()
-        local items = { LBIS.L["All"],  }
-       
-        table.insert(items, LBIS.L["Hyjal Summit"]);
-        table.insert(items, LBIS.L["Barrow Deeps"]);
-        table.insert(items, LBIS.L["Onyxia's Lair"]);
+        -- Ordered by dungeon level, highest first.
+        local dungeons = {
+            LBIS.L["The Shaper's Terrace"],
+            LBIS.L["Scholomance"],
+            LBIS.L["Stratholme"],
+            LBIS.L["Blackmaw Hold"],
+            LBIS.L["Dire Maul"],
+            LBIS.L["Blackrock Spire"],
+            LBIS.L["Blackrock Depths"],
+            LBIS.L["Alcaz Prison"],
+            LBIS.L["The Temple of Atal'Hakkar"],
+            LBIS.L["Maraudon"],
+            LBIS.L["Zul'Farrak"],
+            LBIS.L["Krol'dok Stronghold"],
+            LBIS.L["Uldaman"],
+            LBIS.L["Razorfen Downs"],
+            LBIS.L["The Drowned City"],
+            LBIS.L["Scarlet Monastery"],
+            LBIS.L["City of Dalaran"],
+            LBIS.L["Excavation Site: Wetlands"],
+            LBIS.L["Razorfen Kraul"],
+            LBIS.L["Gnomeregan"],
+            LBIS.L["The Stockade"],
+            LBIS.L["Blackfathom Deeps"],
+            LBIS.L["Shadowfang Keep"],
+            LBIS.L["Wailing Caverns"],
+            LBIS.L["The Deadmines"],
+            LBIS.L["Ruins of Lordaeron"],
+            LBIS.L["The Hall of Thanes"],
+            LBIS.L["Ragefire Chasm"],
+        };
 
-        return items;
+        return {
+            LBIS.L["All"],
+            LBIS.L["Hyjal Summit"],
+            LBIS.L["Barrow Deeps"],
+            LBIS.L["Onyxia's Lair"],
+            { name = LBIS.L["Dungeons"], items = dungeons },
+        };
     end
 
     local zone_opts = {

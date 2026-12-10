@@ -159,6 +159,7 @@ if GetLocale() == "frFR" then
   LBIS.L["Dreamwalker Wristguards"] = "Les garde-poignets de marcherêve";
   LBIS.L["Drill the Drillmaster"] = "Détruisez le maître de manœuvre";
   LBIS.L["Drop"] = "Butin";
+  LBIS.L["Dungeons"] = "Donjons";
   LBIS.L["Dungeon Token"] = "Jeton de donjon";
   LBIS.L["Earthshatter Girdle"] = "Le ceinturon de Brise-terre";
   LBIS.L["Earthshatter Headpiece"] = "Le chapel de Brise-terre";

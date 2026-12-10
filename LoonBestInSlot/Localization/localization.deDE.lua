@@ -158,6 +158,7 @@ if GetLocale() == "deDE" then
   LBIS.L["Dreamwalker Wristguards"] = "Handgelenksschutz des Traumwandlers";
   LBIS.L["Drill the Drillmaster"] = "Die Züchtigung des Drillmeisters";
   LBIS.L["Drop"] = "Beute";
+  LBIS.L["Dungeons"] = "Dungeons";
   LBIS.L["Dungeon Token"] = "Dungeon-Token";
   LBIS.L["Earthshatter Girdle"] = "Gurt des Erdspalters";
   LBIS.L["Earthshatter Headpiece"] = "Kopfstück des Erdspalters";
