@@ -34,11 +34,11 @@ local function itemSortFunction(table, k1, k2)
         item2Score = item2Score * -10000;
     end
 
-    local _, lastNumber1 = LBIS:GetPhaseNumbers(item1.Phase)
-    local _, lastNumber2 = LBIS:GetPhaseNumbers(item2.Phase)
+    -- local _, lastNumber1 = LBIS:GetPhaseNumbers(item1.Phase)
+    -- local _, lastNumber2 = LBIS:GetPhaseNumbers(item2.Phase)
 
-    item1Score = item1Score + (lastNumber1 * -1000);
-    item2Score = item2Score + (lastNumber2 * -1000);
+    -- item1Score = item1Score + (lastNumber1 * -1000);
+    -- item2Score = item2Score + (lastNumber2 * -1000);
 
     item1Score = item1Score + item1.SortOrder;
     item2Score = item2Score + item2.SortOrder;
@@ -60,37 +60,14 @@ local function IsInFaction(specItemSource)
     return false;
 end
 
-local function IsInPhase(specItem, specItemSource)
-    if specItemSource.SourceType == LBIS.L["Token"] then
-        return false;
-    elseif strfind(specItem.Bis, LBIS.L["Transmute"]) ~= nil then
-        return false;
-    elseif LBISSettings.SelectedPhase == LBIS.L["All"] then --  and specItem.Phase ~= "0" then
-        return true;
-    elseif LBISSettings.SelectedPhase == LBIS.L["PrePatch"] and LBIS:FindInPhase(specItem.Phase, "99") then
-        return true;
-    elseif LBISSettings.SelectedPhase == LBIS.L["PreRaid"] and LBIS:FindInPhase(specItem.Phase, "0") then
-        return true;
-    elseif LBISSettings.SelectedPhase == LBIS.L["Phase 1"] and LBIS:FindInPhase(specItem.Phase, "1") then
-        return true;
-    elseif LBISSettings.SelectedPhase == LBIS.L["Phase 2"] and LBIS:FindInPhase(specItem.Phase, "2") then
-        return true;
-    elseif LBISSettings.SelectedPhase == LBIS.L["Phase 3"] and LBIS:FindInPhase(specItem.Phase, "3") then
-        return true;
-    elseif LBISSettings.SelectedPhase == LBIS.L["Phase 4"] and LBIS:FindInPhase(specItem.Phase, "4") then
-        return true;
-    elseif LBISSettings.SelectedPhase == LBIS.L["Phase 5"] and LBIS:FindInPhase(specItem.Phase, "5") then
-        return true;
-    elseif LBISSettings.SelectedPhase == LBIS.L["BIS"] and strfind(specItem.Bis, "BIS") ~= nil then
-        return true;
-    end
-    return false;
-end
-
 local function IsNotInClassic(specItem)
     if specItem.SourceType == LBIS.L["Legacy"] then
         return false
     end
+    return true;
+end
+
+local function IsInGearSet(specItem, specItemSource)
     return true;
 end
 
@@ -111,66 +88,6 @@ slotToWowCodes[LBIS.L["Main Hand"]] = "MAINHANDSLOT";
 slotToWowCodes[LBIS.L["Off Hand"]] = "SECONDARYHANDSLOT";
 slotToWowCodes[LBIS.L["Two Hand"]] = "MAINHANDSLOT";
 slotToWowCodes[LBIS.L["Ranged"]] = "RANGEDSLOT";
-local function IsNotObsolete(specItem)
-    if LBISSettings.HideObsolete then
-
-        local itemId1, itemId2 = -1, -1;
-
-        if specItem.Slot == LBIS.L["Main Hand~Off Hand"] then
-            itemId1 = LBIS.UserSlotCache[slotToWowCodes[LBIS.L["Main Hand"]]];
-            itemId2 = LBIS.UserSlotCache[slotToWowCodes[LBIS.L["Off Hand"]]];
-        else
-            local wowCodes = slotToWowCodes[specItem.Slot];
-            local wowCode1, wowCode2 = strsplit(",", wowCodes);
-            itemId1 = LBIS.UserSlotCache[wowCode1];
-            if wowCode2 ~= nil then
-                itemId2 = LBIS.UserSlotCache[wowCode2];
-            end
-        end
-
-        local equippedPhase1 = "6";
-        local equippedPhase2 = "6";
-        if itemId1 ~= nil and tonumber(itemId1) > 0 then
-            if LBIS.ItemsByIdAndSpec[tonumber(itemId1)] ~= nil then
-                local cachedItem1 = LBIS.ItemsByIdAndSpec[tonumber(itemId1)][LBIS.NameToSpecId[LBISSettings.SelectedSpec]];
-                if cachedItem1 ~= nil then
-                    equippedPhase1 = cachedItem1.Phase;
-                end
-            end
-        else
-            --get lowest of other specs?
-        end
-
-        if itemId2 ~= nil and tonumber(itemId2) > 0 then    
-            if LBIS.ItemsByIdAndSpec[tonumber(itemId2)] ~= nil then    
-                local cachedItem2 = LBIS.ItemsByIdAndSpec[tonumber(itemId2)][LBIS.NameToSpecId[LBISSettings.SelectedSpec]];
-                if cachedItem2 ~= nil then
-                    equippedPhase2 = cachedItem2.Phase;
-                end
-            end
-        else
-            --get lowest of other specs?
-        end
-
-        local _, last1 = LBIS:GetPhaseNumbers(equippedPhase1);
-        local _, last2 = LBIS:GetPhaseNumbers(equippedPhase2);
-        local _, itemPhase = LBIS:GetPhaseNumbers(specItem.Phase);
-
-        local lowestLast = last1;
-        if tonumber(last2) < tonumber(lowestLast) then
-            lowestLast = last2
-        end
-
-        if lowestLast == "6" then
-            lowestLast = "-1"
-        end
-
-        if itemPhase ~= "P" and tonumber(itemPhase) < tonumber(lowestLast) then
-            return false;
-        end
-    end
-    return true;
-end
 
 function ToPrintableBoolean(boolValue)
     if boolValue then
@@ -184,7 +101,6 @@ function PrintDebugData(itemId, specItem, specItemSource)
     print("item("..itemId..")");
     print("-- IsInFaction("..ToPrintableBoolean(IsInFaction(specItemSource))..")");
     print("-- IsInSlot("..ToPrintableBoolean(LBIS:IsInSlot(specItem))..")");
-    print("-- IsInPhase("..ToPrintableBoolean(IsInPhase(specItem, specItemSource))..")");
     print("-- IsInSource("..ToPrintableBoolean(LBIS:IsInSource(specItemSource))..")"); 
     print("-- IsInZone("..ToPrintableBoolean(LBIS:IsInZone(specItemSource))..")");
     print("-- IsNotInClassic("..ToPrintableBoolean(IsNotInClassic(specItemSource))..")");
@@ -194,7 +110,7 @@ end
 function LBIS.ItemList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Show();
-    LBIS.BrowserWindow.Window.PhaseDropDown:Show();
+    LBIS.BrowserWindow.Window.GearSetDropDown:Show();
     LBIS.BrowserWindow.Window.RankDropDown:Hide();
     LBIS.BrowserWindow.Window.SourceDropDown:Show();
     LBIS.BrowserWindow.Window.RaidDropDown:Show();
@@ -220,7 +136,7 @@ function LBIS.ItemList:UpdateItems()
             if specItemSource == nil then
                 LBIS:Error("Missing item source: ", specItem);
             else
-                if IsInFaction(specItemSource) and LBIS:IsInSlot(specItem) and IsInPhase(specItem, specItemSource) and LBIS:IsInSource(specItemSource) and LBIS:IsInZone(specItemSource) and IsNotInClassic(specItemSource) and IsNotObsolete(specItem) then
+                if IsInFaction(specItemSource) and LBIS:IsInSlot(specItem) and IsInGearSet(specItem, specItemSource) and LBIS:IsInSource(specItemSource) and LBIS:IsInZone(specItemSource) and IsNotInClassic(specItemSource) then
                     point = LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, LBISSettings.SelectedSpec.."_"..specItemSource.Name.."_"..specItem.Id, point, LBIS.CreateItemRow);
                 end
             end

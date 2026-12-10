@@ -1,6 +1,5 @@
 LBIS.ReCacheDate = time({year=2025, month=11, day=20, hour=00})
 LBIS.SpellCache = {};
-LBIS.CurrentPhase = 1;
 
 function LBIS:LoadGuides()
     LBIS:LoadDruidBalance()
@@ -32,10 +31,6 @@ end
 
 function LBIS:PreCacheItems()
     if LBIS.AllItemsCached then return LBIS.AllItemsCached; end
-
-    if (LBIS.CurrentPhase > LBISSettings.ShowPhase) then
-        LBISSettings.ShowPhase = LBIS.CurrentPhase;
-    end
 
     LBIS.AllItemsCached = true;
     --If cache date is updated (because of cache changing) reset the cache
@@ -112,32 +107,6 @@ function LBIS:ReCacheItem(itemId)
             LBIS:Error("Failed to cache ("..itemId.."): ", cacheItem);
         end
     end);
-end
-
-function LBIS:GetPhaseNumbers(phaseText)
-    local firstNumber, lastNumber = strsplit(">", phaseText);
-
-    if firstNumber == nil then
-        firstNumber = 0;
-    end
-    if lastNumber == nil then
-        lastNumber = firstNumber;
-    end
-
-    return firstNumber, lastNumber;
-end
-
-function LBIS:FindInPhase(phaseText, phase)
-
-    local phaseNumber = tonumber(phase);
-
-    local firstNumber, lastNumber = LBIS:GetPhaseNumbers(phaseText);
-
-    if firstNumber == nil then
-        return false;
-    end
-
-    return tonumber(firstNumber) <= phaseNumber and tonumber(lastNumber) >= phaseNumber;
 end
 
 function LBIS:TableLength(T)
@@ -573,11 +542,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         st:SetPoint("BOTTOMLEFT", b, "BOTTOMRIGHT", 2, 2);
 
         local pt = f:CreateFontString(nil, nil, "GameFontNormal");
-        if specItem.Phase == nil or specItem.Phase == "0" or specItem.Phase == "99" then
-            pt:SetText("("..specItem.Bis..")");
-        else
-            pt:SetText("("..specItem.Bis.." "..string.gsub(specItem.Phase, "0", "PreRaid")..")");
-        end
+        pt:SetText("("..specItem.Bis..")");
         pt:SetPoint("TOPLEFT", t, "TOPRIGHT", 4, 0);
 
 		local d = f:CreateFontString(nil, nil, "GameFontNormal");

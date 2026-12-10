@@ -76,14 +76,14 @@ function LBIS:RegisterEvent(...)
 	end
 end
 
-function LBIS:RegisterSpec(class, spec, phase, uri)
+function LBIS:RegisterSpec(class, spec, gearSet, uri)
 
 	if not spec then spec = "" end
 
     local classSpec = {
 		Class = class,
 		Spec = spec,
-		Phase = phase,
+		GearSet = gearSet,
 		Uri = uri
 	}
 
@@ -103,46 +103,26 @@ function LBIS:AddItem(bisEntry, id, slot, bis)
 
 	local itemId = tonumber(id);
 
-	if LBISSettings.ShowPhase < tonumber(bisEntry.Phase) then
-		return;
-	end
-
 	if not LBIS.ItemsByIdAndSpec[itemId] then
 		LBIS.ItemsByIdAndSpec[itemId] = {}
 	end
-
-	if bisEntry.Phase == "0" then
-		bis = LBIS.L["PreRaid"];
-	elseif bisEntry.Phase == "99" then
-		bis = LBIS.L["PrePatch"];
-	elseif tonumber(bisEntry.Phase) < LBISSettings.ShowPhase then
-		bis = string.gsub(bis, "BIS", "Alt");
-	end
+	
+	local text = bisEntry.GearSet.." "..bis;
 
 	local searchedItem = LBIS.ItemsByIdAndSpec[itemId][bisEntry.Id];	
 
 	if searchedItem == nil then
 
-		searchedItem = { Id = itemId, Bis = bis, Phase = bisEntry.Phase, Slot = slot, SortOrder = addOrder }
+		searchedItem = { Id = itemId, Bis = text, Slot = slot, SortOrder = addOrder }
 
 		if not LBIS.ItemsBySpecAndId[bisEntry.Id] then
 			LBIS.ItemsBySpecAndId[bisEntry.Id] = {}
 		end
 	
 	else
-		if bisEntry.Phase > searchedItem.Phase then
-			searchedItem.Bis = bis;
-		end
+		searchedItem.Bis = text;
 
 		searchedItem.SortOrder = addOrder;
-
-		local firstNumber, lastNumber = LBIS:GetPhaseNumbers(searchedItem.Phase);
-
-		if tonumber(bisEntry.Phase) > tonumber(lastNumber) then
-			searchedItem.Phase = firstNumber..">"..bisEntry.Phase;
-		else
-			searchedItem.Phase = bisEntry.Phase;
-		end
 	end
 
 	LBIS.ItemsBySpecAndId[bisEntry.Id][itemId] = searchedItem;
@@ -171,10 +151,6 @@ function LBIS:AddEnchant(bisEntry, id, slot)
 
 	local enchantId = tonumber(id);
 
-	if LBISSettings.ShowPhase < tonumber(bisEntry.Phase) then
-		return;
-	end
-
 	if not LBIS.EnchantsBySpecAndId[bisEntry.Id] then
 		LBIS.EnchantsBySpecAndId[bisEntry.Id] = {}
 	end
@@ -182,7 +158,7 @@ function LBIS:AddEnchant(bisEntry, id, slot)
 	local enchantSource = LBIS.EnchantSources[enchantId];
 	local designId = tonumber(enchantSource.DesignId);
 
-	local item = { Id = enchantId, Slot = slot, Phase = bisEntry.Phase, Bis = "" };
+	local item = { Id = enchantId, Slot = slot, GearSet = bisEntry.GearSet, Bis = "" };
 
 	if enchantSource.IsSpell == "False" then
 
@@ -190,7 +166,7 @@ function LBIS:AddEnchant(bisEntry, id, slot)
 			LBIS.ItemsByIdAndSpec[enchantId] = {}
 		end
 
-		LBIS.ItemsByIdAndSpec[enchantId][bisEntry.Id] = { Id = enchantId, Slot = slot, Phase = "", Bis = "" }		
+		LBIS.ItemsByIdAndSpec[enchantId][bisEntry.Id] = { Id = enchantId, Slot = slot, GearSet = "", Bis = "" }		
 	else
 		if not LBIS.SpellsByIdAndSpec[enchantId] then
 			LBIS.SpellsByIdAndSpec[enchantId] = {}

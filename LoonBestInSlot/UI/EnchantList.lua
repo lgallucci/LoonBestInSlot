@@ -18,11 +18,11 @@ local function itemSortFunction(table, k1, k2)
         item2Score = item2Score +  1000;
     end
 
-    local _, lastNumber1 = LBIS:GetPhaseNumbers(item1.Phase)
-    local _, lastNumber2 = LBIS:GetPhaseNumbers(item2.Phase)
+    -- local _, lastNumber1 = LBIS:GetPhaseNumbers(item1.Phase)
+    -- local _, lastNumber2 = LBIS:GetPhaseNumbers(item2.Phase)
 
-    item1Score = item1Score + (lastNumber1 * 100);
-    item2Score = item2Score + (lastNumber2 * 100);
+    -- item1Score = item1Score + (lastNumber1 * 100);
+    -- item2Score = item2Score + (lastNumber2 * 100);
 
     if item1Score == item2Score then
         return item1.Id > item2.Id;
@@ -129,7 +129,7 @@ end
 function LBIS.EnchantList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Show();
-    LBIS.BrowserWindow.Window.PhaseDropDown:Hide();
+    LBIS.BrowserWindow.Window.GearSetDropDown:Hide();
     LBIS.BrowserWindow.Window.RankDropDown:Hide();
     LBIS.BrowserWindow.Window.SourceDropDown:Hide();
     LBIS.BrowserWindow.Window.RaidDropDown:Hide();

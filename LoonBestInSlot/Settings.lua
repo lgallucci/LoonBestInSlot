@@ -5,14 +5,13 @@ LBISSettingsDefault =
 {
 	SelectedSpec = "",
 	SelectedSlot = LBIS.L["All"],
-	SelectedPhase = LBIS.L["All"],
+	SelectedGearSet = LBIS.L["All"],
 	SelectedRank = LBIS.L["All"],
 	SelectedSourceType = LBIS.L["All"],
 	SelectedZone = LBIS.L["All"],
 	SelectedZoneNumber = LBIS.L["All"],
 	ShowCustom = false,
 	HideObsolete = false,
-	ShowPhase = 1,
 	WindowScale = 1,
 	OpenTab = "ItemList",
 	minimap = {
@@ -46,14 +45,6 @@ LBISSettingsDefault =
 		[LBIS.L["Arms"]..LBIS.L["Warrior"]] = true,
 		[LBIS.L["Fury"]..LBIS.L["Warrior"]] = true,
 		[LBIS.L["Protection"]..LBIS.L["Warrior"]] = true
-	},
-	PhaseTooltip = {
-		[LBIS.L["PreRaid"]] = true,
-		[LBIS.L["Phase 1"]] = true,
-		-- [LBIS.L["Phase 2"]] = true,
-		-- [LBIS.L["Phase 3"]] = true,
-		-- [LBIS.L["Phase 4"]] = true,
-		-- [LBIS.L["Phase 5"]] = true,
 	}
 };
 

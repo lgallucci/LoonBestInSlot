@@ -38,7 +38,7 @@ end
 function LBIS.CustomItemList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Show();
-    LBIS.BrowserWindow.Window.PhaseDropDown:Hide();
+    LBIS.BrowserWindow.Window.GearSetDropDown:Hide();
     LBIS.BrowserWindow.Window.RankDropDown:Show();
     LBIS.BrowserWindow.Window.SourceDropDown:Show();
     LBIS.BrowserWindow.Window.RaidDropDown:Show();

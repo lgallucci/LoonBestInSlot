@@ -6,77 +6,31 @@ local function iconOffset(col, row)
 	return offsetString .. ":" .. (row * 64 + iconCutoff) .. ":" .. ((row + 1) * 64 - iconCutoff)
 end
 
-local function isInEnabledPhase(phaseText) 
-
-	if phaseText == "" then
-		return true;
-	end
-	
-	if LBISSettings.PhaseTooltip[LBIS.L["PreRaid"]] and LBISSettings.ShowPhase >= 0 then
-		if LBIS:FindInPhase(phaseText, "0") then
-			return true;
-		end
-	end
-	if LBISSettings.PhaseTooltip[LBIS.L["Phase 1"]] and LBISSettings.ShowPhase >= 1 then
-		if LBIS:FindInPhase(phaseText, "1") then
-			return true;
-		end
-	end
-	if LBISSettings.PhaseTooltip[LBIS.L["Phase 2"]] and LBISSettings.ShowPhase >= 2 then
-	 	if LBIS:FindInPhase(phaseText, "2") then
-			return true;
-	 	end
-	end
-	if LBISSettings.PhaseTooltip[LBIS.L["Phase 3"]] and LBISSettings.ShowPhase >= 3 then
-	 	if LBIS:FindInPhase(phaseText, "3") then
-			return true;
-		end
-	end
-	if LBISSettings.PhaseTooltip[LBIS.L["Phase 4"]] and LBISSettings.ShowPhase >= 4 then
-		if LBIS:FindInPhase(phaseText, "4") then
-			return true;
-		end
-	end
-	if LBISSettings.PhaseTooltip[LBIS.L["Phase 5"]] and LBISSettings.ShowPhase >= 5 then
-		if LBIS:FindInPhase(phaseText, "5") then
-			return true;
-		end
-	end
---For Prepatch
-	if  LBISSettings.ShowPhase >= 99 then
-		if LBIS:FindInPhase(phaseText, "99") then
-			return true;
-		end
-	end
-
-	return false;
-end
-
 local function buildCombinedTooltip(entry, combinedTooltip, foundCustom)
 
 	local classCount = {};
 	local combinedSpecs = {};
 
 	for k, v in pairs(entry) do
-		if LBISSettings.Tooltip[k] and isInEnabledPhase(v.Phase) and foundCustom[k] == nil then
+		if LBISSettings.Tooltip[k] and foundCustom[k] == nil then
 			local classSpec = LBIS.ClassSpec[k]
 
-			classCount[classSpec.Class..v.Bis..v.Phase] = (classCount[classSpec.Class..v.Bis..v.Phase] or 0) + 1;
-			if (combinedSpecs[classSpec.Class..v.Bis..v.Phase] == nil) then
-				combinedSpecs[classSpec.Class..v.Bis..v.Phase] = { Class = classSpec.Class, Spec = classSpec.Spec, Bis = v.Bis, Phase = v.Phase }
+			classCount[classSpec.Class..v.Bis] = (classCount[classSpec.Class..v.Bis] or 0) + 1;
+			if (combinedSpecs[classSpec.Class..v.Bis] == nil) then
+				combinedSpecs[classSpec.Class..v.Bis] = { Class = classSpec.Class, Spec = classSpec.Spec, Bis = v.Bis }
 			else
-				combinedSpecs[classSpec.Class..v.Bis..v.Phase].Spec = combinedSpecs[classSpec.Class..v.Bis..v.Phase].Spec..", "..classSpec.Spec;
+				combinedSpecs[classSpec.Class..v.Bis].Spec = combinedSpecs[classSpec.Class..v.Bis].Spec..", "..classSpec.Spec;
 			end
 		end
 	end
 
 	for _, v in pairs(combinedSpecs) do
-		if (v.Class ~= "Druid" and classCount[v.Class..v.Bis..v.Phase] == 3) then
+		if (v.Class ~= "Druid" and classCount[v.Class..v.Bis] == 3) then
 			v.Spec = "";
-		elseif (v.Class == "Druid" and classCount[v.Class..v.Bis..v.Phase] == 4) then
+		elseif (v.Class == "Druid" and classCount[v.Class..v.Bis] == 4) then
 			v.Spec = "";
 		end
-		table.insert(combinedTooltip, { Class = v.Class, Spec = v.Spec, Bis = v.Bis, Phase = v.Phase })
+		table.insert(combinedTooltip, { Class = v.Class, Spec = v.Spec, Bis = v.Bis })
 	end
 end
 
@@ -90,7 +44,7 @@ local function buildCustomTooltip(priorityEntry, combinedTooltip)
 			local classSpec = LBIS.ClassSpec[k]
 			foundCustom[k] = true;
 
-			table.insert(combinedTooltip, { Class = classSpec.Class, Spec = classSpec.Spec, Bis = v.TooltipText, Phase = "" })
+			table.insert(combinedTooltip, { Class = classSpec.Class, Spec = classSpec.Spec, Bis = v.TooltipText })
 		end
 	end
 
@@ -111,11 +65,7 @@ local function buildTooltip(tooltip, combinedTooltip)
 		local coords = CLASS_ICON_TCOORDS[class]
 		local classfontstring = "|T" .. iconpath .. ":14:14:::256:256:" .. iconOffset(coords[1] * 4, coords[3] * 4) .. "|t"
 
-        if v.Phase == "0" or v.Phase == "99" then
-            tooltip:AddDoubleLine(classfontstring .. " " .. v.Class .. " " .. v.Spec, v.Bis, color.r, color.g, color.b, color.r, color.g, color.b, true)
-        else
-            tooltip:AddDoubleLine(classfontstring .. " " .. v.Class .. " " .. v.Spec, v.Bis.." "..string.gsub(v.Phase, "0", "P"), color.r, color.g, color.b, color.r, color.g, color.b, true)
-        end
+        tooltip:AddDoubleLine(classfontstring .. " " .. v.Class .. " " .. v.Spec, v.Bis, color.r, color.g, color.b, color.r, color.g, color.b, true)
 	end
 end
 

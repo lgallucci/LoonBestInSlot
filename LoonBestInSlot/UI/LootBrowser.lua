@@ -340,40 +340,25 @@ local function createDropDowns(window)
     window.SlotDropDown = LBIS:CreateDropdown(slot_opts, 100);
     window.SlotDropDown:SetPoint("TOPLEFT", window, 220, -45);
 
-    local function getPhases()
-        local phases = { LBIS.L["All"], LBIS.L["PreRaid"] };
-        if LBISSettings.ShowPhase >= 1 then
-            table.insert(phases, LBIS.L["Phase 1"]);
-        end
-        if LBISSettings.ShowPhase >= 2 then
-            table.insert(phases, LBIS.L["Phase 2"]);
-        end
-        if LBISSettings.ShowPhase >= 3 then
-            table.insert(phases, LBIS.L["Phase 3"]);
-        end
-        if LBISSettings.ShowPhase >= 4 then
-            table.insert(phases, LBIS.L["Phase 4"]);
-        end
-        if LBISSettings.ShowPhase >= 5 then
-            table.insert(phases, LBIS.L["Phase 5"]);
-        end
-        table.insert(phases, LBIS.L["BIS"]);
-        return phases;
+    local function getGearSets()
+        local gearSets = { LBIS.L["All"], LBIS.L["PreRaid"] };
+        
+        return gearSets;
     end
 
-    local phase_opts = {
-        ['name']='phase',
+    local gearset_opts = {
+        ['name']='gearset',
         ['parent']=window,
-        ['title']='Phase:',
-        ['items']= getPhases(),
-        ['defaultVal']=LBISSettings.SelectedPhase,
+        ['title']='Gear Set:',
+        ['items']= getGearSets(),
+        ['defaultVal']=LBISSettings.SelectedGearSet,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
-            LBISSettings.SelectedPhase = dropdown_val;
+            LBISSettings.SelectedGearSet = dropdown_val;
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.PhaseDropDown = LBIS:CreateDropdown(phase_opts, 90);
-    window.PhaseDropDown:SetPoint("TOPLEFT", window, 340, -45);
+    window.GearSetDropDown = LBIS:CreateDropdown(gearset_opts, 90);
+    window.GearSetDropDown:SetPoint("TOPLEFT", window, 340, -45);
 
     local rank_opts = {
         ['name']='rank',
@@ -405,31 +390,11 @@ local function createDropDowns(window)
     window.SourceDropDown:SetPoint("TOPLEFT", window, 450, -45);
 
     local function getZoneItems()
-        local items = { LBIS.L["All"],  }-- Phase 0
-
-        if LBISSettings.ShowPhase >= 1 then            
-            table.insert(items, LBIS.L["Hyjal Summit"]);
-            table.insert(items, LBIS.L["Barrow Deeps"]);
-            table.insert(items, LBIS.L["Onyxia's Lair"]);
-        end
-
-        if LBISSettings.ShowPhase >= 2 then
-            table.insert(items, LBIS.L["Serpentshrine Cavern"]);
-            table.insert(items, LBIS.L["Tempest Keep"]);
-        end
-
-        if LBISSettings.ShowPhase >= 3 then
-            table.insert(items, LBIS.L["Hyjal Summit"]);
-            table.insert(items, LBIS.L["Black Temple"]);
-        end
-
-        if LBISSettings.ShowPhase >= 4 then
-            table.insert(items, LBIS.L["Zul'Aman"]);
-        end
-
-        if LBISSettings.ShowPhase >= 5 then
-            table.insert(items, LBIS.L["Sunwell Plateau"]);
-        end
+        local items = { LBIS.L["All"],  }
+       
+        table.insert(items, LBIS.L["Hyjal Summit"]);
+        table.insert(items, LBIS.L["Barrow Deeps"]);
+        table.insert(items, LBIS.L["Onyxia's Lair"]);
 
         return items;
     end

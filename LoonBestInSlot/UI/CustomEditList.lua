@@ -121,7 +121,7 @@ local defaultCustomList = {
 function LBIS.CustomEditList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Hide();
-    LBIS.BrowserWindow.Window.PhaseDropDown:Hide();
+    LBIS.BrowserWindow.Window.GearSetDropDown:Hide();
     LBIS.BrowserWindow.Window.RankDropDown:Hide();
     LBIS.BrowserWindow.Window.SourceDropDown:Hide();
     LBIS.BrowserWindow.Window.RaidDropDown:Hide();
