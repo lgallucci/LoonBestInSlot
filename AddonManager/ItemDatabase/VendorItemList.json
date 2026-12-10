@@ -1,4 +1,396 @@
 {
-  "Items": {    
+  "Items": {
+    "17010": {
+      "Name": "Fiery Core",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "15",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "17011": {
+      "Name": "Lava Core",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "15",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "228175": {
+      "Name": "Libram of Holy Alacrity",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "15",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "228176": {
+      "Name": "Totem of Thunder",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "15",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "228189": {
+      "Name": "Gift of Gob",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "25",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "232454": {
+      "Name": "Emblem of the Wild Gods",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "5",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "232455": {
+      "Name": "Emblem of Dishonor",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "5",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "232456": {
+      "Name": "Emblem of the Violet Eye",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "5",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "232457": {
+      "Name": "Emblem of the Worldcore",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "5",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "268873": {
+      "Name": "Defender of the Barkskin",
+      "Source": "Deadwood Tribal Beads",
+      "SourceType": "Vendor",
+      "SourceNumber": "25",
+      "SourceLocation": "Mount Hyjal",
+      "SourceFaction": "B"
+    },
+    "272393": {
+      "Name": "Magician's Cord",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272394": {
+      "Name": "Penitent's Cinch",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272395": {
+      "Name": "Assassin's Waistguard",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272396": {
+      "Name": "Shifter's Belt",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272397": {
+      "Name": "Ranger's Belt",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272398": {
+      "Name": "Caretaker's Cord",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272399": {
+      "Name": "Stormseeker's Girdle",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272401": {
+      "Name": "Elunite Cord",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272402": {
+      "Name": "Prophet's Waistcord",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272403": {
+      "Name": "Valiant's Waistguard",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272404": {
+      "Name": "Vindicator's Belt",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272405": {
+      "Name": "Redeemer's Waistcord",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272406": {
+      "Name": "Channeler's Ring",
+      "Source": "Tarnished Undermine Real & unknown",
+      "SourceType": "Vendor",
+      "SourceNumber": "75",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272407": {
+      "Name": "Blessed Band of Light",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "75",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272408": {
+      "Name": "Cutthroat's Signet",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "75",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272409": {
+      "Name": "Ring of Awareness",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "75",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272410": {
+      "Name": "Windseeker's Belt",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "100",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272411": {
+      "Name": "Arcanoweave Cloak",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "75",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272413": {
+      "Name": "Drape of Recovery",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "75",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272414": {
+      "Name": "Howler's Furs",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "75",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272415": {
+      "Name": "Stalwart Cloak",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "75",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272427": {
+      "Name": "Howling Idol",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272428": {
+      "Name": "Enraged Idol",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272429": {
+      "Name": "Idol of Synthesis",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272430": {
+      "Name": "Swarming Idol",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272431": {
+      "Name": "Tidal Totem",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272432": {
+      "Name": "Totem of the Maelstrom",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272433": {
+      "Name": "Burning Totem",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272434": {
+      "Name": "Sentinel's Libram",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272435": {
+      "Name": "Libram of Law",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272436": {
+      "Name": "Libram of Economy",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "50",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272437": {
+      "Name": "Adaptive Combat Assistant",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "125",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272438": {
+      "Name": "Weakness Analyzer",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "125",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272439": {
+      "Name": "Serenity Field",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "125",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "272440": {
+      "Name": "Defender's Grip Stabilizer",
+      "Source": "Tarnished Undermine Real",
+      "SourceType": "Vendor",
+      "SourceNumber": "125",
+      "SourceLocation": "Booty Bay",
+      "SourceFaction": "B"
+    },
+    "274417": {
+      "Name": "Barkskin Baubles",
+      "Source": "Deadwood Tribal Beads",
+      "SourceType": "Vendor",
+      "SourceNumber": "10",
+      "SourceLocation": "Mount Hyjal",
+      "SourceFaction": "B"
+    },
+    "274418": {
+      "Name": "Burrow Barricade",
+      "Source": "Deadwood Tribal Beads",
+      "SourceType": "Vendor",
+      "SourceNumber": "10",
+      "SourceLocation": "Mount Hyjal",
+      "SourceFaction": "B"
+    },
+    "274419": {
+      "Name": "Bear Poking Stick",
+      "Source": "Deadwood Tribal Beads",
+      "SourceType": "Vendor",
+      "SourceNumber": "20",
+      "SourceLocation": "Mount Hyjal",
+      "SourceFaction": "B"
+    },
+    "274420": {
+      "Name": "Wisepaw Totem",
+      "Source": "Deadwood Tribal Beads",
+      "SourceType": "Vendor",
+      "SourceNumber": "20",
+      "SourceLocation": "Mount Hyjal",
+      "SourceFaction": "B"
+    }
   }
 }

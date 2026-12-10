@@ -235,7 +235,7 @@ private static void ReadEvoWowItemsList(IHtmlDocument doc, string uri, IHtmlColl
                 var itemId = 0; // Get ItemId from Row
                 var itemName = "";
 
-                RecursiveBoxSearch(row.Children[2], (anchorObject) =>
+                RecursiveBoxSearch(row.Children[3], (anchorObject) =>
                 {
                     if (success) return true;
 

@@ -1,4 +1,2340 @@
 {
-  "Items": {    
+  "Items": {
+    "272452": {
+      "Name": "Premier High Warlord's Blade",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272453": {
+      "Name": "Premier Magus Footwraps",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272454": {
+      "Name": "Premier Magus Cuffs",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272455": {
+      "Name": "Premier Magus Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272456": {
+      "Name": "Premier Magus Belt",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272457": {
+      "Name": "Premier Magus Hood",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272458": {
+      "Name": "Premier Magus Pants",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272459": {
+      "Name": "Premier Magus Robes",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272461": {
+      "Name": "Premier Kodohide Armguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272462": {
+      "Name": "Premier Dragonhide Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272463": {
+      "Name": "Premier Dragonhide Waistband",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272464": {
+      "Name": "Premier Kodohide Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272465": {
+      "Name": "Premier Shadowhide Armguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272467": {
+      "Name": "Premier Shadowhide Vices",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272468": {
+      "Name": "Premier Shadowhide Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272469": {
+      "Name": "Premier Dragonhide Spaulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272470": {
+      "Name": "Premier Dragonhide Trousers",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272471": {
+      "Name": "Premier Dragonhide Helm",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272472": {
+      "Name": "Premier Dragonhide Breastplate",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272473": {
+      "Name": "Premier Shadowhide Hauberk",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272474": {
+      "Name": "Premier Shadowhide Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272475": {
+      "Name": "Premier Shadowhide Mantle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272476": {
+      "Name": "Premier Shadowhide Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272477": {
+      "Name": "Premier Mortarplate Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272478": {
+      "Name": "Premier Mortarplate Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272479": {
+      "Name": "Premier Mortarplate Armor",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272480": {
+      "Name": "Premier Mortarplate Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272481": {
+      "Name": "Premier Mortarplate Legguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272483": {
+      "Name": "Premier Chain Bracers",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272484": {
+      "Name": "Premier Mail Walkers",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272485": {
+      "Name": "Premier Linked Grips",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272486": {
+      "Name": "Premier Mail Helm",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272487": {
+      "Name": "Premier Mail Chestpiece",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272488": {
+      "Name": "Premier Linked Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272489": {
+      "Name": "Premier Linked Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272490": {
+      "Name": "Premier Chain Breastplate",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272491": {
+      "Name": "Premier Chain Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272492": {
+      "Name": "Premier Chain Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272494": {
+      "Name": "Premier Chain Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272495": {
+      "Name": "Premier Chain Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272496": {
+      "Name": "Premier Chain Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272497": {
+      "Name": "Premier Linked Wristguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272548": {
+      "Name": "Premier Felweave Robe",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272549": {
+      "Name": "Premier Felweave Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272550": {
+      "Name": "Premier Felweave Belt",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272551": {
+      "Name": "Premier Felweave Bracers",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272552": {
+      "Name": "Premier Felweave Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272553": {
+      "Name": "Premier Felweave Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272562": {
+      "Name": "Premier Satin Cowl",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272563": {
+      "Name": "Premier Satin Trousers",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272564": {
+      "Name": "Premier Satin Vestments",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272565": {
+      "Name": "Premier Satin Shoulderpads",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272566": {
+      "Name": "Premier Satin Sash",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272567": {
+      "Name": "Premier Satin Cuffs",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272568": {
+      "Name": "Premier Satin Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272569": {
+      "Name": "Premier Satin Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272579": {
+      "Name": "Premier Mortarplate Bracers",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272582": {
+      "Name": "Premier Dragonhide Armguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272591": {
+      "Name": "Premier High Warlord's Shield Wall",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 10500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272592": {
+      "Name": "Premier High Warlord's Cleaver",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272593": {
+      "Name": "Premier High Warlord's Battle Axe",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272594": {
+      "Name": "Premier High Warlord's Recurve",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272595": {
+      "Name": "Premier High Warlord's Crossbow",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272596": {
+      "Name": "Premier High Warlord's Razor",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272597": {
+      "Name": "Premier High Warlord's Right Claw",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272598": {
+      "Name": "Premier High Warlord's Left Claw",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272599": {
+      "Name": "Premier High Warlord's Street Sweeper",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272600": {
+      "Name": "Premier High Warlord's Bludgeon",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272601": {
+      "Name": "Premier High Warlord's Pulverizer",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272602": {
+      "Name": "Premier High Warlord's Pig Sticker",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272603": {
+      "Name": "Premier High Warlord's War Staff",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272604": {
+      "Name": "Premier High Warlord's Greatsword",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272606": {
+      "Name": "Premier Kodohide Treads",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272608": {
+      "Name": "Premier Shadowhide Walkers",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272609": {
+      "Name": "Premier Linked Greaves",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272611": {
+      "Name": "Premier Silken Walkers",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272614": {
+      "Name": "Premier Dragonhide Grips",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272617": {
+      "Name": "Premier Mail Vices",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272619": {
+      "Name": "Premier Silken Handwraps",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272625": {
+      "Name": "Premier Linked Hauberk",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272626": {
+      "Name": "Premier Kodohide Chestpiece",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272627": {
+      "Name": "Premier Kodohide Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272630": {
+      "Name": "Premier Felweave Legguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272634": {
+      "Name": "Premier Silken Tunic",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272636": {
+      "Name": "Premier Mail Legguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272637": {
+      "Name": "Premier Mortarplate Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272640": {
+      "Name": "Premier Chain Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272641": {
+      "Name": "Premier Kodohide Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272642": {
+      "Name": "Premier Kodohide Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272643": {
+      "Name": "Premier Felweave Cowl",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272647": {
+      "Name": "Premier Linked Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272648": {
+      "Name": "Premier Mail Pauldrons",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272649": {
+      "Name": "Premier Silken Hood",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272650": {
+      "Name": "Premier Silken Mantle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272656": {
+      "Name": "Premier Lunarhide Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272657": {
+      "Name": "Premier Dreadweave Legguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272663": {
+      "Name": "Premier Silken Legguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272669": {
+      "Name": "Premier Lunarhide Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272670": {
+      "Name": "Premier Lunarhide Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272671": {
+      "Name": "Premier Dreadweave Cowl",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272677": {
+      "Name": "Premier Mooncloth Hood",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272678": {
+      "Name": "Premier Mooncloth Mantle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272680": {
+      "Name": "Premier Magus Mantle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272681": {
+      "Name": "Premier High Warlord's Battle Mace",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272682": {
+      "Name": "Premier High Warlord's Destroyer",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272683": {
+      "Name": "Premier High Warlord's Spellblade",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272684": {
+      "Name": "Premier High Warlord's Quickblade",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272685": {
+      "Name": "Premier High Warlord's Tome of Destruction",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 10500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272686": {
+      "Name": "Premier High Warlord's Tome of Mending",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 10500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272693": {
+      "Name": "Premier Grand Marshal's Longsword",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272700": {
+      "Name": "Premier Silk Sash",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272701": {
+      "Name": "Premier Silk Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272702": {
+      "Name": "Premier Silk Cuffs",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272703": {
+      "Name": "Premier Silk Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272704": {
+      "Name": "Premier Leather Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272705": {
+      "Name": "Premier Beasthide Footwraps",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272706": {
+      "Name": "Premier Leather Bracers",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272707": {
+      "Name": "Premier Beasthide Armsplints",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272708": {
+      "Name": "Premier Leather Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272709": {
+      "Name": "Premier Beasthide Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272710": {
+      "Name": "Premier Leather Belt",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272711": {
+      "Name": "Premier Beasthide Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272712": {
+      "Name": "Premier Chainmail Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272713": {
+      "Name": "Premier Chainmail Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272715": {
+      "Name": "Premier Chainmail Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272716": {
+      "Name": "Premier Plate Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272717": {
+      "Name": "Premier Plate Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272718": {
+      "Name": "Premier Chevalier Sabatons",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272719": {
+      "Name": "Premier Chevalier Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272720": {
+      "Name": "Premier Chevalier Cinch",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272721": {
+      "Name": "Premier Chevalier Armsplints",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272722": {
+      "Name": "Premier Silk Raiment",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272723": {
+      "Name": "Premier Silk Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272724": {
+      "Name": "Premier Silk Spaulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272725": {
+      "Name": "Premier Silk Crown",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272726": {
+      "Name": "Premier Leather Armor",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272727": {
+      "Name": "Premier Leather Veil",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272728": {
+      "Name": "Premier Leather Legguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272729": {
+      "Name": "Premier Leather Spaulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272730": {
+      "Name": "Premier Beasthide Tunic",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272731": {
+      "Name": "Premier Beasthide Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272732": {
+      "Name": "Premier Beasthide Epaulets",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272733": {
+      "Name": "Premier Beasthide Shroud",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272734": {
+      "Name": "Premier Chainmail Hauberk",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272735": {
+      "Name": "Premier Chainmail Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272736": {
+      "Name": "Premier Chainmail Pauldrons",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272737": {
+      "Name": "Premier Chainmail Helmet",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272738": {
+      "Name": "Premier Plate Helm",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272739": {
+      "Name": "Premier Plate Chestguard",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272740": {
+      "Name": "Premier Plate Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272741": {
+      "Name": "Premier Plate Pauldrons",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272742": {
+      "Name": "Premier Chevalier Breastplate",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272743": {
+      "Name": "Premier Chevalier Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272744": {
+      "Name": "Premier Chevalier Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272745": {
+      "Name": "Premier Chevalier Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272794": {
+      "Name": "Premier Dreadweave Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272795": {
+      "Name": "Premier Dreadweave Bracers",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272796": {
+      "Name": "Premier Dreadweave Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272797": {
+      "Name": "Premier Dreadweave Belt",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272800": {
+      "Name": "Premier Dreadweave Robe",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272801": {
+      "Name": "Premier Dreadweave Mantle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272810": {
+      "Name": "Premier Voidcloth Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272811": {
+      "Name": "Premier Voidcloth Cuffs",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272812": {
+      "Name": "Premier Voidcloth Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272813": {
+      "Name": "Premier Voidcloth Cord",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272814": {
+      "Name": "Premier Voidcloth Diadem",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272815": {
+      "Name": "Premier Voidcloth Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272816": {
+      "Name": "Premier Voidcloth Robes",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272817": {
+      "Name": "Premier Voidcloth Amice",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272828": {
+      "Name": "Premier Plate Wristguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272830": {
+      "Name": "Premier Chainmail Armguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272834": {
+      "Name": "Premier Dreamhide Armsplints",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272835": {
+      "Name": "Premier Lunarhide Armsplints",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272838": {
+      "Name": "Premier Grand Marshal's Aegis",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 10500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272839": {
+      "Name": "Premier Grand Marshal's Handaxe",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272840": {
+      "Name": "Premier Grand Marshal's Sunderer",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272841": {
+      "Name": "Premier Grand Marshal's Bullseye",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272842": {
+      "Name": "Premier Grand Marshal's Repeater",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272843": {
+      "Name": "Premier Grand Marshal's Dirk",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272844": {
+      "Name": "Premier Grand Marshal's Right Hand Blade",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272845": {
+      "Name": "Premier Grand Marshal's Left Hand Blade",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272846": {
+      "Name": "Premier Grand Marshal's Hand Cannon",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272847": {
+      "Name": "Premier Grand Marshal's Punisher",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272848": {
+      "Name": "Premier Grand Marshal's Battle Hammer",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272849": {
+      "Name": "Premier Grand Marshal's Glaive",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272850": {
+      "Name": "Premier Grand Marshal's Stave",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272851": {
+      "Name": "Premier Grand Marshal's Claymore",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272852": {
+      "Name": "Premier Luminous Breastplate",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272853": {
+      "Name": "Premier Luminous Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272854": {
+      "Name": "Premier Luminous Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272855": {
+      "Name": "Premier Luminous Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272856": {
+      "Name": "Premier Grand Marshal's Mageblade",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272857": {
+      "Name": "Premier Grand Marshal's Warhammer",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272858": {
+      "Name": "Premier Grand Marshal's Demolisher",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "20 & 22500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "272859": {
+      "Name": "Premier Grand Marshal's Swiftblade",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 12000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273324": {
+      "Name": "Premier Mortarplate Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273325": {
+      "Name": "Premier Plate Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273352": {
+      "Name": "Premier Linked Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273353": {
+      "Name": "Premier Mail Wristguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273355": {
+      "Name": "Premier Ringmail Walkers",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273356": {
+      "Name": "Premier Ringmail Helm",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273357": {
+      "Name": "Premier Ringmail Chestpiece",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273358": {
+      "Name": "Premier Ringmail Vices",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273359": {
+      "Name": "Premier Ringmail Legguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273360": {
+      "Name": "Premier Ringmail Pauldrons",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273361": {
+      "Name": "Premier Ringmail Wristguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273362": {
+      "Name": "Premier Ringmail Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273363": {
+      "Name": "Premier Luminous Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273364": {
+      "Name": "Premier Luminous Armsplints",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273365": {
+      "Name": "Premier Luminous Sabatons",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273366": {
+      "Name": "Premier Luminous Cinch",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273367": {
+      "Name": "Premier Kodohide Waistband",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273368": {
+      "Name": "Premier Lunarhide Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273369": {
+      "Name": "Premier Lunarhide Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273370": {
+      "Name": "Premier Lunarhide Footwraps",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273371": {
+      "Name": "Premier Lunarhide Tunic",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273372": {
+      "Name": "Premier Mail Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273373": {
+      "Name": "Premier Dreamhide Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273374": {
+      "Name": "Premier Dreamhide Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273375": {
+      "Name": "Premier Dreamhide Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273377": {
+      "Name": "Premier Dreamhide Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273378": {
+      "Name": "Premier Dreamhide Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273379": {
+      "Name": "Premier Dreamhide Footwraps",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273380": {
+      "Name": "Premier Dreamhide Tunic",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273381": {
+      "Name": "Premier Wyrmhide Armguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273382": {
+      "Name": "Premier Wyrmhide Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273383": {
+      "Name": "Premier Wyrmhide Treads",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273384": {
+      "Name": "Premier Wyrmhide Chestpiece",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273385": {
+      "Name": "Premier Wyrmhide Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273386": {
+      "Name": "Premier Wyrmhide Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273387": {
+      "Name": "Premier Wyrmhide Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273388": {
+      "Name": "Premier Wyrmhide Waistband",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273443": {
+      "Name": "Premier Mooncloth Boots",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273444": {
+      "Name": "Premier Mooncloth Cuffs",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273445": {
+      "Name": "Premier Mooncloth Gloves",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273447": {
+      "Name": "Premier Mooncloth Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273448": {
+      "Name": "Premier Mooncloth Robes",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273449": {
+      "Name": "Premier Mooncloth Cord",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "273450": {
+      "Name": "Premier Silken Cuffs",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274176": {
+      "Name": "Premier Scalemail Walkers",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274177": {
+      "Name": "Premier Flatmail Grips",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274178": {
+      "Name": "Premier Scalemail Helm",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274179": {
+      "Name": "Premier Scalemail Chestpiece",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274180": {
+      "Name": "Premier Flatmail Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274181": {
+      "Name": "Premier Flatmail Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274182": {
+      "Name": "Premier Flatmail Wristguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274192": {
+      "Name": "Premier Flatmail Greaves",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274193": {
+      "Name": "Premier Scalemail Vices",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274194": {
+      "Name": "Premier Flatmail Hauberk",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274195": {
+      "Name": "Premier Scalemail Legguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274196": {
+      "Name": "Premier Flatmail Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274197": {
+      "Name": "Premier Scalemail Pauldrons",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274214": {
+      "Name": "Premier Flatmail Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274215": {
+      "Name": "Premier Scalemail Wristguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274217": {
+      "Name": "Premier Linkmail Walkers",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274218": {
+      "Name": "Premier Linkmail Helm",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274219": {
+      "Name": "Premier Linkmail Chestpiece",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274220": {
+      "Name": "Premier Linkmail Vices",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274221": {
+      "Name": "Premier Linkmail Legguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274222": {
+      "Name": "Premier Linkmail Pauldrons",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274223": {
+      "Name": "Premier Linkmail Wristguards",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274224": {
+      "Name": "Premier Linkmail Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274225": {
+      "Name": "Premier Scalemail Girdle",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274226": {
+      "Name": "Premier Scaled Sabatons",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274227": {
+      "Name": "Premier Scaled Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274228": {
+      "Name": "Premier Scaled Cinch",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274229": {
+      "Name": "Premier Scaled Armsplints",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274230": {
+      "Name": "Premier Scaled Breastplate",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274231": {
+      "Name": "Premier Scaled Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274232": {
+      "Name": "Premier Scaled Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274233": {
+      "Name": "Premier Scaled Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274244": {
+      "Name": "Premier Lamellar Breastplate",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274245": {
+      "Name": "Premier Lamellar Leggings",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274246": {
+      "Name": "Premier Lamellar Headguard",
+      "Source": "Alterac Valley Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "15 & 9000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274247": {
+      "Name": "Premier Lamellar Shoulders",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6350",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274256": {
+      "Name": "Premier Lamellar Gauntlets",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274257": {
+      "Name": "Premier Lamellar Armsplints",
+      "Source": "Warsong Gulch Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 4500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274258": {
+      "Name": "Premier Lamellar Sabatons",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 7500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "274259": {
+      "Name": "Premier Lamellar Cinch",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "275229": {
+      "Name": "Premier Emboldened Shoulder Seal",
+      "Source": "Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "2250",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "275238": {
+      "Name": "Premier Emboldened Chest Seal",
+      "Source": "Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "2650",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "275239": {
+      "Name": "Premier Emboldened Hands Seal",
+      "Source": "Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "2250",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "275240": {
+      "Name": "Premier Emboldened Wrist Seal",
+      "Source": "Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "1200",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "275241": {
+      "Name": "Premier Emboldened Head Seal",
+      "Source": "Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "2650",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "275242": {
+      "Name": "Premier Emboldened Legs Seal",
+      "Source": "Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "2650",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "275243": {
+      "Name": "Premier Emboldened Feet Seal",
+      "Source": "Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "1500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "275244": {
+      "Name": "Premier Emboldened Belt Seal",
+      "Source": "Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "1500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "275437": {
+      "Name": "Premier Silken Sash",
+      "Source": "Arathi Basin Marks & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 6000",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "278157": {
+      "Name": "Premier Grand Marshal's Tome of Restoration",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 10500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "278158": {
+      "Name": "Premier Grand Marshal's Tome of Power",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 10500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "278468": {
+      "Name": "Premier Grand Marshal's Barricade",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 10500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    },
+    "278469": {
+      "Name": "Premier High Warlord's Barricade",
+      "Source": "Darkspear Islands Mark & Honor Points",
+      "SourceType": "PvP",
+      "SourceNumber": "10 & 10500",
+      "SourceLocation": "PvP Vendor",
+      "SourceFaction": "B"
+    }
   }
 }

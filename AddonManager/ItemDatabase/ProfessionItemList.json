@@ -8,12 +8,436 @@
       "SourceLocation": "11479",
       "SourceFaction": "B"
     },
+    "3719": {
+      "Name": "Hillman's Cloak",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3760",
+      "SourceFaction": "B"
+    },
+    "3835": {
+      "Name": "Green Iron Bracers",
+      "Source": "Blacksmithing (140)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3501",
+      "SourceFaction": "B"
+    },
+    "3836": {
+      "Name": "Green Iron Helm",
+      "Source": "Blacksmithing (145)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3502",
+      "SourceFaction": "B"
+    },
+    "3837": {
+      "Name": "Golden Scale Coif",
+      "Source": "Blacksmithing (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3503",
+      "SourceFaction": "B"
+    },
+    "3841": {
+      "Name": "Golden Scale Shoulders",
+      "Source": "Blacksmithing (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3505",
+      "SourceFaction": "B"
+    },
+    "3843": {
+      "Name": "Golden Scale Leggings",
+      "Source": "Blacksmithing (145)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3507",
+      "SourceFaction": "B"
+    },
+    "3844": {
+      "Name": "Green Iron Hauberk",
+      "Source": "Blacksmithing (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3508",
+      "SourceFaction": "B"
+    },
+    "3845": {
+      "Name": "Golden Scale Cuirass",
+      "Source": "Blacksmithing (170)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3511",
+      "SourceFaction": "B"
+    },
+    "3846": {
+      "Name": "Polished Steel Boots",
+      "Source": "Blacksmithing (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3513",
+      "SourceFaction": "B"
+    },
+    "3847": {
+      "Name": "Golden Scale Boots",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3515",
+      "SourceFaction": "B"
+    },
+    "3850": {
+      "Name": "Jade Serpentblade",
+      "Source": "Blacksmithing (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3493",
+      "SourceFaction": "B"
+    },
+    "3852": {
+      "Name": "Golden Iron Destroyer",
+      "Source": "Blacksmithing (145)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3495",
+      "SourceFaction": "B"
+    },
+    "3853": {
+      "Name": "Moonsteel Broadsword",
+      "Source": "Blacksmithing (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3496",
+      "SourceFaction": "B"
+    },
+    "3854": {
+      "Name": "Frost Tiger Blade",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3497",
+      "SourceFaction": "B"
+    },
+    "3855": {
+      "Name": "Massive Iron Axe",
+      "Source": "Blacksmithing (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3498",
+      "SourceFaction": "B"
+    },
+    "3856": {
+      "Name": "Shadow Crescent Axe",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3500",
+      "SourceFaction": "B"
+    },
+    "4254": {
+      "Name": "Barbaric Gloves",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3771",
+      "SourceFaction": "B"
+    },
+    "4255": {
+      "Name": "Green Leather Armor",
+      "Source": "Leatherworking (130)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3772",
+      "SourceFaction": "B"
+    },
+    "4256": {
+      "Name": "Guardian Armor",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3773",
+      "SourceFaction": "B"
+    },
+    "4257": {
+      "Name": "Green Leather Belt",
+      "Source": "Leatherworking (135)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3774",
+      "SourceFaction": "B"
+    },
+    "4258": {
+      "Name": "Guardian Belt",
+      "Source": "Leatherworking (145)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3775",
+      "SourceFaction": "B"
+    },
+    "4259": {
+      "Name": "Green Leather Bracers",
+      "Source": "Leatherworking (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3776",
+      "SourceFaction": "B"
+    },
+    "4260": {
+      "Name": "Guardian Leather Bracers",
+      "Source": "Leatherworking (170)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3777",
+      "SourceFaction": "B"
+    },
+    "4262": {
+      "Name": "Gem-studded Leather Belt",
+      "Source": "Leatherworking (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3778",
+      "SourceFaction": "B"
+    },
+    "4264": {
+      "Name": "Barbaric Belt",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3779",
+      "SourceFaction": "B"
+    },
+    "4326": {
+      "Name": "Long Silken Cloak",
+      "Source": "Tailoring (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3861",
+      "SourceFaction": "B"
+    },
+    "4327": {
+      "Name": "Icy Cloak",
+      "Source": "Tailoring (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3862",
+      "SourceFaction": "B"
+    },
+    "4329": {
+      "Name": "Star Belt",
+      "Source": "Tailoring (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3864",
+      "SourceFaction": "B"
+    },
+    "4379": {
+      "Name": "Silver-plated Shotgun",
+      "Source": "Engineering (130)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3949",
+      "SourceFaction": "B"
+    },
+    "4381": {
+      "Name": "Minor Recombobulator",
+      "Source": "Engineering (140)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3952",
+      "SourceFaction": "B"
+    },
+    "4383": {
+      "Name": "Moonsight Rifle",
+      "Source": "Engineering (145)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3954",
+      "SourceFaction": "B"
+    },
+    "4385": {
+      "Name": "Green Tinted Goggles",
+      "Source": "Engineering (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3956",
+      "SourceFaction": "B"
+    },
+    "4393": {
+      "Name": "Craftsman's Monocle",
+      "Source": "Engineering (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "3966",
+      "SourceFaction": "B"
+    },
+    "4455": {
+      "Name": "Raptor Hide Harness",
+      "Source": "Leatherworking (140)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "4096",
+      "SourceFaction": "B"
+    },
+    "4456": {
+      "Name": "Raptor Hide Belt",
+      "Source": "Leatherworking (140)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "4097",
+      "SourceFaction": "B"
+    },
+    "5739": {
+      "Name": "Barbaric Harness",
+      "Source": "Leatherworking (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "6661",
+      "SourceFaction": "B"
+    },
+    "5782": {
+      "Name": "Thick Murloc Armor",
+      "Source": "Leatherworking (145)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "6704",
+      "SourceFaction": "B"
+    },
+    "5783": {
+      "Name": "Murloc Scale Bracers",
+      "Source": "Leatherworking (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "6705",
+      "SourceFaction": "B"
+    },
+    "5962": {
+      "Name": "Guardian Pants",
+      "Source": "Leatherworking (135)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "7147",
+      "SourceFaction": "B"
+    },
+    "5963": {
+      "Name": "Barbaric Leggings",
+      "Source": "Leatherworking (145)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "7149",
+      "SourceFaction": "B"
+    },
+    "5964": {
+      "Name": "Barbaric Shoulders",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "7151",
+      "SourceFaction": "B"
+    },
+    "5965": {
+      "Name": "Guardian Cloak",
+      "Source": "Leatherworking (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "7153",
+      "SourceFaction": "B"
+    },
+    "5966": {
+      "Name": "Guardian Gloves",
+      "Source": "Leatherworking (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "7156",
+      "SourceFaction": "B"
+    },
     "6037": {
       "Name": "Transmute: Mithril to Truesilver",
       "Source": "Alchemy (225)",
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "11480",
+      "SourceFaction": "B"
+    },
+    "6040": {
+      "Name": "Golden Scale Bracers",
+      "Source": "Blacksmithing (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "7223",
+      "SourceFaction": "B"
+    },
+    "7054": {
+      "Name": "Robe of Power",
+      "Source": "Tailoring (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "8770",
+      "SourceFaction": "B"
+    },
+    "7056": {
+      "Name": "Crimson Silk Cloak",
+      "Source": "Tailoring (145)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "8789",
+      "SourceFaction": "B"
+    },
+    "7058": {
+      "Name": "Crimson Silk Vest",
+      "Source": "Tailoring (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "8791",
+      "SourceFaction": "B"
+    },
+    "7059": {
+      "Name": "Crimson Silk Shoulders",
+      "Source": "Tailoring (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "8793",
+      "SourceFaction": "B"
+    },
+    "7060": {
+      "Name": "Azure Shoulders",
+      "Source": "Tailoring (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "8795",
+      "SourceFaction": "B"
+    },
+    "7061": {
+      "Name": "Earthen Silk Belt",
+      "Source": "Tailoring (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "8797",
+      "SourceFaction": "B"
+    },
+    "7062": {
+      "Name": "Crimson Silk Pantaloons",
+      "Source": "Tailoring (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "8799",
+      "SourceFaction": "B"
+    },
+    "7063": {
+      "Name": "Crimson Silk Robe",
+      "Source": "Tailoring (170)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "8802",
+      "SourceFaction": "B"
+    },
+    "7064": {
+      "Name": "Crimson Silk Gloves",
+      "Source": "Tailoring (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "8804",
       "SourceFaction": "B"
     },
     "7076": {
@@ -56,6 +480,246 @@
       "SourceLocation": "8895",
       "SourceFaction": "B"
     },
+    "7371": {
+      "Name": "Heavy Quiver",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9193",
+      "SourceFaction": "B"
+    },
+    "7372": {
+      "Name": "Heavy Leather Ammo Pouch",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9194",
+      "SourceFaction": "B"
+    },
+    "7373": {
+      "Name": "Dusky Leather Leggings",
+      "Source": "Leatherworking (140)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9195",
+      "SourceFaction": "B"
+    },
+    "7374": {
+      "Name": "Dusky Leather Armor",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9196",
+      "SourceFaction": "B"
+    },
+    "7375": {
+      "Name": "Green Whelp Armor",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9197",
+      "SourceFaction": "B"
+    },
+    "7377": {
+      "Name": "Frost Leather Cloak",
+      "Source": "Leatherworking (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9198",
+      "SourceFaction": "B"
+    },
+    "7378": {
+      "Name": "Dusky Bracers",
+      "Source": "Leatherworking (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9201",
+      "SourceFaction": "B"
+    },
+    "7386": {
+      "Name": "Green Whelp Bracers",
+      "Source": "Leatherworking (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9202",
+      "SourceFaction": "B"
+    },
+    "7387": {
+      "Name": "Dusky Belt",
+      "Source": "Leatherworking (170)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9206",
+      "SourceFaction": "B"
+    },
+    "7390": {
+      "Name": "Dusky Boots",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9207",
+      "SourceFaction": "B"
+    },
+    "7391": {
+      "Name": "Swift Boots",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9208",
+      "SourceFaction": "B"
+    },
+    "7506": {
+      "Name": "Gnomish Universal Remote",
+      "Source": "Engineering (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9269",
+      "SourceFaction": "B"
+    },
+    "7915": {
+      "Name": "Barbaric Iron Helm",
+      "Source": "Blacksmithing (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9814",
+      "SourceFaction": "B"
+    },
+    "7916": {
+      "Name": "Barbaric Iron Boots",
+      "Source": "Blacksmithing (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9818",
+      "SourceFaction": "B"
+    },
+    "7917": {
+      "Name": "Barbaric Iron Gloves",
+      "Source": "Blacksmithing (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9820",
+      "SourceFaction": "B"
+    },
+    "7918": {
+      "Name": "Heavy Mithril Shoulder",
+      "Source": "Blacksmithing (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9926",
+      "SourceFaction": "B"
+    },
+    "7919": {
+      "Name": "Heavy Mithril Gauntlet",
+      "Source": "Blacksmithing (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9928",
+      "SourceFaction": "B"
+    },
+    "7920": {
+      "Name": "Mithril Plate Pants",
+      "Source": "Blacksmithing (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9931",
+      "SourceFaction": "B"
+    },
+    "7921": {
+      "Name": "Heavy Mithril Pants",
+      "Source": "Blacksmithing (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9933",
+      "SourceFaction": "B"
+    },
+    "7922": {
+      "Name": "Steel Plate Helm",
+      "Source": "Blacksmithing (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9935",
+      "SourceFaction": "B"
+    },
+    "7924": {
+      "Name": "Mithril Plate Bracers",
+      "Source": "Blacksmithing (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9937",
+      "SourceFaction": "B"
+    },
+    "7926": {
+      "Name": "Ornate Mithril Pants",
+      "Source": "Blacksmithing (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9945",
+      "SourceFaction": "B"
+    },
+    "7927": {
+      "Name": "Ornate Mithril Gloves",
+      "Source": "Blacksmithing (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9950",
+      "SourceFaction": "B"
+    },
+    "7928": {
+      "Name": "Ornate Mithril Shoulders",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9952",
+      "SourceFaction": "B"
+    },
+    "7929": {
+      "Name": "Orcish War Leggings",
+      "Source": "Blacksmithing (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9957",
+      "SourceFaction": "B"
+    },
+    "7930": {
+      "Name": "Heavy Mithril Breastplate",
+      "Source": "Blacksmithing (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9959",
+      "SourceFaction": "B"
+    },
+    "7931": {
+      "Name": "Mithril Coif",
+      "Source": "Blacksmithing (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9961",
+      "SourceFaction": "B"
+    },
+    "7932": {
+      "Name": "Mithril Plate Shoulders",
+      "Source": "Blacksmithing (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9966",
+      "SourceFaction": "B"
+    },
+    "7933": {
+      "Name": "Heavy Mithril Boots",
+      "Source": "Blacksmithing (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9968",
+      "SourceFaction": "B"
+    },
+    "7934": {
+      "Name": "Heavy Mithril Helm",
+      "Source": "Blacksmithing (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9970",
+      "SourceFaction": "B"
+    },
     "7935": {
       "Name": "Ornate Mithril Breastplate",
       "Source": "Blacksmithing (240)",
@@ -80,12 +744,84 @@
       "SourceLocation": "9980",
       "SourceFaction": "B"
     },
+    "7938": {
+      "Name": "Truesilver Gauntlets",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9954",
+      "SourceFaction": "B"
+    },
+    "7939": {
+      "Name": "Truesilver Breastplate",
+      "Source": "Blacksmithing (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9974",
+      "SourceFaction": "B"
+    },
+    "7941": {
+      "Name": "Heavy Mithril Axe",
+      "Source": "Blacksmithing (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9993",
+      "SourceFaction": "B"
+    },
+    "7942": {
+      "Name": "Blue Glittering Axe",
+      "Source": "Blacksmithing (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9995",
+      "SourceFaction": "B"
+    },
+    "7943": {
+      "Name": "Wicked Mithril Blade",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9997",
+      "SourceFaction": "B"
+    },
+    "7944": {
+      "Name": "Dazzling Mithril Rapier",
+      "Source": "Blacksmithing (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10005",
+      "SourceFaction": "B"
+    },
+    "7945": {
+      "Name": "Big Black Mace",
+      "Source": "Blacksmithing (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10001",
+      "SourceFaction": "B"
+    },
+    "7946": {
+      "Name": "Runed Mithril Hammer",
+      "Source": "Blacksmithing (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10009",
+      "SourceFaction": "B"
+    },
     "7947": {
       "Name": "Ebon Shiv",
       "Source": "Blacksmithing (230)",
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "10013",
+      "SourceFaction": "B"
+    },
+    "7954": {
+      "Name": "The Shatterer",
+      "Source": "Blacksmithing (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10003",
       "SourceFaction": "B"
     },
     "7959": {
@@ -104,12 +840,188 @@
       "SourceLocation": "10015",
       "SourceFaction": "B"
     },
+    "7961": {
+      "Name": "Phantom Blade",
+      "Source": "Blacksmithing (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10007",
+      "SourceFaction": "B"
+    },
+    "7963": {
+      "Name": "Steel Breastplate",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9916",
+      "SourceFaction": "B"
+    },
+    "7967": {
+      "Name": "Mithril Shield Spike",
+      "Source": "Blacksmithing (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "9939",
+      "SourceFaction": "B"
+    },
     "7969": {
       "Name": "Mithril Spurs",
       "Source": "Blacksmithing (235)",
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "9964",
+      "SourceFaction": "B"
+    },
+    "8174": {
+      "Name": "Comfortable Leather Hat",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10490",
+      "SourceFaction": "B"
+    },
+    "8175": {
+      "Name": "Nightscape Tunic",
+      "Source": "Leatherworking (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10499",
+      "SourceFaction": "B"
+    },
+    "8176": {
+      "Name": "Nightscape Headband",
+      "Source": "Leatherworking (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10507",
+      "SourceFaction": "B"
+    },
+    "8185": {
+      "Name": "Turtle Scale Leggings",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10556",
+      "SourceFaction": "B"
+    },
+    "8187": {
+      "Name": "Turtle Scale Gloves",
+      "Source": "Leatherworking (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10509",
+      "SourceFaction": "B"
+    },
+    "8189": {
+      "Name": "Turtle Scale Breastplate",
+      "Source": "Leatherworking (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10511",
+      "SourceFaction": "B"
+    },
+    "8191": {
+      "Name": "Turtle Scale Helm",
+      "Source": "Leatherworking (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10552",
+      "SourceFaction": "B"
+    },
+    "8192": {
+      "Name": "Nightscape Shoulders",
+      "Source": "Leatherworking (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10516",
+      "SourceFaction": "B"
+    },
+    "8193": {
+      "Name": "Nightscape Pants",
+      "Source": "Leatherworking (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10548",
+      "SourceFaction": "B"
+    },
+    "8197": {
+      "Name": "Nightscape Boots",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10558",
+      "SourceFaction": "B"
+    },
+    "8198": {
+      "Name": "Turtle Scale Bracers",
+      "Source": "Leatherworking (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10518",
+      "SourceFaction": "B"
+    },
+    "8200": {
+      "Name": "Big Voodoo Robe",
+      "Source": "Leatherworking (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10520",
+      "SourceFaction": "B"
+    },
+    "8201": {
+      "Name": "Big Voodoo Mask",
+      "Source": "Leatherworking (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10531",
+      "SourceFaction": "B"
+    },
+    "8202": {
+      "Name": "Big Voodoo Pants",
+      "Source": "Leatherworking (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10560",
+      "SourceFaction": "B"
+    },
+    "8203": {
+      "Name": "Tough Scorpid Breastplate",
+      "Source": "Leatherworking (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10525",
+      "SourceFaction": "B"
+    },
+    "8204": {
+      "Name": "Tough Scorpid Gloves",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10542",
+      "SourceFaction": "B"
+    },
+    "8205": {
+      "Name": "Tough Scorpid Bracers",
+      "Source": "Leatherworking (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10533",
+      "SourceFaction": "B"
+    },
+    "8206": {
+      "Name": "Tough Scorpid Leggings",
+      "Source": "Leatherworking (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10568",
+      "SourceFaction": "B"
+    },
+    "8207": {
+      "Name": "Tough Scorpid Shoulders",
+      "Source": "Leatherworking (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10564",
       "SourceFaction": "B"
     },
     "8208": {
@@ -120,6 +1032,30 @@
       "SourceLocation": "10570",
       "SourceFaction": "B"
     },
+    "8209": {
+      "Name": "Tough Scorpid Boots",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10554",
+      "SourceFaction": "B"
+    },
+    "8210": {
+      "Name": "Wild Leather Shoulders",
+      "Source": "Leatherworking (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10529",
+      "SourceFaction": "B"
+    },
+    "8211": {
+      "Name": "Wild Leather Vest",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10544",
+      "SourceFaction": "B"
+    },
     "8212": {
       "Name": "Wild Leather Leggings",
       "Source": "Leatherworking (225)",
@@ -128,12 +1064,76 @@
       "SourceLocation": "10572",
       "SourceFaction": "B"
     },
+    "8213": {
+      "Name": "Wild Leather Boots",
+      "Source": "Leatherworking (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10566",
+      "SourceFaction": "B"
+    },
+    "8214": {
+      "Name": "Wild Leather Helmet",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10546",
+      "SourceFaction": "B"
+    },
     "8215": {
       "Name": "Wild Leather Cloak",
       "Source": "Leatherworking (225)",
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "10574",
+      "SourceFaction": "B"
+    },
+    "8216": {
+      "Name": "Big Voodoo Cloak",
+      "Source": "Leatherworking (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10562",
+      "SourceFaction": "B"
+    },
+    "8217": {
+      "Name": "Quickdraw Quiver",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "14930",
+      "SourceFaction": "B"
+    },
+    "8218": {
+      "Name": "Thick Leather Ammo Pouch",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "14932",
+      "SourceFaction": "B"
+    },
+    "8345": {
+      "Name": "Wolfshead Helm",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10621",
+      "SourceFaction": "B"
+    },
+    "8346": {
+      "Name": "Gauntlets of the Sea",
+      "Source": "Leatherworking (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10630",
+      "SourceFaction": "B"
+    },
+    "8347": {
+      "Name": "Dragonscale Gauntlets",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "10619",
       "SourceFaction": "B"
     },
     "8348": {
@@ -158,6 +1158,238 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "10650",
+      "SourceFaction": "B"
+    },
+    "9366": {
+      "Name": "Golden Scale Gauntlets",
+      "Source": "Blacksmithing (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "11643",
+      "SourceFaction": "B"
+    },
+    "9998": {
+      "Name": "Black Mageweave Vest",
+      "Source": "Tailoring (170)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12048",
+      "SourceFaction": "B"
+    },
+    "9999": {
+      "Name": "Black Mageweave Leggings",
+      "Source": "Tailoring (170)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12049",
+      "SourceFaction": "B"
+    },
+    "10001": {
+      "Name": "Black Mageweave Robe",
+      "Source": "Tailoring (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12050",
+      "SourceFaction": "B"
+    },
+    "10002": {
+      "Name": "Shadoweave Pants",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12052",
+      "SourceFaction": "B"
+    },
+    "10003": {
+      "Name": "Black Mageweave Gloves",
+      "Source": "Tailoring (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12053",
+      "SourceFaction": "B"
+    },
+    "10004": {
+      "Name": "Shadoweave Robe",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12055",
+      "SourceFaction": "B"
+    },
+    "10007": {
+      "Name": "Red Mageweave Vest",
+      "Source": "Tailoring (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12056",
+      "SourceFaction": "B"
+    },
+    "10008": {
+      "Name": "White Bandit Mask",
+      "Source": "Tailoring (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12059",
+      "SourceFaction": "B"
+    },
+    "10009": {
+      "Name": "Red Mageweave Pants",
+      "Source": "Tailoring (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12060",
+      "SourceFaction": "B"
+    },
+    "10018": {
+      "Name": "Red Mageweave Gloves",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12066",
+      "SourceFaction": "B"
+    },
+    "10019": {
+      "Name": "Dreamweave Gloves",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12067",
+      "SourceFaction": "B"
+    },
+    "10021": {
+      "Name": "Dreamweave Vest",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12070",
+      "SourceFaction": "B"
+    },
+    "10023": {
+      "Name": "Shadoweave Gloves",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12071",
+      "SourceFaction": "B"
+    },
+    "10024": {
+      "Name": "Black Mageweave Headband",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12072",
+      "SourceFaction": "B"
+    },
+    "10025": {
+      "Name": "Shadoweave Mask",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12086",
+      "SourceFaction": "B"
+    },
+    "10026": {
+      "Name": "Black Mageweave Boots",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12073",
+      "SourceFaction": "B"
+    },
+    "10027": {
+      "Name": "Black Mageweave Shoulders",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12074",
+      "SourceFaction": "B"
+    },
+    "10028": {
+      "Name": "Shadoweave Shoulders",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12076",
+      "SourceFaction": "B"
+    },
+    "10029": {
+      "Name": "Red Mageweave Shoulders",
+      "Source": "Tailoring (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12078",
+      "SourceFaction": "B"
+    },
+    "10030": {
+      "Name": "Admiral's Hat",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12081",
+      "SourceFaction": "B"
+    },
+    "10031": {
+      "Name": "Shadoweave Boots",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12082",
+      "SourceFaction": "B"
+    },
+    "10033": {
+      "Name": "Red Mageweave Headband",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12084",
+      "SourceFaction": "B"
+    },
+    "10041": {
+      "Name": "Dreamweave Circlet",
+      "Source": "Tailoring (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12092",
+      "SourceFaction": "B"
+    },
+    "10042": {
+      "Name": "Cindercloth Robe",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12069",
+      "SourceFaction": "B"
+    },
+    "10044": {
+      "Name": "Cindercloth Boots",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12088",
+      "SourceFaction": "B"
+    },
+    "10499": {
+      "Name": "Bright-Eye Goggles",
+      "Source": "Engineering (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12587",
+      "SourceFaction": "B"
+    },
+    "10500": {
+      "Name": "Fire Goggles",
+      "Source": "Engineering (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12594",
+      "SourceFaction": "B"
+    },
+    "10501": {
+      "Name": "Catseye Ultra Goggles",
+      "Source": "Engineering (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12607",
       "SourceFaction": "B"
     },
     "10502": {
@@ -192,6 +1424,30 @@
       "SourceLocation": "12617",
       "SourceFaction": "B"
     },
+    "10508": {
+      "Name": "Mithril Blunderbuss",
+      "Source": "Engineering (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12595",
+      "SourceFaction": "B"
+    },
+    "10510": {
+      "Name": "Mithril Heavy-bore Rifle",
+      "Source": "Engineering (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12614",
+      "SourceFaction": "B"
+    },
+    "10512": {
+      "Name": "Hi-Impact Mithril Slugs",
+      "Source": "Engineering (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12596",
+      "SourceFaction": "B"
+    },
     "10513": {
       "Name": "Mithril Gyro-Shot",
       "Source": "Engineering (245)",
@@ -208,12 +1464,44 @@
       "SourceLocation": "12616",
       "SourceFaction": "B"
     },
+    "10542": {
+      "Name": "Goblin Mining Helmet",
+      "Source": "Engineering (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12717",
+      "SourceFaction": "B"
+    },
+    "10543": {
+      "Name": "Goblin Construction Helmet",
+      "Source": "Engineering (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12718",
+      "SourceFaction": "B"
+    },
+    "10545": {
+      "Name": "Gnomish Goggles",
+      "Source": "Engineering (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12897",
+      "SourceFaction": "B"
+    },
     "10588": {
       "Name": "Goblin Rocket Helmet",
       "Source": "Engineering (245)",
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "12758",
+      "SourceFaction": "B"
+    },
+    "10721": {
+      "Name": "Gnomish Harm Prevention Belt",
+      "Source": "Engineering (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "12903",
       "SourceFaction": "B"
     },
     "10724": {
@@ -230,6 +1518,14 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "12907",
+      "SourceFaction": "B"
+    },
+    "11289": {
+      "Name": "Lesser Mystic Wand",
+      "Source": "Enchanting (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "14809",
       "SourceFaction": "B"
     },
     "11604": {
@@ -270,6 +1566,30 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "15292",
+      "SourceFaction": "B"
+    },
+    "11811": {
+      "Name": "Smoking Heart of the Mountain",
+      "Source": "Enchanting (265)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "15596",
+      "SourceFaction": "B"
+    },
+    "12259": {
+      "Name": "Glinting Steel Dagger",
+      "Source": "Blacksmithing (155)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "15972",
+      "SourceFaction": "B"
+    },
+    "12260": {
+      "Name": "Searing Golden Blade",
+      "Source": "Blacksmithing (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "15973",
       "SourceFaction": "B"
     },
     "12360": {
@@ -728,6 +2048,38 @@
       "SourceLocation": "17632",
       "SourceFaction": "B"
     },
+    "13856": {
+      "Name": "Runecloth Belt",
+      "Source": "Tailoring (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "18402",
+      "SourceFaction": "B"
+    },
+    "13857": {
+      "Name": "Runecloth Tunic",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "18407",
+      "SourceFaction": "B"
+    },
+    "13858": {
+      "Name": "Runecloth Robe",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "18406",
+      "SourceFaction": "B"
+    },
+    "13860": {
+      "Name": "Runecloth Cloak",
+      "Source": "Tailoring (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "18409",
+      "SourceFaction": "B"
+    },
     "13863": {
       "Name": "Runecloth Gloves",
       "Source": "Tailoring (230)",
@@ -768,12 +2120,44 @@
       "SourceLocation": "18449",
       "SourceFaction": "B"
     },
+    "13868": {
+      "Name": "Frostweave Robe",
+      "Source": "Tailoring (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "18404",
+      "SourceFaction": "B"
+    },
+    "13869": {
+      "Name": "Frostweave Tunic",
+      "Source": "Tailoring (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "18403",
+      "SourceFaction": "B"
+    },
+    "13870": {
+      "Name": "Frostweave Gloves",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "18411",
+      "SourceFaction": "B"
+    },
     "13871": {
       "Name": "Frostweave Pants",
       "Source": "Tailoring (235)",
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "18424",
+      "SourceFaction": "B"
+    },
+    "14042": {
+      "Name": "Cindercloth Vest",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "18408",
       "SourceFaction": "B"
     },
     "14043": {
@@ -958,6 +2342,14 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "18413",
+      "SourceFaction": "B"
+    },
+    "14143": {
+      "Name": "Ghostweave Belt",
+      "Source": "Tailoring (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "18410",
       "SourceFaction": "B"
     },
     "14144": {
@@ -1440,6 +2832,14 @@
       "SourceLocation": "19435",
       "SourceFaction": "B"
     },
+    "15871": {
+      "Name": "Truesilver Skeleton Key",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "19668",
+      "SourceFaction": "B"
+    },
     "15872": {
       "Name": "Arcanite Skeleton Key",
       "Source": "Blacksmithing (250)",
@@ -1608,12 +3008,36 @@
       "SourceLocation": "21161",
       "SourceFaction": "B"
     },
+    "17704": {
+      "Name": "Edge of Winter",
+      "Source": "Blacksmithing (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "21913",
+      "SourceFaction": "B"
+    },
+    "17721": {
+      "Name": "Gloves of the Greatfather",
+      "Source": "Leatherworking (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "21943",
+      "SourceFaction": "B"
+    },
     "18168": {
       "Name": "Force Reactive Disk",
       "Source": "Engineering (300)",
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "22797",
+      "SourceFaction": "B"
+    },
+    "18238": {
+      "Name": "Shadowskin Gloves",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "22711",
       "SourceFaction": "B"
     },
     "18251": {
@@ -1798,6 +3222,14 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "23129",
+      "SourceFaction": "B"
+    },
+    "18948": {
+      "Name": "Barbaric Bracers",
+      "Source": "Leatherworking (130)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "23399",
       "SourceFaction": "B"
     },
     "18984": {
@@ -2288,6 +3720,14 @@
       "SourceLocation": "26279",
       "SourceFaction": "B"
     },
+    "21340": {
+      "Name": "Soul Pouch",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "26085",
+      "SourceFaction": "B"
+    },
     "21341": {
       "Name": "Felcloth Bag",
       "Source": "Tailoring (285)",
@@ -2350,6 +3790,14 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "27586",
+      "SourceFaction": "B"
+    },
+    "22246": {
+      "Name": "Enchanted Mageweave Pouch",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "27658",
       "SourceFaction": "B"
     },
     "22248": {
@@ -2576,6 +4024,30 @@
       "SourceLocation": "28474",
       "SourceFaction": "B"
     },
+    "213376": {
+      "Name": "Low-Background Truesilver Plates",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "435910",
+      "SourceFaction": "B"
+    },
+    "213379": {
+      "Name": "Hyperconductive Arcano-Filament",
+      "Source": "Tailoring (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "435827",
+      "SourceFaction": "B"
+    },
+    "213383": {
+      "Name": "Polished Truesilver Gears",
+      "Source": "Engineering (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "435956",
+      "SourceFaction": "B"
+    },
     "215127": {
       "Name": "High-Yield Radiation Bomb",
       "Source": "Engineering (225)",
@@ -2590,6 +4062,38 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "435966",
+      "SourceFaction": "B"
+    },
+    "217287": {
+      "Name": "Greater Mystic Wand",
+      "Source": "Enchanting (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "14810",
+      "SourceFaction": "B"
+    },
+    "220606": {
+      "Name": "Idol of the Dream",
+      "Source": "Enchanting (300)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249128",
+      "SourceFaction": "B"
+    },
+    "228175": {
+      "Name": "Libram of Holy Alacrity",
+      "Source": "Enchanting (300)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249152",
+      "SourceFaction": "B"
+    },
+    "228176": {
+      "Name": "Totem of Thunder",
+      "Source": "Enchanting (300)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249154",
       "SourceFaction": "B"
     },
     "238734": {
@@ -2632,6 +4136,334 @@
       "SourceLocation": "1227724",
       "SourceFaction": "B"
     },
+    "249144": {
+      "Name": "Twisted Nether Wand",
+      "Source": "Enchanting (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248461",
+      "SourceFaction": "B"
+    },
+    "249232": {
+      "Name": "Lesser Eternal Wand",
+      "Source": "Enchanting (245)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248505",
+      "SourceFaction": "B"
+    },
+    "249234": {
+      "Name": "Dreambough Wand",
+      "Source": "Enchanting (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248509",
+      "SourceFaction": "B"
+    },
+    "249237": {
+      "Name": "Greater Eternal Wand",
+      "Source": "Enchanting (275)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248515",
+      "SourceFaction": "B"
+    },
+    "249385": {
+      "Name": "Brilliant Wand",
+      "Source": "Enchanting (275)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248650",
+      "SourceFaction": "B"
+    },
+    "249392": {
+      "Name": "Glimmering Staff",
+      "Source": "Enchanting (140)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248703",
+      "SourceFaction": "B"
+    },
+    "249393": {
+      "Name": "Soulstaff",
+      "Source": "Enchanting (140)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248739",
+      "SourceFaction": "B"
+    },
+    "249394": {
+      "Name": "Orb of Mystic Insight",
+      "Source": "Enchanting (140)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248745",
+      "SourceFaction": "B"
+    },
+    "249395": {
+      "Name": "Orb of Souls",
+      "Source": "Enchanting (140)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248748",
+      "SourceFaction": "B"
+    },
+    "249396": {
+      "Name": "Mystic Mushroom",
+      "Source": "Enchanting (130)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248752",
+      "SourceFaction": "B"
+    },
+    "249397": {
+      "Name": "Tenets of the Silver Hand",
+      "Source": "Enchanting (130)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248754",
+      "SourceFaction": "B"
+    },
+    "249398": {
+      "Name": "Polished Driftwood Icon",
+      "Source": "Enchanting (130)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248755",
+      "SourceFaction": "B"
+    },
+    "249431": {
+      "Name": "Viridian Dye",
+      "Source": "Alchemy (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249632",
+      "SourceFaction": "B"
+    },
+    "249441": {
+      "Name": "Talons of Wrath",
+      "Source": "Enchanting (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1248974",
+      "SourceFaction": "B"
+    },
+    "249442": {
+      "Name": "Libram of Invocation",
+      "Source": "Enchanting (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249006",
+      "SourceFaction": "B"
+    },
+    "249443": {
+      "Name": "Totem of Ancestral Protection",
+      "Source": "Enchanting (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249015",
+      "SourceFaction": "B"
+    },
+    "249453": {
+      "Name": "Radiant Staff",
+      "Source": "Enchanting (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249061",
+      "SourceFaction": "B"
+    },
+    "249454": {
+      "Name": "Dreamstaff",
+      "Source": "Enchanting (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249064",
+      "SourceFaction": "B"
+    },
+    "249455": {
+      "Name": "Truesilver Conduit",
+      "Source": "Enchanting (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249069",
+      "SourceFaction": "B"
+    },
+    "249456": {
+      "Name": "Twisting Essence Jar",
+      "Source": "Enchanting (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249070",
+      "SourceFaction": "B"
+    },
+    "249469": {
+      "Name": "Frozen Heart of the Mountain",
+      "Source": "Enchanting (265)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249107",
+      "SourceFaction": "B"
+    },
+    "249470": {
+      "Name": "Molten Heart of the Mountain",
+      "Source": "Enchanting (265)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249112",
+      "SourceFaction": "B"
+    },
+    "249473": {
+      "Name": "Dormant Heart of the Mountain",
+      "Source": "Enchanting (265)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1249114",
+      "SourceFaction": "B"
+    },
+    "250533": {
+      "Name": "Hard Gold Cuirass",
+      "Source": "Blacksmithing (145)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252282",
+      "SourceFaction": "B"
+    },
+    "250534": {
+      "Name": "Hard Gold Boots",
+      "Source": "Blacksmithing (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252283",
+      "SourceFaction": "B"
+    },
+    "250535": {
+      "Name": "Hard Gold Bracers",
+      "Source": "Blacksmithing (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252284",
+      "SourceFaction": "B"
+    },
+    "250536": {
+      "Name": "Hard Gold Leggings",
+      "Source": "Blacksmithing (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252285",
+      "SourceFaction": "B"
+    },
+    "250537": {
+      "Name": "Hard Gold Coif",
+      "Source": "Blacksmithing (170)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252286",
+      "SourceFaction": "B"
+    },
+    "250538": {
+      "Name": "Hard Gold Gauntlet",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252287",
+      "SourceFaction": "B"
+    },
+    "250539": {
+      "Name": "Hard Gold Pauldrons",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252288",
+      "SourceFaction": "B"
+    },
+    "250540": {
+      "Name": "Shining Mithril Breastplate",
+      "Source": "Blacksmithing (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252289",
+      "SourceFaction": "B"
+    },
+    "250541": {
+      "Name": "Shining Mithril Pauldrons",
+      "Source": "Blacksmithing (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252290",
+      "SourceFaction": "B"
+    },
+    "250542": {
+      "Name": "Shining Mithril Boots",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252291",
+      "SourceFaction": "B"
+    },
+    "250543": {
+      "Name": "Shining Mithril Helm",
+      "Source": "Blacksmithing (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252292",
+      "SourceFaction": "B"
+    },
+    "250544": {
+      "Name": "Shining Mithril Pants",
+      "Source": "Blacksmithing (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252293",
+      "SourceFaction": "B"
+    },
+    "250545": {
+      "Name": "Shining Mithril Gauntlet",
+      "Source": "Blacksmithing (220)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252294",
+      "SourceFaction": "B"
+    },
+    "250546": {
+      "Name": "Officer's Boots",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252295",
+      "SourceFaction": "B"
+    },
+    "250547": {
+      "Name": "Sentinel's Boots",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252296",
+      "SourceFaction": "B"
+    },
+    "250548": {
+      "Name": "Warder's Boots",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252297",
+      "SourceFaction": "B"
+    },
+    "250549": {
+      "Name": "Prefect's Boots",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252298",
+      "SourceFaction": "B"
+    },
+    "250550": {
+      "Name": "Justicar's Boots",
+      "Source": "Blacksmithing (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252299",
+      "SourceFaction": "B"
+    },
     "250551": {
       "Name": "Officer's Gloves",
       "Source": "Blacksmithing (250)",
@@ -2670,6 +4502,46 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "1252304",
+      "SourceFaction": "B"
+    },
+    "250556": {
+      "Name": "Officer's Belt",
+      "Source": "Blacksmithing (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252305",
+      "SourceFaction": "B"
+    },
+    "250557": {
+      "Name": "Sentinel's Belt",
+      "Source": "Blacksmithing (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252306",
+      "SourceFaction": "B"
+    },
+    "250558": {
+      "Name": "Warder's Belt",
+      "Source": "Blacksmithing (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252307",
+      "SourceFaction": "B"
+    },
+    "250559": {
+      "Name": "Prefect's Belt",
+      "Source": "Blacksmithing (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252308",
+      "SourceFaction": "B"
+    },
+    "250560": {
+      "Name": "Justicar's Belt",
+      "Source": "Blacksmithing (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252309",
       "SourceFaction": "B"
     },
     "250561": {
@@ -2712,6 +4584,46 @@
       "SourceLocation": "1252314",
       "SourceFaction": "B"
     },
+    "250566": {
+      "Name": "Officer's Gauntlet",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252315",
+      "SourceFaction": "B"
+    },
+    "250567": {
+      "Name": "Sentinel's Gauntlet",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252316",
+      "SourceFaction": "B"
+    },
+    "250568": {
+      "Name": "Warder's Gauntlet",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252317",
+      "SourceFaction": "B"
+    },
+    "250569": {
+      "Name": "Prefect's Gauntlet",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252318",
+      "SourceFaction": "B"
+    },
+    "250570": {
+      "Name": "Justicar's Gauntlet",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252319",
+      "SourceFaction": "B"
+    },
     "250571": {
       "Name": "Officer's Waistguard",
       "Source": "Blacksmithing (250)",
@@ -2750,6 +4662,46 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "1252324",
+      "SourceFaction": "B"
+    },
+    "250576": {
+      "Name": "Officer's Pauldrons",
+      "Source": "Blacksmithing (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252325",
+      "SourceFaction": "B"
+    },
+    "250577": {
+      "Name": "Sentinel's Pauldrons",
+      "Source": "Blacksmithing (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252326",
+      "SourceFaction": "B"
+    },
+    "250578": {
+      "Name": "Warder's Pauldrons",
+      "Source": "Blacksmithing (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252327",
+      "SourceFaction": "B"
+    },
+    "250579": {
+      "Name": "Prefect's Pauldrons",
+      "Source": "Blacksmithing (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252328",
+      "SourceFaction": "B"
+    },
+    "250580": {
+      "Name": "Justicar's Pauldrons",
+      "Source": "Blacksmithing (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252329",
       "SourceFaction": "B"
     },
     "250581": {
@@ -2920,6 +4872,70 @@
       "SourceLocation": "1252350",
       "SourceFaction": "B"
     },
+    "250605": {
+      "Name": "Steel Spear",
+      "Source": "Blacksmithing (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252354",
+      "SourceFaction": "B"
+    },
+    "250606": {
+      "Name": "Iron Morningstar",
+      "Source": "Blacksmithing (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252355",
+      "SourceFaction": "B"
+    },
+    "250607": {
+      "Name": "Mithril Shortsword",
+      "Source": "Blacksmithing (180)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252356",
+      "SourceFaction": "B"
+    },
+    "250608": {
+      "Name": "Mithril Warhammer",
+      "Source": "Blacksmithing (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252357",
+      "SourceFaction": "B"
+    },
+    "250609": {
+      "Name": "Mithril Claws",
+      "Source": "Blacksmithing (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252358",
+      "SourceFaction": "B"
+    },
+    "250610": {
+      "Name": "Mithril Claymore",
+      "Source": "Blacksmithing (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252359",
+      "SourceFaction": "B"
+    },
+    "250611": {
+      "Name": "Mithril Stiletto",
+      "Source": "Blacksmithing (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252360",
+      "SourceFaction": "B"
+    },
+    "250612": {
+      "Name": "Charged Mithril Battleaxe",
+      "Source": "Blacksmithing (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1252361",
+      "SourceFaction": "B"
+    },
     "250613": {
       "Name": "Thorium Greatmace",
       "Source": "Blacksmithing (250)",
@@ -2982,6 +4998,110 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "1317279",
+      "SourceFaction": "B"
+    },
+    "252452": {
+      "Name": "Mystic Heavy Armor Kit",
+      "Source": "Leatherworking (135)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255096",
+      "SourceFaction": "B"
+    },
+    "252453": {
+      "Name": "Forceful Heavy Armor Kit",
+      "Source": "Leatherworking (135)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255095",
+      "SourceFaction": "B"
+    },
+    "252455": {
+      "Name": "Defender's Leather Helm",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255091",
+      "SourceFaction": "B"
+    },
+    "252456": {
+      "Name": "Totemic Leather Helm",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255090",
+      "SourceFaction": "B"
+    },
+    "252457": {
+      "Name": "Defender's Leather Kilt",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255085",
+      "SourceFaction": "B"
+    },
+    "252458": {
+      "Name": "Totemic Leather Leggings",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255084",
+      "SourceFaction": "B"
+    },
+    "252459": {
+      "Name": "Prowler's Leather Belt",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255081",
+      "SourceFaction": "B"
+    },
+    "252460": {
+      "Name": "Warden's Leather Belt",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255078",
+      "SourceFaction": "B"
+    },
+    "252461": {
+      "Name": "Skirmisher's Leather Belt",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255077",
+      "SourceFaction": "B"
+    },
+    "252462": {
+      "Name": "Mystic Thick Armor Kit",
+      "Source": "Leatherworking (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255074",
+      "SourceFaction": "B"
+    },
+    "252463": {
+      "Name": "Forceful Thick Armor Kit",
+      "Source": "Leatherworking (185)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255073",
+      "SourceFaction": "B"
+    },
+    "252465": {
+      "Name": "Prowler's Leather Shoes",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255064",
+      "SourceFaction": "B"
+    },
+    "252466": {
+      "Name": "Warden's Leather Shoes",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255062",
       "SourceFaction": "B"
     },
     "252467": {
@@ -3158,6 +5278,222 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "1254965",
+      "SourceFaction": "B"
+    },
+    "252512": {
+      "Name": "Brawler's Leather Helm",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255093",
+      "SourceFaction": "B"
+    },
+    "252513": {
+      "Name": "Trapper's Leather Helm",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255092",
+      "SourceFaction": "B"
+    },
+    "252514": {
+      "Name": "Stormrider's Leather Helm",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255089",
+      "SourceFaction": "B"
+    },
+    "252515": {
+      "Name": "Wisdom's Leather Helm",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255088",
+      "SourceFaction": "B"
+    },
+    "252516": {
+      "Name": "Brawler's Leather Legguards",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255087",
+      "SourceFaction": "B"
+    },
+    "252517": {
+      "Name": "Trapper's Leather Legguards",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255086",
+      "SourceFaction": "B"
+    },
+    "252518": {
+      "Name": "Stormrider's Leather Kilt",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255083",
+      "SourceFaction": "B"
+    },
+    "252519": {
+      "Name": "Wisdom's Leather Leggings",
+      "Source": "Leatherworking (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255082",
+      "SourceFaction": "B"
+    },
+    "252520": {
+      "Name": "Skulker's Leather Belt",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255080",
+      "SourceFaction": "B"
+    },
+    "252521": {
+      "Name": "Stalker's Leather Belt",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255079",
+      "SourceFaction": "B"
+    },
+    "252522": {
+      "Name": "Skycaller's Leather Belt",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255076",
+      "SourceFaction": "B"
+    },
+    "252523": {
+      "Name": "Mender's Leather Belt",
+      "Source": "Leatherworking (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255075",
+      "SourceFaction": "B"
+    },
+    "252524": {
+      "Name": "Prowler's Leather Gloves",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255071",
+      "SourceFaction": "B"
+    },
+    "252525": {
+      "Name": "Skulker's Leather Gloves",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255070",
+      "SourceFaction": "B"
+    },
+    "252526": {
+      "Name": "Stalker's Leather Gloves",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255069",
+      "SourceFaction": "B"
+    },
+    "252527": {
+      "Name": "Warden's Leather Gloves",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255068",
+      "SourceFaction": "B"
+    },
+    "252528": {
+      "Name": "Skirmisher's Leather Gloves",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255067",
+      "SourceFaction": "B"
+    },
+    "252529": {
+      "Name": "Skycaller's Leather Gloves",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255066",
+      "SourceFaction": "B"
+    },
+    "252530": {
+      "Name": "Mender's Leather Gloves",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255065",
+      "SourceFaction": "B"
+    },
+    "252531": {
+      "Name": "Skulker's Leather Shoes",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255063",
+      "SourceFaction": "B"
+    },
+    "252532": {
+      "Name": "Skycaller's Leather Shoes",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255061",
+      "SourceFaction": "B"
+    },
+    "252533": {
+      "Name": "Mender's Leather Shoes",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255060",
+      "SourceFaction": "B"
+    },
+    "252534": {
+      "Name": "Prowler's Leather Shoulders",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255059",
+      "SourceFaction": "B"
+    },
+    "252535": {
+      "Name": "Skulker's Leather Shoulders",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255058",
+      "SourceFaction": "B"
+    },
+    "252536": {
+      "Name": "Warden's Leather Shoulders",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255057",
+      "SourceFaction": "B"
+    },
+    "252537": {
+      "Name": "Skycaller's Leather Shoulders",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255056",
+      "SourceFaction": "B"
+    },
+    "252538": {
+      "Name": "Mender's Leather Shoulders",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255055",
       "SourceFaction": "B"
     },
     "252539": {
@@ -3342,6 +5678,70 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "1255016",
+      "SourceFaction": "B"
+    },
+    "252562": {
+      "Name": "Stalker's Mail Boots",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255011",
+      "SourceFaction": "B"
+    },
+    "252563": {
+      "Name": "Skycaller's Mail Boots",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255010",
+      "SourceFaction": "B"
+    },
+    "252564": {
+      "Name": "Skirmisher's Mail Boots",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255009",
+      "SourceFaction": "B"
+    },
+    "252565": {
+      "Name": "Mender's Mail Boots",
+      "Source": "Leatherworking (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255008",
+      "SourceFaction": "B"
+    },
+    "252566": {
+      "Name": "Stalker's Mail Shoulders",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255007",
+      "SourceFaction": "B"
+    },
+    "252567": {
+      "Name": "Skycaller's Mail Shoulders",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255006",
+      "SourceFaction": "B"
+    },
+    "252568": {
+      "Name": "Skirmisher's Mail Shoulders",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255005",
+      "SourceFaction": "B"
+    },
+    "252569": {
+      "Name": "Mender's Mail Shoulders",
+      "Source": "Leatherworking (210)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1255004",
       "SourceFaction": "B"
     },
     "252570": {
@@ -3640,6 +6040,350 @@
       "SourceLocation": "1254967",
       "SourceFaction": "B"
     },
+    "254001": {
+      "Name": "Gilded Slippers",
+      "Source": "Tailoring (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257426",
+      "SourceFaction": "B"
+    },
+    "254003": {
+      "Name": "Frothing Slippers",
+      "Source": "Tailoring (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257427",
+      "SourceFaction": "B"
+    },
+    "254005": {
+      "Name": "Fiery Slippers",
+      "Source": "Tailoring (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257428",
+      "SourceFaction": "B"
+    },
+    "254007": {
+      "Name": "Black Slippers",
+      "Source": "Tailoring (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257429",
+      "SourceFaction": "B"
+    },
+    "254009": {
+      "Name": "Golden Slippers",
+      "Source": "Tailoring (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257430",
+      "SourceFaction": "B"
+    },
+    "254011": {
+      "Name": "Radiant Slippers",
+      "Source": "Tailoring (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257431",
+      "SourceFaction": "B"
+    },
+    "254015": {
+      "Name": "Earthen Silk Hood",
+      "Source": "Tailoring (150)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257433",
+      "SourceFaction": "B"
+    },
+    "254017": {
+      "Name": "Earthen Silk Gloves",
+      "Source": "Tailoring (160)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257434",
+      "SourceFaction": "B"
+    },
+    "254019": {
+      "Name": "Earthen Silk Cuffs",
+      "Source": "Tailoring (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257435",
+      "SourceFaction": "B"
+    },
+    "254021": {
+      "Name": "Gilded Handwraps",
+      "Source": "Tailoring (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257436",
+      "SourceFaction": "B"
+    },
+    "254023": {
+      "Name": "Frothing Handwraps",
+      "Source": "Tailoring (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257437",
+      "SourceFaction": "B"
+    },
+    "254025": {
+      "Name": "Fiery Handwraps",
+      "Source": "Tailoring (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257438",
+      "SourceFaction": "B"
+    },
+    "254027": {
+      "Name": "Black Handwraps",
+      "Source": "Tailoring (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257439",
+      "SourceFaction": "B"
+    },
+    "254029": {
+      "Name": "Golden Handwraps",
+      "Source": "Tailoring (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257440",
+      "SourceFaction": "B"
+    },
+    "254031": {
+      "Name": "Radiant Handwraps",
+      "Source": "Tailoring (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257441",
+      "SourceFaction": "B"
+    },
+    "254033": {
+      "Name": "Earthen Silk Shoulders",
+      "Source": "Tailoring (170)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257442",
+      "SourceFaction": "B"
+    },
+    "254037": {
+      "Name": "Gilded Cord",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257444",
+      "SourceFaction": "B"
+    },
+    "254039": {
+      "Name": "Frothing Cord",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257445",
+      "SourceFaction": "B"
+    },
+    "254041": {
+      "Name": "Fiery Cord",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257446",
+      "SourceFaction": "B"
+    },
+    "254043": {
+      "Name": "Black Cord",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257447",
+      "SourceFaction": "B"
+    },
+    "254045": {
+      "Name": "Golden Cord",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257448",
+      "SourceFaction": "B"
+    },
+    "254047": {
+      "Name": "Radiant Cord",
+      "Source": "Tailoring (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257449",
+      "SourceFaction": "B"
+    },
+    "254049": {
+      "Name": "Nethergeld Shoulders",
+      "Source": "Tailoring (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257450",
+      "SourceFaction": "B"
+    },
+    "254051": {
+      "Name": "Netherfroth Shoulders",
+      "Source": "Tailoring (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257451",
+      "SourceFaction": "B"
+    },
+    "254053": {
+      "Name": "Netherflame Shoulders",
+      "Source": "Tailoring (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257452",
+      "SourceFaction": "B"
+    },
+    "254055": {
+      "Name": "Netherpearl Shoulders",
+      "Source": "Tailoring (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257453",
+      "SourceFaction": "B"
+    },
+    "254057": {
+      "Name": "Nethershine Shoulders",
+      "Source": "Tailoring (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257454",
+      "SourceFaction": "B"
+    },
+    "254059": {
+      "Name": "Netherlight Shoulders",
+      "Source": "Tailoring (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257455",
+      "SourceFaction": "B"
+    },
+    "254061": {
+      "Name": "Nethergeld Cuffs",
+      "Source": "Tailoring (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257456",
+      "SourceFaction": "B"
+    },
+    "254063": {
+      "Name": "Netherfroth Cuffs",
+      "Source": "Tailoring (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257457",
+      "SourceFaction": "B"
+    },
+    "254065": {
+      "Name": "Netherflame Cuffs",
+      "Source": "Tailoring (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257458",
+      "SourceFaction": "B"
+    },
+    "254067": {
+      "Name": "Netherpearl Cuffs",
+      "Source": "Tailoring (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257459",
+      "SourceFaction": "B"
+    },
+    "254069": {
+      "Name": "Nethershine Cuffs",
+      "Source": "Tailoring (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257460",
+      "SourceFaction": "B"
+    },
+    "254071": {
+      "Name": "Netherlight Cuffs",
+      "Source": "Tailoring (205)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257461",
+      "SourceFaction": "B"
+    },
+    "254073": {
+      "Name": "Ghostweave Cord",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257462",
+      "SourceFaction": "B"
+    },
+    "254075": {
+      "Name": "Earthenweave Gloves",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257463",
+      "SourceFaction": "B"
+    },
+    "254077": {
+      "Name": "Earthenweave Cord",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257464",
+      "SourceFaction": "B"
+    },
+    "254081": {
+      "Name": "Gilded Waistcord",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257466",
+      "SourceFaction": "B"
+    },
+    "254083": {
+      "Name": "Frothing Waistcord",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257467",
+      "SourceFaction": "B"
+    },
+    "254085": {
+      "Name": "Fiery Waistcord",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257468",
+      "SourceFaction": "B"
+    },
+    "254087": {
+      "Name": "Black Waistcord",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257469",
+      "SourceFaction": "B"
+    },
+    "254089": {
+      "Name": "Golden Waistcord",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257470",
+      "SourceFaction": "B"
+    },
+    "254091": {
+      "Name": "Radiant Waistcord",
+      "Source": "Tailoring (215)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1257471",
+      "SourceFaction": "B"
+    },
     "254093": {
       "Name": "Earthenweave Boots",
       "Source": "Tailoring (225)",
@@ -3918,6 +6662,14 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "1266943",
+      "SourceFaction": "B"
+    },
+    "269900": {
+      "Name": "Centaur Banner Deployment Device",
+      "Source": "Engineering (190)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1286792",
       "SourceFaction": "B"
     },
     "273884": {
@@ -4464,6 +7216,14 @@
       "SourceLocation": "1292988",
       "SourceFaction": "B"
     },
+    "274048": {
+      "Name": "9-60 Battery Pack",
+      "Source": "Engineering (125)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1293088",
+      "SourceFaction": "B"
+    },
     "274273": {
       "Name": "Flask of Natural Accuracy",
       "Source": "Alchemy (300)",
@@ -4510,6 +7270,14 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "1293850",
+      "SourceFaction": "B"
+    },
+    "274490": {
+      "Name": "Centaur Hoofwarmers",
+      "Source": "Leatherworking (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1294289",
       "SourceFaction": "B"
     },
     "275604": {
@@ -4736,6 +7504,182 @@
       "SourceLocation": "1299917",
       "SourceFaction": "B"
     },
+    "277040": {
+      "Name": "Cloudy Skyforged Helm",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301526",
+      "SourceFaction": "B"
+    },
+    "277041": {
+      "Name": "Cloudy Skyforged Pauldrons",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301527",
+      "SourceFaction": "B"
+    },
+    "277042": {
+      "Name": "Cloudy Gustwoven Hood",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301528",
+      "SourceFaction": "B"
+    },
+    "277043": {
+      "Name": "Cloudy Gustwoven Spaulders",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301529",
+      "SourceFaction": "B"
+    },
+    "277044": {
+      "Name": "Cloudy Windraveled Cover",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301530",
+      "SourceFaction": "B"
+    },
+    "277045": {
+      "Name": "Cloudy Windraveled Drapes",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301531",
+      "SourceFaction": "B"
+    },
+    "277046": {
+      "Name": "Cloudy Stormsewn Cowl",
+      "Source": "Tailoring (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301532",
+      "SourceFaction": "B"
+    },
+    "277047": {
+      "Name": "Cloudy Stormsewn Epaulets",
+      "Source": "Tailoring (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301533",
+      "SourceFaction": "B"
+    },
+    "277048": {
+      "Name": "Azure Skyforged Helm",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301534",
+      "SourceFaction": "B"
+    },
+    "277049": {
+      "Name": "Azure Skyforged Pauldrons",
+      "Source": "Blacksmithing (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301535",
+      "SourceFaction": "B"
+    },
+    "277050": {
+      "Name": "Azure Gustwoven Hood",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301536",
+      "SourceFaction": "B"
+    },
+    "277051": {
+      "Name": "Azure Gustwoven Spaulders",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301537",
+      "SourceFaction": "B"
+    },
+    "277052": {
+      "Name": "Azure Windraveled Cover",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301538",
+      "SourceFaction": "B"
+    },
+    "277053": {
+      "Name": "Azure Windraveled Drapes",
+      "Source": "Leatherworking (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301539",
+      "SourceFaction": "B"
+    },
+    "277054": {
+      "Name": "Azure Stormsewn Cowl",
+      "Source": "Tailoring (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301540",
+      "SourceFaction": "B"
+    },
+    "277055": {
+      "Name": "Azure Stormsewn Epaulets",
+      "Source": "Tailoring (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1301541",
+      "SourceFaction": "B"
+    },
+    "279246": {
+      "Name": "Torch of Light",
+      "Source": "Enchanting (300)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1306520",
+      "SourceFaction": "B"
+    },
+    "279247": {
+      "Name": "Steadfast Libram",
+      "Source": "Enchanting (300)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1306521",
+      "SourceFaction": "B"
+    },
+    "279248": {
+      "Name": "Libram of Infusion",
+      "Source": "Enchanting (300)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1306522",
+      "SourceFaction": "B"
+    },
+    "279249": {
+      "Name": "Totem of Urgency",
+      "Source": "Enchanting (300)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1306523",
+      "SourceFaction": "B"
+    },
+    "279250": {
+      "Name": "Idol of Swiftness",
+      "Source": "Enchanting (300)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1306524",
+      "SourceFaction": "B"
+    },
+    "279251": {
+      "Name": "Idol of the Ursine Twins",
+      "Source": "Enchanting (300)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1306525",
+      "SourceFaction": "B"
+    },
     "279252": {
       "Name": "Elderwild Waistcord",
       "Source": "Leatherworking (300)",
@@ -4912,6 +7856,70 @@
       "SourceLocation": "1306547",
       "SourceFaction": "B"
     },
+    "280306": {
+      "Name": "Whimsical Waistwrap",
+      "Source": "Engineering (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1308178",
+      "SourceFaction": "B"
+    },
+    "280307": {
+      "Name": "Gizmo Girdle",
+      "Source": "Engineering (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1308179",
+      "SourceFaction": "B"
+    },
+    "280308": {
+      "Name": "Clanking Cord",
+      "Source": "Engineering (175)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1308180",
+      "SourceFaction": "B"
+    },
+    "280310": {
+      "Name": "Floppy Goggles",
+      "Source": "Engineering (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1308183",
+      "SourceFaction": "B"
+    },
+    "280311": {
+      "Name": "Bent Goggles",
+      "Source": "Engineering (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1308184",
+      "SourceFaction": "B"
+    },
+    "280312": {
+      "Name": "Stuckbutton Goggles",
+      "Source": "Engineering (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1308185",
+      "SourceFaction": "B"
+    },
+    "280313": {
+      "Name": "Dented Goggles",
+      "Source": "Engineering (200)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1308186",
+      "SourceFaction": "B"
+    },
+    "285276": {
+      "Name": "Satchel of Bronze Bombs",
+      "Source": "Engineering (165)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1317959",
+      "SourceFaction": "B"
+    },
     "285277": {
       "Name": "Satchel of Iron Bombs",
       "Source": "Engineering (230)",
@@ -4926,6 +7934,14 @@
       "SourceType": "Profession",
       "SourceNumber": "0",
       "SourceLocation": "1317961",
+      "SourceFaction": "B"
+    },
+    "285280": {
+      "Name": "Mithril Blacksmith Hammer",
+      "Source": "Blacksmithing (195)",
+      "SourceType": "Profession",
+      "SourceNumber": "0",
+      "SourceLocation": "1317963",
       "SourceFaction": "B"
     },
     "285281": {

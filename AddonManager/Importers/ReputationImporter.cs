@@ -8,21 +8,10 @@ public class ReputationImporter : LootImporter
 {
     private Dictionary<string, string> wowheadUriList = new Dictionary<string, string>
     {
-        { "https://www.wowhead.com/forever/npc=17904/fedryen-swiftspear#sells", "Cenarion Expedition, B" },
-        { "https://www.wowhead.com/forever/npc=17904/fedryen-swiftspear#sells;50", "Cenarion Expedition, B" },
-        { "https://www.wowhead.com/forever/npc=23007/paulstaats#sells", "The Consortium, B" },
-        { "https://www.wowhead.com/forever/npc=21432/almaador#sells", "The Sha'tar, B" },
-        { "https://www.wowhead.com/forever/npc=17585/quartermaster-urgronn#sells", "Thrallmar, H" },
-        { "https://www.wowhead.com/forever/npc=17657/logistics-officer-ulrike#sells", "Honor Hold, A" },
-        { "https://www.wowhead.com/forever/npc=21643/alurmi#sells", "Keepers of Time, B" },
-        { "https://www.wowhead.com/forever/npc=20240/trader-narasu#sells", "Kurenai, A" },
-        { "https://www.wowhead.com/forever/npc=21655/nakodu#sells", "Lower City, B" },
-        { "https://www.wowhead.com/forever/npc=20241/provisioner-nasela#sells", "The Mag'har, H" },
-        { "https://www.wowhead.com/forever/npc=23367/grella#sells", "Sha'tari Skyguard, B" },
-        { "https://www.wowhead.com/forever/npc=25032/eldara-dawnrunner#sells", "Shattered Sun Offensive, B" },
-        { "https://www.wowhead.com/forever/npc=23428/jhonass#sells", "Ogri'la, B" },
-        { "https://www.wowhead.com/forever/npc=23159/okuno#sells", "Ashtongue Deathsworn, B" },
-        { "https://www.wowhead.com/forever/npc=18382/mycah#sells", "Sporeggar, B" },
+        { "https://www.wowhead.com/forever/npc=263569/bryanna-embreeze#sells", "Theramore Expeditionary Force, A" },
+        { "https://www.wowhead.com/forever/npc=263569/bryanna-embreeze#sells;50", "Theramore Expeditionary Force, A" },
+        { "https://www.wowhead.com/forever/npc=263570/creeg-bothunk#sells", "Darkspear Raiders, H" },
+        { "https://www.wowhead.com/forever/npc=263570/creeg-bothunk#sells;50", "Darkspear Raiders, H" }
     };
 
     public ReputationImporter(CancellationToken cancellationToken) : base(cancellationToken)
@@ -37,7 +26,7 @@ public class ReputationImporter : LootImporter
 
         await Common.ReadWowheadSellsList(wowheadUriList.Keys.ToList(), (uri, row, itemId, item) =>
         {
-            var standingColumn = row.Children[5];
+            var standingColumn = row.Children[6];
             var itemName = item.TextContent;
 
             var isBlue = (item.ClassName?.Contains("q3") ?? false) || 
@@ -51,7 +40,7 @@ public class ReputationImporter : LootImporter
 
                 var sourceSplit = wowheadUriList[uri].Split(",");
 
-                var (currencySource, currencyNumber) = EmblemImporter.GetSourceText(row.Children[11]);
+                var (currencySource, currencyNumber) = EmblemImporter.GetSourceText(row.Children[12]);
 
                 var sourceLocation = reputation == string.Empty ? $"{currencyNumber} {currencySource}" : currencySource != string.Empty ? $"{reputation} ({currencyNumber} {currencySource})" : reputation;
                 var sourceType = reputation == string.Empty ? "Token" : "Reputation";

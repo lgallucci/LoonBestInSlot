@@ -9,10 +9,6 @@ public class PvPImporter : LootImporter
 {
     private Dictionary<string, string> wowheadUriList = new Dictionary<string, string>
     {
-        { @"https://www.wowhead.com/forever/npc=18581/alliance-field-scout", "Zangarmarsh Field Scout" },
-        { @"https://www.wowhead.com/forever/npc=18564/horde-field-scout", "Zangarmarsh Field Scout" },
-        { @"https://www.wowhead.com/forever/npc=18266/warrant-officer-tracy-proudwell#sells", "Honor Hold PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=18267/battlecryer-blackeye#sells", "Thrallmar PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells", "PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;50", "PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;100", "PvP Vendor" },
@@ -23,16 +19,6 @@ public class PvPImporter : LootImporter
         { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;350", "PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;400", "PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;450", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;500", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;550", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;600", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;650", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;700", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;750", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;800", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;850", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;900", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12792/lady-palanseer#sells;950", "PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells", "PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;50", "PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;100", "PvP Vendor" },
@@ -42,24 +28,10 @@ public class PvPImporter : LootImporter
         { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;300", "PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;350", "PvP Vendor" },
         { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;400", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;450", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;500", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;550", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;600", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;650", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;700", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;750", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;800", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;850", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;900", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12777/captain-dirgehammer#sells;950", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12781/master-sergeant-biggins#sells", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12781/master-sergeant-biggins#sells;50", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12781/master-sergeant-biggins#sells;100", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12793/brave-stonehide#sells", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12793/brave-stonehide#sells;50", "PvP Vendor" },
-        { @"https://www.wowhead.com/forever/npc=12793/brave-stonehide#sells;100", "PvP Vendor" },
-
+        { @"https://www.wowhead.com/forever/npc=14581/sergeant-thunderhorn#sells", "PvP Vendor" },
+        { @"https://www.wowhead.com/forever/npc=14581/sergeant-thunderhorn#sells;50", "PvP Vendor" },
+        { @"https://www.wowhead.com/forever/npc=12782/captain-oneal#sells", "PvP Vendor" },
+        { @"https://www.wowhead.com/forever/npc=12782/captain-oneal#sells;50", "PvP Vendor" },
     };
 
     public PvPImporter(CancellationToken cancellationToken) : base(cancellationToken)
@@ -81,11 +53,14 @@ public class PvPImporter : LootImporter
                 var currencyNumber = "";
                 var itemName = item.TextContent;
 
-                Int32.TryParse(row.Children[4].TextContent, out int itemLevel);
-                if (itemLevel <= 60)
+                if (!itemName.Contains("Premier"))
                     return;
 
-                Common.RecursiveBoxSearch(row.Children[10], (anchorObject) =>
+                Int32.TryParse(row.Children[4].TextContent, out int itemLevel);
+                if (itemLevel < 60)
+                    return;
+
+                Common.RecursiveBoxSearch(row.Children[11], (anchorObject) =>
                 {
                     var item = ((IHtmlAnchorElement)anchorObject).PathName.Replace("/forever/", "/").Replace("/currency=", "").Replace("/item=", "");
 
@@ -106,16 +81,13 @@ public class PvPImporter : LootImporter
                                 currencySource += " & ";
                                 currencyNumber += " & ";
                             }
-                            var currentSource = item == "1901" ? "Honor Points" : 
-                            item == "126" ? "Wintergrasp Marks" : 
-                            item == "390" ? "Conquest Points" :
+                            var currentSource = item == "1792" ? "Honor Points" : 
                             item == "1900" ? "Arena Points" : 
-                            item == "24581" ? "Mark of Thrallmar" : 
-                            item == "24579" ? "Mark of Honor Hold" :
                             item == "20558" ? "Warsong Gulch Marks" : 
                             item == "20559" ? "Arathi Basin Marks" : 
                             item == "20560" ? "Alterac Valley Marks" : 
                             item == "29024" ? "Eye of the Storm Marks" : 
+                            item == "274895" ? "Darkspear Islands Mark" :
                             "Unknown Currency";
                             currencySource += currentSource;
 

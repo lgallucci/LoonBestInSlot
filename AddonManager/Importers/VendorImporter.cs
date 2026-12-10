@@ -10,6 +10,9 @@ public class VendorImporter : LootImporter
 {
     private Dictionary<string, (string, string)> wowheadUriList = new Dictionary<string, (string, string)>
     {
+        { @"https://www.wowhead.com/forever/npc=227853/pix-xizzix#sells;", ("", "Booty Bay") },
+        { @"https://www.wowhead.com/forever/npc=227853/pix-xizzix#sells;50", ("", "Booty Bay") },
+        { @"https://www.wowhead.com/forever/npc=256629/dala-fairmaw#sells;", ("", "Mount Hyjal") }
     };
 
     internal override string FileName { get => "VendorItemList"; }
@@ -21,6 +24,8 @@ public class VendorImporter : LootImporter
 
     internal override async Task<DatabaseItems> InnerConvert(DatabaseItems items, Action<string> writeToLog)
     {
+        items.Items.Clear();
+        
         await Common.ReadWowheadSellsList(wowheadUriList.Keys.ToList(), (uri, row, itemId, item) =>
         {
             var success = false;
@@ -30,9 +35,9 @@ public class VendorImporter : LootImporter
             var sourceFaction = "B";
             var itemName = item.TextContent;
 
-            Common.RecursiveBoxSearch(row.Children[10], (anchorObject) =>
+            Common.RecursiveBoxSearch(row.Children[11], (anchorObject) =>
             {
-                var item = ((IHtmlAnchorElement)anchorObject).PathName.Replace("/classic", "").Replace("/currency=", "").Replace("/item=", "").Replace("/?item=", ""); ;
+                var item = ((IHtmlAnchorElement)anchorObject).PathName.Replace("/forever", "").Replace("/currency=", "").Replace("/item=", "").Replace("/?item=", ""); ;
 
                 var currencyIdIndex = item.IndexOf("/");
                 if (currencyIdIndex == -1)
@@ -54,6 +59,7 @@ public class VendorImporter : LootImporter
                             item == "416" ? "Mark of the World Tree" :
                             item == "2589" ? "Sidereal Essence" :
                             item == "2711" ? "Defiler's Scourgestone" :
+                            item == "3469" ? "Tarnished Undermine Real" :
                             item == "47242" ? "Trophy" :
                             item == "52025" ? "Vanquisher's Mark" :
                             item == "52026" ? "Protector's Mark" :
@@ -61,7 +67,8 @@ public class VendorImporter : LootImporter
                             item == "52028" ? "Vanquisher's Mark (H)" :
                             item == "52029" ? "Protector's Mark (H)" :
                             item == "52030" ? "Conqueror's Mark (H)" : 
-                            item == "226404" ? "Tarnished Undermine Real" : "unknown";
+                            item == "226404" ? "Tarnished Undermine Real" :
+                            item == "263439" ? "Deadwood Tribal Beads" : "unknown";
 
                         if (string.IsNullOrWhiteSpace(currencySource))
                             currencySource = sourceText;
@@ -90,7 +97,7 @@ public class VendorImporter : LootImporter
                 return success;
             });
             
-            foreach(var currency in row.Children[10].Children)
+            foreach(var currency in row.Children[11].Children)
             {
                 if (currency.ClassName == "moneygold") 
                 {
@@ -113,9 +120,9 @@ public class VendorImporter : LootImporter
                 return;
             }
             
-            if (row.Children[6].Children.Count() > 0)
+            if (row.Children[7].Children.Count() > 0)
             {
-                var factionColumn = (IElement)row.Children[6].ChildNodes[0];
+                var factionColumn = (IElement)row.Children[7].ChildNodes[0];
                 if (factionColumn?.ClassName == "icon-horde")
                     sourceFaction = "H";
                 else if (factionColumn?.ClassName == "icon-alliance")

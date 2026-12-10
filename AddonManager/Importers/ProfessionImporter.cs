@@ -35,9 +35,14 @@ public class ProfessionImporter : LootImporter
         { @"https://www.wowhead.com/forever/skill=164/blacksmithing#recipes;250", "Blacksmithing" },
         { @"https://www.wowhead.com/forever/skill=171/alchemy#recipes", "Alchemy" },
         { @"https://www.wowhead.com/forever/skill=171/alchemy#recipes;50", "Alchemy" },
-        { @"https://www.wowhead.com/forever/skill=171/alchemy#recipes;100", "Alchemy" }
+        { @"https://www.wowhead.com/forever/skill=171/alchemy#recipes;100", "Alchemy" },
+        { @"https://www.wowhead.com/forever/skill=333/enchanting#recipes", "Enchanting" },
+        { @"https://www.wowhead.com/forever/skill=333/enchanting#recipes;50", "Enchanting" },
+        { @"https://www.wowhead.com/forever/skill=333/enchanting#recipes;100", "Enchanting" },
+        { @"https://www.wowhead.com/forever/skill=333/enchanting#recipes;150", "Enchanting" },
+        { @"https://www.wowhead.com/forever/skill=333/enchanting#recipes;200", "Enchanting" }
     };
-    private int minSkillLevel = 225;
+    private int minSkillLevel = 125;
     private int minQuality = 2;
     
     public ProfessionImporter(CancellationToken cancellationToken) : base(cancellationToken)
@@ -62,7 +67,7 @@ public class ProfessionImporter : LootImporter
                 var skillSplit = element.Children[5].TextContent.Split('(', ')');
                 var skillRequired = skillSplit.Length > 1 ? skillSplit[1] : "0";
                 if (skillRequired == "??")
-                    skillRequired = "225";
+                    skillRequired = "125";
                 if (int.Parse(skillRequired) < minSkillLevel)
                         continue;
                 int quality = 0;

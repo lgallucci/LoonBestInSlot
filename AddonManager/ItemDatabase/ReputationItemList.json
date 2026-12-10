@@ -1,4 +1,756 @@
 {
-  "Items": {    
+  "Items": {
+    "271903": {
+      "Name": "Enriched Seal",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "A"
+    },
+    "271904": {
+      "Name": "Volunteer's Lucky Seal",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "A"
+    },
+    "271905": {
+      "Name": "Enriched Seal",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "A"
+    },
+    "271906": {
+      "Name": "Volunteer's Lucky Seal",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "A"
+    },
+    "271907": {
+      "Name": "Expeditionary's Cape",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271908": {
+      "Name": "Theramore Signet",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271909": {
+      "Name": "Theramore Signet",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271910": {
+      "Name": "Theramore Signet",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271913": {
+      "Name": "Militant's Band",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271914": {
+      "Name": "Militant's Band",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271915": {
+      "Name": "Militant's Band",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271917": {
+      "Name": "Seal of the Expedition",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271918": {
+      "Name": "Seal of the Expedition",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271919": {
+      "Name": "Seal of the Expedition",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271921": {
+      "Name": "Expeditionary's Cape",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271922": {
+      "Name": "Expeditionary's Cape",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "A"
+    },
+    "271924": {
+      "Name": "Rebels' Rugged Reaper",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271925": {
+      "Name": "Rebels' Rugged Reaper",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271926": {
+      "Name": "Rebels' Rugged Reaper",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271928": {
+      "Name": "Clever Expeditionary's Spellblade",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271929": {
+      "Name": "Clever Expeditionary's Spellblade",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271930": {
+      "Name": "Clever Expeditionary's Spellblade",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271932": {
+      "Name": "Insurgent's Manifesto",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271933": {
+      "Name": "Insurgent's Manifesto",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271934": {
+      "Name": "Insurgent's Manifesto",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271936": {
+      "Name": "Guerrilla's Jagged Mace",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271937": {
+      "Name": "Guerrilla's Jagged Mace",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271938": {
+      "Name": "Guerrilla's Jagged Mace",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "A"
+    },
+    "271940": {
+      "Name": "Theramore Gauntlets",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271941": {
+      "Name": "Theramore Gauntlets",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271945": {
+      "Name": "Theramore Handwraps",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271946": {
+      "Name": "Theramore Handwraps",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271948": {
+      "Name": "Theramore Gloves",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271949": {
+      "Name": "Theramore Gloves",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271950": {
+      "Name": "Theramore Handguards",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271951": {
+      "Name": "Theramore Handguards",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271953": {
+      "Name": "Theramore Shoulderpads",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271954": {
+      "Name": "Theramore Shoulders",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271955": {
+      "Name": "Theramore Pauldrons",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271956": {
+      "Name": "Theramore Epaulets",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271957": {
+      "Name": "Theramore Mantle",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "271959": {
+      "Name": "Theramore Spaulders",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "272059": {
+      "Name": "Darkspear Voodoo Seal",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "H"
+    },
+    "272060": {
+      "Name": "Relentless Raider's Seal",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "H"
+    },
+    "272061": {
+      "Name": "Darkspear Voodoo Seal",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "H"
+    },
+    "272062": {
+      "Name": "Relentless Raider's Seal",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "H"
+    },
+    "272063": {
+      "Name": "Darkspear Raider's Cloak",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272064": {
+      "Name": "Insurgent's Band",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272065": {
+      "Name": "Insurgent's Band",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272066": {
+      "Name": "Insurgent's Band",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272067": {
+      "Name": "Insurgent's Band",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272068": {
+      "Name": "Darkspear Signet",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272069": {
+      "Name": "Darkspear Signet",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272070": {
+      "Name": "Darkspear Signet",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272071": {
+      "Name": "Darkspear Signet",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272072": {
+      "Name": "Darkspear Warding Pendant",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272073": {
+      "Name": "Darkspear Warding Pendant",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272074": {
+      "Name": "Darkspear Warding Pendant",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272075": {
+      "Name": "Darkspear Warding Pendant",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272076": {
+      "Name": "Darkspear Raider's Cloak",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272077": {
+      "Name": "Darkspear Raider's Cloak",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272078": {
+      "Name": "Darkspear Raider's Cloak",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "H"
+    },
+    "272079": {
+      "Name": "Darkspear Raider's Reaper",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272080": {
+      "Name": "Darkspear Raider's Reaper",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272081": {
+      "Name": "Darkspear Raider's Reaper",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272082": {
+      "Name": "Darkspear Raider's Reaper",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272083": {
+      "Name": "Darkspear Insurgent's Spellblade",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272084": {
+      "Name": "Darkspear Insurgent's Spellblade",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272085": {
+      "Name": "Darkspear Insurgent's Spellblade",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272086": {
+      "Name": "Darkspear Insurgent's Spellblade",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272087": {
+      "Name": "Tome of the Darkspear Prophecy",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272088": {
+      "Name": "Tome of the Darkspear Prophecy",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272089": {
+      "Name": "Tome of the Darkspear Prophecy",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272090": {
+      "Name": "Tome of the Darkspear Prophecy",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272091": {
+      "Name": "Darkspear Skirmisher's Bludgeon",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272092": {
+      "Name": "Darkspear Skirmisher's Bludgeon",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272093": {
+      "Name": "Darkspear Skirmisher's Bludgeon",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272094": {
+      "Name": "Darkspear Skirmisher's Bludgeon",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "H"
+    },
+    "272095": {
+      "Name": "Raider Gauntlets",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272096": {
+      "Name": "Raider Gauntlets",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272097": {
+      "Name": "Raider Handwraps",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272098": {
+      "Name": "Raider Handwraps",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272099": {
+      "Name": "Raider Gloves",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272100": {
+      "Name": "Raider Gloves",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272101": {
+      "Name": "Raider Handguards",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272102": {
+      "Name": "Raider Handguards",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272103": {
+      "Name": "Darkspear Shoulderpads",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272104": {
+      "Name": "Darkspear Shoulders",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272105": {
+      "Name": "Darkspear Pauldrons",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272106": {
+      "Name": "Darkspear Epaulets",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272107": {
+      "Name": "Darkspear Mantle",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272108": {
+      "Name": "Darkspear Spaulders",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    },
+    "272957": {
+      "Name": "Theramore Shoulderguards",
+      "Source": "Theramore Expeditionary Force",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "A"
+    },
+    "272958": {
+      "Name": "Darkspear Shoulderguards",
+      "Source": "Darkspear Raiders",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "H"
+    }
   }
 }
