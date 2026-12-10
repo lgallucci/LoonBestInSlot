@@ -125,7 +125,7 @@ public partial class GuideImporterView : UserControl
     {
         ConsoleOut.Text = string.Empty;
 
-        await RefreshAllEnchantSources();
+        //await RefreshAllEnchantSources();
         await RefreshAllItemSources();
 
         ConsoleOut.Text = $"Refresh All Complete!" + Environment.NewLine + ConsoleOut.Text;

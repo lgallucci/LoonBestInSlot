@@ -13,86 +13,6 @@ public class SlotSwaps
 {
     private Dictionary<string, string> _slotSwaps = new Dictionary<string, string>()
     {
-        { "Head", "Head" },
-        { "Helm", "Head" },
-        { "Shoulder", "Shoulder" },
-        { "Shoulders", "Shoulder" },
-        { "Back", "Back" },
-        { "Cloak", "Back" },
-        { "Cloaks", "Back" },
-        { "Threat Generation Cloaks", "Back" },
-        { "Chest", "Chest" },
-        { "Wrist", "Wrist" },
-        { "Wrists", "Wrist" },
-        { "Bracer", "Wrist" },
-        { "Bracers", "Wrist" },
-        { "Hands", "Hands" },
-        { "Hand", "Hands" },
-        { "Gloves", "Hands" },
-        { "Waist", "Waist" },
-        { "Belt", "Waist" },
-        { "Legs", "Legs" },
-        { "Leg", "Legs" },
-        { "Feet", "Feet" },
-        { "Boots", "Feet" },
-        { "Neck", "Neck" },
-        { "Amulets", "Neck" },
-        { "Ring", "Ring" },
-        { "Rings", "Ring" },
-        { "Finger", "Ring" },
-        { "Fingers", "Ring" },
-        { "Mitigation Trinkets", "Trinket" },
-        { "Stamina Trinkets", "Trinket" },
-        { "Threat Generation Trinkets", "Trinket" },
-        { "Trinket", "Trinket" },
-        { "Trinkets", "Trinket" },
-        { "1-Handed", "Main Hand" },
-        { "Main Hand", "Main Hand" },
-        { "Main Hand Weapons" , "Main Hand" },
-        { "Main Hands", "Main Hand" },
-        { "One-Handed Maces", "Main Hand" },
-        { "One-Handed Axes", "Main Hand" },
-        { "One-Handed Swords", "Main Hand" },
-        { "Daggers", "Main Hand" },
-        { "Fist Weapons", "Main Hand" },
-        { "Shields", "Off Hand" },
-        { "Shield", "Off Hand" },
-        { "Off Hand", "Off Hand" },
-        { "Off Hands", "Off Hand" },
-        { "Offhands", "Off Hand" },
-        { "Offhand", "Off Hand" },
-        { "Off-hand", "Off Hand" },
-        { "Off-Hands", "Off Hand" },
-        { "Off Hand Weapons" , "Main Hand" },
-        { "Off-hands", "Off Hand" },
-        { "Off-hand Frills", "Off Hand" },
-        { "Two Hand", "Two Hand" },
-        { "2-Handed", "Two Hand" },
-        { "Two-Handed", "Two Hand" },
-        { "Staves", "Two Hand" },
-        { "Two-Handed Maces", "Two Hand" },
-        { "Two-Handed Axes", "Two Hand" },
-        { "Two-Handed Swords", "Two Hand" },
-        { "Polearms", "Two Hand" },
-        { "Guns and Bows", "Ranged" },
-        { "Bows", "Ranged" },
-        { "Guns", "Ranged" },
-        { "Crossbows", "Ranged" },
-        { "Idols", "Ranged" },
-        { "Idol", "Ranged" },
-        { "Totems", "Ranged" },
-        { "Totem", "Ranged" },
-        { "Librams", "Ranged" },
-        { "Libram", "Ranged" },
-        { "Ranged", "Ranged" },
-        { "Ranged", "Ranged" },
-        { "Wands", "Ranged"},
-        { "Miscellaneous", "Ranged" },
-        { "Quivers", "Quivers" },
-        { "Ammo", "Ammo" },
-        { "Arrows", "Arrows" },
-        { "Bullets", "Bullets" },
-        { "Ammunition", "Ammunition" },
     };
     
     // Setting up indexers
@@ -154,71 +74,7 @@ public static class WowheadImporter
 
     private static HashSet<int> _tierPieces = new HashSet<int>
     {
-        //Tier 4
-        29761, //helm-of-the-fallen-defender
-        29764, //pauldrons-of-the-fallen-defender
-        29753, //chestguard-of-the-fallen-defender
-        29758, //gloves-of-the-fallen-defender
-        29767, //leggings-of-the-fallen-defender
-
-        29759, //helm-of-the-fallen-hero
-        29762, //pauldrons-of-the-fallen-hero
-        29755, //chestguard-of-the-fallen-hero
-        29756, //gloves-of-the-fallen-hero
-        29765, //leggings-of-the-fallen-hero
-
-        29760, //helm-of-the-shadowy-protector
-        29763, //pauldrons-of-the-shadowy-protector
-        29754, //chestguard-of-the-shadowy-protector
-        29757, //gloves-of-the-shadowy-protector
-        29766, //leggings-of-the-shadowy-protector
-
-        //Tier 5
-        30242, //helm-of-the-vanquished-champion
-        30248, //pauldrons-of-the-vanquished-champion
-        30236, //chestguard-of-the-vanquished-champion
-        30239, //gloves-of-the-vanquished-champion
-        30245, //leggings-of-the-vanquished-champion
-
-        30244, //helm-of-the-vanquished-hero
-        30250, //pauldrons-of-the-vanquished-hero
-        30238, //chestguard-of-the-vanquished-hero
-        30241, //gloves-of-the-vanquished-hero
-        30247, //leggings-of-the-vanquished-hero
-
-        30243, //helm-of-the-vanquished-defender
-        30249, //pauldrons-of-the-vanquished-defender
-        30237, //chestguard-of-the-vanquished-defender
-        30240, //gloves-of-the-vanquished-defender
-        30246, //leggings-of-the-vanquished-defender
-
-        //Tier 6
-        31096, //helm-of-the-forgotten-vanquisher
-        31102, //pauldrons-of-the-forgotten-vanquisher
-        31090, //chestguard-of-the-forgotten-vanquisher
-        31093, //gloves-of-the-forgotten-vanquisher
-        31099, //leggings-of-the-forgotten-vanquisher
-        34858, //boots-of-the-forgotten-vanquisher
-        34852, //bracers-of-the-forgotten-vanquisher
-        34855, //belt-of-the-forgotten-vanquisher
-
-        31095, //helm-of-the-forgotten-protector
-        31103, //pauldrons-of-the-forgotten-protector
-        31091, //chestguard-of-the-forgotten-protector
-        31094, //gloves-of-the-forgotten-protector
-        31100, //leggings-of-the-forgotten-protector
-        34857, //boots-of-the-forgotten-protector
-        34851, //bracers-of-the-forgotten-protector
-        34854, //belt-of-the-forgotten-protector
-
-        31097, //helm-of-the-forgotten-conqueror
-        31101, //pauldrons-of-the-forgotten-conqueror
-        31089, //chestguard-of-the-forgotten-conqueror
-        31092, //gloves-of-the-forgotten-conqueror
-        31098, //leggings-of-the-forgotten-conqueror
-        34856, //boots-of-the-forgotten-conqueror
-        34848, //bracers-of-the-forgotten-conqueror
-        34853, //belt-of-the-forgotten-conqueror
+        
     };
 
     public static bool VerifyGuide(List<ItemSpec> items)
@@ -785,7 +641,7 @@ public static class WowheadImporter
         {
             await Common.LoadFromWebPages(webAddresses, (uri, doc) =>
             {
-                var name = doc.Title?.Replace(" - Item - TBC Classic", "").Trim() ?? "\"unknown\"";
+                var name = doc.Title?.Replace(" - Item - Wow Forever", "").Trim() ?? "\"unknown\"";
                 var itemId = Int32.Parse(uri.Replace("https://www.wowhead.com/forever/item=", "").TrimEnd('/'));
                 var rowElements = doc.QuerySelectorAll("#tab-dropped-by .listview-mode-default .listview-row");
 
@@ -887,7 +743,7 @@ public static class WowheadImporter
         {
             await Common.LoadFromWebPages(webAddresses, (uri, doc) =>
             {
-                var name = doc.Title?.Replace(" - Spell - TBC Classic", "").Trim() ?? "\"unknown\"";
+                var name = doc.Title?.Replace(" - Spell - Wow Forever", "").Trim() ?? "\"unknown\"";
                 var spellId = Int32.Parse(uri.Replace("https://www.wowhead.com/forever/spell=", "").TrimEnd('/'));
                 var taughtElements = doc.QuerySelectorAll("#tab-taught-by-npc .listview-mode-default .listview-row");
                 var taughtItemElements = doc.QuerySelectorAll("#tab-taught-by-item .listview-mode-default .listview-row");

@@ -1,6 +1,4 @@
-﻿namespace AddonManager.Models;
-
-public class ItemSource
+﻿public class ItemSource
 {
     public int ItemId { get; set; }
     public string Name { get; set; } = string.Empty;
@@ -26,4 +24,3 @@ public class TierSource
     public int TierId { get; set; }
     public List<int> ItemIds { get; set; } = new List<int>();
 }
-

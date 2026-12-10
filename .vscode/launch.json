@@ -6,10 +6,13 @@
     "configurations": [
       {
         "name": "Debug AddonManager.Avalonia",
-        "type": "dotnet",
+        "type": "coreclr",
         "request": "launch",
-        "preLaunchTask": "dotnet: build",  // Optional
-        "projectPath": "${workspaceFolder}/AddonManager.Avalonia/AddonManager.Avalonia.csproj"
+        "preLaunchTask": "build",
+        "program": "${workspaceFolder}/AddonManager.Avalonia/bin/Debug/net10.0/AddonManager.Avalonia.dll",
+        "cwd": "${workspaceFolder}/AddonManager.Avalonia",
+        "console": "internalConsole",
+        "stopAtEntry": false
       }
     ]
   }

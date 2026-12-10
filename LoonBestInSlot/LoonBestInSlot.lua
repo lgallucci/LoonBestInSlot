@@ -1,6 +1,6 @@
 local addonName = ...;
 
-LBIS.WowheadLink = "https://www.wowhead.com/tbc";
+LBIS.WowheadLink = "https://www.wowhead.com/forever";
 LBIS.WowheadClassGuideLink = "https://www.wowhead.com/forever/guide/classes/druid/balance/dps-overview-pve";
 
 LBIS.ClassSpec = {};

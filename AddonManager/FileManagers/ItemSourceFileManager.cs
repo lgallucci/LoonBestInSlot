@@ -1,4 +1,4 @@
-﻿using AddonManager.Models;
+﻿﻿using AddonManager.Models;
 
 namespace AddonManager.FileManagers;
 
@@ -69,6 +69,7 @@ public static class ItemSourceFileManager
             SourceFaction = sourceFaction
         };
     }
+
 
     public static SortedDictionary<int, EnchantSource> ReadEnchantSources()
     {

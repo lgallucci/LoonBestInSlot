@@ -12,6 +12,8 @@ public class ProfessionImporter : LootImporter
         { @"https://www.wowhead.com/forever/skill=202/engineering#recipes;50", "Engineering" },
         { @"https://www.wowhead.com/forever/skill=202/engineering#recipes;100", "Engineering" },
         { @"https://www.wowhead.com/forever/skill=202/engineering#recipes;150", "Engineering" },
+        { @"https://www.wowhead.com/forever/skill=202/engineering#recipes;200", "Engineering" },
+        { @"https://www.wowhead.com/forever/skill=202/engineering#recipes;250", "Engineering" },
         { @"https://www.wowhead.com/forever/skill=165/leatherworking#recipes", "Leatherworking" },
         { @"https://www.wowhead.com/forever/skill=165/leatherworking#recipes;50", "Leatherworking" },
         { @"https://www.wowhead.com/forever/skill=165/leatherworking#recipes;100", "Leatherworking" },
@@ -31,21 +33,11 @@ public class ProfessionImporter : LootImporter
         { @"https://www.wowhead.com/forever/skill=164/blacksmithing#recipes;150", "Blacksmithing" },
         { @"https://www.wowhead.com/forever/skill=164/blacksmithing#recipes;200", "Blacksmithing" },
         { @"https://www.wowhead.com/forever/skill=164/blacksmithing#recipes;250", "Blacksmithing" },
-        { @"https://www.wowhead.com/forever/skill=773/inscription#recipes", "Inscription"},
-        { @"https://www.wowhead.com/forever/skill=773/inscription#recipes;50", "Inscription" },
-        { @"https://www.wowhead.com/forever/skill=773/inscription#recipes;100", "Inscription" },
         { @"https://www.wowhead.com/forever/skill=171/alchemy#recipes", "Alchemy" },
         { @"https://www.wowhead.com/forever/skill=171/alchemy#recipes;50", "Alchemy" },
-        { @"https://www.wowhead.com/forever/skill=171/alchemy#recipes;100", "Alchemy" },
-        { @"https://www.wowhead.com/forever/skill=755/jewelcrafting", "Jewelcrafting" },
-        { @"https://www.wowhead.com/forever/skill=755/jewelcrafting#recipes;50", "Jewelcrafting" },
-        { @"https://www.wowhead.com/forever/skill=755/jewelcrafting#recipes;100", "Jewelcrafting" },
-        { @"https://www.wowhead.com/forever/skill=755/jewelcrafting#recipes;150", "Jewelcrafting" },
-        { @"https://www.wowhead.com/forever/skill=755/jewelcrafting#recipes;200", "Jewelcrafting" },
-        { @"https://www.wowhead.com/forever/skill=755/jewelcrafting#recipes;250", "Jewelcrafting" },
-        { @"https://www.wowhead.com/forever/skill=755/jewelcrafting#recipes;300", "Jewelcrafting" }
+        { @"https://www.wowhead.com/forever/skill=171/alchemy#recipes;100", "Alchemy" }
     };
-    private int minSkillLevel = 300;
+    private int minSkillLevel = 225;
     private int minQuality = 2;
     
     public ProfessionImporter(CancellationToken cancellationToken) : base(cancellationToken)
@@ -67,22 +59,22 @@ public class ProfessionImporter : LootImporter
                 int spellId = 0;
                 string name = string.Empty;
 
-                var skillSplit = element.Children[4].TextContent.Split('(', ')');
+                var skillSplit = element.Children[5].TextContent.Split('(', ')');
                 var skillRequired = skillSplit.Length > 1 ? skillSplit[1] : "0";
                 if (skillRequired == "??")
-                    skillRequired = "505";
+                    skillRequired = "225";
                 if (int.Parse(skillRequired) < minSkillLevel)
                         continue;
                 int quality = 0;
                 //recursively find all anchors
-                FindAllAnchors(element.Children[0], (anchor) => {
+                FindAllAnchors(element.Children[1], (anchor) => {
                     if (anchor.PathName.Contains("/item="))
                     {
                         itemId = GetIdFromAnchor(anchor, "/item=");
                     }
                 });
 
-                FindAllAnchors(element.Children[1], (anchor) => {
+                FindAllAnchors(element.Children[2], (anchor) => {
                     if (anchor.PathName.Contains("/spell="))
                     {
                         spellId = GetIdFromAnchor(anchor, "/spell=");
@@ -93,14 +85,14 @@ public class ProfessionImporter : LootImporter
                 if (quality < minQuality)
                     continue;
 
-                var sourceElement = element.Children[1].QuerySelector(".listview-name-info");
+                var sourceElement = element.Children[2].QuerySelector(".listview-name-info");
                 var sourceFaction = "B";
                 if (sourceElement != null)
                 {
                     sourceFaction = sourceElement.TextContent == "Horde" ? "H" : sourceElement.TextContent == "Alliance" ? "A" : "B";
                 }
 
-                name = element.Children[1].TextContent;
+                name = element.Children[2].TextContent;
 
                 if (itemId > 0 && !items.Items.ContainsKey(itemId))
                     items.Items.Add(itemId, new DatabaseItem
@@ -137,7 +129,7 @@ public class ProfessionImporter : LootImporter
 
     private int GetIdFromAnchor(IHtmlAnchorElement anchor, string anchorType)
     {
-        var item = anchor.PathName.Replace("/tbc", "").Replace(anchorType, "");
+        var item = anchor.PathName.Replace("/forever", "").Replace(anchorType, "");
         var itemIdIndex = item.IndexOf("/");
         if (itemIdIndex == -1)
             itemIdIndex = item.IndexOf("&");

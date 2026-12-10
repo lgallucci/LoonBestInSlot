@@ -238,7 +238,7 @@ public class WowheadGuideParser
 
             if (child.PathName.Contains("/item="))
             {
-                var item = child.PathName.Replace("/tbc", "").Replace("/item=", "");
+                var item = child.PathName.Replace("/forever", "").Replace("/item=", "");
 
                 var itemIdIndex = item.IndexOf("/");
                 if (itemIdIndex == -1)
