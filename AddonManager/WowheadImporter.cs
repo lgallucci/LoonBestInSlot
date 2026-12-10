@@ -641,15 +641,15 @@ public static class WowheadImporter
         {
             await Common.LoadFromWebPages(webAddresses, (uri, doc) =>
             {
-                var name = doc.Title?.Replace(" - Item - Wow Forever", "").Trim() ?? "\"unknown\"";
+                var name = doc.Title?.Replace(" - Item - WoW Forever", "").Trim() ?? "\"unknown\"";
                 var itemId = Int32.Parse(uri.Replace("https://www.wowhead.com/forever/item=", "").TrimEnd('/'));
                 var rowElements = doc.QuerySelectorAll("#tab-dropped-by .listview-mode-default .listview-row");
 
                 itemSources[itemId].Name = name;
                 if (rowElements != null && rowElements.Length > 0)
                 {
-                    var source = rowElements[0].Children[0].TextContent.Trim();
-                    var location = rowElements[0].Children[2].TextContent.Trim();
+                    var source = rowElements[0].Children[1].TextContent.Trim();
+                    var location = rowElements[0].Children[3].TextContent.Trim();
 
                     if (rowElements.Length == 1)
                     {
@@ -659,7 +659,7 @@ public static class WowheadImporter
                         itemSources[itemId].SourceLocation = AddLocalizeText(location);
                         itemSources[itemId].SourceFaction = "B";
                     }
-                    else if (rowElements.All(r => r.Children[2].TextContent.Trim() == location))
+                    else if (rowElements.All(r => r.Children[3].TextContent.Trim() == location))
                     {
                         if (IsDungeonName(location))
                             itemSources[itemId].Source = AddLocalizeText("Trash Mobs");
@@ -690,25 +690,25 @@ public static class WowheadImporter
                         var sourceLocation = string.Empty;
                         foreach (var row in rowElements)
                         {
-                            if (row.Children[3].Children.Length > 0 && row.Children[3].Children[0].ClassName == "icon-alliance" && string.IsNullOrWhiteSpace(faction))
+                            if (row.Children[4].Children.Length > 0 && row.Children[4].Children[0].ClassName == "icon-alliance" && string.IsNullOrWhiteSpace(faction))
                                 faction = "A";
-                            else if (row.Children[3].Children.Length > 0 && row.Children[3].Children[0].ClassName == "icon-horde" && string.IsNullOrWhiteSpace(faction))
+                            else if (row.Children[4].Children.Length > 0 && row.Children[4].Children[0].ClassName == "icon-horde" && string.IsNullOrWhiteSpace(faction))
                                 faction = "H";
                             else
                                 faction = "B";
 
-                            if (row.Children[0].TextContent.Trim() != source)
+                            if (row.Children[1].TextContent.Trim() != source)
                             {
                                 if (!string.IsNullOrWhiteSpace(source))
                                     source += " & ";
-                                source += row.Children[0].TextContent.Trim();
+                                source += row.Children[1].TextContent.Trim();
                             }
 
-                            if (row.Children[7].TextContent.Trim() != sourceLocation)
+                            if (row.Children[8].TextContent.Trim() != sourceLocation)
                             {
                                 if (!string.IsNullOrWhiteSpace(sourceLocation))
                                     sourceLocation += " & ";
-                                sourceLocation += row.Children[7].TextContent.Trim();
+                                sourceLocation += row.Children[8].TextContent.Trim();
                             }
                         }
 
