@@ -64,74 +64,7 @@ LBISServerSettingsDefault =
 	LastCacheDate = nil,
 }
 
-local function CreatePhaseOptions(lbis_options)
-
-	lbis_options.args["spacer2"] = {
-		type = "header",
-		name = "",
-		width = "full",
-		order = 39,
-	};
-	lbis_options.args["showPreRaid"] = {
-		type = "toggle",
-		name = LBIS.L["PreRaid"],
-		desc = LBIS.L["PreRaid"],
-		get = function(info) return LBISSettings.PhaseTooltip[LBIS.L["PreRaid"]] end,
-		set = function(info, val) LBISSettings.PhaseTooltip[LBIS.L["PreRaid"]] = val end,
-		width = 1.1,
-		order = 40,
-	};
-	lbis_options.args["showPhase1"] = {
-		type = "toggle",
-		name = LBIS.L["Phase 1"],
-		desc = LBIS.L["Phase 1"],
-		get = function(info) return LBISSettings.PhaseTooltip[LBIS.L["Phase 1"]] end,
-		set = function(info, val) LBISSettings.PhaseTooltip[LBIS.L["Phase 1"]] = val end,
-		width = 1.1,
-		order = 41,
-	};
-	-- lbis_options.args["showPhase2"] = {
-	-- 	type = "toggle",
-	-- 	name = LBIS.L["Phase 2"],
-	-- 	desc = LBIS.L["Phase 2"],
-	-- 	get = function(info) return LBISSettings.PhaseTooltip[LBIS.L["Phase 2"]] end,
-	-- 	set = function(info, val) LBISSettings.PhaseTooltip[LBIS.L["Phase 2"]] = val end,
-	-- 	width = 1.1,
-	-- 	order = 42,
-	-- };
-	-- lbis_options.args["showPhase3"] = {
-	-- 	type = "toggle",
-	-- 	name = LBIS.L["Phase 3"],
-	-- 	desc = LBIS.L["Phase 3"],
-	-- 	get = function(info) return LBISSettings.PhaseTooltip[LBIS.L["Phase 3"]] end,
-	-- 	set = function(info, val) LBISSettings.PhaseTooltip[LBIS.L["Phase 3"]] = val end,
-	-- 	width = 1.1,
-	-- 	order = 43,
-	-- };
-	-- lbis_options.args["showPhase4"] = {
-	-- 	type = "toggle",
-	-- 	name = LBIS.L["Phase 4"],
-	-- 	desc = LBIS.L["Phase 4"],
-	-- 	get = function(info) return LBISSettings.PhaseTooltip[LBIS.L["Phase 4"]] end,
-	-- 	set = function(info, val) LBISSettings.PhaseTooltip[LBIS.L["Phase 4"]] = val end,
-	-- 	width = 1.1,
-	-- 	order = 44,
-	-- };
-	-- lbis_options.args["showPhase5"] = {
-	-- 	type = "toggle",
-	-- 	name = LBIS.L["Phase 5"],
-	-- 	desc = LBIS.L["Phase 5"],
-	-- 	get = function(info) return LBISSettings.PhaseTooltip[LBIS.L["Phase 5"]] end,
-	-- 	set = function(info, val) LBISSettings.PhaseTooltip[LBIS.L["Phase 5"]] = val end,
-	-- 	width = 1.1,
-	-- 	order = 45,
-	-- };
-	lbis_options.args["spacer3"] = {
-		type = "header",
-		name = "",
-		width = "full",
-		order = 46,
-	};
+local function CreateAdditionalOptions(lbis_options)
 	lbis_options.args["showCustom"] = {
 		type = "toggle",
 		name = LBIS.L["Show Custom"],
@@ -139,7 +72,7 @@ local function CreatePhaseOptions(lbis_options)
 		get = function(info) return LBISSettings.ShowCustom end,
 		set = function(info, val) LBISSettings.ShowCustom = val end,
 		width = 1.1,
-		order = 47,
+		order = 39,
 	};
 	lbis_options.args["hideObsolete"] = {
 		type = "toggle",
@@ -148,23 +81,7 @@ local function CreatePhaseOptions(lbis_options)
 		get = function(info) return LBISSettings.HideObsolete end,
 		set = function(info, val) LBISSettings.HideObsolete = val end,
 		width = 1.1,
-		order = 48,
-	};
-	lbis_options.args["showPhase"] = {
-        type = "select",
-            values = {
-                [1] = "Phase 1",
-                -- [2] = "Phase 2",
-                -- [3] = "Phase 3",
-                -- [4] = "Phase 4",
-                -- [5] = "Phase 5",
-            },
-		name = LBIS.L["Show Phase (Requires Reload)"],
-		desc = LBIS.L["Show Phase (Requires Reload)"],
-		get = function(info) return LBISSettings.ShowPhase end,
-		set = function(info, val) LBISSettings.ShowPhase = val end,
-		width = 1.1,
-		order = 49,
+		order = 40,
 	};
 	lbis_options.args["windowScale"] = {
         type = "select",
@@ -178,7 +95,7 @@ local function CreatePhaseOptions(lbis_options)
 		get = function(info) return LBISSettings.WindowScale end,
 		set = function(info, val) LBISSettings.WindowScale = val end,
 		width = 1.1,
-		order = 50,
+		order = 41,
 	};
 end
 
@@ -515,7 +432,7 @@ local function CreateOptions()
 	};
 
 	CreateClassOptions(lbis_options);
-	CreatePhaseOptions(lbis_options);
+	CreateAdditionalOptions(lbis_options);
 
 	return lbis_options;
 end
