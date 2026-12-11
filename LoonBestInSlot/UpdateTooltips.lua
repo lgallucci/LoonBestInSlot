@@ -111,7 +111,7 @@ end
 local function onTooltipSetSpell(tooltip)
 	if tooltip:IsForbidden() or not tooltip.GetSpell then return end
 	local _, spellId = tooltip:GetSpell()
-    if not spellId then return end
+	if (issecretvalue and issecretvalue(spellId)) or not spellId then return end
 
 	local combinedTooltip = {};
 
