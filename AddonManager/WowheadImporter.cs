@@ -743,7 +743,7 @@ public static class WowheadImporter
         {
             await Common.LoadFromWebPages(webAddresses, (uri, doc) =>
             {
-                var name = doc.Title?.Replace(" - Spell - Wow Forever", "").Trim() ?? "\"unknown\"";
+                var name = doc.Title?.Replace(" - Spell - WoW Forever", "").Trim() ?? "\"unknown\"";
                 var spellId = Int32.Parse(uri.Replace("https://www.wowhead.com/forever/spell=", "").TrimEnd('/'));
                 var taughtElements = doc.QuerySelectorAll("#tab-taught-by-npc .listview-mode-default .listview-row");
                 var taughtItemElements = doc.QuerySelectorAll("#tab-taught-by-item .listview-mode-default .listview-row");
@@ -752,11 +752,11 @@ public static class WowheadImporter
 
                 enchantSources[spellId].Name = name;
 
-                if (taughtItemElements.Any(re => re.Children[9].TextContent.Trim().Contains("Enchanting Formula")))
+                if (taughtItemElements.Any(re => re.Children[10].TextContent.Trim().Contains("Enchanting Formula")))
                 {
-                    Common.RecursiveBoxSearch(taughtItemElements[0].Children[2], (anchor) =>
+                    Common.RecursiveBoxSearch(taughtItemElements[0].Children[3], (anchor) =>
                     {
-                        var item = anchor.PathName.Replace("/wotlk", "").Replace("/forever/", "/").Replace("/item=", "").Replace("/spell=", "");
+                        var item = anchor.PathName.Replace("/forever/", "/").Replace("/item=", "").Replace("/spell=", "");
                         var itemIdIndex = item.IndexOf("/");
                         if (itemIdIndex == -1)
                             itemIdIndex = item.IndexOf("&");
@@ -770,43 +770,43 @@ public static class WowheadImporter
                         return true;
                     });
                 } 
-                else if (taughtElements.Any(re => re.Children[0].TextContent.Trim().Contains("Engineering Trainer") ||
-                                                    re.Children[0].TextContent.Trim().Contains("Inscription Trainer") ||
-                                                    re.Children[0].TextContent.Trim().Contains("Tailoring Trainer") ||
-                                                    re.Children[0].TextContent.Trim().Contains("Engineering Trainer")||
-                                                    re.Children[0].TextContent.Trim().Contains("Enchanting Trainer")))
+                else if (taughtElements.Any(re => re.Children[1].TextContent.Trim().Contains("Engineering Trainer") ||
+                                                    re.Children[1].TextContent.Trim().Contains("Inscription Trainer") ||
+                                                    re.Children[1].TextContent.Trim().Contains("Tailoring Trainer") ||
+                                                    re.Children[1].TextContent.Trim().Contains("Engineering Trainer")||
+                                                    re.Children[1].TextContent.Trim().Contains("Enchanting Trainer")))
                 {
-                    var source = taughtElements[0].Children[0].TextContent.Trim().Contains("Leatherworking") ? "Leatherworking Trainer" : "";
-                    source = taughtElements[0].Children[0].TextContent.Trim().Contains("Inscription") ? "Inscription Trainer" : source;
-                    source = taughtElements[0].Children[0].TextContent.Trim().Contains("Tailoring") ? "Tailoring Trainer" : source;
-                    source = taughtElements[0].Children[0].TextContent.Trim().Contains("Engineering") ? "Engineering Trainer" : source;
-                    source = taughtElements[0].Children[0].TextContent.Trim().Contains("Enchanting") ? "Enchanting Trainer" : source;
+                    var source = taughtElements[0].Children[1].TextContent.Trim().Contains("Leatherworking") ? "Leatherworking Trainer" : "";
+                    source = taughtElements[0].Children[1].TextContent.Trim().Contains("Inscription") ? "Inscription Trainer" : source;
+                    source = taughtElements[0].Children[1].TextContent.Trim().Contains("Tailoring") ? "Tailoring Trainer" : source;
+                    source = taughtElements[0].Children[1].TextContent.Trim().Contains("Engineering") ? "Engineering Trainer" : source;
+                    source = taughtElements[0].Children[1].TextContent.Trim().Contains("Enchanting") ? "Enchanting Trainer" : source;
 
                     enchantSources[spellId].Source = AddLocalizeText(source);
                     enchantSources[spellId].SourceLocation = AddLocalizeText("Faction Capital");
                     enchantSources[spellId].DesignId = 99999;
                     enchantSources[spellId].TextureId = "";
                 }
-                else if (usedByElements.Any(re => re.Children[8].TextContent.Trim().Contains("Leatherworking") ||
-                                                    re.Children[8].TextContent.Trim().Contains("Inscription") ||
-                                                    re.Children[8].TextContent.Trim().Contains("Tailoring") ||
-                                                    re.Children[8].TextContent.Trim().Contains("Engineering")||
-                                                    re.Children[8].TextContent.Trim().Contains("Enchanting")))
+                else if (usedByElements.Any(re => re.Children[9].TextContent.Trim().Contains("Leatherworking") ||
+                                                    re.Children[9].TextContent.Trim().Contains("Inscription") ||
+                                                    re.Children[9].TextContent.Trim().Contains("Tailoring") ||
+                                                    re.Children[9].TextContent.Trim().Contains("Engineering")||
+                                                    re.Children[9].TextContent.Trim().Contains("Enchanting")))
                 {
-                    Common.RecursiveBoxSearch(usedByElements[0].Children[2], (anchor) =>
+                    Common.RecursiveBoxSearch(usedByElements[0].Children[3], (anchor) =>
                     {
-                        var item = anchor.PathName.Replace("/wotlk", "").Replace("/forever/", "/").Replace("/item=", "").Replace("/spell=", "");
+                        var item = anchor.PathName.Replace("/forever/", "/").Replace("/item=", "").Replace("/spell=", "");
                         var itemIdIndex = item.IndexOf("/");
                         if (itemIdIndex == -1)
                             itemIdIndex = item.IndexOf("&");
                         item = item.Substring(0, itemIdIndex);
                         var designId = Int32.Parse(item);
 
-                        var source = usedByElements[0].Children[8].TextContent.Trim().Contains("Leatherworking") ? "Leatherworking Trainer" : "";
-                        source = usedByElements[0].Children[8].TextContent.Trim().Contains("Inscription") ? "Inscription Trainer" : source;
-                        source = usedByElements[0].Children[8].TextContent.Trim().Contains("Tailoring") ? "Tailoring Trainer" : source;
-                        source = usedByElements[0].Children[8].TextContent.Trim().Contains("Engineering") ? "Engineering Trainer" : source;
-                        source = usedByElements[0].Children[8].TextContent.Trim().Contains("Enchanting") ? "Enchanting Trainer" : source;
+                        var source = usedByElements[0].Children[9].TextContent.Trim().Contains("Leatherworking") ? "Leatherworking Trainer" : "";
+                        source = usedByElements[0].Children[9].TextContent.Trim().Contains("Inscription") ? "Inscription Trainer" : source;
+                        source = usedByElements[0].Children[9].TextContent.Trim().Contains("Tailoring") ? "Tailoring Trainer" : source;
+                        source = usedByElements[0].Children[9].TextContent.Trim().Contains("Engineering") ? "Engineering Trainer" : source;
+                        source = usedByElements[0].Children[9].TextContent.Trim().Contains("Enchanting") ? "Enchanting Trainer" : source;
 
                         enchantSources[spellId].Source = AddLocalizeText(source);
                         enchantSources[spellId].SourceLocation = AddLocalizeText("Faction Capital");
@@ -814,18 +814,18 @@ public static class WowheadImporter
                         enchantSources[spellId].TextureId = designId.ToString();
                         return true;
                     });
-                } else if (recipeElements.Any(re => re.Children[4].TextContent.Trim().Contains("Engineering") ||
-                                                    re.Children[4].TextContent.Trim().Contains("Inscription") ||
-                                                    re.Children[4].TextContent.Trim().Contains("Tailoring") ||
-                                                    re.Children[4].TextContent.Trim().Contains("Engineering")||
-                                                    re.Children[4].TextContent.Trim().Contains("Enchanting")))
+                } else if (recipeElements.Any(re => re.Children[5].TextContent.Trim().Contains("Engineering") ||
+                                                    re.Children[5].TextContent.Trim().Contains("Inscription") ||
+                                                    re.Children[5].TextContent.Trim().Contains("Tailoring") ||
+                                                    re.Children[5].TextContent.Trim().Contains("Engineering")||
+                                                    re.Children[5].TextContent.Trim().Contains("Enchanting")))
                 {
                     
-                        var source = recipeElements[0].Children[4].TextContent.Trim().Contains("Leatherworking") ? "Leatherworking Trainer" : "";
-                        source = recipeElements[0].Children[4].TextContent.Trim().Contains("Inscription") ? "Inscription Trainer" : source;
-                        source = recipeElements[0].Children[4].TextContent.Trim().Contains("Tailoring") ? "Tailoring Trainer" : source;
-                        source = recipeElements[0].Children[4].TextContent.Trim().Contains("Engineering") ? "Engineering Trainer" : source;
-                        source = recipeElements[0].Children[4].TextContent.Trim().Contains("Enchanting") ? "Engineering Trainer" : source;
+                        var source = recipeElements[0].Children[5].TextContent.Trim().Contains("Leatherworking") ? "Leatherworking Trainer" : "";
+                        source = recipeElements[0].Children[5].TextContent.Trim().Contains("Inscription") ? "Inscription Trainer" : source;
+                        source = recipeElements[0].Children[5].TextContent.Trim().Contains("Tailoring") ? "Tailoring Trainer" : source;
+                        source = recipeElements[0].Children[5].TextContent.Trim().Contains("Engineering") ? "Engineering Trainer" : source;
+                        source = recipeElements[0].Children[5].TextContent.Trim().Contains("Enchanting") ? "Engineering Trainer" : source;
 
 
                     enchantSources[spellId].Source = AddLocalizeText(source);
@@ -840,6 +840,7 @@ public static class WowheadImporter
             {
                 var spellId = scrollAddresses[uri];
                 var dropElements = doc.QuerySelectorAll("#tab-dropped-by .listview-mode-default .listview-row");
+                var soldByElements = doc.QuerySelectorAll("#tab-sold-by .listview-mode-default .listview-row");
 
                 if (dropElements.Count() > 5)
                 {
@@ -848,8 +849,13 @@ public static class WowheadImporter
                 }
                 else if (dropElements.Count() == 1)
                 {
-                    enchantSources[spellId].Source = AddLocalizeText(dropElements[0].Children[0].TextContent.Trim());
-                    enchantSources[spellId].SourceLocation = AddLocalizeText(dropElements[0].Children[2].TextContent.Trim());
+                    enchantSources[spellId].Source = AddLocalizeText(dropElements[0].Children[1].TextContent.Trim());
+                    enchantSources[spellId].SourceLocation = AddLocalizeText(dropElements[0].Children[3].TextContent.Trim());
+                }
+                else if (soldByElements.Count() > 0)
+                {
+                    enchantSources[spellId].Source = AddLocalizeText(soldByElements[0].Children[1].TextContent.Trim());
+                    enchantSources[spellId].SourceLocation = AddLocalizeText(GetCostText(soldByElements[0].Children[5]));
                 }
                 else {
                     enchantSources[spellId].Source = AddLocalizeText("Enchanting Trainer");
@@ -862,5 +868,69 @@ public static class WowheadImporter
             writeToLog($"Error ! {ex.Message}");
         }
         ItemSourceFileManager.WriteEnchantSources(enchantSources);
+    }
+
+    public static string GetCostText(AngleSharp.Dom.IElement element)
+    {
+        string currencyNumber = "";
+        foreach(var currency in element.Children)
+        {
+            if (currency.ClassName == "moneygold") 
+            {
+                currencyNumber += $"{currency.TextContent.Trim()}g";
+            } 
+            else if (currency.ClassName == "moneysilver")
+            {
+                currencyNumber += $"{currency.TextContent.Trim()}s";
+            } 
+            else if (currency.ClassName == "moneycopper") 
+            {
+                currencyNumber += $"{currency.TextContent.Trim()}c";
+            }
+            else if (currency is IHtmlAnchorElement anchor)
+            {
+                currencyNumber += GetCurrencyName(anchor) + "(" + anchor.TextContent.Trim() + ")";
+            }
+        }
+
+        // Implement the logic to extract cost text from the element
+        return currencyNumber;
+    }
+
+    public static string GetCurrencyName(IHtmlAnchorElement anchor)
+    {
+        var sourceText = "unknown";
+        bool success = false;
+        var item = ((IHtmlAnchorElement)anchor).PathName.Replace("/forever", "").Replace("/currency=", "").Replace("/item=", "").Replace("/?item=", ""); ;
+
+        var currencyIdIndex = item.IndexOf("/");
+        if (currencyIdIndex == -1)
+            currencyIdIndex = item.IndexOf("&");
+
+        if (currencyIdIndex > -1)
+        {
+            item = item.Substring(0, currencyIdIndex);
+
+            success = int.TryParse(item, out var currencyInteger);
+
+            if (success)
+            {
+                sourceText = item == "101" ? "Emblem of Heroism" :
+                    item == "102" ? "Emblem of Valor" :
+                    item == "221" ? "Emblem of Conquest" :
+                    item == "301" ? "Emblem of Triumph" :
+                    item == "341" ? "Emblem of Frost" :
+                    item == "416" ? "Mark of the World Tree" :
+                    item == "2589" ? "Sidereal Essence" :
+                    item == "2711" ? "Defiler's Scourgestone" :
+                    item == "3402" ? "Merchant's Favor" :
+                    item == "3469" ? "Tarnished Undermine Real" :
+                    item == "226404" ? "Tarnished Undermine Real" :
+                    item == "263439" ? "Deadwood Tribal Beads" : "unknown";
+            }
+        }
+
+        // Implement the logic to extract the currency name from the anchor element
+        return sourceText;
     }
 }
