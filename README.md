@@ -14,3 +14,16 @@ Loon Best in Slot addon for WOW TBC Classic
 ## Slash Commands
 
 /bis - Opens the loot browser window
+
+## Maintaining the Wowhead guide parser
+
+Guide HTML selectors, table columns, item links, and heading/slot discovery are in
+`AddonManager/WowheadGuideFormat.cs`. Rank and phase wording is in
+`AddonManager/WowheadGuideRanking.cs`; item exclusions and overrides are in
+`AddonManager/WowheadGuideParser.cs`. Enchant extraction is not currently enabled.
+If Wowhead changes its markup, update the relevant rules and add a representative
+offline HTML case to `tests/WowheadGuideParser.Tests/Program.cs`. Tables with item
+links but unrecognized columns are logged; an entirely unrecognized guide or a
+malformed recognized row fails the import instead of replacing a guide with no items.
+
+Run the parser checks with `dotnet run --project tests/WowheadGuideParser.Tests`.

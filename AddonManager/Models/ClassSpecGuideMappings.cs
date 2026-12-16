@@ -3,25 +3,16 @@
 namespace AddonManager.Models;
 public class ClassGuideMapping
 {
-    public ClassGuideMapping(string webAddress, string specName, string className, int phase, string classUri)
+    public ClassGuideMapping(string webAddress, string specName, string className)
     {
         WebAddress = webAddress;
         SpecName = specName;
         ClassName = className;
-        Phase = phase; 
-        ClassUri = classUri;
     }
 
     public string WebAddress { get; set; }
     public string SpecName { get; set; }
     public string ClassName { get; set; }
-    public string ClassUri { get; set; }
-    public int Phase { get; set; }
-
-    public override string ToString()
-    {
-        return ClassName+SpecName;
-    }
 }
 
 public class GuideMapping
@@ -44,32 +35,33 @@ public class ClassSpecGuideMappings
     public List<ClassGuideMapping> GuideMappings { get; set; }
     public ClassSpecGuideMappings()
     {
-        GuideMappings = new List<ClassGuideMapping>();
-
-        GuideMappings.AddRange(new DruidBalanceMapping().ToList());
-        GuideMappings.AddRange(new DruidCatMapping().ToList());
-        GuideMappings.AddRange(new DruidBearMapping().ToList());
-        GuideMappings.AddRange(new DruidRestoMapping().ToList());
-        GuideMappings.AddRange(new HunterBeastMasteryMapping().ToList());
-        GuideMappings.AddRange(new HunterMarksmanshipMapping().ToList());
-        GuideMappings.AddRange(new HunterSurvivalMapping().ToList());
-        GuideMappings.AddRange(new MageArcaneMapping().ToList());
-        GuideMappings.AddRange(new MageFireMapping().ToList());
-        GuideMappings.AddRange(new MageFrostMapping().ToList());
-        GuideMappings.AddRange(new PaladinHolyMapping().ToList());
-        GuideMappings.AddRange(new PaladinProtectionMapping().ToList());
-        GuideMappings.AddRange(new PaladinRetributionMapping().ToList());
-        GuideMappings.AddRange(new PriestHolyMapping().ToList());
-        GuideMappings.AddRange(new PriestShadowMapping().ToList());
-        GuideMappings.AddRange(new RogueMapping().ToList());
-        GuideMappings.AddRange(new ShamanElementalMapping().ToList());
-        GuideMappings.AddRange(new ShamanEnhancementMapping().ToList());
-        GuideMappings.AddRange(new ShamanRestorationMapping().ToList());
-        GuideMappings.AddRange(new WarlockAfflictionMapping().ToList());
-        GuideMappings.AddRange(new WarlockDemonologyMapping().ToList());
-        GuideMappings.AddRange(new WarlockDestructionMapping().ToList());
-        GuideMappings.AddRange(new WarriorArmsMapping().ToList());
-        GuideMappings.AddRange(new WarriorFuryMapping().ToList());
-        GuideMappings.AddRange(new WarriorProtectionMapping().ToList());
+        GuideMappings =
+        [
+            .. new DruidBalanceMapping().ToList(),
+            .. new DruidCatMapping().ToList(),
+            .. new DruidBearMapping().ToList(),
+            .. new DruidRestoMapping().ToList(),
+            .. new HunterBeastMasteryMapping().ToList(),
+            .. new HunterMarksmanshipMapping().ToList(),
+            .. new HunterSurvivalMapping().ToList(),
+            .. new MageArcaneMapping().ToList(),
+            .. new MageFireMapping().ToList(),
+            .. new MageFrostMapping().ToList(),
+            .. new PaladinHolyMapping().ToList(),
+            .. new PaladinProtectionMapping().ToList(),
+            .. new PaladinRetributionMapping().ToList(),
+            .. new PriestHolyMapping().ToList(),
+            .. new PriestShadowMapping().ToList(),
+            .. new RogueMapping().ToList(),
+            .. new ShamanElementalMapping().ToList(),
+            .. new ShamanEnhancementMapping().ToList(),
+            .. new ShamanRestorationMapping().ToList(),
+            .. new WarlockAfflictionMapping().ToList(),
+            .. new WarlockDemonologyMapping().ToList(),
+            .. new WarlockDestructionMapping().ToList(),
+            .. new WarriorArmsMapping().ToList(),
+            .. new WarriorFuryMapping().ToList(),
+            .. new WarriorProtectionMapping().ToList(),
+        ];
     }
 }
