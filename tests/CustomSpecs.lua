@@ -105,9 +105,13 @@ assert(rows.Head.MoreText.text == "+2", "all default items should be available")
 rows.Head.children[7].scripts.OnClick(nil, "LeftButton")
 local editor = LBIS.SearchFrame.Frame.ItemListFrame
 assert(editor.PageText.text == "1 / 2")
+assert(editor.CustomButtons[1].NumberText.text == "1: " and editor.CustomButtons[6].NumberText.text == "6: ",
+	"the first page must show the first six positions")
 assert(editor.CustomButtons[1].RankText.text == "Alt", "the editor must show only the default guide's rank")
 editor.NextPage.scripts.OnClick()
 assert(editor.PageText.text == "2 / 2")
+assert(editor.CustomButtons[1].NumberText.text == "7: " and editor.CustomButtons[2].NumberText.text == "8: ",
+	"the second page must continue numbering from the first")
 assert(editor.CustomButtons[2].ItemId == 8, "last default item must be editable")
 editor.CustomButtons[2].DeleteButton.scripts.OnClick(nil, "LeftButton")
 assert(default.Custom and #LBISServerSettings.CustomSpecs == 1, "first edit must create an override")
@@ -120,6 +124,7 @@ assert(LBIS.ItemsByIdAndSpec[7][default.Id] and not LBIS.ItemsByIdAndSpec[8], "a
 assert(originalItems[8], "default guide must remain intact")
 editor.CustomButtons[1].UpButton.scripts.OnClick(nil, "LeftButton")
 assert(editor.PageText.text == "1 / 2" and saved.PreRaid.Head[6].Id == 7, "items must move across page boundaries")
+assert(editor.CustomButtons[6].NumberText.text == "6: ", "moving an item to the previous page must update its position")
 assert(#LBISServerSettings.CustomSpecs == 1, "subsequent edits must not duplicate the override")
 local rankBox = editor.CustomButtons[1].RankText
 rankBox:SetText("BIS")
@@ -303,4 +308,15 @@ assert(LBIS:GetEntriesForId(1)[namedId].Rank == "BIS" and LBIS:GetEntriesForId(1
 rankBox:SetText("")
 rankBox.scripts.OnTextChanged(rankBox, true)
 assert(LBIS:GetEntriesForId(1)[namedId].Bis == "Dungeon", "an empty rank must show the gear set without a trailing space")
+local manyItems = {}
+for i = 1, 13 do manyItems[i] = { Id = 1, Rank = "BIS" } end
+LBIS.SearchFrame:ShowSearchFrame("Head", manyItems, function() end, function() end)
+editor.NextPage.scripts.OnClick()
+assert(editor.CustomButtons[6].NumberText.text == "12: ", "the second page must end at position 12")
+editor.NextPage.scripts.OnClick()
+assert(editor.CustomButtons[1].NumberText.text == "13: " and not editor.CustomButtons[2].NumberText.shown,
+	"the third page must start at position 13 and hide empty entries")
+editor.CustomButtons[1].DeleteButton.scripts.OnClick(nil, "LeftButton")
+assert(editor.PageText.text == "2 / 2" and editor.CustomButtons[6].NumberText.text == "12: ",
+	"deleting the final item on a page must restore the previous page's positions")
 print("Custom spec regression checks passed")

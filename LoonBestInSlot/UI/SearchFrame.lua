@@ -61,6 +61,7 @@ local function showCustomList()
         local sItem = items[index];
         local buttons = f.CustomButtons[buttonIndex];
         if sItem then
+            buttons.NumberText:SetText(index..": ");
             buttons.ItemId = sItem.Id;
             LBIS:GetItemInfo(sItem.Id, function(item)
                 if buttons.ItemId ~= sItem.Id then return end
@@ -177,14 +178,13 @@ local function createCustomList(f)
         bUp:Hide();
         
         local t2 = itemf:CreateFontString(nil, nil, "GameFontNormal");
-        t2:SetText(i..": ");
         t2:SetPoint("RIGHT", b, "LEFT", -5, 0);
         t2:Hide();
 
         itemf.CustomButtons[i] = { 
             ItemButton = b, ItemLink = il, ItemType = it, 
             UpButton = bUp, DownButton = bDown, DeleteButton = bDelete,
-            RankText = tt,
+            RankText = tt, NumberText = t2,
             ShowButtons = function() 
                 b:Show();il:Show();it:Show();bUp:Show();bDown:Show();bDelete:Show();t2:Show();tt:Show();tl:Show();
             end,
