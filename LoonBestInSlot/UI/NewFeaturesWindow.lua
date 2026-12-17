@@ -1,42 +1,41 @@
 LBIS.NewFeaturesWindow = {
 };
 
-local function showNewFeature(window) 
-			
-	local headerText = window:CreateFontString(nil, nil, "GameFontNormalLarge");
-	headerText:SetText("New Custom Item Lists !");
-	headerText:SetPoint("TOP", window, 0, -35);
+local function showNewFeature(window)
+    local headerText = window:CreateFontString(nil, nil, "GameFontNormalLarge");
+    headerText:SetText(LBIS.L["Edit Your Guides"]);
+    headerText:SetPoint("TOP", window, 0, -38);
 
-	local bodyText = window:CreateFontString(nil, nil, "GameFontNormal");
-	bodyText:SetText("Enable in the Loon Best In Slot interface settings\n\n\n\n\n\n\n\n" ..
-    "Look at the new Custom tab to see your items\n" ..
-    "Go to the Edit tab to customize your lists\n\n\n\n\n\n\n\n" ..
-    "View Custom Items on tooltip\n");
-	bodyText:SetPoint("TOP", window, 0, -75);
+    local sections = {
+        {
+            LBIS.L["Edit any guide"],
+            LBIS.L["Select a spec and open the Edit tab. Choose a gear set, then click a slot's edit button to add, remove, reorder, and rank items."],
+        },
+        {
+            LBIS.L["Manage gear sets"],
+            LBIS.L["Use the Gear Set menu on the Edit tab to create or delete sets. Deleting a set also removes its items."],
+        },
+        {
+            LBIS.L["Create custom specs"],
+            LBIS.L["Choose Create Custom Spec in the Spec menu, select a class, and name your spec and first gear set."],
+        },
+        {
+            LBIS.L["Restore a default guide"],
+            LBIS.L["On the Edit tab, use Delete Custom Spec to remove your changes and restore the original guide."],
+        },
+    };
 
-    local t3 = CreateFrame("Frame", nil, window, "BackdropTemplate")
-    t3:SetPoint("TOP", -2, -100);
-    t3:SetBackdrop({ bgFile = "Interface/AddOns/LoonBestInSlot/Icons/new_feature3.tga", 
-                    edgeFile = "Interface/Tooltips/UI-Tooltip-Border", 
-                    tile = false, edgeSize = 10, tileSize = 10, 
-                    insets = { left = 1, right = 1, top = 1, bottom = 1, }, });
-    t3:SetSize(256, 64);
+    for index, section in ipairs(sections) do
+        local title = window:CreateFontString(nil, nil, "GameFontNormal");
+        title:SetPoint("TOPLEFT", window, 25, -68 - (index - 1) * 75);
+        title:SetText(section[1]);
 
-    local t1 = CreateFrame("Frame", nil, window, "BackdropTemplate")
-    t1:SetPoint("TOP", -2, -200);
-    t1:SetBackdrop({ bgFile = "Interface/AddOns/LoonBestInSlot/Icons/new_feature1.tga",
-                    edgeFile = "Interface/Tooltips/UI-Tooltip-Border", 
-                    tile = false, edgeSize = 10, tileSize = 10, 
-                    insets = { left = 1, right = 1, top = 1, bottom = 1, }, });
-    t1:SetSize(256, 64);
-
-    local t2 = CreateFrame("Frame", nil, window, "BackdropTemplate")
-    t2:SetPoint("TOP", -2, -300);
-    t2:SetBackdrop({ bgFile = "Interface/AddOns/LoonBestInSlot/Icons/new_feature2.tga",
-                    edgeFile = "Interface/Tooltips/UI-Tooltip-Border", 
-                    tile = false, edgeSize = 10, tileSize = 10, 
-                    insets = { left = 1, right = 1, top = 1, bottom = 1, }, });
-    t2:SetSize(256, 64);
+        local body = window:CreateFontString(nil, nil, "GameFontHighlightSmall");
+        body:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -4);
+        body:SetWidth(350);
+        body:SetJustifyH("LEFT");
+        body:SetText(section[2]);
+    end
 end
 
 function LBIS.NewFeaturesWindow:CreateAndShowWindow()

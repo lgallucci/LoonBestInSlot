@@ -1,5 +1,6 @@
 -- Run from the repository root with: lua tests/BrowserLayout.lua
-time = function() return 0 end
+local now = os.time({ year = 2026, month = 12, day = 18, hour = 12 })
+time = function(value) return value and os.time(value) or now end
 strlen = string.len
 strtrim = function(value) return value:match("^%s*(.-)%s*$") end
 tinsert = table.insert
@@ -10,17 +11,23 @@ PanelTemplates_TabResize = function() end
 PanelTemplates_SetNumTabs = function() end
 PanelTemplates_SetTab = function() end
 
-local frames, lines, dropdowns = {}, {}, {}
+local frames, lines, dropdowns, fontStrings = {}, {}, {}, {}
 local function widget()
-	local frame = { points = {}, scripts = {} }
+	local frame = { points = {}, scripts = {}, showCount = 0 }
 	function frame:SetPoint(point, ...) self.points[point] = { ... } end
 	function frame:SetScript(name, callback) self.scripts[name] = callback end
 	function frame:SetText(text) self.text = text end
 	function frame:SetSize(width, height) self.width, self.height = width, height end
+	function frame:SetWidth(width) self.width = width end
+	function frame:Show() self.showCount = (self.showCount or 0) + 1 end
 	function frame:GetWidth() return self.width or 775 end
 	function frame:GetHeight() return self.height or 500 end
 	function frame:GetFrameLevel() return 1 end
-	function frame:CreateFontString() return widget() end
+	function frame:CreateFontString()
+		local fontString = widget()
+		table.insert(fontStrings, fontString)
+		return fontString
+	end
 	function frame:CreateLine()
 		local line = widget()
 		function line:SetStartPoint(...) self.start = { ... } end
@@ -172,4 +179,28 @@ LBISSettings.SelectedGearSet = "Raid"
 LBIS.BrowserWindow:RefreshGearSetDropdown()
 assert(gearDropdown.selected == "All" and gearDropdown.options.items[1] == "All"
 	and not gearDropdown.options.actionItems, "the item filter must reset stale sets and hide edit actions")
+
+dofile("LoonBestInSlot/UI/NewFeaturesWindow.lua")
+LBIS.BuildItemCache = function() end
+LBISSettings.WindowScale = 1
+LBISServerSettings = { LastFeaturesWindowDate = os.time({ year = 2025, month = 1, day = 1, hour = 12 }) }
+LBIS.BrowserWindow:OpenWindow()
+local featureWindow = frames.NewFeaturesWindow
+assert(featureWindow and featureWindow.showCount == 1 and LBISServerSettings.LastFeaturesWindowDate == now,
+	"an existing user must see the new announcement once")
+LBIS.BrowserWindow:OpenWindow()
+assert(featureWindow.showCount == 1, "the announcement must not reopen on every browser visit")
+LBISServerSettings.LastFeaturesWindowDate = nil
+LBIS.BrowserWindow:OpenWindow()
+assert(featureWindow.showCount == 2, "a new user must see the announcement")
+frames.LootBrowserWindowFeatureButton.scripts.OnClick()
+assert(featureWindow.showCount == 3, "the feature button must reopen the announcement")
+local foundHeading, foundInstructions = false, false
+for _, fontString in ipairs(fontStrings) do
+	if fontString.text == "Edit Your Guides" then foundHeading = true end
+	if fontString.text == "Select a spec and open the Edit tab. Choose a gear set, then click a slot's edit button to add, remove, reorder, and rank items." then
+		foundInstructions = true
+	end
+end
+assert(foundHeading and foundInstructions, "the announcement must describe editing guides")
 print("Browser layout regression checks passed")

@@ -1,7 +1,7 @@
 LBIS.BrowserWindow = {
     MaxHeight = 0,
     CompareTooltip = {},
-    LastFeaturesOpenTime = time({year=2022, month=12, day=10, hour=22})
+    LastFeaturesOpenTime = time({year=2026, month=12, day=17, hour=0})
 }
 
 function LBIS.BrowserWindow:OpenWindow(tabName)
@@ -16,7 +16,7 @@ function LBIS.BrowserWindow:OpenWindow(tabName)
     LBIS.BrowserWindow.Window:SetScale(LBISSettings.WindowScale);
     LBIS.BrowserWindow.Window:Show();
 
-    --If cache date is updated (because of cache changing) reset the cache
+    -- Show the current feature announcement once per saved settings.
     if (not LBISServerSettings.LastFeaturesWindowDate or LBISServerSettings.LastFeaturesWindowDate < LBIS.BrowserWindow.LastFeaturesOpenTime) then
         LBIS.NewFeaturesWindow:CreateAndShowWindow();
         LBISServerSettings.LastFeaturesWindowDate = time();
