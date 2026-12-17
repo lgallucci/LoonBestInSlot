@@ -31,8 +31,8 @@ CreateFrame = function(_, _, parent)
 end
 
 LBIS = { L = setmetatable({}, { __index = function(_, key) return key end }) }
-LBISSettings = { SelectedSpec = "Mage: Fire", Tooltip = { FireMage = true } }
-LBISServerSettings = { CustomSpecs = {}, CustomList = {} }
+LBISSettings = { SelectedSpec = "Mage: Fire", SelectedGearSet = "All", SelectedEditGearSet = "PreRaid", Tooltip = { FireMage = true } }
+LBISServerSettings = { CustomSpecs = {}, CustomList = {}, CustomGuideSets = {} }
 LBIS.ItemSources = {}
 LBIS.EnchantSources = { [2] = { IsSpell = "False" }, [25] = { IsSpell = "True" } }
 for i = 1, 9 do
@@ -107,13 +107,13 @@ assert(editor.PageText.text == "2 / 2")
 assert(editor.CustomButtons[2].ItemId == 8, "last default item must be editable")
 editor.CustomButtons[2].DeleteButton.scripts.OnClick(nil, "LeftButton")
 assert(default.Custom and #LBISServerSettings.CustomSpecs == 1, "first edit must create an override")
-local saved = LBISServerSettings.CustomList[default.Id]
-assert(#saved.Head == 7 and saved.Head[7].ItemId == 7)
-assert(saved["Main Hand"][1].ItemId == 9 and saved["Off Hand"][1].ItemId == 9)
+local saved = LBISServerSettings.CustomGuideSets[default.Id]
+assert(#saved.PreRaid.Head == 7 and saved.PreRaid.Head[7].ItemId == 7)
+assert(saved.PreRaid["Main Hand"][1].ItemId == 9 and saved.PreRaid["Off Hand"][1].ItemId == 9)
 assert(LBIS.ItemsByIdAndSpec[7][default.Id] and not LBIS.ItemsByIdAndSpec[8], "active tooltip index must reflect edits")
 assert(originalItems[8], "default guide must remain intact")
 editor.CustomButtons[1].UpButton.scripts.OnClick(nil, "LeftButton")
-assert(editor.PageText.text == "1 / 2" and saved.Head[6].ItemId == 7, "items must move across page boundaries")
+assert(editor.PageText.text == "1 / 2" and saved.PreRaid.Head[6].ItemId == 7, "items must move across page boundaries")
 assert(#LBISServerSettings.CustomSpecs == 1, "subsequent edits must not duplicate the override")
 
 local createEditRow = LBIS.BrowserWindow.CreateItemRow
@@ -133,11 +133,11 @@ assert(#shown == 9, "custom items from all slots must be displayed")
 for _, item in ipairs(shown) do assert(item.Id ~= 8, "removed item must not appear in the override") end
 assert(LBIS:GetEntriesForId(8)[default.Id] == nil, "removed items must not retain default tooltips")
 
-local alternate = {
+local alternate = { Custom = {
 	Head = { { ItemId = 10, TooltipText = "Crafted" }, { ItemId = 20, TooltipText = "Unknown source" } },
 	["Main Hand"] = { { ItemId = 9, TooltipText = "Main" } },
 	["Off Hand"] = { { ItemId = 9, TooltipText = "Off" } },
-}
+} }
 LBIS:SaveCustomOverride(default.Id, alternate)
 assert(LBIS:GetEntriesForId(110)[default.Id].Bis == "Crafted", "custom crafted items must have recipe aliases")
 assert(LBIS:GetEntriesForId(2)[default.Id].Bis == "", "an enchant sharing a removed item's ID must remain")
@@ -154,7 +154,7 @@ LBIS:LoadCustomSpecs()
 assert(default.Custom and not default.CustomOnly, "override must survive reload")
 LBIS:DeleteCustomSpec(default.Id)
 assert(not default.Custom and LBIS.ClassSpec[default.Id] == default, "deleting an override must restore its default")
-assert(not LBISServerSettings.CustomList[default.Id] and #LBISServerSettings.CustomSpecs == 0)
+assert(not LBISServerSettings.CustomGuideSets[default.Id] and #LBISServerSettings.CustomSpecs == 0)
 assert(LBIS.ItemsByIdAndSpec[8][default.Id].Bis == "PreRaid Alt", "deleting must restore the default tooltip index")
 assert(LBIS.ItemsByIdAndSpec[2][default.Id].Bis == "PreRaid Alt", "restoring must replace the enchant index with the guide item")
 shown = {}
@@ -173,12 +173,93 @@ editor.NextPage.scripts.OnClick()
 assert(editor.CustomButtons[2].ItemId == 8, "reused editor rows must point to the restored guide")
 assert(not default.Custom, "viewing the restored guide must not recreate its override")
 
-local customId = LBIS:RegisterCustomSpec("Mage", "Personal")
+local customId = LBIS:RegisterCustomSpec("Mage", "Personal", "My gear")
 assert(LBIS.ClassSpec[customId].CustomOnly)
+assert(LBIS:GetGuideGearSets(customId)["My gear"] and not LBIS:GetGuideGearSets(customId).Custom,
+	"new specs must use the requested initial gear set")
 LBIS:DeleteCustomSpec(customId)
 assert(not LBIS.ClassSpec[customId] and not LBIS:GetSpecId("Mage: Personal"))
+local errorCount = #errors
+assert(not LBIS:RegisterCustomSpec("Mage", "Invalid", "") and not LBIS:RegisterCustomSpec("Mage", "Invalid", " All ")
+	and not LBIS:RegisterCustomSpec("Mage", "Invalid", nil), "invalid initial gear set names must be rejected")
+assert(#errors == errorCount + 3 and not LBIS:GetSpecId("Mage: Invalid"),
+	"invalid gear set names must report errors without creating a spec")
 LBISServerSettings.CustomList[default.Id] = { Head = { { ItemId = 1, TooltipText = "Legacy" } } }
 LBIS:LoadCustomSpecs()
 assert(default.Custom and LBIS:GetEntriesForId(1)[default.Id].Bis == "Legacy", "legacy custom lists must migrate into active guides")
 assert(#LBISServerSettings.CustomSpecs == 1, "legacy guides must be persisted as overrides")
+assert(LBISServerSettings.CustomGuideSets[default.Id].Custom.Head[1].ItemId == 1
+	and not LBISServerSettings.CustomList[default.Id], "legacy slots must migrate into a gear set")
+LBIS:DeleteCustomSpec(default.Id)
+LBIS.CustomEditList:ClearDraft(default.Id)
+
+assert(LBIS.CustomEditList:CreateGearSet(default.Id, " Raid "), "a gear set should be created")
+local sets = LBISServerSettings.CustomGuideSets[default.Id]
+assert(sets.Raid and sets.PreRaid and #sets.PreRaid.Head == 8,
+	"creating a set must preserve the default guide in the override")
+assert(LBISSettings.SelectedEditGearSet == "Raid")
+assert(not LBIS.CustomEditList:CreateGearSet(default.Id, "raid"), "duplicate names must be rejected")
+assert(not LBIS.CustomEditList:CreateGearSet(default.Id, "All"), "the All filter must not be a set name")
+assert(not LBIS.CustomEditList:CreateGearSet(default.Id, "  "), "empty names must be rejected")
+sets.Raid.Head = {
+	{ ItemId = 1, TooltipText = "Raid BIS" }, { ItemId = 2, TooltipText = "Raid enchant" },
+	{ ItemId = 3, TooltipText = "Raid alt" },
+}
+LBIS:SaveCustomOverride(default.Id, sets)
+LBIS.CustomEditList:UpdateItems()
+assert(rows.Head.ItemList == sets.Raid.Head, "the editor must use the selected set's items")
+rows.Head.children[7].scripts.OnClick(nil, "LeftButton")
+editor.CustomButtons[3].DeleteButton.scripts.OnClick(nil, "LeftButton")
+assert(#sets.Raid.Head == 2 and #sets.PreRaid.Head == 8, "editing one set must not change another")
+local otherId = LBIS:RegisterCustomSpec("Mage", "Other", "Starter")
+assert(not LBIS:GetGuideGearSets(otherId).Raid, "gear sets must be scoped to their spec")
+assert(LBIS.CustomEditList:CreateGearSet(otherId, "Other set"))
+LBIS:DeleteCustomSpec(otherId)
+LBISSettings.SelectedEditGearSet = "Raid"
+local tooltip = LBIS:GetEntriesForId(1)[default.Id].Bis
+assert(tooltip == "PreRaid: PreRaid Alt; Raid: Raid BIS", "shared items must show both sets in their tooltips")
+
+function LBIS.BrowserWindow:CreateItemRow(item) table.insert(shown, item); return 0 end
+shown = {}
+LBISSettings.SelectedGearSet = "Raid"
+LBIS.ItemList:UpdateItems()
+assert(#shown == 2 and shown[1].Id == 1 and shown[2].Id == 2 and shown[1].GearSet == "Raid",
+	"the item browser must filter by set")
+shown = {}
+LBISSettings.SelectedGearSet = "All"
+LBIS.ItemList:UpdateItems()
+assert(#shown == 12, "All must include items from both sets, including multi-slot items")
+
+dofile("LoonBestInSlot/Model.lua")
+default = loadDefault()
+LBIS:LoadCustomSpecs()
+sets = LBISServerSettings.CustomGuideSets[default.Id]
+assert(sets.Raid.Head[1].ItemId == 1 and #sets.PreRaid.Head == 8, "all sets and their items must survive reload")
+assert(LBIS:GetEntriesForId(1)[default.Id].Bis == tooltip, "shared item tooltips must survive reload")
+assert(LBIS.CustomEditList:DeleteGearSet(default.Id, "PreRaid"), "shipped sets must be deletable in an override")
+assert(not sets.PreRaid and LBIS:GetEntriesForId(1)[default.Id].Bis == "Raid BIS")
+assert(not LBIS:GetEntriesForId(8)[default.Id], "deleting a set must remove its items and tooltips")
+assert(LBIS.CustomEditList:DeleteGearSet(default.Id, "Raid"), "the last set must be deletable")
+assert(not next(sets) and not LBIS:GetEntriesForId(1)[default.Id], "deleting the last set must leave an empty guide")
+assert(LBIS:GetEntriesForId(2)[default.Id].Bis == "", "removing shared items must restore their enchant tooltip")
+assert(LBIS.CustomEditList:CreateGearSet(default.Id, "Empty"), "a set can be created after all sets are deleted")
+dofile("LoonBestInSlot/Model.lua")
+default = loadDefault()
+LBIS:LoadCustomSpecs()
+assert(LBISServerSettings.CustomGuideSets[default.Id].Empty, "empty sets must survive reload")
+LBIS:DeleteCustomSpec(default.Id)
+assert(LBIS.ItemsByIdAndSpec[8][default.Id].GearSet == "PreRaid", "deleting an override must restore shipped sets")
+table.insert(LBISServerSettings.CustomSpecs, { Class = "Mage", Spec = "Legacy" })
+LBISServerSettings.CustomList.LegacyMage = { Head = { { ItemId = 3, TooltipText = "Old custom item" } } }
+LBIS:LoadCustomSpecs()
+assert(LBIS.ClassSpec.LegacyMage.CustomOnly and LBISServerSettings.CustomGuideSets.LegacyMage.Custom.Head[1].ItemId == 3,
+	"existing custom specs must migrate their saved slots")
+assert(not LBISServerSettings.CustomList.LegacyMage and LBIS:GetEntriesForId(3).LegacyMage.Bis == "Old custom item",
+	"migrated custom spec items must remain active")
+local namedId = LBIS:RegisterCustomSpec("Mage", "Named", " Dungeon ")
+dofile("LoonBestInSlot/Model.lua")
+loadDefault()
+LBIS:LoadCustomSpecs()
+assert(LBIS:GetGuideGearSets(namedId).Dungeon and not LBIS:GetGuideGearSets(namedId).Custom,
+	"the named initial gear set must survive reload")
 print("Custom spec regression checks passed")

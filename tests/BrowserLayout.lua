@@ -1,6 +1,7 @@
 -- Run from the repository root with: lua tests/BrowserLayout.lua
 time = function() return 0 end
 strlen = string.len
+strtrim = function(value) return value:match("^%s*(.-)%s*$") end
 tinsert = table.insert
 UIParent = {}
 UISpecialFrames = {}
@@ -48,11 +49,43 @@ LBIS = {
 function LBIS:CreateDropdown(options)
 	local dropdown = widget()
 	dropdown.options = options
+	function dropdown:SetSelectedValue(value) self.selected = value end
 	table.insert(dropdowns, dropdown)
 	return dropdown
 end
 function LBIS:RegisterTooltip() end
-function LBIS:GetSpecId(name) return name == "Mage: Fire" and "FireMage" end
+function LBIS:GetSpecId(name)
+	for id, spec in pairs(self.ClassSpec) do
+		if spec.Name == name then return id end
+	end
+end
+local registrations = 0
+function LBIS:RegisterCustomSpec(class, spec, gearSet)
+	local name = class..": "..spec
+	local existing = self:GetSpecId(name)
+	if existing then return existing end
+	registrations = registrations + 1
+	self.ClassSpec[spec..class] = { Class = class, Spec = spec, Name = name, InitialSet = gearSet }
+	return spec..class
+end
+local errors = 0
+function LBIS:Error() errors = errors + 1 end
+local sets = { PreRaid = {} }
+function LBIS:GetGuideGearSets() return sets end
+LBIS.CustomEditList = {}
+function LBIS.CustomEditList:GetGearSets() return sets end
+function LBIS.CustomEditList:CreateGearSet(_, name)
+	sets[name] = {}
+	LBISSettings.SelectedEditGearSet = name
+	return true
+end
+function LBIS.CustomEditList:DeleteGearSet(_, name)
+	sets[name] = nil
+	LBISSettings.SelectedEditGearSet = nil
+	return true
+end
+local popup
+StaticPopup_Show = function(name, text, _, data) popup = { name = name, text = text, data = data } end
 
 dofile("LoonBestInSlot/UI/LootBrowser.lua")
 local refreshes = 0
@@ -69,4 +102,44 @@ dropdowns[1].options.changeFunc(dropdowns[1], "Mage: Fire")
 assert(refreshes == 1, "changing specs must still refresh the browser")
 LBIS.BrowserWindow.Window.ShowUnavailable()
 assert(StaticPopupDialogs.MY_ADDON_COPY_LINK == nil, "the unused link popup must not be registered")
+local createSpec = dropdowns[1].options.actionItems[1].items[1]
+createSpec.func()
+assert(popup.name == "LBIS_CREATE_CUSTOM_SPEC" and popup.data == "Mage")
+StaticPopupDialogs[popup.name].OnAccept({ EditBox = { GetText = function() return "Personal" end } }, popup.data)
+assert(popup.name == "LBIS_CREATE_CUSTOM_SPEC_GEAR_SET" and popup.text == "Mage: Personal"
+	and registrations == 0, "a spec must not be created before its gear set is named")
+local newSpecData = popup.data
+StaticPopupDialogs[popup.name].OnAccept({ EditBox = { GetText = function() return " Dungeon " end } }, newSpecData)
+assert(registrations == 1 and LBIS.ClassSpec.PersonalMage.InitialSet == " Dungeon "
+	and LBISSettings.SelectedSpec == "Mage: Personal" and LBISSettings.SelectedEditGearSet == "Dungeon",
+	"the named gear set must be passed to the new spec and selected for editing")
+createSpec.func()
+StaticPopupDialogs[popup.name].OnAccept({ EditBox = { GetText = function() return "Fire" end } }, popup.data)
+assert(popup.name == "LBIS_CREATE_CUSTOM_SPEC" and registrations == 1 and LBISSettings.SelectedSpec == "Mage: Fire",
+	"selecting an existing spec must not create another gear set")
+local gearDropdown = dropdowns[3]
+LBISSettings.OpenTab = "CustomEditList"
+LBIS.BrowserWindow:RefreshGearSetDropdown()
+assert(gearDropdown.selected == "PreRaid" and gearDropdown.points.TOPLEFT[2] == 390,
+	"the edit gear set menu must select a set without overlapping the spec button")
+assert(#gearDropdown.options.actionItems == 2, "the edit menu must offer set creation and deletion")
+gearDropdown.options.actionItems[1].func()
+assert(popup.name == "LBIS_CREATE_GEAR_SET" and popup.data == "FireMage")
+StaticPopupDialogs[popup.name].OnAccept({ EditBox = { GetText = function() return "Raid" end } }, popup.data)
+LBIS.BrowserWindow:RefreshGearSetDropdown()
+assert(gearDropdown.selected == "Raid" and #gearDropdown.options.items == 2, "created sets must be selectable")
+gearDropdown.options.actionItems[2].func()
+assert(popup.name == "LBIS_DELETE_GEAR_SET" and popup.text == "Raid")
+LBISSettings.SelectedEditGearSet = "PreRaid"
+StaticPopupDialogs[popup.name].OnAccept({}, popup.data)
+assert(sets.Raid and errors == 1, "stale delete confirmations must not remove a set")
+LBISSettings.SelectedEditGearSet = "Raid"
+StaticPopupDialogs[popup.name].OnAccept({}, popup.data)
+LBIS.BrowserWindow:RefreshGearSetDropdown()
+assert(gearDropdown.selected == "PreRaid" and not sets.Raid, "deleting a set must select an available set")
+LBISSettings.OpenTab = "ItemList"
+LBISSettings.SelectedGearSet = "Raid"
+LBIS.BrowserWindow:RefreshGearSetDropdown()
+assert(gearDropdown.selected == "All" and gearDropdown.options.items[1] == "All"
+	and not gearDropdown.options.actionItems, "the item filter must reset stale sets and hide edit actions")
 print("Browser layout regression checks passed")

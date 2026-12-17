@@ -33,6 +33,7 @@ function LBIS.BrowserWindow:ToggleWindow()
 end
 
 function LBIS.BrowserWindow:RefreshItems()    
+    self:RefreshGearSetDropdown();
     self:RefreshCustomSpecButton();
     if LBISSettings.OpenTab == "ItemList" then
         PanelTemplates_SetTab(LBIS.BrowserWindow.Window.Container, 1);
@@ -220,11 +221,33 @@ StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC"] = {
     end,
     OnAccept = function(self, class)
         local specName = strtrim(self.EditBox:GetText());
-        if specName ~= "" then
-            if LBIS.BrowserWindow.CreateCustomSpecCallback then
-                LBIS.BrowserWindow.CreateCustomSpecCallback(class, specName);
-            end
+        if specName == "" then
+            LBIS:Error(LBIS.L["Choose a valid spec name."]);
+        elseif LBIS:GetSpecId(class..": "..specName) then
+            LBIS.BrowserWindow.CreateCustomSpecCallback(class, specName);
+        else
+            StaticPopup_Show("LBIS_CREATE_CUSTOM_SPEC_GEAR_SET", class..": "..specName, nil, {
+                class = class, spec = specName
+            });
         end
+    end,
+};
+
+StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC_GEAR_SET"] = {
+    text = LBIS.L["Create a gear set for %s:"],
+    button1 = LBIS.L["Create"],
+    button2 = LBIS.L["Cancel"],
+    hasEditBox = true,
+    maxLetters = 40,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    OnShow = function(self)
+        self.EditBox:SetText("");
+        self.EditBox:SetFocus();
+    end,
+    OnAccept = function(self, data)
+        LBIS.BrowserWindow.CreateCustomSpecCallback(data.class, data.spec, self.EditBox:GetText());
     end,
 };
 
@@ -237,6 +260,46 @@ StaticPopupDialogs["LBIS_DELETE_CUSTOM_SPEC"] = {
     hideOnEscape = true,
     OnAccept = function(self, specId)
         LBIS.BrowserWindow:DeleteCustomSpec(specId);
+    end,
+};
+
+StaticPopupDialogs["LBIS_CREATE_GEAR_SET"] = {
+    text = LBIS.L["Create a gear set:"],
+    button1 = LBIS.L["Create"],
+    button2 = LBIS.L["Cancel"],
+    hasEditBox = true,
+    maxLetters = 40,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    OnShow = function(self)
+        self.EditBox:SetText("");
+        self.EditBox:SetFocus();
+    end,
+    OnAccept = function(self, specId)
+        if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= specId then
+            LBIS:Error(LBIS.L["The selected spec has changed."]);
+        elseif LBIS.CustomEditList:CreateGearSet(specId, self.EditBox:GetText()) then
+            LBIS.BrowserWindow:RefreshItems();
+        end
+    end,
+};
+
+StaticPopupDialogs["LBIS_DELETE_GEAR_SET"] = {
+    text = LBIS.L["Delete gear set %s and all its items?"],
+    button1 = LBIS.L["Delete"],
+    button2 = LBIS.L["Cancel"],
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    OnAccept = function(self, data)
+        if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= data.specId
+            or LBISSettings.SelectedEditGearSet ~= data.name
+            or LBIS.CustomEditList:GetGearSets(data.specId) ~= data.sets then
+            LBIS:Error(LBIS.L["The selected spec has changed."]);
+        elseif LBIS.CustomEditList:DeleteGearSet(data.specId, data.name) then
+            LBIS.BrowserWindow:RefreshItems();
+        end
     end,
 };
 
@@ -292,10 +355,14 @@ local function createDropDowns(window)
     window.SpecDropDown = LBIS:CreateDropdown(spec_opts, 180);
     window.SpecDropDown:SetPoint("TOPLEFT", window, 20, -45);
 
-    LBIS.BrowserWindow.CreateCustomSpecCallback = function(class, specName)
-        local specId = LBIS:RegisterCustomSpec(class, specName);
+    LBIS.BrowserWindow.CreateCustomSpecCallback = function(class, specName, gearSetName)
+        local existing = LBIS:GetSpecId(class..": "..specName);
+        local specId = LBIS:RegisterCustomSpec(class, specName, gearSetName);
         if specId == nil then
             return;
+        end
+        if not existing then
+            LBISSettings.SelectedEditGearSet = strtrim(gearSetName);
         end
         local spec = LBIS.ClassSpec[specId];
         if window_cache[spec.Name] == nil then
@@ -358,25 +425,76 @@ local function createDropDowns(window)
     window.SlotDropDown = LBIS:CreateDropdown(slot_opts, 100);
     window.SlotDropDown:SetPoint("TOPLEFT", window, 220, -45);
 
-    local function getGearSets()
-        local gearSets = { LBIS.L["All"], LBIS.L["PreRaid"] };
-        
-        return gearSets;
-    end
-
     local gearset_opts = {
         ['name']='gearset',
         ['parent']=window,
-        ['title']='Gear Set:',
-        ['items']= getGearSets(),
+        ['title']=LBIS.L["Gear Set:"],
+        ['items']= { LBIS.L["All"] },
         ['defaultVal']=LBISSettings.SelectedGearSet,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
-            LBISSettings.SelectedGearSet = dropdown_val;
+            if LBISSettings.OpenTab == "CustomEditList" then
+                LBISSettings.SelectedEditGearSet = dropdown_val;
+            else
+                LBISSettings.SelectedGearSet = dropdown_val;
+            end
             LBIS.BrowserWindow:RefreshItems();
         end
     }
     window.GearSetDropDown = LBIS:CreateDropdown(gearset_opts, 90);
     window.GearSetDropDown:SetPoint("TOPLEFT", window, 340, -45);
+
+    local gearSetActions = {
+        {
+            text = LBIS.L["Create Gear Set"],
+            func = function()
+                local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
+                if specId then
+                    StaticPopup_Show("LBIS_CREATE_GEAR_SET", nil, nil, specId);
+                else
+                    LBIS:Error(LBIS.L["Select a spec first."]);
+                end
+            end
+        },
+        {
+            text = LBIS.L["Delete Gear Set"],
+            func = function()
+                local specId, name = LBIS:GetSpecId(LBISSettings.SelectedSpec), LBISSettings.SelectedEditGearSet;
+                if specId and name then
+                    StaticPopup_Show("LBIS_DELETE_GEAR_SET", name, nil, {
+                        specId = specId, name = name, sets = LBIS.CustomEditList:GetGearSets(specId)
+                    });
+                else
+                    LBIS:Error(LBIS.L["Select a gear set first."]);
+                end
+            end
+        }
+    };
+
+    function LBIS.BrowserWindow:RefreshGearSetDropdown()
+        local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
+        local editing = LBISSettings.OpenTab == "CustomEditList";
+        local sets = editing and LBIS.CustomEditList:GetGearSets(specId) or LBIS:GetGuideGearSets(specId);
+        local names = {};
+        for name in pairs(sets) do table.insert(names, name) end
+        table.sort(names);
+        gearset_opts.items = names;
+        gearset_opts.actionItems = editing and gearSetActions or nil;
+        local selected;
+        if editing then
+            selected = LBISSettings.SelectedEditGearSet;
+            if not sets[selected] then selected = names[1] end
+            LBISSettings.SelectedEditGearSet = selected;
+        else
+            table.insert(names, 1, LBIS.L["All"]);
+            selected = LBISSettings.SelectedGearSet;
+            if selected ~= LBIS.L["All"] and not sets[selected] then selected = LBIS.L["All"] end
+            LBISSettings.SelectedGearSet = selected;
+        end
+        window.GearSetDropDown:SetSelectedValue(selected or "");
+        window.GearSetDropDown:ClearAllPoints();
+        window.GearSetDropDown:SetPoint("TOPLEFT", window, editing and 390 or 340, -45);
+        window.GearSetDropDown:SetWidth(editing and 150 or 90);
+    end
 
     local rank_opts = {
         ['name']='rank',

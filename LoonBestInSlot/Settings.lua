@@ -6,6 +6,7 @@ LBISSettingsDefault =
 	SelectedSpec = "",
 	SelectedSlot = LBIS.L["All"],
 	SelectedGearSet = LBIS.L["All"],
+	SelectedEditGearSet = "",
 	SelectedRank = LBIS.L["All"],
 	SelectedSourceType = LBIS.L["All"],
 	SelectedZone = LBIS.L["All"],
@@ -70,6 +71,7 @@ LBISServerSettingsDefault =
 {
 	ItemCache = {},
 	CustomList = {},
+	CustomGuideSets = {},
 	CustomSpecs = {},
 	LastCacheDate = nil,
 }

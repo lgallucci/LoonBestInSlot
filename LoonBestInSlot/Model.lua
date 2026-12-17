@@ -40,9 +40,15 @@ function LBIS:GetSpecId(name)
 	return LBIS.NameToSpecId[name];
 end
 
-function LBIS:RegisterCustomSpec(class, spec)
+function LBIS:IsValidGearSetName(name)
+	return type(name) == "string" and strtrim(name) ~= ""
+		and strtrim(name):lower() ~= LBIS.L["All"]:lower();
+end
+
+function LBIS:RegisterCustomSpec(class, spec, gearSet)
 	spec = strtrim(spec);
 	if strlen(spec) == 0 then
+		LBIS:Error(LBIS.L["Choose a valid spec name."]);
 		return nil;
 	end
 
@@ -51,13 +57,19 @@ function LBIS:RegisterCustomSpec(class, spec)
 		return LBIS.NameToSpecId[name];
 	end
 
-	local customSpec = LBIS:RegisterSpec(class, spec, "Custom");
+	if not LBIS:IsValidGearSetName(gearSet) then
+		LBIS:Error(LBIS.L["Choose a valid gear set name."]);
+		return nil;
+	end
+	gearSet = strtrim(gearSet);
+	local customSpec = LBIS:RegisterSpec(class, spec);
 	customSpec.Custom = true;
 	customSpec.CustomOnly = true;
 	LBISServerSettings.CustomSpecs = LBISServerSettings.CustomSpecs or {};
 	table.insert(LBISServerSettings.CustomSpecs, { Class = class, Spec = spec });
 	LBISServerSettings.CustomList = LBISServerSettings.CustomList or {};
-	LBISServerSettings.CustomList[customSpec.Id] = LBISServerSettings.CustomList[customSpec.Id] or {};
+	LBISServerSettings.CustomGuideSets = LBISServerSettings.CustomGuideSets or {};
+	LBISServerSettings.CustomGuideSets[customSpec.Id] = { [gearSet] = {} };
 	if LBISSettings then
 		LBISSettings.Tooltip = LBISSettings.Tooltip or {};
 		LBISSettings.Tooltip[customSpec.Id] = true;
@@ -69,17 +81,23 @@ end
 
 function LBIS:LoadCustomSpecs()
 	LBISServerSettings.CustomSpecs = LBISServerSettings.CustomSpecs or {};
+	LBISServerSettings.CustomList = LBISServerSettings.CustomList or {};
+	LBISServerSettings.CustomGuideSets = LBISServerSettings.CustomGuideSets or {};
 	for _, customSpec in ipairs(LBISServerSettings.CustomSpecs) do
 		if customSpec.Class and customSpec.Spec then
 			local specId = customSpec.Spec..customSpec.Class;
 			local spec = LBIS.ClassSpec[specId];
 			if not spec then
-				spec = LBIS:RegisterSpec(customSpec.Class, customSpec.Spec, "Custom");
+				spec = LBIS:RegisterSpec(customSpec.Class, customSpec.Spec);
 				spec.CustomOnly = true;
 			end
 			spec.Custom = true;
-			LBISServerSettings.CustomList = LBISServerSettings.CustomList or {};
-			LBISServerSettings.CustomList[specId] = LBISServerSettings.CustomList[specId] or {};
+			if not LBISServerSettings.CustomGuideSets[specId] then
+				LBISServerSettings.CustomGuideSets[specId] = {
+					[LBIS.L["Custom"]] = LBISServerSettings.CustomList[specId] or {}
+				};
+			end
+			LBISServerSettings.CustomList[specId] = nil;
 			LBIS:ApplyUserGuide(specId);
 		end
 	end
@@ -88,7 +106,7 @@ function LBIS:LoadCustomSpecs()
 		if spec and not spec.Custom then
 			for _, items in pairs(slots) do
 				if next(items) then
-					LBIS:SaveCustomOverride(specId, slots);
+					LBIS:SaveCustomOverride(specId, { [LBIS.L["Custom"]] = slots });
 					break;
 				end
 			end
@@ -96,28 +114,41 @@ function LBIS:LoadCustomSpecs()
 	end
 end
 
-function LBIS:CreateDefaultItemList(specId)
-	local entries, list = {}, {};
+function LBIS:CreateDefaultGearSets(specId)
+	local entries, sets = {}, {};
+	local spec = LBIS.ClassSpec[specId];
+	if spec and spec.GearSet then sets[spec.GearSet] = {} end
 	for _, entry in pairs(LBIS.ItemsBySpecAndId[specId] or {}) do
 		table.insert(entries, entry);
 	end
 	table.sort(entries, function(a, b) return a.SortOrder < b.SortOrder end);
 	for _, entry in ipairs(entries) do
+		local list = sets[entry.GearSet] or {};
+		sets[entry.GearSet] = list;
 		for _, slot in ipairs(LBIS:GetSlots(entry)) do
 			list[slot] = list[slot] or {};
 			table.insert(list[slot], { ItemId = entry.Id, TooltipText = entry.Bis });
 		end
 	end
-	return list;
+	return sets;
 end
 
-function LBIS:SaveCustomOverride(specId, list)
+function LBIS:GetGuideGearSets(specId)
+	local spec = LBIS.ClassSpec[specId];
+	if not spec then return {} end
+	if spec.Custom then return LBISServerSettings.CustomGuideSets[specId] end
+	return LBIS:CreateDefaultGearSets(specId);
+end
+
+function LBIS:SaveCustomOverride(specId, sets)
 	local spec = LBIS.ClassSpec[specId];
 	if not spec.Custom then
 		table.insert(LBISServerSettings.CustomSpecs, { Class = spec.Class, Spec = spec.Spec });
 		spec.Custom = true;
 	end
-	LBISServerSettings.CustomList[specId] = list;
+	LBISServerSettings.CustomGuideSets = LBISServerSettings.CustomGuideSets or {};
+	LBISServerSettings.CustomGuideSets[specId] = sets;
+	LBISServerSettings.CustomList[specId] = nil;
 	LBIS:ApplyUserGuide(specId);
 end
 
@@ -133,6 +164,7 @@ function LBIS:DeleteCustomSpec(specId)
 		end
 	end
 	LBISServerSettings.CustomList[specId] = nil;
+	LBISServerSettings.CustomGuideSets[specId] = nil;
 	LBIS:RestoreDefaultGuide(specId);
 	if spec.CustomOnly then
 		LBIS.ClassSpec[specId] = nil;
@@ -177,7 +209,7 @@ end
 local function clearGuideItems(specId)
 	for _, entry in pairs(LBIS.ItemsBySpecAndId[specId] or {}) do
 		local indexed = LBIS.ItemsByIdAndSpec[entry.Id];
-		if indexed and indexed[specId] == entry then
+		if indexed and (indexed[specId] == entry or (indexed[specId] and indexed[specId].UserCreated)) then
 			local enchant = LBIS.EnchantsBySpecAndId[specId] and LBIS.EnchantsBySpecAndId[specId][entry.Id];
 			local source = LBIS.EnchantSources[entry.Id];
 			indexed[specId] = source and source.IsSpell == "False" and enchant or nil;
@@ -194,35 +226,54 @@ function LBIS:ApplyUserGuide(specId)
 	end
 	clearGuideItems(specId);
 
-	local slots = {};
-	for slot in pairs(LBISServerSettings.CustomList[specId]) do
-		table.insert(slots, slot);
-	end
-	table.sort(slots, function(a, b)
-		local first, second = LBIS.ItemSlotOrder[a] or 100, LBIS.ItemSlotOrder[b] or 100;
-		if first == second then return a < b end
-		return first < second;
-	end);
-
-	local entries, sortOrder = {}, 0;
+	local sets = LBISServerSettings.CustomGuideSets[specId];
+	local setNames = {};
+	for name in pairs(sets) do table.insert(setNames, name) end
+	table.sort(setNames);
+	local entries, sortOrder, itemSets = {}, 0, {};
 	LBIS.ItemsBySpecAndId[specId] = entries;
-	for _, slot in ipairs(slots) do
-		for rank, item in ipairs(LBISServerSettings.CustomList[specId][slot]) do
-			if item.ItemId and item.ItemId > 0 then
-				sortOrder = sortOrder + 1;
-				local entry = {
-					Id = item.ItemId, Slot = slot, GearSet = "Custom", Rank = rank,
-					Bis = item.TooltipText, SortOrder = sortOrder, UserCreated = true,
-				};
-				local key = item.ItemId;
-				if entries[key] then key = slot..":"..rank..":"..item.ItemId end
-				entries[key] = entry;
-				store(LBIS.ItemsByIdAndSpec, item.ItemId, specId, entry);
-				local source = LBIS.ItemSources[item.ItemId];
-				if source and source.SourceType == LBIS.L["Profession"] then
-					addAlias(tonumber(source.SourceNumber), item.ItemId);
+	for _, setName in ipairs(setNames) do
+		local slots = {};
+		for slot in pairs(sets[setName]) do table.insert(slots, slot) end
+		table.sort(slots, function(a, b)
+			local first, second = LBIS.ItemSlotOrder[a] or 100, LBIS.ItemSlotOrder[b] or 100;
+			if first == second then return a < b end
+			return first < second;
+		end);
+		for _, slot in ipairs(slots) do
+			for rank, item in ipairs(sets[setName][slot]) do
+				if item.ItemId and item.ItemId > 0 then
+					sortOrder = sortOrder + 1;
+					local entry = {
+						Id = item.ItemId, Slot = slot, GearSet = setName, Rank = rank,
+						Bis = item.TooltipText, SortOrder = sortOrder, UserCreated = true,
+					};
+					local key = item.ItemId;
+					if entries[key] then key = setName..":"..slot..":"..rank..":"..item.ItemId end
+					entries[key] = entry;
+					store(LBIS.ItemsByIdAndSpec, item.ItemId, specId, entry);
+					itemSets[item.ItemId] = itemSets[item.ItemId] or {};
+					itemSets[item.ItemId][setName] = entry;
+					local source = LBIS.ItemSources[item.ItemId];
+					if source and source.SourceType == LBIS.L["Profession"] then
+						addAlias(tonumber(source.SourceNumber), item.ItemId);
+					end
 				end
 			end
+		end
+	end
+	for itemId, memberships in pairs(itemSets) do
+		local labels = {};
+		for _, setName in ipairs(setNames) do
+			local entry = memberships[setName];
+			if entry then table.insert(labels, setName..": "..(entry.Bis or "")) end
+		end
+		if #labels > 1 then
+			local indexed = LBIS.ItemsByIdAndSpec[itemId][specId];
+			local combined = {};
+			for key, value in pairs(indexed) do combined[key] = value end
+			combined.Bis = table.concat(labels, "; ");
+			LBIS.ItemsByIdAndSpec[itemId][specId] = combined;
 		end
 	end
 end

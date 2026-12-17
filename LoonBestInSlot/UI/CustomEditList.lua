@@ -120,10 +120,49 @@ function LBIS.CustomEditList:ClearDraft(specId)
     drafts[specId] = nil;
 end
 
+function LBIS.CustomEditList:GetGearSets(specId)
+    local spec = LBIS.ClassSpec[specId];
+    if not spec then return {} end
+    if spec.Custom then return LBIS:GetGuideGearSets(specId) end
+    drafts[specId] = drafts[specId] or LBIS:CreateDefaultGearSets(specId);
+    return drafts[specId];
+end
+
+function LBIS.CustomEditList:CreateGearSet(specId, name)
+    name = strtrim(name);
+    local sets = self:GetGearSets(specId);
+    if not LBIS.ClassSpec[specId] or not LBIS:IsValidGearSetName(name) then
+        LBIS:Error(LBIS.L["Choose a valid gear set name."]);
+        return false;
+    end
+    for existing in pairs(sets) do
+        if existing:lower() == name:lower() then
+            LBIS:Error(LBIS.L["A gear set with that name already exists."]);
+            return false;
+        end
+    end
+    sets[name] = {};
+    LBIS:SaveCustomOverride(specId, sets);
+    LBISSettings.SelectedEditGearSet = name;
+    return true;
+end
+
+function LBIS.CustomEditList:DeleteGearSet(specId, name)
+    local sets = self:GetGearSets(specId);
+    if not LBIS.ClassSpec[specId] or not name or not sets[name] then
+        LBIS:Error(LBIS.L["The gear set no longer exists."]);
+        return false;
+    end
+    sets[name] = nil;
+    LBIS:SaveCustomOverride(specId, sets);
+    if LBISSettings.SelectedEditGearSet == name then LBISSettings.SelectedEditGearSet = nil end
+    return true;
+end
+
 function LBIS.CustomEditList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Hide();
-    LBIS.BrowserWindow.Window.GearSetDropDown:Hide();
+    LBIS.BrowserWindow.Window.GearSetDropDown:Show();
     LBIS.BrowserWindow.Window.RankDropDown:Hide();
     LBIS.BrowserWindow.Window.SourceDropDown:Hide();
     LBIS.BrowserWindow.Window.RaidDropDown:Hide();
@@ -135,19 +174,9 @@ function LBIS.CustomEditList:UpdateItems()
         if selectedSpec == nil then
             return;
         end
-        local savedCustomList = LBISServerSettings.CustomList[selectedSpec];
-        local hasSavedItems = false;
-        for _, items in pairs(savedCustomList or {}) do
-            if next(items) then
-                hasSavedItems = true;
-                break;
-            end
-        end
-
-        if not savedCustomList or (not LBIS.ClassSpec[selectedSpec].Custom and not hasSavedItems) then
-            drafts[selectedSpec] = drafts[selectedSpec] or LBIS:CreateDefaultItemList(selectedSpec);
-            savedCustomList = drafts[selectedSpec];
-        end
+        local sets = self:GetGearSets(selectedSpec);
+        local savedCustomList = sets[LBISSettings.SelectedEditGearSet];
+        if not savedCustomList then return end
 
         for slot in pairs(defaultCustomList) do
             if savedCustomList[slot] == nil then
@@ -155,7 +184,7 @@ function LBIS.CustomEditList:UpdateItems()
             end
         end
         local function saveChanges()
-            LBIS:SaveCustomOverride(selectedSpec, savedCustomList);
+            LBIS:SaveCustomOverride(selectedSpec, sets);
             LBIS.BrowserWindow:RefreshCustomSpecButton();
         end
         for slot, itemList in LBIS:spairs(savedCustomList, itemSortFunction) do            

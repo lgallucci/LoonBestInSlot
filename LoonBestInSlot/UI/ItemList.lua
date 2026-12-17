@@ -43,8 +43,8 @@ local function IsNotInClassic(specItem)
     return true;
 end
 
-local function IsInGearSet(specItem, specItemSource)
-    return true;
+local function IsInGearSet(specItem)
+    return LBISSettings.SelectedGearSet == LBIS.L["All"] or specItem.GearSet == LBISSettings.SelectedGearSet;
 end
 
 local slotToWowCodes = {}
@@ -110,7 +110,7 @@ function LBIS.ItemList:UpdateItems()
                 end
                 specItemSource = { Name = "Not Available", SourceType = "Not Available", Source = "Not Available", SourceLocation = "Not Available", SourceNumber = "0", SourceFaction = "B" };
             end
-            if IsInFaction(specItemSource) and LBIS:IsInSlot(specItem) and IsInGearSet(specItem, specItemSource) and LBIS:IsInSource(specItemSource) and LBIS:IsInZone(specItemSource) and (specItem.UserCreated or IsNotInClassic(specItemSource)) then
+            if IsInFaction(specItemSource) and LBIS:IsInSlot(specItem) and IsInGearSet(specItem) and LBIS:IsInSource(specItemSource) and LBIS:IsInZone(specItemSource) and (specItem.UserCreated or IsNotInClassic(specItemSource)) then
                 point = LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource,
                     "Item_"..LBISSettings.SelectedSpec.."_"..specItem.Slot.."_"..specItem.Id.."_"..tostring(itemKey),
                     point, LBIS.CreateItemRow, function(f, updatedItem)

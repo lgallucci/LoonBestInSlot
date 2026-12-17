@@ -213,7 +213,7 @@ local function addNewItem(itemId)
     
     local listSize = getn(LBIS.SearchFrame.ItemList);
     listSize = listSize+1;
-    table.insert(LBIS.SearchFrame.ItemList, { ItemId = itemId, TooltipText = "Custom #"..listSize })
+    table.insert(LBIS.SearchFrame.ItemList, { ItemId = itemId, TooltipText = LBISSettings.SelectedEditGearSet.." #"..listSize })
     onChangeFunc();
     page = math.ceil(listSize / pageSize);
     showCustomList();
