@@ -1,5 +1,5 @@
 function LBIS:LoadWarlockDestruction()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warlock"], LBIS.L["Destruction"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/destruction-warlock")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warlock"], LBIS.L["Destruction"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "20014", LBIS.L["Back"]) --Enchant Cloak - Greater Resistance

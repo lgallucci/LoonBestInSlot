@@ -225,7 +225,7 @@ public class WowheadImporter : GuideImporter
                 WriteEnchantsInternal(guide.Item1[gearSet], logFunc);
                 WriteItemsInternal(guide.Item2[gearSet], logFunc);
                 ItemSpecFileManager.WriteItemSpec(Constants.CombinePath(Constants.AddonPath, $@"\Guides\{className.Replace(" ", "")}.lua"), 
-                    classGuideMapping.ClassName, classGuideMapping.SpecName, classGuideMapping.WebAddress,
+                    classGuideMapping.ClassName, classGuideMapping.SpecName,
                     guide.Item1, guide.Item2);
             }
             else

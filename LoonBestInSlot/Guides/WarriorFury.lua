@@ -1,5 +1,5 @@
 function LBIS:LoadWarriorFury()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warrior"], LBIS.L["Fury"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/warrior")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warrior"], LBIS.L["Fury"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Rapidity
     LBIS:AddEnchant(specPreRaid, "22599", LBIS.L["Shoulder"]) --Chromatic Mantle of the Dawn

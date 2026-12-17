@@ -122,8 +122,6 @@ function LBIS.EnchantList:UpdateItems()
 
         local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
         local specEnchants = LBIS.EnchantsBySpecAndId[specId];
-        local spec = LBIS.ClassSpec[specId];
-        LBIS.WowheadClassGuideLink = spec.Uri;
 
         if specEnchants == nil then
             LBIS.BrowserWindow.Window.ShowUnavailable();

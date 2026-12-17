@@ -1,5 +1,5 @@
 function LBIS:LoadShamanRestoration()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Shaman"], LBIS.L["Restoration"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/restoration-shaman")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Shaman"], LBIS.L["Restoration"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "20014", LBIS.L["Back"]) --Enchant Cloak - Greater Resistance

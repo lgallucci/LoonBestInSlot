@@ -1,5 +1,5 @@
 function LBIS:LoadWarlockDemonology()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warlock"], LBIS.L["Demonology"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/demonology-warlock")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warlock"], LBIS.L["Demonology"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "20014", LBIS.L["Back"]) --Enchant Cloak - Greater Resistance

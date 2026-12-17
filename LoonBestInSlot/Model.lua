@@ -17,15 +17,14 @@ LBIS.Aliases = {};
 local nextSortOrder = {};
 local defaultGuideItems = {};
 
-function LBIS:RegisterSpec(class, spec, gearSet, uri)
+function LBIS:RegisterSpec(class, spec, gearSet)
 
 	if not spec then spec = "" end
 
 	local classSpec = {
 		Class = class,
 		Spec = spec,
-		GearSet = gearSet,
-		Uri = uri
+		GearSet = gearSet
 	}
 
 	classSpec.Id = spec..class
@@ -52,7 +51,7 @@ function LBIS:RegisterCustomSpec(class, spec)
 		return LBIS.NameToSpecId[name];
 	end
 
-	local customSpec = LBIS:RegisterSpec(class, spec, "Custom", "");
+	local customSpec = LBIS:RegisterSpec(class, spec, "Custom");
 	customSpec.Custom = true;
 	customSpec.CustomOnly = true;
 	LBISServerSettings.CustomSpecs = LBISServerSettings.CustomSpecs or {};
@@ -75,7 +74,7 @@ function LBIS:LoadCustomSpecs()
 			local specId = customSpec.Spec..customSpec.Class;
 			local spec = LBIS.ClassSpec[specId];
 			if not spec then
-				spec = LBIS:RegisterSpec(customSpec.Class, customSpec.Spec, "Custom", "");
+				spec = LBIS:RegisterSpec(customSpec.Class, customSpec.Spec, "Custom");
 				spec.CustomOnly = true;
 			end
 			spec.Custom = true;

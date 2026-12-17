@@ -1,5 +1,5 @@
 function LBIS:LoadDruidBear()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Bear"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/feral-bear-druid")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Bear"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "15400", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity (Stamina)
     LBIS:AddEnchant(specPreRaid, "15397", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity (Strength)

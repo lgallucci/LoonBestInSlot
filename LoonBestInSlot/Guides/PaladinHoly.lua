@@ -1,5 +1,5 @@
 function LBIS:LoadPaladinHoly()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Holy"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/holy-paladin")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Holy"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "20014", LBIS.L["Back"]) --Enchant Cloak - Greater Resistance

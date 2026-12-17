@@ -43,7 +43,7 @@ local errors = {}
 function LBIS:Error(message, detail) errors[#errors + 1] = { message, detail } end
 dofile("LoonBestInSlot/Model.lua")
 local function loadDefault()
-	local spec = LBIS:RegisterSpec("Mage", "Fire", "PreRaid", "guide-url")
+	local spec = LBIS:RegisterSpec("Mage", "Fire", "PreRaid")
 	LBIS:AddEnchant(spec, "2", "Head")
 	LBIS:AddEnchant(spec, "25", "Head")
 	for i = 1, 8 do LBIS:AddItem(spec, tostring(i), "Head", "Alt") end
@@ -151,7 +151,7 @@ LBIS:SaveCustomOverride(default.Id, saved)
 dofile("LoonBestInSlot/Model.lua")
 default = loadDefault()
 LBIS:LoadCustomSpecs()
-assert(default.Custom and not default.CustomOnly and default.Uri == "guide-url", "override must survive reload")
+assert(default.Custom and not default.CustomOnly, "override must survive reload")
 LBIS:DeleteCustomSpec(default.Id)
 assert(not default.Custom and LBIS.ClassSpec[default.Id] == default, "deleting an override must restore its default")
 assert(not LBISServerSettings.CustomList[default.Id] and #LBISServerSettings.CustomSpecs == 0)

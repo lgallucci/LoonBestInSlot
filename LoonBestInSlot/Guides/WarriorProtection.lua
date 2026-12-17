@@ -1,5 +1,5 @@
 function LBIS:LoadWarriorProtection()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warrior"], LBIS.L["Protection"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/protection-warrior")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warrior"], LBIS.L["Protection"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "15400", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity
     LBIS:AddEnchant(specPreRaid, "15397", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity

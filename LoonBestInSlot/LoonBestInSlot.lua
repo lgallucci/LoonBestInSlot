@@ -1,6 +1,3 @@
-LBIS.WowheadLink = "https://www.wowhead.com/forever";
-LBIS.WowheadClassGuideLink = "https://www.wowhead.com/forever/guide/classes/druid/balance/dps-overview-pve";
-
 LBIS.AllItemsCached = false;
 LBIS.Debugging = false;
 

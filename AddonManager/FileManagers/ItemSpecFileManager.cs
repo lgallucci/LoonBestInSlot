@@ -6,14 +6,14 @@ namespace AddonManager.FileManagers;
 
 public static class ItemSpecFileManager
 {
-    public static void WriteItemSpec(string path, string className, string specName, string classUri,
+    public static void WriteItemSpec(string path, string className, string specName,
         Dictionary<string, List<EnchantSpec>> enchantsList,
         Dictionary<string, List<ItemSpec>> itemsList)
     {
         var itemSB = new StringBuilder();
 
         itemSB.AppendLine($"function LBIS:Load{className.Replace(" ", "")}{specName.Replace(" ", "")}()");
-        itemSB.AppendLine($"    local specPreRaid = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], LBIS.L[\"PreRaid\"], \"{classUri}\")");
+        itemSB.AppendLine($"    local specPreRaid = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], LBIS.L[\"PreRaid\"])");
 
         itemSB.AppendLine();
         foreach (var phaseEnchants in enchantsList)

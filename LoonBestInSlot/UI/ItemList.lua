@@ -96,8 +96,6 @@ function LBIS.ItemList:UpdateItems()
 
         local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
         local specItems = LBIS.ItemsBySpecAndId[specId];
-        local spec = LBIS.ClassSpec[specId];
-        LBIS.WowheadClassGuideLink = spec and spec.Uri or "";
 
         if specItems == nil or not next(specItems) then
             LBIS.BrowserWindow.Window.ShowUnavailable();

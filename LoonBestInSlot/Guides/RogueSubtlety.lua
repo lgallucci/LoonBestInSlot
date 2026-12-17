@@ -1,5 +1,5 @@
 function LBIS:LoadRogueSubtlety()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Rogue"], LBIS.L["Subtlety"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/subtlety-rogue")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Rogue"], LBIS.L["Subtlety"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Rapidity
     LBIS:AddEnchant(specPreRaid, "15402", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity

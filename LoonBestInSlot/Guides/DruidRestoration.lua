@@ -1,5 +1,5 @@
 function LBIS:LoadDruidRestoration()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Restoration"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/restoration-druid")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Restoration"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "15406", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcane Amalgamation
     LBIS:AddEnchant(specPreRaid, "20014", LBIS.L["Back"]) --Enchant Cloak - Greater Resistance

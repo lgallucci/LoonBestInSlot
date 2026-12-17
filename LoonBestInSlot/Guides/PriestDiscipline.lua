@@ -1,5 +1,5 @@
 function LBIS:LoadPriestDiscipline()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Priest"], LBIS.L["Discipline"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/discipline-priest")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Priest"], LBIS.L["Discipline"], LBIS.L["PreRaid"])
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "15406", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity
