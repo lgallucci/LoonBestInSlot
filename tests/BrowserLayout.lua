@@ -43,7 +43,10 @@ LBISSettings = {
 }
 LBIS = {
 	L = setmetatable({}, { __index = function(_, key) return key end }),
-	ClassSpec = { FireMage = { Class = "Mage", Spec = "Fire", Name = "Mage: Fire" } },
+	ClassSpec = {
+		FireMage = { Class = "Mage", Spec = "Fire", Name = "Mage: Fire" },
+		FrostMage = { Class = "Mage", Spec = "Frost", Name = "Mage: Frost" },
+	},
 	SearchFrame = { CreateSearch = function() end },
 }
 function LBIS:CreateDropdown(options)
@@ -68,11 +71,13 @@ function LBIS:RegisterCustomSpec(class, spec, gearSet)
 	self.ClassSpec[spec..class] = { Class = class, Spec = spec, Name = name, InitialSet = gearSet }
 	return spec..class
 end
+function LBIS:DeleteCustomSpec(specId) self.ClassSpec[specId] = nil end
 local errors = 0
 function LBIS:Error() errors = errors + 1 end
 local sets = { PreRaid = {} }
 function LBIS:GetGuideGearSets() return sets end
 LBIS.CustomEditList = {}
+function LBIS.CustomEditList:ClearDraft() end
 function LBIS.CustomEditList:GetGearSets() return sets end
 function LBIS.CustomEditList:CreateGearSet(_, name)
 	sets[name] = {}
@@ -89,7 +94,10 @@ StaticPopup_Show = function(name, text, _, data) popup = { name = name, text = t
 
 dofile("LoonBestInSlot/UI/LootBrowser.lua")
 local refreshes = 0
-LBIS.BrowserWindow.RefreshItems = function() refreshes = refreshes + 1 end
+LBIS.BrowserWindow.RefreshItems = function(self)
+	refreshes = refreshes + 1
+	self:RefreshGearSetDropdown()
+end
 LBIS.BrowserWindow:CreateBrowserWindow()
 
 local dropdownTop = dropdowns[1].points.TOPLEFT[3]
@@ -98,8 +106,20 @@ assert(scrollTop <= dropdownTop - 24 and scrollTop >= dropdownTop - 35,
 	"scroll viewer must begin just below the dropdowns")
 assert(lines[1].start[3] == scrollTop + 1 and lines[1].finish[3] == scrollTop + 1,
 	"the separator must follow the scroll viewer")
+LBISSettings.OpenTab = "ItemList"
+LBISSettings.SelectedGearSet = "PreRaid"
 dropdowns[1].options.changeFunc(dropdowns[1], "Mage: Fire")
-assert(refreshes == 1, "changing specs must still refresh the browser")
+assert(refreshes == 1 and dropdowns[3].selected == "PreRaid", "reselecting a spec must preserve its gear set")
+dropdowns[1].options.changeFunc(dropdowns[1], "Mage: Frost")
+assert(LBISSettings.SelectedGearSet == "All" and dropdowns[3].selected == "All",
+	"changing specs must reset the gear set even when both specs have that set")
+LBISSettings.OpenTab = "CustomEditList"
+LBISSettings.SelectedGearSet, LBISSettings.SelectedEditGearSet = "PreRaid", "PreRaid"
+dropdowns[1].options.changeFunc(dropdowns[1], "Mage: Fire")
+assert(LBISSettings.SelectedGearSet == "All" and dropdowns[3].selected == "PreRaid",
+	"changing specs in Edit must reset the item filter without selecting All for editing")
+LBISSettings.OpenTab = "ItemList"
+LBIS.BrowserWindow:RefreshGearSetDropdown()
 LBIS.BrowserWindow.Window.ShowUnavailable()
 assert(StaticPopupDialogs.MY_ADDON_COPY_LINK == nil, "the unused link popup must not be registered")
 local createSpec = dropdowns[1].options.actionItems[1].items[1]
@@ -109,14 +129,24 @@ StaticPopupDialogs[popup.name].OnAccept({ EditBox = { GetText = function() retur
 assert(popup.name == "LBIS_CREATE_CUSTOM_SPEC_GEAR_SET" and popup.text == "Mage: Personal"
 	and registrations == 0, "a spec must not be created before its gear set is named")
 local newSpecData = popup.data
+LBISSettings.SelectedGearSet = "PreRaid"
 StaticPopupDialogs[popup.name].OnAccept({ EditBox = { GetText = function() return " Dungeon " end } }, newSpecData)
 assert(registrations == 1 and LBIS.ClassSpec.PersonalMage.InitialSet == " Dungeon "
 	and LBISSettings.SelectedSpec == "Mage: Personal" and LBISSettings.SelectedEditGearSet == "Dungeon",
 	"the named gear set must be passed to the new spec and selected for editing")
+assert(LBISSettings.SelectedGearSet == "All" and dropdowns[3].selected == "All",
+	"creating and selecting a spec must reset the gear set filter")
 createSpec.func()
+LBISSettings.SelectedGearSet = "PreRaid"
 StaticPopupDialogs[popup.name].OnAccept({ EditBox = { GetText = function() return "Fire" end } }, popup.data)
 assert(popup.name == "LBIS_CREATE_CUSTOM_SPEC" and registrations == 1 and LBISSettings.SelectedSpec == "Mage: Fire",
 	"selecting an existing spec must not create another gear set")
+assert(LBISSettings.SelectedGearSet == "All", "selecting an existing spec must reset the gear set filter")
+LBIS.ClassSpec.PersonalMage.Custom = true
+LBISSettings.SelectedSpec, LBISSettings.SelectedGearSet = "Mage: Personal", "PreRaid"
+LBIS.BrowserWindow:DeleteCustomSpec("PersonalMage")
+assert(LBISSettings.SelectedSpec == "Mage: Fire" and LBISSettings.SelectedGearSet == "All"
+	and dropdowns[3].selected == "All", "deleting a selected custom spec must reset the replacement's gear set")
 local gearDropdown = dropdowns[3]
 LBISSettings.OpenTab = "CustomEditList"
 LBIS.BrowserWindow:RefreshGearSetDropdown()

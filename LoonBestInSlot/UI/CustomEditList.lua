@@ -20,13 +20,13 @@ local function assignItemsToFrame(f, itemList)
         local item = itemList[index];
         local buttons = f.CustomButtons[index];
         if item then
-            buttons.ItemId = item.ItemId;
-            LBIS:GetItemInfo(item.ItemId, function(info)
-                if buttons.ItemId ~= item.ItemId then return end
+            buttons.ItemId = item.Id;
+            LBIS:GetItemInfo(item.Id, function(info)
+                if buttons.ItemId ~= item.Id then return end
                 buttons.ItemButton:SetNormalTexture(info.Texture);
                 LBIS:SetTooltipOnButton(buttons.ItemButton, info);
             end);
-            buttons.TooltipText:SetText(item.TooltipText);
+            buttons.RankText:SetText(item.Rank);
             buttons:ShowButtons();
         else
             buttons.ItemId = nil;
@@ -64,7 +64,7 @@ local function createCustomRow(f, slot, itemList, onChange)
 
         f.CustomButtons[i] = { 
             ItemButton = b, 
-            TooltipText = t3,
+            RankText = t3,
             ShowButtons = function() 
                 b:Show();t2:Show();t3:Show();
             end,

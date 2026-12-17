@@ -61,9 +61,9 @@ local function showCustomList()
         local sItem = items[index];
         local buttons = f.CustomButtons[buttonIndex];
         if sItem then
-            buttons.ItemId = sItem.ItemId;
-            LBIS:GetItemInfo(sItem.ItemId, function(item)
-                if buttons.ItemId ~= sItem.ItemId then return end
+            buttons.ItemId = sItem.Id;
+            LBIS:GetItemInfo(sItem.Id, function(item)
+                if buttons.ItemId ~= sItem.Id then return end
                 buttons.ItemButton:SetNormalTexture(item.Texture);
                 LBIS:SetTooltipOnButton(buttons.ItemButton, item);
                 buttons.ItemLink:SetText((item.Link or item.Name):gsub("[%[%]]", ""));
@@ -74,15 +74,15 @@ local function showCustomList()
                 buttons.ItemType:SetText(itemType..", "..LBIS.SearchFrame.Slot);
             end);
 
-            buttons.TooltipText:SetText(sItem.TooltipText);
-            buttons.TooltipText:SetScript("OnTextChanged", function(editBox, isUserInput)
+            buttons.RankText:SetText(sItem.Rank);
+            buttons.RankText:SetScript("OnTextChanged", function(editBox, isUserInput)
                 if isUserInput then
-                    sItem.TooltipText = editBox:GetText();
+                    sItem.Rank = editBox:GetText();
                     onChangeFunc();
                 end
             end);
-            buttons.TooltipText:SetScript("OnEscapePressed", function(self) self:ClearFocus() end);
-            buttons.TooltipText:SetScript("OnTabPressed", function(self) self:ClearFocus() end);
+            buttons.RankText:SetScript("OnEscapePressed", function(self) self:ClearFocus() end);
+            buttons.RankText:SetScript("OnTabPressed", function(self) self:ClearFocus() end);
             buttons.UpButton:SetScript("OnClick", function(_, button)
                 if button == "LeftButton" and index > 1 then
                     items[index], items[index-1] = items[index-1], items[index];
@@ -140,7 +140,7 @@ local function createCustomList(f)
         it:Hide();
 
         local tl = itemf:CreateFontString(nil, nil, "GameFontNormalSmall");
-        tl:SetText("Tooltip:");
+        tl:SetText(LBIS.L["Rank:"]);
         tl:SetPoint("TOPLEFT", b, "BOTTOMLEFT", 0, -5);
         tl:Hide();
 
@@ -184,7 +184,7 @@ local function createCustomList(f)
         itemf.CustomButtons[i] = { 
             ItemButton = b, ItemLink = il, ItemType = it, 
             UpButton = bUp, DownButton = bDown, DeleteButton = bDelete,
-            TooltipText = tt,
+            RankText = tt,
             ShowButtons = function() 
                 b:Show();il:Show();it:Show();bUp:Show();bDown:Show();bDelete:Show();t2:Show();tt:Show();tl:Show();
             end,
@@ -213,7 +213,7 @@ local function addNewItem(itemId)
     
     local listSize = getn(LBIS.SearchFrame.ItemList);
     listSize = listSize+1;
-    table.insert(LBIS.SearchFrame.ItemList, { ItemId = itemId, TooltipText = LBISSettings.SelectedEditGearSet.." #"..listSize })
+    table.insert(LBIS.SearchFrame.ItemList, { Id = itemId, Rank = "#"..listSize })
     onChangeFunc();
     page = math.ceil(listSize / pageSize);
     showCustomList();

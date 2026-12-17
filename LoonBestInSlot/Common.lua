@@ -73,7 +73,7 @@ function LBIS:ConvertCustomList(list)
     for _, item in pairs(list) do
         if type(item) == "number" then
             local itemId = item;
-            item = { ItemId = itemId, TooltipText = "Custom #"..itemCount }
+            item = { Id = itemId, Rank = "#"..itemCount }
         end
 
         list[itemCount] = item;

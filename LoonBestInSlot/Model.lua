@@ -127,7 +127,7 @@ function LBIS:CreateDefaultGearSets(specId)
 		sets[entry.GearSet] = list;
 		for _, slot in ipairs(LBIS:GetSlots(entry)) do
 			list[slot] = list[slot] or {};
-			table.insert(list[slot], { ItemId = entry.Id, TooltipText = entry.Bis });
+			table.insert(list[slot], { Id = entry.Id, Rank = entry.Rank });
 		end
 	end
 	return sets;
@@ -183,10 +183,14 @@ function LBIS:GetSlots(entry)
 	return entry.Slots;
 end
 
+local function setEntryRank(entry, gearSet, rank)
+	entry.GearSet, entry.Rank = gearSet, rank;
+	entry.Bis = rank and (rank ~= "" and gearSet.." "..rank or gearSet) or "";
+end
+
 local function newEntry(id, slot, gearSet, rank)
-	local entry = { Id = id, Slot = slot, GearSet = gearSet, Rank = rank };
-	entry.Slots = { strsplit("~", slot) };
-	entry.Bis = rank and (gearSet.." "..rank) or "";
+	local entry = { Id = id, Slot = slot, Slots = { strsplit("~", slot) } };
+	setEntryRank(entry, gearSet, rank);
 	return entry;
 end
 
@@ -241,22 +245,20 @@ function LBIS:ApplyUserGuide(specId)
 			return first < second;
 		end);
 		for _, slot in ipairs(slots) do
-			for rank, item in ipairs(sets[setName][slot]) do
-				if item.ItemId and item.ItemId > 0 then
+			for index, item in ipairs(sets[setName][slot]) do
+				if item.Id and item.Id > 0 then
 					sortOrder = sortOrder + 1;
-					local entry = {
-						Id = item.ItemId, Slot = slot, GearSet = setName, Rank = rank,
-						Bis = item.TooltipText, SortOrder = sortOrder, UserCreated = true,
-					};
-					local key = item.ItemId;
-					if entries[key] then key = setName..":"..slot..":"..rank..":"..item.ItemId end
+					local entry = newEntry(item.Id, slot, setName, item.Rank);
+					entry.SortOrder, entry.UserCreated = sortOrder, true;
+					local key = item.Id;
+					if entries[key] then key = setName..":"..slot..":"..index..":"..item.Id end
 					entries[key] = entry;
-					store(LBIS.ItemsByIdAndSpec, item.ItemId, specId, entry);
-					itemSets[item.ItemId] = itemSets[item.ItemId] or {};
-					itemSets[item.ItemId][setName] = entry;
-					local source = LBIS.ItemSources[item.ItemId];
+					store(LBIS.ItemsByIdAndSpec, item.Id, specId, entry);
+					itemSets[item.Id] = itemSets[item.Id] or {};
+					itemSets[item.Id][setName] = entry;
+					local source = LBIS.ItemSources[item.Id];
 					if source and source.SourceType == LBIS.L["Profession"] then
-						addAlias(tonumber(source.SourceNumber), item.ItemId);
+						addAlias(tonumber(source.SourceNumber), item.Id);
 					end
 				end
 			end
@@ -266,7 +268,7 @@ function LBIS:ApplyUserGuide(specId)
 		local labels = {};
 		for _, setName in ipairs(setNames) do
 			local entry = memberships[setName];
-			if entry then table.insert(labels, setName..": "..(entry.Bis or "")) end
+			if entry then table.insert(labels, entry.Bis) end
 		end
 		if #labels > 1 then
 			local indexed = LBIS.ItemsByIdAndSpec[itemId][specId];
@@ -341,9 +343,7 @@ function LBIS:AddItem(bisEntry, id, slot, bis)
 		entry.SortOrder = nextSortOrder[specId] or 0;
 		nextSortOrder[specId] = entry.SortOrder + 1;
 	else
-		entry.GearSet = bisEntry.GearSet;
-		entry.Rank = bis;
-		entry.Bis = bisEntry.GearSet.." "..bis;
+		setEntryRank(entry, bisEntry.GearSet, bis);
 	end
 
 	store(LBIS.ItemsByIdAndSpec, itemId, specId, entry);

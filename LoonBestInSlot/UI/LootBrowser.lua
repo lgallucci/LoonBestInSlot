@@ -304,6 +304,13 @@ StaticPopupDialogs["LBIS_DELETE_GEAR_SET"] = {
 };
 
 local function createDropDowns(window)
+    local function selectSpec(name)
+        if LBISSettings.SelectedSpec ~= name then
+            LBISSettings.SelectedGearSet = LBIS.L["All"];
+        end
+        LBISSettings.SelectedSpec = name;
+    end
+
     local getSpecList = function()
         local classes = {};
         local classList = {};
@@ -348,7 +355,7 @@ local function createDropDowns(window)
         },
         ['defaultVal']=LBISSettings.SelectedSpec,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
-            LBISSettings.SelectedSpec = dropdown_val;
+            selectSpec(dropdown_val);
             LBIS.BrowserWindow:RefreshItems();
         end
     }
@@ -368,7 +375,7 @@ local function createDropDowns(window)
         if window_cache[spec.Name] == nil then
             window_cache[spec.Name] = {};
         end
-        LBISSettings.SelectedSpec = spec.Name;
+        selectSpec(spec.Name);
         spec_opts.items = getSpecList();
         window.SpecDropDown:SetSelectedValue(spec.Name);
         LBIS.BrowserWindow:RefreshItems();
@@ -403,7 +410,7 @@ local function createDropDowns(window)
                     break;
                 end
             end
-            LBISSettings.SelectedSpec = replacement or "";
+            selectSpec(replacement or "");
             window.SpecDropDown:SetSelectedValue(LBISSettings.SelectedSpec);
         end
         self:RefreshItems();
