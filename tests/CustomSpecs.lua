@@ -32,7 +32,7 @@ CreateFrame = function(_, _, parent)
 end
 
 LBIS = { L = setmetatable({}, { __index = function(_, key) return key end }) }
-LBISSettings = { SelectedSpec = "Mage: Fire", SelectedGearSet = "All", SelectedEditGearSet = "PreRaid", Tooltip = { FireMage = true } }
+LBISSettings = { SelectedSpec = "Mage: Fire", SelectedGearSet = "All", SelectedEditGearSet = "PreRaid", SelectedRank = "All", Tooltip = { FireMage = true } }
 LBISServerSettings = { CustomSpecs = {}, CustomList = {}, CustomGuideSets = {} }
 dofile("LoonBestInSlot/Common.lua")
 LBIS.ItemSources = {}
@@ -248,6 +248,22 @@ shown = {}
 LBISSettings.SelectedGearSet = "All"
 LBIS.ItemList:UpdateItems()
 assert(#shown == 12, "All must include items from both sets, including multi-slot items")
+LBISSettings.SelectedRank = "BIS"
+shown = {}
+LBIS.ItemList:UpdateItems()
+assert(window.RankDropDown.shown and #shown == 3 and shown[1].Id == 9 and shown[2].Id == 9
+	and shown[3].Id == 1 and shown[3].GearSet == "Raid",
+	"BIS-only must show the matching membership, not another set's rank for the same item")
+LBISSettings.SelectedGearSet = "PreRaid"
+shown = {}
+LBIS.ItemList:UpdateItems()
+assert(#shown == 2 and shown[1].Id == 9 and shown[2].Id == 9, "BIS-only must respect the selected gear set")
+LBISSettings.SelectedGearSet = "Raid"
+shown = {}
+LBIS.ItemList:UpdateItems()
+assert(#shown == 1 and shown[1].Id == 1, "BIS-only must include matching custom guide items")
+LBISSettings.SelectedRank = "All"
+LBISSettings.SelectedGearSet = "All"
 
 dofile("LoonBestInSlot/Model.lua")
 default = loadDefault()
@@ -346,6 +362,16 @@ shown = {}
 LBIS.ItemList:UpdateItems()
 assert(#shown == 2 and shown[1].Id == 1 and shown[1].Bis == "Raid BIS",
 	"the browser must display shared items in the raid set")
+LBIS:AddItem(raid, "4", "Hands", "bIs Mit")
+LBIS:AddItem(raid, "5", "Legs", "BISCUIT")
+LBIS:AddItem(raid, "6", "Waist", "")
+LBISSettings.SelectedRank = "BIS"
+LBISSettings.SelectedGearSet = "All"
+shown = {}
+LBIS.ItemList:UpdateItems()
+assert(#shown == 3 and shown[1].Id == 1 and shown[2].Id == 3 and shown[3].Id == 4,
+	"BIS-only must match case-insensitive whole-word ranks, including qualified ranks")
+LBISSettings.SelectedRank = "All"
 LBISServerSettings.CustomGuideSets[preRaid.Id] = { Custom = { Head = { { Id = 3, Rank = "Alt" } } } }
 LBIS:ApplyUserGuide(preRaid.Id)
 assert(not LBIS:GetEntriesForId(1)[preRaid.Id], "overrides must remove shared shipped item tooltips")

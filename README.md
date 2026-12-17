@@ -8,6 +8,7 @@ Loon Best in Slot addon for WOW TBC Classic
 - Tooltip integration that shows item status in bis lists
 - Fully functional loot browser that allows filtering by class / spec / gearset / slot / source / zone, including dungeons
 - Browser filters and panels use the WoW Forever client UI.
+- Use the Rank filter to show only items marked BIS in the selected gear set, or across all sets. Custom ranks match when they contain the word BIS, regardless of case.
 - Show recommended enchants for your class and spec
 - Create custom specs and name their first gear set from the spec menu, or edit a default spec on the Edit tab. Edit each item's rank; the browser and tooltips show it with the gear set name. Use the Edit tab's gear set menu to create or delete sets for that spec; deleting a set also deletes its items. Deleting an override restores the original guide and its sets.
 - Loot browser will show you any item you are currently wearing or is in your bags.  With bagnon installed will also show what's in your bank.

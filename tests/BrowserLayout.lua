@@ -56,9 +56,10 @@ LBIS = {
 	},
 	SearchFrame = { CreateSearch = function() end },
 }
-function LBIS:CreateDropdown(options)
+function LBIS:CreateDropdown(options, width)
 	local dropdown = widget()
 	dropdown.options = options
+	dropdown:SetWidth(width)
 	function dropdown:SetSelectedValue(value) self.selected = value end
 	table.insert(dropdowns, dropdown)
 	return dropdown
@@ -101,16 +102,26 @@ StaticPopup_Show = function(name, text, _, data) popup = { name = name, text = t
 
 dofile("LoonBestInSlot/UI/LootBrowser.lua")
 local refreshes = 0
+local refreshItems = LBIS.BrowserWindow.RefreshItems
 LBIS.BrowserWindow.RefreshItems = function(self)
 	refreshes = refreshes + 1
 	self:RefreshGearSetDropdown()
 end
 LBIS.BrowserWindow:CreateBrowserWindow()
 
-local dropdownTop = dropdowns[1].points.TOPLEFT[3]
+local dropdownTop = dropdowns[4].points.TOPLEFT[3]
 local scrollTop = frames.ScrollFrame.points.TOPLEFT[2]
+for index, dropdown in ipairs(dropdowns) do
+	assert(dropdown.points.TOPLEFT[3] == dropdownTop, "all filters must share one row")
+	if index < #dropdowns then
+		assert(dropdown.points.TOPLEFT[2] + dropdown:GetWidth() <= dropdowns[index + 1].points.TOPLEFT[2],
+			"filter dropdowns must not overlap")
+	else
+		assert(dropdown.points.TOPLEFT[2] + dropdown:GetWidth() <= 800, "filters must fit in the browser")
+	end
+end
 assert(scrollTop <= dropdownTop - 24 and scrollTop >= dropdownTop - 35,
-	"scroll viewer must begin just below the dropdowns")
+	"scroll viewer must begin just below the rank filter")
 assert(lines[1].start[3] == scrollTop + 1 and lines[1].finish[3] == scrollTop + 1,
 	"the separator must follow the scroll viewer")
 LBISSettings.OpenTab = "ItemList"
@@ -179,6 +190,21 @@ LBISSettings.SelectedGearSet = "Raid"
 LBIS.BrowserWindow:RefreshGearSetDropdown()
 assert(gearDropdown.selected == "All" and gearDropdown.options.items[1] == "All"
 	and not gearDropdown.options.actionItems, "the item filter must reset stale sets and hide edit actions")
+local rankDropdown = dropdowns[4]
+assert(rankDropdown.options.items[1] == "All" and rankDropdown.options.items[2] == "BIS")
+rankDropdown.options.changeFunc(rankDropdown, "BIS")
+assert(LBISSettings.SelectedRank == "BIS", "selecting BIS must update the rank filter")
+rankDropdown.options.changeFunc(rankDropdown, "All")
+assert(LBISSettings.SelectedRank == "All", "selecting All must clear the rank filter")
+LBIS.ItemList = { UpdateItems = function() end }
+LBIS.EnchantList = { UpdateItems = function() end }
+LBIS.CustomEditList.UpdateItems = function() end
+for _, tab in ipairs({ "EnchantList", "CustomEditList", "ItemList" }) do
+	LBISSettings.OpenTab = tab
+	refreshItems(LBIS.BrowserWindow)
+	assert(frames.ScrollFrame.points.TOPLEFT[2] == -76 and lines[1].start[3] == -75,
+		"the scroll area must stay below the single filter row on every tab")
+end
 
 dofile("LoonBestInSlot/UI/NewFeaturesWindow.lua")
 LBIS.BuildItemCache = function() end

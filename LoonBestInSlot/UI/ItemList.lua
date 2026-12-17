@@ -47,6 +47,11 @@ local function IsInGearSet(specItem)
     return LBISSettings.SelectedGearSet == LBIS.L["All"] or specItem.GearSet == LBISSettings.SelectedGearSet;
 end
 
+local function IsInRank(specItem)
+    if LBISSettings.SelectedRank ~= "BIS" then return true end
+    return type(specItem.Rank) == "string" and specItem.Rank:upper():match("%f[%w]BIS%f[%W]") ~= nil;
+end
+
 local slotToWowCodes = {}
 slotToWowCodes[LBIS.L["Head"]] = "HEADSLOT";
 slotToWowCodes[LBIS.L["Shoulder"]] = "SHOULDERSLOT";
@@ -88,7 +93,7 @@ function LBIS.ItemList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Show();
     LBIS.BrowserWindow.Window.GearSetDropDown:Show();
-    LBIS.BrowserWindow.Window.RankDropDown:Hide();
+    LBIS.BrowserWindow.Window.RankDropDown:Show();
     LBIS.BrowserWindow.Window.SourceDropDown:Show();
     LBIS.BrowserWindow.Window.RaidDropDown:Show();
 
@@ -110,7 +115,7 @@ function LBIS.ItemList:UpdateItems()
                 end
                 specItemSource = { Name = "Not Available", SourceType = "Not Available", Source = "Not Available", SourceLocation = "Not Available", SourceNumber = "0", SourceFaction = "B" };
             end
-            if IsInFaction(specItemSource) and LBIS:IsInSlot(specItem) and IsInGearSet(specItem) and LBIS:IsInSource(specItemSource) and LBIS:IsInZone(specItemSource) and (specItem.UserCreated or IsNotInClassic(specItemSource)) then
+            if IsInFaction(specItemSource) and LBIS:IsInSlot(specItem) and IsInGearSet(specItem) and IsInRank(specItem) and LBIS:IsInSource(specItemSource) and LBIS:IsInZone(specItemSource) and (specItem.UserCreated or IsNotInClassic(specItemSource)) then
                 point = LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource,
                     "Item_"..LBISSettings.SelectedSpec.."_"..specItem.Slot.."_"..specItem.Id.."_"..tostring(itemKey),
                     point, LBIS.CreateItemRow, function(f, updatedItem)

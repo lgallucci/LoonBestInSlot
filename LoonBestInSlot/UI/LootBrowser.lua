@@ -359,7 +359,7 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.SpecDropDown = LBIS:CreateDropdown(spec_opts, 180);
+    window.SpecDropDown = LBIS:CreateDropdown(spec_opts, 165);
     window.SpecDropDown:SetPoint("TOPLEFT", window, 20, -45);
 
     LBIS.BrowserWindow.CreateCustomSpecCallback = function(class, specName, gearSetName)
@@ -429,8 +429,8 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems()
         end
     }
-    window.SlotDropDown = LBIS:CreateDropdown(slot_opts, 100);
-    window.SlotDropDown:SetPoint("TOPLEFT", window, 220, -45);
+    window.SlotDropDown = LBIS:CreateDropdown(slot_opts, 90);
+    window.SlotDropDown:SetPoint("TOPLEFT", window, 190, -45);
 
     local gearset_opts = {
         ['name']='gearset',
@@ -447,8 +447,8 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.GearSetDropDown = LBIS:CreateDropdown(gearset_opts, 90);
-    window.GearSetDropDown:SetPoint("TOPLEFT", window, 340, -45);
+    window.GearSetDropDown = LBIS:CreateDropdown(gearset_opts, 85);
+    window.GearSetDropDown:SetPoint("TOPLEFT", window, 285, -45);
 
     local gearSetActions = {
         {
@@ -499,8 +499,8 @@ local function createDropDowns(window)
         end
         window.GearSetDropDown:SetSelectedValue(selected or "");
         window.GearSetDropDown:ClearAllPoints();
-        window.GearSetDropDown:SetPoint("TOPLEFT", window, editing and 390 or 340, -45);
-        window.GearSetDropDown:SetWidth(editing and 150 or 90);
+        window.GearSetDropDown:SetPoint("TOPLEFT", window, editing and 390 or 285, -45);
+        window.GearSetDropDown:SetWidth(editing and 150 or 85);
     end
 
     local rank_opts = {
@@ -514,8 +514,8 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.RankDropDown = LBIS:CreateDropdown(rank_opts, 90);
-    window.RankDropDown:SetPoint("TOPLEFT", window, 340, -45);
+    window.RankDropDown = LBIS:CreateDropdown(rank_opts, 70);
+    window.RankDropDown:SetPoint("TOPLEFT", window, 375, -45);
 
     local source_opts = {
         ['name']='source',
@@ -529,7 +529,7 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.SourceDropDown = LBIS:CreateDropdown(source_opts, 120);
+    window.SourceDropDown = LBIS:CreateDropdown(source_opts, 105);
     window.SourceDropDown:SetPoint("TOPLEFT", window, 450, -45);
 
     local function getZoneItems()
@@ -585,8 +585,8 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.RaidDropDown = LBIS:CreateDropdown(zone_opts, 190);
-    window.RaidDropDown:SetPoint("TOPLEFT", window, 590, -45);
+    window.RaidDropDown = LBIS:CreateDropdown(zone_opts, 220);
+    window.RaidDropDown:SetPoint("TOPLEFT", window, 560, -45);
 
 end
 
