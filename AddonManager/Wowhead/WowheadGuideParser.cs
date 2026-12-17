@@ -51,7 +51,7 @@ public class WowheadGuideParser
             {
                 rowCount++;
                 var slot = WowheadGuideFormat.GetRowSlot(tableSlot, row.Rank);
-                var bisStatus = WowheadGuideRanking.GetBisStatus(row.Rank, seenSlots.Add(slot), classGuide.Phase);
+                var bisStatus = WowheadGuideRanking.GetBisStatus(row.Rank, seenSlots.Add(slot), classGuide.GearSet);
                 ParseItemCell(row.ItemCell, bisStatus, slot, items, itemOrder++, logFunc);
             }
         }

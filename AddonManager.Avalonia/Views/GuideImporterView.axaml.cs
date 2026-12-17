@@ -16,10 +16,12 @@ namespace AddonManager.Avalonia.Views;
 
 public partial class GuideImporterView : UserControl
 {
+    private GuideImporter importer;
 
     public GuideImporterView()
     {
         InitializeComponent();
+        importer = new WowheadImporter();
     }
 
     CancellationTokenSource _importCancelToken = new CancellationTokenSource();
@@ -29,9 +31,9 @@ public partial class GuideImporterView : UserControl
         _importCancelToken = new CancellationTokenSource();
 
         var spec = cmbSpec?.SelectedValue?.ToString();
-        var selectedPhase = cmbPhase.SelectedIndex;
+        var selectedGearSet = cmbPhase?.SelectedValue?.ToString();
 
-        var specMapping = GetClassMappings(selectedPhase).FirstOrDefault(gm => spec == $"{gm.ClassName}{gm.SpecName}");
+        var specMapping = GetClassMappings(selectedGearSet).FirstOrDefault(gm => spec == $"{gm.ClassName}{gm.SpecName}");
 
         if (specMapping == null)
         {
@@ -41,7 +43,7 @@ public partial class GuideImporterView : UserControl
 
         try
         {
-            await WowheadImporter.ImportClass(specMapping, specMapping.Phase, _importCancelToken.Token, (log) => ConsoleOut.Text += log + Environment.NewLine);
+            await importer.ImportClass(specMapping, specMapping.GearSet, _importCancelToken.Token, (log) => ConsoleOut.Text += log + Environment.NewLine);
 
             ConsoleOut.Text += $"{spec} Completed! - Verification Passed!" + Environment.NewLine;
         }
@@ -55,9 +57,9 @@ public partial class GuideImporterView : UserControl
         }
     }
     
-    private IEnumerable<ClassGuideMapping> GetClassMappings(int selectedPhase)
+    private IEnumerable<ClassGuideMapping> GetClassMappings(string selectedGearSet)
     {
-        return new ClassSpecGuideMappings().GuideMappings.Where(cm => cm.Phase == selectedPhase);
+        return new ClassSpecGuideMappings().GuideMappings.Where(cm => cm.GearSet == selectedGearSet);
     }
     
     private async void ImportAllClick(object sender, RoutedEventArgs e)
@@ -66,9 +68,9 @@ public partial class GuideImporterView : UserControl
         _importCancelToken = new CancellationTokenSource();
 
         string result = string.Empty;
-        var selectedPhase = cmbPhase.SelectedIndex;
-        var specMappingList = GetClassMappings(selectedPhase);
-        await WowheadImporter.ImportClasses(specMappingList, specMappingList.First().Phase, _importCancelToken.Token, (log) => ConsoleOut.Text += log + Environment.NewLine);
+        var selectedGearSet = cmbPhase?.SelectedValue?.ToString();
+        var specMappingList = GetClassMappings(selectedGearSet);
+        await importer.ImportClasses(specMappingList, specMappingList.First().GearSet, _importCancelToken.Token, (log) => ConsoleOut.Text += log + Environment.NewLine);
     }
 
     private void CancelClick(object sender, RoutedEventArgs e)
@@ -86,9 +88,9 @@ public partial class GuideImporterView : UserControl
     private void VerifyClick(object sender, RoutedEventArgs e)
     {
         ConsoleOut.Text = string.Empty;
-        var selectedPhase = cmbPhase.SelectedIndex;
+        var selectedGearSet = cmbPhase?.SelectedValue?.ToString();
 
-        var specMappingList = GetClassMappings(selectedPhase);
+        var specMappingList = GetClassMappings(selectedGearSet  );
 
         foreach(var specMapping in specMappingList)
         {
@@ -99,7 +101,7 @@ public partial class GuideImporterView : UserControl
             {
                 foreach(var phase in guide.Item2.Keys)
                 {
-                    WowheadImporter.VerifyGuide(guide.Item2[phase].ToList());
+                    importer.VerifyGuide(guide.Item2[phase].ToList());
                 }
 
                 ConsoleOut.Text += $"{className}, Verification Passed!" + Environment.NewLine;
@@ -116,7 +118,7 @@ public partial class GuideImporterView : UserControl
     {
         ConsoleOut.Text = "Refreshing Items...";
 
-        WowheadImporter.RefreshItems();
+        importer.RefreshItems();
 
         ConsoleOut.Text = "Items Refreshed";
     }
@@ -135,7 +137,7 @@ public partial class GuideImporterView : UserControl
     {
         ConsoleOut.Text = $"Refreshing Enchants..." + Environment.NewLine + ConsoleOut.Text;
         _importCancelToken = new CancellationTokenSource();
-        await WowheadImporter.UpdateEnchantsFromWowhead(_importCancelToken.Token, (s) => { ConsoleOut.Text = s + Environment.NewLine + ConsoleOut.Text; });
+        await importer.UpdateEnchantsFromWowhead(_importCancelToken.Token, (s) => { ConsoleOut.Text = s + Environment.NewLine + ConsoleOut.Text; });
     }
 
     private async Task RefreshAllItemSources()
@@ -143,10 +145,10 @@ public partial class GuideImporterView : UserControl
         ConsoleOut.Text = $"Refreshing Items..." + Environment.NewLine + ConsoleOut.Text;
         _importCancelToken = new CancellationTokenSource();
 
-        WowheadImporter.ImportNewItems();
+        importer.ImportNewItems();
 
-        await WowheadImporter.UpdateItemsFromWowhead(_importCancelToken.Token, (s) => { ConsoleOut.Text = s + Environment.NewLine + ConsoleOut.Text; });
+        await importer.UpdateItemsFromWowhead(_importCancelToken.Token, (s) => { ConsoleOut.Text = s + Environment.NewLine + ConsoleOut.Text; });
 
-        WowheadImporter.RefreshItems();
+        importer.RefreshItems();
     }
 }

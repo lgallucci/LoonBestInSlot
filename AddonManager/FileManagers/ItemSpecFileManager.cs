@@ -6,8 +6,8 @@ namespace AddonManager.FileManagers;
 public static class ItemSpecFileManager
 {
     public static void WriteItemSpec(string path, string className, string specName, string classUri,
-        Dictionary<int, List<EnchantSpec>> enchantsList,
-        Dictionary<int, List<ItemSpec>> itemsList)
+        Dictionary<string, List<EnchantSpec>> enchantsList,
+        Dictionary<string, List<ItemSpec>> itemsList)
     {
         var itemSB = new StringBuilder();
 
@@ -47,10 +47,10 @@ public static class ItemSpecFileManager
         System.IO.File.WriteAllText(path, itemSB.ToString());
     }
 
-    public static Tuple<Dictionary<int, List<EnchantSpec>>, Dictionary<int, List<ItemSpec>>> ReadGuide(string path)
+    public static Tuple<Dictionary<string, List<EnchantSpec>>, Dictionary<string, List<ItemSpec>>> ReadGuide(string path)
     {
-        var enchants = new Dictionary<int, List<EnchantSpec>>();
-        var items = new Dictionary<int, List<ItemSpec>>();
+        var enchants = new Dictionary<string, List<EnchantSpec>>();
+        var items = new Dictionary<string, List<ItemSpec>>();
 
         string[] itemSpecLines = System.IO.File.ReadAllLines(path);
 
@@ -67,13 +67,13 @@ public static class ItemSpecFileManager
                 var itemSplit = itemSpecLine.Replace("LBIS:AddEnchant(spec", "").Trim().Split('"');
 
                 var enchantId = Int32.Parse(itemSplit[1]);
-                var phase = Int32.Parse(itemSplit[0].Replace(", ", ""));
+                var gearSet = itemSplit[0].Replace(", ", "");
                 var slot = itemSplit[3];
 
-                if (!enchants.ContainsKey(phase))
-                    enchants.Add(phase, new List<EnchantSpec>());
+                if (!enchants.ContainsKey(gearSet))
+                    enchants.Add(gearSet, new List<EnchantSpec>());
 
-                enchants[phase].Add(new EnchantSpec
+                enchants[gearSet].Add(new EnchantSpec
                 {
                     EnchantId = enchantId,
                     Name = itemSplit[4].Replace("]) --", ""),
@@ -86,12 +86,12 @@ public static class ItemSpecFileManager
                 var itemSplit = itemSpecLine.Replace("LBIS:AddItem(spec", "").Trim().Split('"');
 
                 var itemId = Int32.Parse(itemSplit[1]);
-                var phase = Int32.Parse(itemSplit[0].Replace(", ", ""));
+                var gearSet = itemSplit[0].Replace(", ", "");
 
-                if (!items.ContainsKey(phase))
-                    items.Add(phase, new List<ItemSpec>());
+                if (!items.ContainsKey(gearSet))
+                    items.Add(gearSet, new List<ItemSpec>());
 
-                items[phase].Add(new ItemSpec
+                items[gearSet].Add(new ItemSpec
                 {
                     ItemId = itemId,
                     Slot = itemSplit[3],
@@ -103,7 +103,7 @@ public static class ItemSpecFileManager
             }
         }
 
-        return new Tuple<Dictionary<int, List<EnchantSpec>>, Dictionary<int, List<ItemSpec>>>(enchants, items);
+        return new Tuple<Dictionary<string, List<EnchantSpec>>, Dictionary<string, List<ItemSpec>>>(enchants, items);
 
     }
 }

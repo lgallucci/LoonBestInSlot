@@ -13,6 +13,7 @@ public class ClassGuideMapping
     public string WebAddress { get; set; }
     public string SpecName { get; set; }
     public string ClassName { get; set; }
+    public string GearSet { get; set; } = "Raid";
 }
 
 public class GuideMapping

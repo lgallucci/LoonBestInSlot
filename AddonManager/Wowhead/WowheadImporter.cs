@@ -40,7 +40,7 @@ public class SlotSwaps
     }
 }
 
-public static class WowheadImporter
+public class WowheadImporter : GuideImporter
 {
     private static SlotSwaps _slotSwaps = new SlotSwaps();
     private class ImportItemSource
@@ -77,7 +77,7 @@ public static class WowheadImporter
         
     };
 
-    public static bool VerifyGuide(List<ItemSpec> items)
+    public override bool VerifyGuide(List<ItemSpec> items)
     {
         bool verificationSucceeded = true;
         var requiredWords = new string[] { "BIS", "Alt" };
@@ -110,7 +110,7 @@ public static class WowheadImporter
         return verificationSucceeded;
     }
 
-    public static async Task ImportClasses(IEnumerable<ClassGuideMapping> specList, int phaseNumber, CancellationToken cancelToken, Action<string> logFunc)
+    public override async Task ImportClasses(IEnumerable<ClassGuideMapping> specList, string gearSet, CancellationToken cancelToken, Action<string> logFunc)
     {
         var addresses = new List<string>();
         var addressToSpec = new Dictionary<string, List<ClassGuideMapping>>();
@@ -133,7 +133,7 @@ public static class WowheadImporter
             {
                 try
                 {
-                    string result = await ImportClassInternal(spec, phaseNumber, doc, (s) => { }, cancelToken);
+                    string result = await ImportClassInternal(spec, gearSet, doc, (s) => { }, cancelToken);
 
                     logFunc($"{spec.ClassName} {spec.SpecName} Completed! - Verification Passed!");
                 }
@@ -151,19 +151,19 @@ public static class WowheadImporter
         logFunc($"Done!");
     }
 
-    public static async Task<string> ImportClass(ClassGuideMapping classGuide, int phaseNumber, CancellationToken cancelToken, Action<string> logFunc)
+    public override async Task<string> ImportClass(ClassGuideMapping classGuide,string gearSet, CancellationToken cancelToken, Action<string> logFunc)
     {
         var result = string.Empty;
 
         var doc = await Common.LoadFromWebPage(classGuide.WebAddress, logFunc, cancelToken);
 
         if (doc != null)
-            result = await ImportClassInternal(classGuide, phaseNumber, doc, logFunc, cancelToken);
+            result = await ImportClassInternal(classGuide, gearSet, doc, logFunc, cancelToken);
 
         return result;
     }
 
-    private static async Task<string> ImportClassInternal(ClassGuideMapping classGuideMapping, int phaseNumber, IHtmlDocument doc, Action<string> logFunc,  CancellationToken cancelToken)
+    private async Task<string> ImportClassInternal(ClassGuideMapping classGuideMapping, string gearSet, IHtmlDocument doc, Action<string> logFunc,  CancellationToken cancelToken)
     {
         var sb = new StringBuilder();
         (Dictionary<int, EnchantSpec>, Dictionary<int, ItemSpec>) itemsAndEnchants;
@@ -198,8 +198,8 @@ public static class WowheadImporter
                 }
                 File.WriteAllText(Constants.CombinePath(Constants.ItemDbPath, @$"\ItemSlots.json"), JsonConvert.SerializeObject(itemSlots, Formatting.Indented));
 
-                if (!guide.Item1.ContainsKey(phaseNumber))
-                    guide.Item1.Add(phaseNumber, new List<EnchantSpec>());
+                if (!guide.Item1.ContainsKey(gearSet))
+                    guide.Item1.Add(gearSet, new List<EnchantSpec>());
                 // else
                 //     guide.Item2[phaseNumber].Clear();
 
@@ -212,16 +212,16 @@ public static class WowheadImporter
                 //     }
                 // }
 
-                if (!guide.Item2.ContainsKey(phaseNumber))
-                    guide.Item2.Add(phaseNumber, new List<ItemSpec>());
+                if (!guide.Item2.ContainsKey(gearSet))
+                    guide.Item2.Add(gearSet, new List<ItemSpec>());
                 else
-                    guide.Item2[phaseNumber].Clear();
-                guide.Item2[phaseNumber].AddRange(itemsAndEnchants.Item2.Values.ToList());
+                    guide.Item2[gearSet].Clear();
+                guide.Item2[gearSet].AddRange(itemsAndEnchants.Item2.Values.ToList());
 
-                WriteEnchantsInternal(guide.Item1[phaseNumber], logFunc);
-                WriteItemsInternal(guide.Item2[phaseNumber], logFunc);
+                WriteEnchantsInternal(guide.Item1[gearSet], logFunc);
+                WriteItemsInternal(guide.Item2[gearSet], logFunc);
                 ItemSpecFileManager.WriteItemSpec(Constants.CombinePath(Constants.AddonPath, $@"\Guides\{className.Replace(" ", "")}.lua"), 
-                    classGuideMapping.ClassName, classGuideMapping.SpecName, classGuideMapping.ClassUri,
+                    classGuideMapping.ClassName, classGuideMapping.SpecName, classGuideMapping.WebAddress,
                     guide.Item1, guide.Item2);
             }
             else
@@ -360,7 +360,7 @@ public static class WowheadImporter
         ItemSourceFileManager.WriteEnchantSources(enchantSources);
     }
 
-    public static void RefreshItems()
+    public override void RefreshItems()
     {
         var itemSources = ItemSourceFileManager.ReadItemSources();
         var csvLootTable = new Dictionary<int, CsvLootTable>();
@@ -546,7 +546,7 @@ public static class WowheadImporter
         }
     }
 
-    public static void ImportNewItems()
+    public override void ImportNewItems()
     {
         var itemSources = ItemSourceFileManager.ReadItemSources();
         var csvLootTable = new Dictionary<int, CsvLootTable>();
@@ -629,7 +629,7 @@ public static class WowheadImporter
         }
     }
 
-    public static async Task UpdateItemsFromWowhead(CancellationToken cancelToken, Action<string> writeToLog)
+    public override async Task UpdateItemsFromWowhead(CancellationToken cancelToken, Action<string> writeToLog)
     {
         var itemSources = ItemSourceFileManager.ReadItemSources();
 
@@ -729,7 +729,7 @@ public static class WowheadImporter
         ItemSourceFileManager.WriteItemSources(itemSources);
     }
 
-    public static async Task UpdateEnchantsFromWowhead(CancellationToken cancelToken, Action<object> writeToLog)
+    public override async Task UpdateEnchantsFromWowhead(CancellationToken cancelToken, Action<string> writeToLog)
     {
         var enchantSources = ItemSourceFileManager.ReadEnchantSources();
 
@@ -870,7 +870,7 @@ public static class WowheadImporter
         ItemSourceFileManager.WriteEnchantSources(enchantSources);
     }
 
-    public static string GetCostText(AngleSharp.Dom.IElement element)
+    private static string GetCostText(AngleSharp.Dom.IElement element)
     {
         string currencyNumber = "";
         foreach(var currency in element.Children)
@@ -897,7 +897,7 @@ public static class WowheadImporter
         return currencyNumber;
     }
 
-    public static string GetCurrencyName(IHtmlAnchorElement anchor)
+    private static string GetCurrencyName(IHtmlAnchorElement anchor)
     {
         var sourceText = "unknown";
         bool success = false;

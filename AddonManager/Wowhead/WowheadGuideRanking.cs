@@ -21,11 +21,10 @@ internal static class WowheadGuideRanking
         ("ffb", "FFB", null)
     };
 
-    internal static string GetBisStatus(string rank, bool firstForSlot, int phase)
+    internal static string GetBisStatus(string rank, bool firstForSlot, string gearSet)
     {
         var text = rank.ToLowerInvariant();
-        var hasOtherPhase = PhaseMarker.Matches(text).Any(match =>
-            !int.TryParse(match.Groups[1].Value, out var mentionedPhase) || mentionedPhase != phase);
+        var hasOtherPhase = PhaseMarker.Matches(text).Any(match => match.Groups[1].Value != gearSet);
         var isAlt = AltMarkers.Any(text.Contains) || hasOtherPhase;
         var status = firstForSlot || (!isAlt && BisMarkers.Any(text.Contains)) ? "BIS" : "Alt";
 
