@@ -193,6 +193,46 @@ Assert(nonEnchants.Count == 4 && nonEnchants[15404].Slot == "Head" &&
     nonEnchants[15402].Slot == "Legs" && !nonEnchants.ContainsKey(15400) &&
     nonEnchants[12460].Slot == "Ranged" && nonEnchants[19057].Slot == "Chest",
     "Qualified arcanums, scopes, and armor kits should match their exact catalog entries.");
-Assert(mythicSimLogs.Any(log => log.Contains("Unknown Armor Kit") && log.Contains("not found")),
-    "Unknown enchant labels should be reported.");
+Assert(mythicSimLogs.Any(log => log.Contains("Unknown Armor Kit") && log.Contains("not found") && log.Contains("Feet")),
+    "Unknown enchant labels and their slots should be reported.");
+
+const string slotEnchantsHtml = """
+    <section id="pre-raid">
+      <div><h3>Neck</h3><a href="/item=501">Neck</a>
+        <span class="text-q-uncommon/90">Agility</span></div>
+      <div><h3>Back</h3><a href="/item=502">Back</a>
+        <span class="text-q-uncommon/90">Agility</span></div>
+      <div><h3>Hands</h3><a href="/item=503">Hands</a>
+        <span class="text-q-uncommon/90">Greater Agility</span></div>
+      <div><h3>Feet</h3><a href="/item=504">Feet</a>
+        <span class="text-q-uncommon/90">Greater Agility</span></div>
+      <div><h3>Wrists</h3><a href="/item=505">Wrists</a>
+        <span class="text-q-uncommon/90">Agility (+5 Agility)</span></div>
+      <div><h3>Chest</h3><a href="/item=506">Chest</a>
+        <span class="text-q-uncommon/90">Greater Agility</span></div>
+      <div><h3>Main hand</h3><a href="/item=507">Weapon</a>
+        <span class="text-q-uncommon/90">Agility</span></div>
+    </section>
+    """;
+var slotEnchantCatalog = new[]
+{
+    new EnchantSource { EnchantId = 1249059, Name = "Enchant Necklace - Agility" },
+    new EnchantSource { EnchantId = 1219587, Name = "Enchant Cloak - Agility" },
+    new EnchantSource { EnchantId = 20012, Name = "Enchant Gloves - Greater Agility" },
+    new EnchantSource { EnchantId = 20023, Name = "Enchant Boots - Greater Agility" },
+    new EnchantSource { EnchantId = 13815, Name = "Enchant Gloves - Agility" },
+    new EnchantSource { EnchantId = 13882, Name = "Enchant Bracer - Agility" },
+    new EnchantSource { EnchantId = 23800, Name = "Enchant Weapon - Agility" },
+    new EnchantSource { EnchantId = 27837, Name = "Enchant 2H Weapon - Agility" }
+};
+mythicSimLogs.Clear();
+var slotEnchants = MythicSimGuideParser.Parse(mythicSimGuide, "PreRaid",
+    new HtmlParser().ParseDocument(slotEnchantsHtml), mythicSimLogs.Add, slotEnchantCatalog).Item1;
+Assert(slotEnchants.Count == 5 && slotEnchants[1249059].Slot == "Neck" &&
+    slotEnchants[1219587].Slot == "Back" && slotEnchants[20012].Slot == "Hands" &&
+    slotEnchants[20023].Slot == "Feet" && slotEnchants[13882].Slot == "Wrist",
+    "Abbreviated enchant names should resolve using the gear slot, including with a qualifier.");
+Assert(mythicSimLogs.Any(log => log.Contains("Chest") && log.Contains("not found")) &&
+    mythicSimLogs.Any(log => log.Contains("Main Hand") && log.Contains("multiple")),
+    "Incompatible and ambiguous slot matches should be reported rather than guessed.");
 Console.WriteLine("MythicSim guide parser tests passed.");

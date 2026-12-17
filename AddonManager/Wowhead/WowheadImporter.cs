@@ -133,7 +133,8 @@ public class WowheadImporter : GuideImporter
             {
                 try
                 {
-                    string result = await ImportClassInternal(spec, gearSet, doc, (s) => { }, cancelToken);
+                    string result = await ImportClassInternal(spec, gearSet, doc, (s) => { }, cancelToken,
+                        message => logFunc($"{spec.ClassName} {spec.SpecName} ({gearSet}): {message}"));
 
                     logFunc($"{spec.ClassName} {spec.SpecName} Completed! - Verification Passed!");
                 }
@@ -167,7 +168,8 @@ public class WowheadImporter : GuideImporter
         ClassGuideMapping classGuide, string gearSet, IHtmlDocument doc, Action<string> logFunc)
         => new WowheadGuideParser().ParseWowheadGuide(classGuide, doc, logFunc);
 
-    private async Task<string> ImportClassInternal(ClassGuideMapping classGuideMapping, string gearSet, IHtmlDocument doc, Action<string> logFunc,  CancellationToken cancelToken)
+    private async Task<string> ImportClassInternal(ClassGuideMapping classGuideMapping, string gearSet, IHtmlDocument doc,
+        Action<string> logFunc, CancellationToken cancelToken, Action<string>? parserLogFunc = null)
     {
         var sb = new StringBuilder();
         (Dictionary<int, EnchantSpec>, Dictionary<int, ItemSpec>) itemsAndEnchants;
@@ -178,7 +180,7 @@ public class WowheadImporter : GuideImporter
             {
                 var guide = ItemSpecFileManager.ReadGuide(Constants.CombinePath(Constants.AddonPath, $@"\Guides\{className.Replace(" ", "")}.lua"));
 
-                itemsAndEnchants = ParseGuide(classGuideMapping, gearSet, doc, logFunc);
+                itemsAndEnchants = ParseGuide(classGuideMapping, gearSet, doc, parserLogFunc ?? logFunc);
 
                 var jsonFileString = File.ReadAllText(Constants.CombinePath(Constants.ItemDbPath, @$"\ItemSlots.json"));
                 var itemSlots = JsonConvert.DeserializeObject<Dictionary<int, string>>(jsonFileString) ?? new Dictionary<int, string>();
@@ -202,9 +204,7 @@ public class WowheadImporter : GuideImporter
                 }
                 File.WriteAllText(Constants.CombinePath(Constants.ItemDbPath, @$"\ItemSlots.json"), JsonConvert.SerializeObject(itemSlots, Formatting.Indented));
 
-                if (!guide.Item1.ContainsKey(gearSet))
-                    guide.Item1.Add(gearSet, new List<EnchantSpec>());
-                UpdateEnchants(guide.Item1[gearSet], itemsAndEnchants.Item1);
+                guide.Item1[gearSet] = itemsAndEnchants.Item1.Values.ToList();
 
                 if (!guide.Item2.ContainsKey(gearSet))
                     guide.Item2.Add(gearSet, new List<ItemSpec>());
@@ -258,32 +258,6 @@ public class WowheadImporter : GuideImporter
         }
 
         return _slotSwaps[lastBreadcrumb?.TextContent?.Trim() ?? ""];
-    }
-
-    private static void UpdateEnchants(List<EnchantSpec> guide, Dictionary<int, EnchantSpec> itemsAndEnchants)
-    {
-        foreach (var enchant in itemsAndEnchants)
-        {
-            if (!guide.Any(g => g.EnchantId == enchant.Value.EnchantId))
-            {
-                guide.Add(enchant.Value);
-            }
-            else
-            {
-                var matchingEnchant = guide.First(g => g.EnchantId == enchant.Value.EnchantId);
-
-                var newSlotList = enchant.Value.Slot.Split("~")
-                                                    .Union(matchingEnchant.Slot.Split("~")).Distinct()
-                                                    .ToList();
-                newSlotList.Sort((x, y) =>
-                {
-                    return ItemSpec.SortOrder[x] > ItemSpec.SortOrder[y] ? 1 :
-                    ItemSpec.SortOrder[x] == ItemSpec.SortOrder[y] ? 0 : -1;
-                });
-
-                matchingEnchant.Slot = string.Join("~", newSlotList);
-            }
-        }
     }
 
     private static void WriteItemsInternal(List<ItemSpec> items, Action<string> logFunc)

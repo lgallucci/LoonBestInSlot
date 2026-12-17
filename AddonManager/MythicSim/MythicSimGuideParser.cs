@@ -27,6 +27,24 @@ public static class MythicSimGuideParser
         { "Ranged", "Ranged" }
     };
 
+    private static readonly Dictionary<string, string[]> EnchantSlotNames = new()
+    {
+        { "Head", new[] { "Head", "Helm" } },
+        { "Neck", new[] { "Neck", "Necklace" } },
+        { "Shoulder", new[] { "Shoulder", "Shoulders" } },
+        { "Back", new[] { "Back", "Cloak" } },
+        { "Chest", new[] { "Chest" } },
+        { "Wrist", new[] { "Wrist", "Bracer", "Bracers" } },
+        { "Hands", new[] { "Hands", "Gloves" } },
+        { "Waist", new[] { "Waist", "Belt" } },
+        { "Legs", new[] { "Legs" } },
+        { "Feet", new[] { "Feet", "Boots" } },
+        { "Ring", new[] { "Ring" } },
+        { "Main Hand", new[] { "Weapon", "2H Weapon", "Main Hand", "Main-Hand" } },
+        { "Off Hand", new[] { "Weapon", "Off Hand", "Off-Hand", "Shield" } },
+        { "Ranged", new[] { "Ranged", "Ranged Weapon" } }
+    };
+
     public static string GetSectionId(string gearSet) =>
         string.Equals(gearSet, "PreRaid", StringComparison.OrdinalIgnoreCase) ? "pre-raid" : "raid";
 
@@ -112,9 +130,8 @@ public static class MythicSimGuideParser
             .ToList();
         if (matches.Count == 0)
         {
-            var suffix = $" - {enchantText}";
             matches = enchantCatalog
-                .Where(source => source.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                .Where(source => MatchesEnchantSlot(source.Name, enchantText, slot))
                 .ToList();
         }
         var qualifierStart = enchantText.LastIndexOf(" (", StringComparison.Ordinal);
@@ -126,9 +143,8 @@ public static class MythicSimGuideParser
                 .ToList();
             if (matches.Count == 0)
             {
-                var suffix = $" - {displayName}";
                 matches = enchantCatalog
-                    .Where(source => source.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                    .Where(source => MatchesEnchantSlot(source.Name, displayName, slot))
                     .ToList();
             }
         }
@@ -136,7 +152,7 @@ public static class MythicSimGuideParser
         if (matches.Count != 1)
         {
             var reason = matches.Count == 0 ? "was not found" : "matched multiple enchant IDs";
-            logFunc($"Skipped MythicSim enchant '{enchantText}' because it {reason} in the enchant catalog.");
+            logFunc($"Skipped MythicSim enchant '{enchantText}' for {slot} because it {reason} in the enchant catalog.");
             return;
         }
 
@@ -156,6 +172,11 @@ public static class MythicSimGuideParser
             enchant.Slot = $"{enchant.Slot}~{slot}";
         }
     }
+
+    private static bool MatchesEnchantSlot(string sourceName, string enchantName, string slot) =>
+        EnchantSlotNames.TryGetValue(slot, out var names) &&
+        names.Any(name => string.Equals(sourceName, $"Enchant {name} - {enchantName}",
+            StringComparison.OrdinalIgnoreCase));
 
     private static int GetItemId(IHtmlAnchorElement anchor)
     {

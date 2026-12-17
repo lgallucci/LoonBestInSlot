@@ -28,3 +28,6 @@ links but unrecognized columns are logged; an entirely unrecognized guide or a
 malformed recognized row fails the import instead of replacing a guide with no items.
 
 Run the parser checks with `dotnet run --project tests/WowheadGuideParser.Tests`.
+
+Import All displays skipped enchant messages with their class, spec, gear set, and slot.
+Its output is also appended to `AddonManager/ItemDatabase/GuideImport.log`.

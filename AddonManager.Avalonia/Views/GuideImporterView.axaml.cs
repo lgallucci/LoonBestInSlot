@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Security;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using AddonManager.Avalonia.ViewModels;
@@ -83,10 +85,30 @@ public partial class GuideImporterView : UserControl
         ConsoleOut.Text = string.Empty;
         _importCancelToken = new CancellationTokenSource();
 
-        string result = string.Empty;
         var selectedGearSet = cmbPhase?.SelectedItem as string;
         var specMappingList = GetClassMappings(selectedGearSet);
-        await importer.ImportClasses(specMappingList, specMappingList.First().GearSet, _importCancelToken.Token, (log) => ConsoleOut.Text += log + Environment.NewLine);
+        var logPath = Constants.CombinePath(Constants.ItemDbPath, "GuideImport.log");
+        var logContents = new StringBuilder().AppendLine($"--- {DateTimeOffset.Now:O} Import All ({selectedGearSet}) ---");
+        try
+        {
+            await importer.ImportClasses(specMappingList, specMappingList.First().GearSet, _importCancelToken.Token, log =>
+            {
+                ConsoleOut.Text += log + Environment.NewLine;
+                logContents.AppendLine(log);
+            });
+        }
+        finally
+        {
+            try
+            {
+                File.AppendAllText(logPath, logContents.AppendLine().ToString());
+                ConsoleOut.Text += $"Import log saved to: {logPath}" + Environment.NewLine;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                ConsoleOut.Text += $"ERROR! Could not save import log to {logPath}: {ex.Message}" + Environment.NewLine;
+            }
+        }
     }
 
     private void CancelClick(object sender, RoutedEventArgs e)

@@ -3,12 +3,12 @@ function LBIS:LoadShamanEnhancement()
 
     LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Rapidity
     LBIS:AddEnchant(specPreRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility
-    LBIS:AddEnchant(specPreRaid, "20025", LBIS.L["Chest"]) --Formula: Enchant Chest - Greater Stats
-    LBIS:AddEnchant(specPreRaid, "20010", LBIS.L["Wrist"]) --Formula: Enchant Bracer - Superior Strength
-    LBIS:AddEnchant(specPreRaid, "1248640", LBIS.L["Hands"]) --Enchant Gloves - Superior Strength
-    LBIS:AddEnchant(specPreRaid, "20023", LBIS.L["Feet"]) --Formula: Enchant Boots - Greater Agility
-    LBIS:AddEnchant(specPreRaid, "1249019", LBIS.L["Neck"]) --Formula: Enchant Necklace - Strength
-    LBIS:AddEnchant(specPreRaid, "20034", LBIS.L["Main Hand"].."~"..LBIS.L["Off Hand"]) --Enchant Weapon - Crusader
+    LBIS:AddEnchant(specPreRaid, "20025", LBIS.L["Chest"]) --Enchant Chest - Greater Stats
+    LBIS:AddEnchant(specPreRaid, "20010", LBIS.L["Wrist"]) --Enchant Bracer - Superior Strength
+    LBIS:AddEnchant(specPreRaid, "13948", LBIS.L["Hands"]) --Enchant Gloves - Minor Haste
+    LBIS:AddEnchant(specPreRaid, "20023", LBIS.L["Feet"]) --Enchant Boots - Greater Agility
+    LBIS:AddEnchant(specPreRaid, "1249019", LBIS.L["Neck"]) --Enchant Necklace - Strength
+    LBIS:AddEnchant(specPreRaid, "1219580", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Spellblasting
 
     LBIS:AddItem(specPreRaid, "252605", LBIS.L["Head"], "BIS") --Black Dragonscale Helm
     LBIS:AddItem(specPreRaid, "227021", LBIS.L["Head"], "Alt") --Face of The Five Thunders

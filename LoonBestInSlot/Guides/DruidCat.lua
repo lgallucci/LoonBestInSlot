@@ -1,28 +1,13 @@
 function LBIS:LoadDruidCat()
     local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Cat"], LBIS.L["PreRaid"])
 
-    LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"]) --Arcanum of Rapidity
-    LBIS:AddEnchant(specPreRaid, "15402", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity
-    LBIS:AddEnchant(specPreRaid, "15400", LBIS.L["Head"]) --Lesser Arcanum of Voracity
-    LBIS:AddEnchant(specPreRaid, "22599", LBIS.L["Shoulder"]) --Chromatic Mantle of the Dawn
-    LBIS:AddEnchant(specPreRaid, "22597", LBIS.L["Shoulder"]) --Nature Mantle of the Dawn
+    LBIS:AddEnchant(specPreRaid, "15402", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity (+8 Agility)
     LBIS:AddEnchant(specPreRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility
-    LBIS:AddEnchant(specPreRaid, "20015", LBIS.L["Back"]) --Enchant Cloak - Superior Defense
-    LBIS:AddEnchant(specPreRaid, "13882", LBIS.L["Back"]) --Enchant Cloak - Lesser Agility
     LBIS:AddEnchant(specPreRaid, "20025", LBIS.L["Chest"]) --Enchant Chest - Greater Stats
-    LBIS:AddEnchant(specPreRaid, "19057", LBIS.L["Chest"].."~"..LBIS.L["Hands"].."~"..LBIS.L["Legs"]) --Rugged Armor Kit
-    LBIS:AddEnchant(specPreRaid, "13941", LBIS.L["Chest"]) --Enchant Chest - Stats
     LBIS:AddEnchant(specPreRaid, "1248599", LBIS.L["Wrist"]) --Enchant Bracer - Superior Agility
-    LBIS:AddEnchant(specPreRaid, "1248500", LBIS.L["Wrist"]) --Enchant Bracer - Greater Agility
-    LBIS:AddEnchant(specPreRaid, "20011", LBIS.L["Wrist"]) --Enchant Bracer - Superior Stamina
     LBIS:AddEnchant(specPreRaid, "20012", LBIS.L["Hands"]) --Enchant Gloves - Greater Agility
-    LBIS:AddEnchant(specPreRaid, "13815", LBIS.L["Hands"]) --Enchant Gloves - Agility
-    LBIS:AddEnchant(specPreRaid, "1254772", LBIS.L["Legs"]) --Forceful Rugged Armor Kit
-    LBIS:AddEnchant(specPreRaid, "1328948", LBIS.L["Feet"]) --Enchant Boots - Speed
     LBIS:AddEnchant(specPreRaid, "20023", LBIS.L["Feet"]) --Enchant Boots - Greater Agility
-    LBIS:AddEnchant(specPreRaid, "13935", LBIS.L["Feet"]) --Enchant Boots - Agility
     LBIS:AddEnchant(specPreRaid, "1249059", LBIS.L["Neck"]) --Enchant Necklace - Agility
-    LBIS:AddEnchant(specPreRaid, "1249019", LBIS.L["Neck"]) --Enchant Necklace - Strength
     LBIS:AddEnchant(specPreRaid, "20030", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Superior Impact
 
     LBIS:AddItem(specPreRaid, "12587", LBIS.L["Head"], "BIS") --Eye of Rend
