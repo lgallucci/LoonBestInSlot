@@ -243,6 +243,10 @@ function LBIS:CreateDropdown(opts, width)
 
     dropdown:SetWidth(width)
     dropdown:SetDefaultText(selected)
+    -- Nested radios would otherwise display only their own text (the spec), so show the full value.
+    dropdown:SetSelectionTranslator(function(selection)
+        return selection.data
+    end)
     dropdown:SetupMenu(function(_, root)
         local function addRadio(menu, value)
             local text, data = value, value

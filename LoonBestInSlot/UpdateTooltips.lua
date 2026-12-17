@@ -6,10 +6,22 @@ local function iconOffset(col, row)
 	return offsetString .. ":" .. (row * 64 + iconCutoff) .. ":" .. ((row + 1) * 64 - iconCutoff)
 end
 
+-- Number of specs per class that have tooltips enabled and are not overridden by a custom list.
+local function countEnabledSpecs(foundCustom)
+	local enabled = {};
+	for specId, classSpec in pairs(LBIS.ClassSpec) do
+		if LBISSettings.Tooltip[specId] and foundCustom[specId] == nil then
+			enabled[classSpec.Class] = (enabled[classSpec.Class] or 0) + 1;
+		end
+	end
+	return enabled;
+end
+
 local function buildCombinedTooltip(entry, combinedTooltip, foundCustom)
 
 	local classCount = {};
 	local combinedSpecs = {};
+	local enabledSpecs = countEnabledSpecs(foundCustom);
 
 	for k, v in pairs(entry) do
 		if LBISSettings.Tooltip[k] and foundCustom[k] == nil then
@@ -25,9 +37,8 @@ local function buildCombinedTooltip(entry, combinedTooltip, foundCustom)
 	end
 
 	for _, v in pairs(combinedSpecs) do
-		if (v.Class ~= "Druid" and classCount[v.Class..v.Bis] == 3) then
-			v.Spec = "";
-		elseif (v.Class == "Druid" and classCount[v.Class..v.Bis] == 4) then
+		local count = classCount[v.Class..v.Bis];
+		if count > 1 and count == enabledSpecs[v.Class] then
 			v.Spec = "";
 		end
 		table.insert(combinedTooltip, { Class = v.Class, Spec = v.Spec, Bis = v.Bis })
