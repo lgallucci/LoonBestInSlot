@@ -21,47 +21,35 @@ LBISSettingsDefault =
 	Tooltip = {}
 };
 
--- Every spec with a tooltip toggle. Tooltips default to on unless Default = false (niche variants).
+-- Every default spec with a tooltip toggle.
 local Specs = {
 	{ Class = "Druid", Spec = "Balance" },
 	{ Class = "Druid", Spec = "Bear" },
 	{ Class = "Druid", Spec = "Cat" },
 	{ Class = "Druid", Spec = "Restoration" },
 	{ Class = "Hunter", Spec = "Beast Mastery" },
-	{ Class = "Hunter", Spec = "Beast Mastery Turret", Default = false },
 	{ Class = "Hunter", Spec = "Marksmanship" },
-	{ Class = "Hunter", Spec = "Marksmanship Turret", Default = false },
 	{ Class = "Hunter", Spec = "Survival" },
-	{ Class = "Hunter", Spec = "Survival Melee", Default = false },
 	{ Class = "Mage", Spec = "Arcane" },
 	{ Class = "Mage", Spec = "Fire" },
 	{ Class = "Mage", Spec = "Frost" },
-	{ Class = "Mage", Spec = "Frostfire", Default = false },
 	{ Class = "Paladin", Spec = "Holy" },
-	{ Class = "Paladin", Spec = "Holy Protection", Default = false },
 	{ Class = "Paladin", Spec = "Protection" },
-	{ Class = "Paladin", Spec = "Ret Protection", Default = false },
 	{ Class = "Paladin", Spec = "Retribution" },
-	{ Class = "Paladin", Spec = "Shockadin", Default = false },
 	{ Class = "Priest", Spec = "Discipline" },
 	{ Class = "Priest", Spec = "Holy" },
 	{ Class = "Priest", Spec = "Shadow" },
-	{ Class = "Priest", Spec = "Smite", Default = false },
 	{ Class = "Rogue", Spec = "Assassination" },
 	{ Class = "Rogue", Spec = "Combat" },
 	{ Class = "Rogue", Spec = "Subtlety" },
 	{ Class = "Shaman", Spec = "Elemental" },
-	{ Class = "Shaman", Spec = "Elehance", Default = false },
 	{ Class = "Shaman", Spec = "Enhancement" },
 	{ Class = "Shaman", Spec = "Restoration" },
 	{ Class = "Warlock", Spec = "Affliction" },
 	{ Class = "Warlock", Spec = "Demonology" },
-	{ Class = "Warlock", Spec = "Demonology Fire", Default = false },
 	{ Class = "Warlock", Spec = "Destruction" },
-	{ Class = "Warlock", Spec = "Destruction Fire", Default = false },
 	{ Class = "Warrior", Spec = "Arms" },
 	{ Class = "Warrior", Spec = "Fury" },
-	{ Class = "Warrior", Spec = "Fury Protection", Default = false },
 	{ Class = "Warrior", Spec = "Protection" },
 };
 
