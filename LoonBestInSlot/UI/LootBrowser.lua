@@ -32,18 +32,7 @@ function LBIS.BrowserWindow:ToggleWindow()
     end
 end
 
-local customListTabButton;
-local customEditTabButton;
 function LBIS.BrowserWindow:RefreshItems()    
-
-    if LBISSettings.ShowCustom then
-        customListTabButton:Show()
-        customEditTabButton:Show()
-    else
-        customListTabButton:Hide()
-        customEditTabButton:Hide()
-    end
-
     if LBISSettings.OpenTab == "ItemList" then
         PanelTemplates_SetTab(LBIS.BrowserWindow.Window.Container, 1);
         --LBIS:MeasureCode("RefreshItems", function()
@@ -52,11 +41,8 @@ function LBIS.BrowserWindow:RefreshItems()
     elseif LBISSettings.OpenTab == "EnchantList" then
         PanelTemplates_SetTab(LBIS.BrowserWindow.Window.Container, 2);
         LBIS.EnchantList:UpdateItems();        
-    elseif LBISSettings.OpenTab == "CustomItemList" then
-        PanelTemplates_SetTab(LBIS.BrowserWindow.Window.Container, 3);
-        LBIS.CustomItemList:UpdateItems();
     elseif LBISSettings.OpenTab == "CustomEditList" then
-        PanelTemplates_SetTab(LBIS.BrowserWindow.Window.Container, 4);
+        PanelTemplates_SetTab(LBIS.BrowserWindow.Window.Container, 3);
         LBIS.CustomEditList:UpdateItems();
     end
 end
@@ -67,7 +53,7 @@ local window_cache = {};
 function LBIS:InitializeUI()
     for specId, spec in pairs(LBIS.ClassSpec) do
         if strlen(spec.Spec) > 0 then
-            window_cache[spec.Class..": "..spec.Spec] = {};
+            window_cache[spec.Name] = {};
         end
     end
 end
@@ -190,30 +176,43 @@ local function createTabs(window, content)
         LBIS.BrowserWindow:RefreshItems();
     end);
 
-    customListTabButton = CreateFrame("Button", "ContainerTab3", window, "PanelTabButtonTemplate")
-    customListTabButton:SetText(LBIS.L["Custom"]);
-    PanelTemplates_TabResize(customListTabButton);
-    customListTabButton:SetScript("OnClick", function(self)
-        PanelTemplates_SetTab(content, 3);
-        LBISSettings.OpenTab = "CustomItemList";
-
-        LBIS.BrowserWindow:RefreshItems();
-    end);
-
-    customEditTabButton = CreateFrame("Button", "ContainerTab4", window, "PanelTabButtonTemplate")
+    local customEditTabButton = CreateFrame("Button", "ContainerTab3", window, "PanelTabButtonTemplate")
     customEditTabButton:SetText(LBIS.L["Edit"]);
     PanelTemplates_TabResize(customEditTabButton);
     customEditTabButton:SetScript("OnClick", function(self)
-        PanelTemplates_SetTab(content, 4);
+        PanelTemplates_SetTab(content, 3);
         LBISSettings.OpenTab = "CustomEditList";
 
         LBIS.BrowserWindow:RefreshItems();
     end);
 
-    content.Tabs = { itemListTabButton, enchantListTabButton, customListTabButton, customEditTabButton };
-    PanelTemplates_SetNumTabs(content, 4);
+    content.Tabs = { itemListTabButton, enchantListTabButton, customEditTabButton };
+    PanelTemplates_SetNumTabs(content, 3);
     PanelTemplates_SetTab(content, 1);
 end
+
+StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC"] = {
+    text = "Create a custom spec name for %s:",
+    button1 = "Create",
+    button2 = "Cancel",
+    hasEditBox = true,
+    maxLetters = 40,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    OnShow = function(self)
+        self.EditBox:SetText("");
+        self.EditBox:SetFocus();
+    end,
+    OnAccept = function(self, class)
+        local specName = strtrim(self.EditBox:GetText());
+        if specName ~= "" then
+            if LBIS.BrowserWindow.CreateCustomSpecCallback then
+                LBIS.BrowserWindow.CreateCustomSpecCallback(class, specName);
+            end
+        end
+    end,
+};
 
 StaticPopupDialogs["MY_ADDON_COPY_LINK"] = {
     text = "Press Ctrl+C to copy the link:",
@@ -317,6 +316,18 @@ local function createDropDowns(window)
         ['parent']=window,
         ['title']='Spec:',
         ['items']= getSpecList(),
+        ['actionItems']= {
+            {
+                text = "Create Custom Spec",
+                func = function()
+                    local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
+                    local spec = LBIS.ClassSpec[specId];
+                    if spec then
+                        StaticPopup_Show("LBIS_CREATE_CUSTOM_SPEC", spec.Class, nil, spec.Class);
+                    end
+                end
+            }
+        },
         ['defaultVal']=LBISSettings.SelectedSpec,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
             LBISSettings.SelectedSpec = dropdown_val;
@@ -326,6 +337,21 @@ local function createDropDowns(window)
     }
     window.SpecDropDown = LBIS:CreateDropdown(spec_opts, 180);
     window.SpecDropDown:SetPoint("TOPLEFT", window, 20, -45);
+
+    LBIS.BrowserWindow.CreateCustomSpecCallback = function(class, specName)
+        local specId = LBIS:RegisterCustomSpec(class, specName);
+        if specId == nil then
+            return;
+        end
+        local spec = LBIS.ClassSpec[specId];
+        if window_cache[spec.Name] == nil then
+            window_cache[spec.Name] = {};
+        end
+        LBISSettings.SelectedSpec = spec.Name;
+        spec_opts.items = getSpecList();
+        window.SpecDropDown:SetDefaultText(spec.Name);
+        LBIS.BrowserWindow:RefreshItems();
+    end
     SetLinkButtonText("View "..LBISSettings.SelectedSpec.." Guide on Wowhead");
 
     local slot_opts = {

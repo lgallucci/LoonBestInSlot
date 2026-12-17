@@ -14,7 +14,7 @@ SlashCmdList["LOONBESTINSLOT"] = function(command)
 	elseif command == "edit" then
 		LBIS.BrowserWindow:OpenWindow("CustomEditList")
 	elseif command == "custom" then
-		LBIS.BrowserWindow:OpenWindow("CustomItemList")
+			LBIS.BrowserWindow:OpenWindow("ItemList")
 	elseif command == "settings"	then		
 		C_SettingsUtil.OpenSettingsPanel(LBIS.SettingsCategoryId)
 	end
@@ -24,6 +24,7 @@ function LBIS:Startup()
 
 	LBIS:CreateSettings();
 	LBIS:RegisterMiniMap();
+	LBIS:LoadCustomSpecs();
     LBIS:PreCacheItems();
 	LBIS:LoadGuides();
 	LBIS:InitializeUI();

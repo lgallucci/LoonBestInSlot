@@ -260,6 +260,13 @@ function LBIS:CreateDropdown(opts, width)
                 addRadio(root, value)
             end
         end
+
+        if opts.actionItems and #opts.actionItems > 0 then
+            root:CreateDivider();
+            for _, action in ipairs(opts.actionItems) do
+                root:CreateButton(action.text, action.func);
+            end
+        end
     end)
 
     local dd_title = dropdown:CreateFontString(nil, 'OVERLAY', 'GameFontNormalSmall')

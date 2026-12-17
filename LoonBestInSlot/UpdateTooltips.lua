@@ -48,14 +48,14 @@ end
 local function buildCustomTooltip(priorityEntry, combinedTooltip)
 
 	local foundCustom = {}
-	local showTooltip = false;
-	if LBISSettings.ShowCustom and priorityEntry ~= nil then
+	if priorityEntry ~= nil then
 		for k, v in pairs(priorityEntry) do
 
 			local classSpec = LBIS.ClassSpec[k]
-			foundCustom[k] = true;
-
-			table.insert(combinedTooltip, { Class = classSpec.Class, Spec = classSpec.Spec, Bis = v.TooltipText })
+			if classSpec then
+				foundCustom[k] = true;
+				table.insert(combinedTooltip, { Class = classSpec.Class, Spec = classSpec.Spec, Bis = v.TooltipText })
+			end
 		end
 	end
 

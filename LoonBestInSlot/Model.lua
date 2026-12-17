@@ -40,6 +40,43 @@ function LBIS:GetSpecId(name)
 	return LBIS.NameToSpecId[name];
 end
 
+function LBIS:RegisterCustomSpec(class, spec)
+	spec = strtrim(spec);
+	if strlen(spec) == 0 then
+		return nil;
+	end
+
+	local name = class..": "..spec;
+	if LBIS.NameToSpecId[name] then
+		return LBIS.NameToSpecId[name];
+	end
+
+	local customSpec = LBIS:RegisterSpec(class, spec, "Custom", "");
+	customSpec.Custom = true;
+	LBISServerSettings.CustomSpecs = LBISServerSettings.CustomSpecs or {};
+	table.insert(LBISServerSettings.CustomSpecs, { Class = class, Spec = spec });
+	LBISServerSettings.CustomList = LBISServerSettings.CustomList or {};
+	LBISServerSettings.CustomList[customSpec.Id] = LBISServerSettings.CustomList[customSpec.Id] or {};
+	if LBISSettings then
+		LBISSettings.Tooltip = LBISSettings.Tooltip or {};
+		LBISSettings.Tooltip[customSpec.Id] = true;
+	end
+
+	return customSpec.Id;
+end
+
+function LBIS:LoadCustomSpecs()
+	LBISServerSettings.CustomSpecs = LBISServerSettings.CustomSpecs or {};
+	for _, customSpec in ipairs(LBISServerSettings.CustomSpecs) do
+		if customSpec.Class and customSpec.Spec then
+			LBIS:RegisterSpec(customSpec.Class, customSpec.Spec, "Custom", "").Custom = true;
+			local specId = customSpec.Spec..customSpec.Class;
+			LBISServerSettings.CustomList = LBISServerSettings.CustomList or {};
+			LBISServerSettings.CustomList[specId] = LBISServerSettings.CustomList[specId] or {};
+		end
+	end
+end
+
 -- Splits a "Head~Legs" style slot string into a list; custom list entries only carry the string.
 function LBIS:GetSlots(entry)
 	if not entry.Slots then

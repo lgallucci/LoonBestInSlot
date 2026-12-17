@@ -118,7 +118,47 @@ function LBIS.ItemList:UpdateItems()
         local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
         local specItems = LBIS.ItemsBySpecAndId[specId];
         local spec = LBIS.ClassSpec[specId];
-        LBIS.WowheadClassGuideLink = spec.Uri;
+        LBIS.WowheadClassGuideLink = spec and spec.Uri or "";
+
+        if spec and spec.Custom then
+            local customList = LBISServerSettings.CustomList[specId];
+            if customList == nil then
+                LBIS.BrowserWindow.Window.ShowUnavailable("Custom Spec not available");
+            else
+                local hasItems = false;
+                for slot, slotList in LBIS:spairs(customList, function(table, k1, k2)
+                    local item1Score = LBIS.ItemSlotOrder[k1] or 100;
+                    local item2Score = LBIS.ItemSlotOrder[k2] or 100;
+                    return item1Score < item2Score;
+                end) do
+                    local customRank = 0;
+                    for _, item in pairs(slotList) do
+                        if item.ItemId and item.ItemId > 0 then
+                            hasItems = true;
+                            customRank = customRank + 1;
+                            local specItem = {
+                                Id = item.ItemId,
+                                Slot = slot,
+                                Bis = item.TooltipText,
+                                Rank = customRank,
+                                SortOrder = customRank
+                            };
+                            local specItemSource = LBIS.ItemSources[item.ItemId];
+                            if specItemSource == nil then
+                                specItemSource = { Name = "Not Available", SourceType = "Not Available", Zone = "Not Available", Source = "Not Available", SourceLocation = "Not Available", SourceNumber = "0" };
+                            end
+                            if IsInFaction(specItemSource) and LBIS:IsInSlot(specItem) and LBIS:IsInSource(specItemSource) and LBIS:IsInZone(specItemSource) then
+                                point = LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, "C_"..LBISSettings.SelectedSpec.."_"..specItemSource.Name.."_"..specItem.Id, point, LBIS.CreateItemRow);
+                            end
+                        end
+                    end
+                end
+                if not hasItems then
+                    LBIS.BrowserWindow.Window.ShowUnavailable("Custom Spec not available");
+                end
+            end
+            return;
+        end
 
         if specItems == nil then
             LBIS.BrowserWindow.Window.ShowUnavailable();

@@ -10,7 +10,6 @@ LBISSettingsDefault =
 	SelectedSourceType = LBIS.L["All"],
 	SelectedZone = LBIS.L["All"],
 	SelectedZoneNumber = LBIS.L["All"],
-	ShowCustom = false,
 	HideObsolete = false,
 	WindowScale = 1,
 	OpenTab = "ItemList",
@@ -71,19 +70,11 @@ LBISServerSettingsDefault =
 {
 	ItemCache = {},
 	CustomList = {},
+	CustomSpecs = {},
 	LastCacheDate = nil,
 }
 
 local function CreateAdditionalOptions(lbis_options)
-	lbis_options.args["showCustom"] = {
-		type = "toggle",
-		name = LBIS.L["Show Custom"],
-		desc = LBIS.L["Show Custom"],
-		get = function(info) return LBISSettings.ShowCustom end,
-		set = function(info, val) LBISSettings.ShowCustom = val end,
-		width = 1.1,
-		order = 1001,
-	};
 	lbis_options.args["hideObsolete"] = {
 		type = "toggle",
 		name = LBIS.L["Hide Obsolete Items"],
