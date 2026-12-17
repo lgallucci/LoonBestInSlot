@@ -14,9 +14,9 @@ function LBIS:LoadWarriorArms()
     LBIS:AddEnchant(specPreRaid, "1328948", LBIS.L["Feet"]) --Enchant Boots - Speed
     LBIS:AddEnchant(specPreRaid, "20023", LBIS.L["Feet"]) --Enchant Boots - Greater Agility
     LBIS:AddEnchant(specPreRaid, "1249019", LBIS.L["Neck"]) --Enchant Necklace - Strength
-    LBIS:AddEnchant(specPreRaid, "20034", LBIS.L["Two Hand"]) --Enchant Weapon - Crusader
-    LBIS:AddEnchant(specPreRaid, "20030", LBIS.L["Two Hand"]) --Enchant 2H Weapon - Superior Impact
-    LBIS:AddEnchant(specPreRaid, "7218", LBIS.L["Two Hand"]) --Iron Counterweight
+    LBIS:AddEnchant(specPreRaid, "20034", LBIS.L["Main Hand"]) --Enchant Weapon - Crusader
+    LBIS:AddEnchant(specPreRaid, "20030", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Superior Impact
+    LBIS:AddEnchant(specPreRaid, "7218", LBIS.L["Main Hand"]) --Iron Counterweight
 
     LBIS:AddItem(specPreRaid, "12640", LBIS.L["Head"], "BIS") --Lionheart Helm
     LBIS:AddItem(specPreRaid, "20521", LBIS.L["Head"], "Alt") --Fury Visor

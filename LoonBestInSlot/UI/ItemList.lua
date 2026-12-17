@@ -15,7 +15,6 @@ LBIS.ItemSlotOrder[LBIS.L["Ring"]] = 10;
 LBIS.ItemSlotOrder[LBIS.L["Trinket"]] = 11;
 LBIS.ItemSlotOrder[LBIS.L["Main Hand"]] = 12;
 LBIS.ItemSlotOrder[LBIS.L["Off Hand"]] = 13;
-LBIS.ItemSlotOrder[LBIS.L["Two Hand"]] = 14;
 LBIS.ItemSlotOrder[LBIS.L["Main Hand~Off Hand"]] = 15;
 LBIS.ItemSlotOrder[LBIS.L["Ranged"]] = 16;
 
@@ -86,7 +85,6 @@ slotToWowCodes[LBIS.L["Ring"]] = "FINGER0SLOT,FINGER1SLOT";
 slotToWowCodes[LBIS.L["Trinket"]] = "TRINKET0SLOT,TRINKET1SLOT";
 slotToWowCodes[LBIS.L["Main Hand"]] = "MAINHANDSLOT";
 slotToWowCodes[LBIS.L["Off Hand"]] = "SECONDARYHANDSLOT";
-slotToWowCodes[LBIS.L["Two Hand"]] = "MAINHANDSLOT";
 slotToWowCodes[LBIS.L["Ranged"]] = "RANGEDSLOT";
 
 function ToPrintableBoolean(boolValue)

@@ -599,7 +599,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Trinket"] = "장신구";
   LBIS.L["Turning Point"] = "전세 역전";
   LBIS.L["Turning the Tide"] = "전황의 변화";
-  LBIS.L["Two Hand"] = "양손";
   LBIS.L["Undercutting the Competition"] = "경쟁자 처치";
   LBIS.L["Vaelastrasz the Corrupt"] = "타락한 밸라스트라즈";
   LBIS.L["Vanquish the Raven God"] = "무찌르자, 까마귀 신!";

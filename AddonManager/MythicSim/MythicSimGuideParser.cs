@@ -23,7 +23,7 @@ public static class MythicSimGuideParser
         { "Trinket 2", "Trinket" },
         { "Main hand", "Main Hand" },
         { "Off hand", "Off Hand" },
-        { "Two hand", "Two Hand" },
+        { "Two hand", "Main Hand" },
         { "Ranged", "Ranged" }
     };
 

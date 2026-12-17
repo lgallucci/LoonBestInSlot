@@ -70,7 +70,7 @@ public class WowheadImporter : GuideImporter
 
     private static List<string> _allowedSlots = new List<string>()
     { "Head", "Shoulder", "Back", "Chest", "Wrist", "Hands", "Waist", "Legs", "Feet", "Neck", "Ring",
-    "Trinket", "Main Hand", "Off Hand", "Two Hand", "Main Hand~Off Hand", "Ranged"};
+    "Trinket", "Main Hand", "Off Hand", "Main Hand~Off Hand", "Ranged"};
 
     private static HashSet<int> _tierPieces = new HashSet<int>
     {

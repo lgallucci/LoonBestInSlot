@@ -23,12 +23,12 @@ function LBIS:LoadPaladinRetProtection()
     LBIS:AddEnchant(specPreRaid, "1249060", LBIS.L["Neck"]) --Enchant Necklace - Deflection
     LBIS:AddEnchant(specPreRaid, "1249059", LBIS.L["Neck"]) --Enchant Necklace - Agility
     LBIS:AddEnchant(specPreRaid, "1249057", LBIS.L["Neck"]) --Enchant Necklace - Spell Power
-    LBIS:AddEnchant(specPreRaid, "1248760", LBIS.L["Main Hand"].."~"..LBIS.L["Two Hand"]) --Enchant Weapon - Recovery
-    LBIS:AddEnchant(specPreRaid, "23800", LBIS.L["Main Hand"].."~"..LBIS.L["Two Hand"]) --Enchant Weapon - Agility
-    LBIS:AddEnchant(specPreRaid, "20034", LBIS.L["Main Hand"].."~"..LBIS.L["Two Hand"]) --Enchant Weapon - Crusader
-    LBIS:AddEnchant(specPreRaid, "20032", LBIS.L["Main Hand"].."~"..LBIS.L["Two Hand"]) --Enchant Weapon - Lifestealing
-    LBIS:AddEnchant(specPreRaid, "13898", LBIS.L["Main Hand"].."~"..LBIS.L["Two Hand"]) --Enchant Weapon - Fiery Weapon
-    LBIS:AddEnchant(specPreRaid, "6296", LBIS.L["Main Hand"].."~"..LBIS.L["Two Hand"]) --Fiery Blaze Enchantment
+    LBIS:AddEnchant(specPreRaid, "1248760", LBIS.L["Main Hand"]) --Enchant Weapon - Recovery
+    LBIS:AddEnchant(specPreRaid, "23800", LBIS.L["Main Hand"]) --Enchant Weapon - Agility
+    LBIS:AddEnchant(specPreRaid, "20034", LBIS.L["Main Hand"]) --Enchant Weapon - Crusader
+    LBIS:AddEnchant(specPreRaid, "20032", LBIS.L["Main Hand"]) --Enchant Weapon - Lifestealing
+    LBIS:AddEnchant(specPreRaid, "13898", LBIS.L["Main Hand"]) --Enchant Weapon - Fiery Weapon
+    LBIS:AddEnchant(specPreRaid, "6296", LBIS.L["Main Hand"]) --Fiery Blaze Enchantment
     LBIS:AddEnchant(specPreRaid, "20017", LBIS.L["Off Hand"]) --Enchant Shield - Greater Stamina
     LBIS:AddEnchant(specPreRaid, "16623", LBIS.L["Off Hand"]) --Thorium Shield Spike
     LBIS:AddEnchant(specPreRaid, "13689", LBIS.L["Off Hand"]) --Enchant Shield - Lesser Block

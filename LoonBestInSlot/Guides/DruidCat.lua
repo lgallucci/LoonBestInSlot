@@ -23,7 +23,7 @@ function LBIS:LoadDruidCat()
     LBIS:AddEnchant(specPreRaid, "13935", LBIS.L["Feet"]) --Enchant Boots - Agility
     LBIS:AddEnchant(specPreRaid, "1249059", LBIS.L["Neck"]) --Enchant Necklace - Agility
     LBIS:AddEnchant(specPreRaid, "1249019", LBIS.L["Neck"]) --Enchant Necklace - Strength
-    LBIS:AddEnchant(specPreRaid, "20030", LBIS.L["Two Hand"]) --Enchant 2H Weapon - Superior Impact
+    LBIS:AddEnchant(specPreRaid, "20030", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Superior Impact
 
     LBIS:AddItem(specPreRaid, "12587", LBIS.L["Head"], "BIS") --Eye of Rend
     LBIS:AddItem(specPreRaid, "252482", LBIS.L["Head"], "Alt") --Blue Suede Hat

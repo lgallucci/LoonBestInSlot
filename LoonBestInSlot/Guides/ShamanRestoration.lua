@@ -9,7 +9,7 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddEnchant(specPreRaid, "1249058", LBIS.L["Neck"]) --Enchant Necklace - Healing Power
     LBIS:AddEnchant(specPreRaid, "1248757", LBIS.L["Main Hand"]) --Enchant Weapon - Insight
     LBIS:AddEnchant(specPreRaid, "1219579", LBIS.L["Off Hand"]) --Enchant Off-Hand - Wisdom
-    LBIS:AddEnchant(specPreRaid, "1248636", LBIS.L["Two Hand"]) --Enchant 2H Weapon - Mighty Healing Power
+    LBIS:AddEnchant(specPreRaid, "1248636", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Mighty Healing Power
 
     LBIS:AddItem(specPreRaid, "12960", LBIS.L["Head"], "BIS") --Tribal War Feathers
     LBIS:AddItem(specPreRaid, "13102", LBIS.L["Head"], "Alt") --Cassandra's Grace

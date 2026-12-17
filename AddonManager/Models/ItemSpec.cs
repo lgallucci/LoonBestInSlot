@@ -18,7 +18,6 @@ public class ItemSpec : IComparable<ItemSpec>
         { "Trinket", 11 },  
         { "Main Hand", 12 }, 
         { "Off Hand", 13 },
-        { "Two Hand", 14 },
         { "Ranged", 15 },
         { "unknown", 16 } 
     };
@@ -78,7 +77,6 @@ public class EnchantSpec : IComparable<EnchantSpec>
         { "Trinket", 11 },  
         { "Main Hand", 12 }, 
         { "Off Hand", 13 },
-        { "Two Hand", 14 }, 
         { "Ranged", 15 },
         { "unknown", 16 } 
     };

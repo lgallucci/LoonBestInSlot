@@ -18,12 +18,12 @@ function LBIS:LoadDruidBear()
     LBIS:AddEnchant(specPreRaid, "1328948", LBIS.L["Feet"]) --Enchant Boots - Speed
     LBIS:AddEnchant(specPreRaid, "1249060", LBIS.L["Neck"]) --Enchant Necklace - Deflection
     LBIS:AddEnchant(specPreRaid, "1249019", LBIS.L["Neck"]) --Enchant Necklace - Strength
-    LBIS:AddEnchant(specPreRaid, "1248760", LBIS.L["Two Hand"]) --Enchant Weapon - Recovery
-    LBIS:AddEnchant(specPreRaid, "27837", LBIS.L["Two Hand"]) --Enchant 2H Weapon - Agility
-    LBIS:AddEnchant(specPreRaid, "20034", LBIS.L["Two Hand"]) --Enchant Weapon - Crusader
-    LBIS:AddEnchant(specPreRaid, "20030", LBIS.L["Two Hand"]) --Enchant 2H Weapon - Superior Impact
-    LBIS:AddEnchant(specPreRaid, "7218", LBIS.L["Two Hand"]) --Iron Counterweight
-    LBIS:AddEnchant(specPreRaid, "6296", LBIS.L["Two Hand"]) --Fiery Blaze Enchantment
+    LBIS:AddEnchant(specPreRaid, "1248760", LBIS.L["Main Hand"]) --Enchant Weapon - Recovery
+    LBIS:AddEnchant(specPreRaid, "27837", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Agility
+    LBIS:AddEnchant(specPreRaid, "20034", LBIS.L["Main Hand"]) --Enchant Weapon - Crusader
+    LBIS:AddEnchant(specPreRaid, "20030", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Superior Impact
+    LBIS:AddEnchant(specPreRaid, "7218", LBIS.L["Main Hand"]) --Iron Counterweight
+    LBIS:AddEnchant(specPreRaid, "6296", LBIS.L["Main Hand"]) --Fiery Blaze Enchantment
 
     LBIS:AddItem(specPreRaid, "287019", LBIS.L["Head"], "BIS") --Defias Enforcer's Mask
     LBIS:AddItem(specPreRaid, "9375", LBIS.L["Head"], "Alt") --Expert Goldminer's Helmet

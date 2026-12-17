@@ -594,7 +594,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Trinket"] = "Abalorio";
   LBIS.L["Turning Point"] = "Punto de inflexión";
   LBIS.L["Turning the Tide"] = "Girando las tornas";
-  LBIS.L["Two Hand"] = "Dos Manos";
   LBIS.L["Undercutting the Competition"] = "Eliminar a la competencia";
   LBIS.L["Vaelastrasz the Corrupt"] = "Vaelastrasz el Corrupto";
   LBIS.L["Vanquish the Raven God"] = "Derrota al Dios Cuervo";

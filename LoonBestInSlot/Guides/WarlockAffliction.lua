@@ -12,8 +12,8 @@ function LBIS:LoadWarlockAffliction()
     LBIS:AddEnchant(specPreRaid, "1249057", LBIS.L["Neck"]) --Enchant Necklace - Spell Power
     LBIS:AddEnchant(specPreRaid, "1248805", LBIS.L["Main Hand"]) --Enchant Weapon - Revelation
     LBIS:AddEnchant(specPreRaid, "1219577", LBIS.L["Off Hand"]) --Enchant Off-Hand - Superior Intellect
-    LBIS:AddEnchant(specPreRaid, "1248607", LBIS.L["Two Hand"]) --Enchant 2H Weapon - Mighty Spell Power
-    LBIS:AddEnchant(specPreRaid, "1219580", LBIS.L["Two Hand"]) --Enchant 2H Weapon - Spellblasting
+    LBIS:AddEnchant(specPreRaid, "1248607", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Mighty Spell Power
+    LBIS:AddEnchant(specPreRaid, "1219580", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Spellblasting
 
     LBIS:AddItem(specPreRaid, "22267", LBIS.L["Head"], "BIS") --Spellweaver's Turban
     LBIS:AddItem(specPreRaid, "18727", LBIS.L["Head"], "Alt") --Crimson Felt Hat

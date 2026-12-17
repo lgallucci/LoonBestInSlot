@@ -76,8 +76,6 @@ internal static class WowheadGuideFormat
     {
         if (slot == "Main Hand" && rank.ToUpper().Contains("OH") && !rank.Contains("MH"))
             return "Off Hand";
-        if (slot == "Main Hand" && rank.ToUpper().Contains("2H") && !rank.Contains("MH"))
-            return "Two Hand";
         return slot;
     }
 
