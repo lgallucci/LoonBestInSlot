@@ -1,5 +1,5 @@
 function LBIS:LoadDruidCat()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Cat"], "0", "https://mythicsim.com/wow-forever/bis/feral-druid")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Cat"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/feral-druid")
 
     LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"]) --Arcanum of Rapidity
     LBIS:AddEnchant(specPreRaid, "15402", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity

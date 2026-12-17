@@ -1,16 +1,26 @@
+-- Registries
+--   ClassSpec[specId]                  -> spec definition
+--   ItemsByIdAndSpec[itemId][specId]   -> entry (items and non-spell enchant items)
+--   SpellsByIdAndSpec[spellId][specId] -> entry (spell enchants)
+--   ItemsBySpecAndId[specId][itemId]   -> entry
+--   EnchantsBySpecAndId[specId][id]    -> entry
+--   Aliases[otherId][targetId] = true  -> other ids (profession recipes, enchant formulas) whose tooltips show targetId's entries
+-- Entry: { Id, Slot, Slots, GearSet, Rank, Bis, SortOrder }
 LBIS.ClassSpec = {};
 LBIS.NameToSpecId = {};
 LBIS.ItemsByIdAndSpec = {};
 LBIS.SpellsByIdAndSpec = {};
-
 LBIS.ItemsBySpecAndId = {};
 LBIS.EnchantsBySpecAndId = {};
+LBIS.Aliases = {};
+
+local nextSortOrder = {};
 
 function LBIS:RegisterSpec(class, spec, gearSet, uri)
 
 	if not spec then spec = "" end
 
-    local classSpec = {
+	local classSpec = {
 		Class = class,
 		Spec = spec,
 		GearSet = gearSet,
@@ -18,13 +28,78 @@ function LBIS:RegisterSpec(class, spec, gearSet, uri)
 	}
 
 	classSpec.Id = spec..class
+	classSpec.Name = strlen(spec) > 0 and (class..": "..spec) or class
 
-    LBIS.ClassSpec[classSpec.Id] = classSpec
+	LBIS.ClassSpec[classSpec.Id] = classSpec
+	LBIS.NameToSpecId[classSpec.Name] = classSpec.Id
 
-    return classSpec
+	return classSpec
 end
 
-local addOrder = 0;
+function LBIS:GetSpecId(name)
+	return LBIS.NameToSpecId[name];
+end
+
+-- Splits a "Head~Legs" style slot string into a list; custom list entries only carry the string.
+function LBIS:GetSlots(entry)
+	if not entry.Slots then
+		entry.Slots = { strsplit("~", entry.Slot) };
+	end
+	return entry.Slots;
+end
+
+local function newEntry(id, slot, gearSet, rank)
+	local entry = { Id = id, Slot = slot, GearSet = gearSet, Rank = rank };
+	entry.Slots = { strsplit("~", slot) };
+	entry.Bis = rank and (gearSet.." "..rank) or "";
+	return entry;
+end
+
+local function store(registry, key, specId, entry)
+	if not registry[key] then
+		registry[key] = {};
+	end
+	registry[key][specId] = entry;
+end
+
+local function addAlias(aliasId, targetId)
+	if aliasId and aliasId > 0 and aliasId ~= targetId then
+		if not LBIS.Aliases[aliasId] then
+			LBIS.Aliases[aliasId] = {};
+		end
+		LBIS.Aliases[aliasId][targetId] = true;
+	end
+end
+
+-- All entries shown on the tooltip of an item id, including its aliases.
+function LBIS:GetEntriesForId(id)
+	local entries = {};
+
+	local function collect(sourceId)
+		for _, registry in ipairs({ LBIS.ItemsByIdAndSpec, LBIS.SpellsByIdAndSpec }) do
+			if registry[sourceId] then
+				for specId, entry in pairs(registry[sourceId]) do
+					entries[specId] = entry;
+				end
+			end
+		end
+	end
+
+	if LBIS.ItemsByIdAndSpec[id] then
+		for specId, entry in pairs(LBIS.ItemsByIdAndSpec[id]) do
+			entries[specId] = entry;
+		end
+	end
+
+	if LBIS.Aliases[id] then
+		for targetId in pairs(LBIS.Aliases[id]) do
+			collect(targetId);
+		end
+	end
+
+	return entries;
+end
+
 function LBIS:AddItem(bisEntry, id, slot, bis)
 
 	if strlen(id) <= 0 then
@@ -32,7 +107,6 @@ function LBIS:AddItem(bisEntry, id, slot, bis)
 	end
 
 	local itemId = tonumber(id);
-
 	local itemSource = LBIS.ItemSources[itemId];
 
 	if itemSource == nil then
@@ -40,38 +114,25 @@ function LBIS:AddItem(bisEntry, id, slot, bis)
 		return
 	end
 
-	if not LBIS.ItemsByIdAndSpec[itemId] then
-		LBIS.ItemsByIdAndSpec[itemId] = {}
-	end
-	
-	local text = bisEntry.GearSet.." "..bis;
+	local specId = bisEntry.Id;
+	local entry = LBIS.ItemsByIdAndSpec[itemId] and LBIS.ItemsByIdAndSpec[itemId][specId];
 
-	local searchedItem = LBIS.ItemsByIdAndSpec[itemId][bisEntry.Id];	
-
-	if searchedItem == nil then
-
-		searchedItem = { Id = itemId, Bis = text, Slot = slot, SortOrder = addOrder }
-
-		if not LBIS.ItemsBySpecAndId[bisEntry.Id] then
-			LBIS.ItemsBySpecAndId[bisEntry.Id] = {}
-		end
-	
+	if entry == nil then
+		entry = newEntry(itemId, slot, bisEntry.GearSet, bis);
+		entry.SortOrder = nextSortOrder[specId] or 0;
+		nextSortOrder[specId] = entry.SortOrder + 1;
 	else
-		searchedItem.Bis = text;
-
-		searchedItem.SortOrder = addOrder;
+		entry.GearSet = bisEntry.GearSet;
+		entry.Rank = bis;
+		entry.Bis = bisEntry.GearSet.." "..bis;
 	end
 
-	LBIS.ItemsBySpecAndId[bisEntry.Id][itemId] = searchedItem;
-	LBIS.ItemsByIdAndSpec[itemId][bisEntry.Id] = searchedItem;
+	store(LBIS.ItemsByIdAndSpec, itemId, specId, entry);
+	store(LBIS.ItemsBySpecAndId, specId, itemId, entry);
 
-	if itemSource.SourceType == LBIS.L["Profession"] and tonumber(itemSource.SourceNumber) ~= nil and tonumber(itemSource.SourceNumber) > 0 then	
-		if not LBIS.ItemsByIdAndSpec[tonumber(itemSource.SourceNumber)] then
-			LBIS.ItemsByIdAndSpec[tonumber(itemSource.SourceNumber)] = {}
-		end			
-		LBIS.ItemsByIdAndSpec[tonumber(itemSource.SourceNumber)][bisEntry.Id] = searchedItem
+	if itemSource.SourceType == LBIS.L["Profession"] then
+		addAlias(tonumber(itemSource.SourceNumber), itemId);
 	end
-	addOrder = addOrder + 1;
 end
 
 function LBIS:AddEnchant(bisEntry, id, slot)
@@ -81,7 +142,6 @@ function LBIS:AddEnchant(bisEntry, id, slot)
 	end
 
 	local enchantId = tonumber(id);
-
 	local enchantSource = LBIS.EnchantSources[enchantId];
 
 	if enchantSource == nil then
@@ -89,36 +149,15 @@ function LBIS:AddEnchant(bisEntry, id, slot)
 		return
 	end
 
-	if not LBIS.EnchantsBySpecAndId[bisEntry.Id] then
-		LBIS.EnchantsBySpecAndId[bisEntry.Id] = {}
-	end
-
-	local designId = tonumber(enchantSource.DesignId);
-
-	local item = { Id = enchantId, Slot = slot, GearSet = bisEntry.GearSet, Bis = "" };
+	local specId = bisEntry.Id;
+	local entry = newEntry(enchantId, slot, bisEntry.GearSet, nil);
 
 	if enchantSource.IsSpell == "False" then
-
-		if not LBIS.ItemsByIdAndSpec[enchantId] then
-			LBIS.ItemsByIdAndSpec[enchantId] = {}
-		end
-
-		LBIS.ItemsByIdAndSpec[enchantId][bisEntry.Id] = { Id = enchantId, Slot = slot, GearSet = "", Bis = "" }		
+		store(LBIS.ItemsByIdAndSpec, enchantId, specId, entry);
 	else
-		if not LBIS.SpellsByIdAndSpec[enchantId] then
-			LBIS.SpellsByIdAndSpec[enchantId] = {}
-		end
-
-		LBIS.SpellsByIdAndSpec[enchantId][bisEntry.Id] = item;
+		store(LBIS.SpellsByIdAndSpec, enchantId, specId, entry);
 	end
 
-	if designId > 0 then
-		if not LBIS.ItemsByIdAndSpec[designId] then
-			LBIS.ItemsByIdAndSpec[designId] = {}
-		end
-
-		LBIS.ItemsByIdAndSpec[designId][bisEntry.Id] = item;
-	end
-
-	LBIS.EnchantsBySpecAndId[bisEntry.Id][enchantId] = item;
+	store(LBIS.EnchantsBySpecAndId, specId, enchantId, entry);
+	addAlias(tonumber(enchantSource.DesignId), enchantId);
 end

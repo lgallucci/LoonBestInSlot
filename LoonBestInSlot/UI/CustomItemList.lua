@@ -45,7 +45,7 @@ function LBIS.CustomItemList:UpdateItems()
 
     LBIS.BrowserWindow:UpdateItemsForSpec(function(point)
 
-        local selectedSpec = LBIS.NameToSpecId[LBISSettings.SelectedSpec];
+        local selectedSpec = LBIS:GetSpecId(LBISSettings.SelectedSpec);
 
         if selectedSpec == nil then
             return;

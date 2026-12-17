@@ -707,10 +707,11 @@ end
 function LBIS:IsInSlot(specItem)
     if LBISSettings.SelectedSlot == LBIS.L["All"] then
         return true;
-    elseif LBISSettings.SelectedSlot == LBIS.L["Ranged"] and specItem.Slot == LBIS.L["Ranged"] then
-        return true;
-    elseif strfind(specItem.Slot, LBISSettings.SelectedSlot) ~= nil then
-        return true;
+    end
+    for _, slot in ipairs(LBIS:GetSlots(specItem)) do
+        if slot == LBISSettings.SelectedSlot then
+            return true;
+        end
     end
     return false;
 end

@@ -13,7 +13,7 @@ public static class ItemSpecFileManager
         var itemSB = new StringBuilder();
 
         itemSB.AppendLine($"function LBIS:Load{className.Replace(" ", "")}{specName.Replace(" ", "")}()");
-        itemSB.AppendLine($"    local specPreRaid = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], \"0\", \"{classUri}\")");
+        itemSB.AppendLine($"    local specPreRaid = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], LBIS.L[\"PreRaid\"], \"{classUri}\")");
 
         itemSB.AppendLine();
         foreach (var phaseEnchants in enchantsList)

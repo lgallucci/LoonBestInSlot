@@ -1,5 +1,5 @@
 function LBIS:LoadShamanElemental()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Shaman"], LBIS.L["Elemental"], "0", "https://mythicsim.com/wow-forever/bis/elemental-shaman")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Shaman"], LBIS.L["Elemental"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/elemental-shaman")
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit

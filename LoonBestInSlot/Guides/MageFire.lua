@@ -1,5 +1,5 @@
 function LBIS:LoadMageFire()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Fire"], "0", "https://mythicsim.com/wow-forever/bis/fire-mage")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Fire"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/fire-mage")
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Hands"].."~"..LBIS.L["Legs"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit

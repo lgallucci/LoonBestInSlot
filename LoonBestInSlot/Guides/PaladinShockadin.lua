@@ -1,5 +1,5 @@
 function LBIS:LoadPaladinShockadin()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Shockadin"], "0", "https://mythicsim.com/wow-forever/bis/shockadin-paladin")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Shockadin"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/shockadin-paladin")
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "20014", LBIS.L["Back"]) --Enchant Cloak - Greater Resistance

@@ -1,5 +1,5 @@
 function LBIS:LoadPaladinRetribution()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Retribution"], "0", "https://mythicsim.com/wow-forever/bis/retribution-paladin")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Retribution"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/retribution-paladin")
 
     LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Rapidity
     LBIS:AddEnchant(specPreRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility

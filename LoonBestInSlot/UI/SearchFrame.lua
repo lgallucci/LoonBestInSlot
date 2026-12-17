@@ -55,7 +55,7 @@ local function showCustomList()
         if LBIS.CustomEditList.Items[sItem.ItemId] == nil then
             LBIS.CustomEditList.Items[sItem.ItemId] = {};
         end
-        LBIS.CustomEditList.Items[sItem.ItemId][LBIS.NameToSpecId[LBISSettings.SelectedSpec]] = sItem;
+        LBIS.CustomEditList.Items[sItem.ItemId][LBIS:GetSpecId(LBISSettings.SelectedSpec)] = sItem;
 
         LBIS:GetItemInfo(sItem.ItemId, function(item)
             f.CustomButtons[itemCount].ItemButton:SetNormalTexture(item.Texture);
@@ -103,7 +103,7 @@ local function showCustomList()
             f.CustomButtons[itemCount].DeleteButton:SetScript("OnClick", function(self, button)
                 if button == "LeftButton" then
                     table.remove(LBIS.SearchFrame.ItemList, self.CustomIndex);
-                    LBIS.CustomEditList.Items[sItem.ItemId][LBIS.NameToSpecId[LBISSettings.SelectedSpec]] = nil;
+                    LBIS.CustomEditList.Items[sItem.ItemId][LBIS:GetSpecId(LBISSettings.SelectedSpec)] = nil;
                     showCustomList();
                 end
             end);

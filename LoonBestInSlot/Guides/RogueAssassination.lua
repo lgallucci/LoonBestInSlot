@@ -1,5 +1,5 @@
 function LBIS:LoadRogueAssassination()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Rogue"], LBIS.L["Assassination"], "0", "https://mythicsim.com/wow-forever/bis/assassination-rogue")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Rogue"], LBIS.L["Assassination"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/assassination-rogue")
 
     LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Rapidity
     LBIS:AddEnchant(specPreRaid, "15402", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity

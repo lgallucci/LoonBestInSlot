@@ -1,5 +1,5 @@
 function LBIS:LoadHunterSurvival()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Hunter"], LBIS.L["Survival"], "0", "https://mythicsim.com/wow-forever/bis/survival-hunter")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Hunter"], LBIS.L["Survival"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/survival-hunter")
 
     LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Rapidity
     LBIS:AddEnchant(specPreRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility

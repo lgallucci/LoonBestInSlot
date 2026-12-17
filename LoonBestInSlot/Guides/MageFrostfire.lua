@@ -1,5 +1,5 @@
 function LBIS:LoadMageFrostfire()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Frostfire"], "0", "https://mythicsim.com/wow-forever/bis/frostfire-mage")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Frostfire"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/frostfire-mage")
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "20028", LBIS.L["Chest"]) --Enchant Chest - Major Intellect

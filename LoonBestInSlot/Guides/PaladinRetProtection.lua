@@ -1,5 +1,5 @@
 function LBIS:LoadPaladinRetProtection()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Ret Protection"], "0", "https://mythicsim.com/wow-forever/bis/ret-protection-paladin")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Ret Protection"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/ret-protection-paladin")
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "15400", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity

@@ -1,5 +1,5 @@
 function LBIS:LoadWarriorArms()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warrior"], LBIS.L["Arms"], "0", "https://mythicsim.com/wow-forever/bis/arms-warrior")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warrior"], LBIS.L["Arms"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/arms-warrior")
 
     LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Rapidity
     LBIS:AddEnchant(specPreRaid, "15397", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity

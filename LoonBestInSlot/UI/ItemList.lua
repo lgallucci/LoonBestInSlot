@@ -115,7 +115,7 @@ function LBIS.ItemList:UpdateItems()
 
     LBIS.BrowserWindow:UpdateItemsForSpec(function(point)
 
-        local specId = LBIS.NameToSpecId[LBISSettings.SelectedSpec];
+        local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
         local specItems = LBIS.ItemsBySpecAndId[specId];
         local spec = LBIS.ClassSpec[specId];
         LBIS.WowheadClassGuideLink = spec.Uri;

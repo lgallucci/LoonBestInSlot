@@ -8,8 +8,8 @@ local function itemSortFunction(table, k1, k2)
     local item1Score = 0;
     local item2Score = 0;
 
-    local item1Slot = strsplit("~", item1.Slot);
-    local item2lot = strsplit("~", item2.Slot);
+    local item1Slot = LBIS:GetSlots(item1)[1];
+    local item2lot = LBIS:GetSlots(item2)[1];
 
     if LBIS.ItemSlotOrder[item1Slot] < LBIS.ItemSlotOrder[item2lot] then
         item1Score = item1Score + 1000;
@@ -29,22 +29,6 @@ local function itemSortFunction(table, k1, k2)
     else
         return item1Score > item2Score
     end
-end
-
-local function IsInSlot(specItem)
-    local slot1, slot2, slot3, slot4 = strsplit("~", specItem.Slot);
-    if LBISSettings.SelectedSlot == LBIS.L["All"] then
-        return true;
-    elseif slot1 ~= nil and strfind(slot1, LBISSettings.SelectedSlot) ~= nil then
-        return true;
-    elseif slot2 ~= nil and strfind(slot2, LBISSettings.SelectedSlot) ~= nil then
-        return true;
-    elseif slot3 ~= nil and strfind(slot3, LBISSettings.SelectedSlot) ~= nil then
-        return true;
-    elseif slot4 ~= nil and strfind(slot4, LBISSettings.SelectedSlot) ~= nil then
-        return true;
-    end
-    return false;
 end
 
 local function createItemRow(f, specEnchant, specEnchantSource)
@@ -136,7 +120,7 @@ function LBIS.EnchantList:UpdateItems()
 
     LBIS.BrowserWindow:UpdateItemsForSpec(function(point)
 
-        local specId = LBIS.NameToSpecId[LBISSettings.SelectedSpec];
+        local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
         local specEnchants = LBIS.EnchantsBySpecAndId[specId];
         local spec = LBIS.ClassSpec[specId];
         LBIS.WowheadClassGuideLink = spec.Uri;

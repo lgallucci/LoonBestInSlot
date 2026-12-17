@@ -1,5 +1,5 @@
 function LBIS:LoadDruidBalance()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Balance"], "0", "https://mythicsim.com/wow-forever/bis/balance-druid")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Balance"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/balance-druid")
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit

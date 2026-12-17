@@ -1,5 +1,5 @@
 function LBIS:LoadMageArcane()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Arcane"], "0", "https://mythicsim.com/wow-forever/bis/arcane-mage")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Arcane"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/arcane-mage")
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Hands"].."~"..LBIS.L["Legs"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit

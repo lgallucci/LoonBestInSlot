@@ -1,5 +1,5 @@
 function LBIS:LoadPriestShadow()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Priest"], LBIS.L["Shadow"], "0", "https://mythicsim.com/wow-forever/bis/shadow-priest")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Priest"], LBIS.L["Shadow"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/shadow-priest")
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "22596", LBIS.L["Shoulder"]) --Shadow Mantle of the Dawn

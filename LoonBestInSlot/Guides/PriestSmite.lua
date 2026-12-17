@@ -1,5 +1,5 @@
 function LBIS:LoadPriestSmite()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Priest"], LBIS.L["Smite"], "0", "https://mythicsim.com/wow-forever/bis/smite-priest")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Priest"], LBIS.L["Smite"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/smite-priest")
 
     LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "15406", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity

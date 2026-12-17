@@ -1,5 +1,5 @@
 function LBIS:LoadHunterMarksmanshipTurret()
-    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Hunter"], LBIS.L["Marksmanship Turret"], "0", "https://mythicsim.com/wow-forever/bis/marksmanship-hunter-turret")
+    local specPreRaid = LBIS:RegisterSpec(LBIS.L["Hunter"], LBIS.L["Marksmanship Turret"], LBIS.L["PreRaid"], "https://mythicsim.com/wow-forever/bis/marksmanship-hunter-turret")
 
     LBIS:AddEnchant(specPreRaid, "15402", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity
     LBIS:AddEnchant(specPreRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility

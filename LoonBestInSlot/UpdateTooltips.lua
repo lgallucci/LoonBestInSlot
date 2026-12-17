@@ -83,12 +83,7 @@ local function onTooltipSetItem(tooltip)
 		foundCustom = buildCustomTooltip(LBIS.CustomEditList.Items[itemId], combinedTooltip)
 	end
 
-	local itemEntries = {};
-	if LBIS.ItemsByIdAndSpec[itemId] then
-		for key, entry in pairs(LBIS.ItemsByIdAndSpec[itemId]) do
-			itemEntries[key] = entry;
-		end
-	end
+	local itemEntries = LBIS:GetEntriesForId(itemId);
 
 	if LBIS.TierSources[itemId] then
 		for k, v in pairs(LBIS.TierSources[itemId]) do
@@ -96,10 +91,8 @@ local function onTooltipSetItem(tooltip)
 				foundCustom = buildCustomTooltip(LBIS.CustomEditList.Items[v], combinedTooltip)
 			end
 
-			if LBIS.ItemsByIdAndSpec[v] then
-				for key, entry in pairs(LBIS.ItemsByIdAndSpec[v]) do
-					itemEntries[key] = entry;
-				end
+			for key, entry in pairs(LBIS:GetEntriesForId(v)) do
+				itemEntries[key] = entry;
 			end
 		end
 	end
