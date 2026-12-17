@@ -33,17 +33,25 @@ end
 LBIS = { L = setmetatable({}, { __index = function(_, key) return key end }) }
 LBISSettings = { SelectedSpec = "Mage: Fire", Tooltip = { FireMage = true } }
 LBISServerSettings = { CustomSpecs = {}, CustomList = {} }
-dofile("LoonBestInSlot/Model.lua")
-local default = LBIS:RegisterSpec("Mage", "Fire", "PreRaid", "guide-url")
-LBIS.ItemsBySpecAndId[default.Id] = {}
-for i = 1, 8 do
-	LBIS.ItemsBySpecAndId[default.Id][i] = {
-		Id = i, Slot = "Head", SortOrder = i, Bis = "PreRaid Alt",
-	}
+LBIS.ItemSources = {}
+LBIS.EnchantSources = { [2] = { IsSpell = "False" }, [25] = { IsSpell = "True" } }
+for i = 1, 9 do
+	LBIS.ItemSources[i] = { Name = "Item "..i, SourceFaction = "B" }
 end
-LBIS.ItemsBySpecAndId[default.Id][9] = {
-	Id = 9, Slot = "Main Hand~Off Hand", SortOrder = 9, Bis = "PreRaid BIS",
-}
+LBIS.ItemSources[10] = { Name = "Crafted", SourceFaction = "B", SourceType = "Profession", SourceNumber = "110" }
+local errors = {}
+function LBIS:Error(message, detail) errors[#errors + 1] = { message, detail } end
+dofile("LoonBestInSlot/Model.lua")
+local function loadDefault()
+	local spec = LBIS:RegisterSpec("Mage", "Fire", "PreRaid", "guide-url")
+	LBIS:AddEnchant(spec, "2", "Head")
+	LBIS:AddEnchant(spec, "25", "Head")
+	for i = 1, 8 do LBIS:AddItem(spec, tostring(i), "Head", "Alt") end
+	LBIS:AddItem(spec, "9", "Main Hand~Off Hand", "BIS")
+	return spec
+end
+local default = loadDefault()
+local originalItems = LBIS.ItemsBySpecAndId[default.Id]
 
 LBIS.ItemSlotOrder = { Head = 1, ["Main Hand"] = 2, ["Off Hand"] = 3 }
 function LBIS:spairs(values, order)
@@ -102,18 +110,13 @@ assert(default.Custom and #LBISServerSettings.CustomSpecs == 1, "first edit must
 local saved = LBISServerSettings.CustomList[default.Id]
 assert(#saved.Head == 7 and saved.Head[7].ItemId == 7)
 assert(saved["Main Hand"][1].ItemId == 9 and saved["Off Hand"][1].ItemId == 9)
-assert(LBIS.CustomEditList.Items[7][default.Id] and not LBIS.CustomEditList.Items[8])
-assert(LBIS.ItemsBySpecAndId[default.Id][8], "default guide must remain intact")
+assert(LBIS.ItemsByIdAndSpec[7][default.Id] and not LBIS.ItemsByIdAndSpec[8], "active tooltip index must reflect edits")
+assert(originalItems[8], "default guide must remain intact")
 editor.CustomButtons[1].UpButton.scripts.OnClick(nil, "LeftButton")
 assert(editor.PageText.text == "1 / 2" and saved.Head[6].ItemId == 7, "items must move across page boundaries")
 assert(#LBISServerSettings.CustomSpecs == 1, "subsequent edits must not duplicate the override")
 
-local originalItems = LBIS.ItemsBySpecAndId[default.Id]
 local createEditRow = LBIS.BrowserWindow.CreateItemRow
-LBIS.ItemSources = {}
-for i = 1, 9 do
-	LBIS.ItemSources[i] = { Name = "Item "..i, SourceFaction = "B" }
-end
 UnitFactionGroup = function() return "Alliance" end
 function LBIS:IsInSlot() return true end
 function LBIS:IsInSource() return true end
@@ -128,16 +131,32 @@ dofile("LoonBestInSlot/UI/ItemList.lua")
 LBIS.ItemList:UpdateItems()
 assert(#shown == 9, "custom items from all slots must be displayed")
 for _, item in ipairs(shown) do assert(item.Id ~= 8, "removed item must not appear in the override") end
+assert(LBIS:GetEntriesForId(8)[default.Id] == nil, "removed items must not retain default tooltips")
+
+local alternate = {
+	Head = { { ItemId = 10, TooltipText = "Crafted" }, { ItemId = 20, TooltipText = "Unknown source" } },
+	["Main Hand"] = { { ItemId = 9, TooltipText = "Main" } },
+	["Off Hand"] = { { ItemId = 9, TooltipText = "Off" } },
+}
+LBIS:SaveCustomOverride(default.Id, alternate)
+assert(LBIS:GetEntriesForId(110)[default.Id].Bis == "Crafted", "custom crafted items must have recipe aliases")
+assert(LBIS:GetEntriesForId(2)[default.Id].Bis == "", "an enchant sharing a removed item's ID must remain")
+assert(LBIS.SpellsByIdAndSpec[25][default.Id], "spell enchants must remain")
+shown = {}
+LBIS.ItemList:UpdateItems()
+assert(#shown == 4 and #errors == 1, "unknown sources and duplicate multi-slot items must remain visible")
+assert(shown[3].Id == 9 and shown[3].Bis == "Main" and shown[4].Id == 9 and shown[4].Bis == "Off")
+LBIS:SaveCustomOverride(default.Id, saved)
 
 dofile("LoonBestInSlot/Model.lua")
-default = LBIS:RegisterSpec("Mage", "Fire", "PreRaid", "guide-url")
-LBIS.ItemsBySpecAndId[default.Id] = originalItems
+default = loadDefault()
 LBIS:LoadCustomSpecs()
 assert(default.Custom and not default.CustomOnly and default.Uri == "guide-url", "override must survive reload")
 LBIS:DeleteCustomSpec(default.Id)
 assert(not default.Custom and LBIS.ClassSpec[default.Id] == default, "deleting an override must restore its default")
 assert(not LBISServerSettings.CustomList[default.Id] and #LBISServerSettings.CustomSpecs == 0)
-assert(not LBIS.CustomEditList.Items[7], "deleting must remove the tooltip index")
+assert(LBIS.ItemsByIdAndSpec[8][default.Id].Bis == "PreRaid Alt", "deleting must restore the default tooltip index")
+assert(LBIS.ItemsByIdAndSpec[2][default.Id].Bis == "PreRaid Alt", "restoring must replace the enchant index with the guide item")
 shown = {}
 LBIS.ItemList:UpdateItems()
 assert(#shown == 9, "deleting the override must restore the default items")
@@ -158,4 +177,8 @@ local customId = LBIS:RegisterCustomSpec("Mage", "Personal")
 assert(LBIS.ClassSpec[customId].CustomOnly)
 LBIS:DeleteCustomSpec(customId)
 assert(not LBIS.ClassSpec[customId] and not LBIS:GetSpecId("Mage: Personal"))
+LBISServerSettings.CustomList[default.Id] = { Head = { { ItemId = 1, TooltipText = "Legacy" } } }
+LBIS:LoadCustomSpecs()
+assert(default.Custom and LBIS:GetEntriesForId(1)[default.Id].Bis == "Legacy", "legacy custom lists must migrate into active guides")
+assert(#LBISServerSettings.CustomSpecs == 1, "legacy guides must be persisted as overrides")
 print("Custom spec regression checks passed")

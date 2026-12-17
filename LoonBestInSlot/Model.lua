@@ -2,7 +2,7 @@
 --   ClassSpec[specId]                  -> spec definition
 --   ItemsByIdAndSpec[itemId][specId]   -> entry (items and non-spell enchant items)
 --   SpellsByIdAndSpec[spellId][specId] -> entry (spell enchants)
---   ItemsBySpecAndId[specId][itemId]   -> entry
+--   ItemsBySpecAndId[specId][key]      -> entry (keys distinguish repeated items)
 --   EnchantsBySpecAndId[specId][id]    -> entry
 --   Aliases[otherId][targetId] = true  -> other ids (profession recipes, enchant formulas) whose tooltips show targetId's entries
 -- Entry: { Id, Slot, Slots, GearSet, Rank, Bis, SortOrder }
@@ -15,6 +15,7 @@ LBIS.EnchantsBySpecAndId = {};
 LBIS.Aliases = {};
 
 local nextSortOrder = {};
+local defaultGuideItems = {};
 
 function LBIS:RegisterSpec(class, spec, gearSet, uri)
 
@@ -62,6 +63,7 @@ function LBIS:RegisterCustomSpec(class, spec)
 		LBISSettings.Tooltip = LBISSettings.Tooltip or {};
 		LBISSettings.Tooltip[customSpec.Id] = true;
 	end
+	LBIS:ApplyUserGuide(customSpec.Id);
 
 	return customSpec.Id;
 end
@@ -79,6 +81,18 @@ function LBIS:LoadCustomSpecs()
 			spec.Custom = true;
 			LBISServerSettings.CustomList = LBISServerSettings.CustomList or {};
 			LBISServerSettings.CustomList[specId] = LBISServerSettings.CustomList[specId] or {};
+			LBIS:ApplyUserGuide(specId);
+		end
+	end
+	for specId, slots in pairs(LBISServerSettings.CustomList) do
+		local spec = LBIS.ClassSpec[specId];
+		if spec and not spec.Custom then
+			for _, items in pairs(slots) do
+				if next(items) then
+					LBIS:SaveCustomOverride(specId, slots);
+					break;
+				end
+			end
 		end
 	end
 end
@@ -98,21 +112,6 @@ function LBIS:CreateDefaultItemList(specId)
 	return list;
 end
 
-function LBIS:RebuildCustomItemIndex(specId)
-	for itemId, specs in pairs(LBIS.CustomEditList.Items) do
-		specs[specId] = nil;
-		if not next(specs) then
-			LBIS.CustomEditList.Items[itemId] = nil;
-		end
-	end
-	for _, items in pairs(LBISServerSettings.CustomList[specId] or {}) do
-		for _, item in ipairs(items) do
-			LBIS.CustomEditList.Items[item.ItemId] = LBIS.CustomEditList.Items[item.ItemId] or {};
-			LBIS.CustomEditList.Items[item.ItemId][specId] = item;
-		end
-	end
-end
-
 function LBIS:SaveCustomOverride(specId, list)
 	local spec = LBIS.ClassSpec[specId];
 	if not spec.Custom then
@@ -120,7 +119,7 @@ function LBIS:SaveCustomOverride(specId, list)
 		spec.Custom = true;
 	end
 	LBISServerSettings.CustomList[specId] = list;
-	LBIS:RebuildCustomItemIndex(specId);
+	LBIS:ApplyUserGuide(specId);
 end
 
 function LBIS:DeleteCustomSpec(specId)
@@ -135,7 +134,7 @@ function LBIS:DeleteCustomSpec(specId)
 		end
 	end
 	LBISServerSettings.CustomList[specId] = nil;
-	LBIS:RebuildCustomItemIndex(specId);
+	LBIS:RestoreDefaultGuide(specId);
 	if spec.CustomOnly then
 		LBIS.ClassSpec[specId] = nil;
 		LBIS.NameToSpecId[spec.Name] = nil;
@@ -173,6 +172,71 @@ local function addAlias(aliasId, targetId)
 			LBIS.Aliases[aliasId] = {};
 		end
 		LBIS.Aliases[aliasId][targetId] = true;
+	end
+end
+
+local function clearGuideItems(specId)
+	for _, entry in pairs(LBIS.ItemsBySpecAndId[specId] or {}) do
+		local indexed = LBIS.ItemsByIdAndSpec[entry.Id];
+		if indexed and indexed[specId] == entry then
+			local enchant = LBIS.EnchantsBySpecAndId[specId] and LBIS.EnchantsBySpecAndId[specId][entry.Id];
+			local source = LBIS.EnchantSources[entry.Id];
+			indexed[specId] = source and source.IsSpell == "False" and enchant or nil;
+			if not next(indexed) then LBIS.ItemsByIdAndSpec[entry.Id] = nil end
+		end
+	end
+	LBIS.ItemsBySpecAndId[specId] = nil;
+end
+
+function LBIS:ApplyUserGuide(specId)
+	local spec = LBIS.ClassSpec[specId];
+	if not spec.CustomOnly and defaultGuideItems[specId] == nil then
+		defaultGuideItems[specId] = LBIS.ItemsBySpecAndId[specId] or {};
+	end
+	clearGuideItems(specId);
+
+	local slots = {};
+	for slot in pairs(LBISServerSettings.CustomList[specId]) do
+		table.insert(slots, slot);
+	end
+	table.sort(slots, function(a, b)
+		local first, second = LBIS.ItemSlotOrder[a] or 100, LBIS.ItemSlotOrder[b] or 100;
+		if first == second then return a < b end
+		return first < second;
+	end);
+
+	local entries, sortOrder = {}, 0;
+	LBIS.ItemsBySpecAndId[specId] = entries;
+	for _, slot in ipairs(slots) do
+		for rank, item in ipairs(LBISServerSettings.CustomList[specId][slot]) do
+			if item.ItemId and item.ItemId > 0 then
+				sortOrder = sortOrder + 1;
+				local entry = {
+					Id = item.ItemId, Slot = slot, GearSet = "Custom", Rank = rank,
+					Bis = item.TooltipText, SortOrder = sortOrder, UserCreated = true,
+				};
+				local key = item.ItemId;
+				if entries[key] then key = slot..":"..rank..":"..item.ItemId end
+				entries[key] = entry;
+				store(LBIS.ItemsByIdAndSpec, item.ItemId, specId, entry);
+				local source = LBIS.ItemSources[item.ItemId];
+				if source and source.SourceType == LBIS.L["Profession"] then
+					addAlias(tonumber(source.SourceNumber), item.ItemId);
+				end
+			end
+		end
+	end
+end
+
+function LBIS:RestoreDefaultGuide(specId)
+	clearGuideItems(specId);
+	local entries = defaultGuideItems[specId];
+	if entries then
+		LBIS.ItemsBySpecAndId[specId] = entries;
+		for _, entry in pairs(entries) do
+			store(LBIS.ItemsByIdAndSpec, entry.Id, specId, entry);
+		end
+		defaultGuideItems[specId] = nil;
 	end
 end
 
@@ -220,7 +284,7 @@ function LBIS:AddItem(bisEntry, id, slot, bis)
 	end
 
 	local specId = bisEntry.Id;
-	local entry = LBIS.ItemsByIdAndSpec[itemId] and LBIS.ItemsByIdAndSpec[itemId][specId];
+	local entry = LBIS.ItemsBySpecAndId[specId] and LBIS.ItemsBySpecAndId[specId][itemId];
 
 	if entry == nil then
 		entry = newEntry(itemId, slot, bisEntry.GearSet, bis);
@@ -258,7 +322,10 @@ function LBIS:AddEnchant(bisEntry, id, slot)
 	local entry = newEntry(enchantId, slot, bisEntry.GearSet, nil);
 
 	if enchantSource.IsSpell == "False" then
-		store(LBIS.ItemsByIdAndSpec, enchantId, specId, entry);
+		local guideItems = LBIS.ItemsBySpecAndId[specId];
+		if not guideItems or not guideItems[enchantId] then
+			store(LBIS.ItemsByIdAndSpec, enchantId, specId, entry);
+		end
 	else
 		store(LBIS.SpellsByIdAndSpec, enchantId, specId, entry);
 	end

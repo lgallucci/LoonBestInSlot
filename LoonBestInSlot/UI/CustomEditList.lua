@@ -1,5 +1,4 @@
 LBIS.CustomEditList = {};
-LBIS.CustomEditList.Items = {};
 
 local function itemSortFunction(table, k1, k2)
 

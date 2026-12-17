@@ -55,10 +55,9 @@ checkTooltip(456, 0)
 checkTooltip(123, 3)
 
 local defaultItem = { Id = 42, Bis = "Default" }
-LBIS.ItemsBySpecAndId = { test = { [42] = defaultItem } }
-LBIS.CustomEditList = { Items = {} }
 LBIS.TierSources = {}
-LBIS.GetEntriesForId = function() return { test = defaultItem } end
+local activeItem = defaultItem
+LBIS.GetEntriesForId = function() return activeItem and { test = activeItem } or {} end
 local function checkItemTooltip(expected)
 	local shown = {}
 	local tooltip = {
@@ -74,11 +73,14 @@ end
 
 checkItemTooltip({ "Default" })
 LBIS.ClassSpec.test.Custom = true
+activeItem = nil
 checkItemTooltip({})
-LBIS.CustomEditList.Items[42] = { test = { TooltipText = "Custom" } }
+activeItem = { Id = 42, Bis = "Custom", UserCreated = true }
+LBISSettings.Tooltip.test = false
 checkItemTooltip({ "Custom" })
-LBIS.CustomEditList.Items[42] = nil
 LBIS.ClassSpec.test.Custom = nil
+LBISSettings.Tooltip.test = true
+activeItem = defaultItem
 checkItemTooltip({ "Default" })
 issecretvalue = nil
 checkTooltip(nil, 0)

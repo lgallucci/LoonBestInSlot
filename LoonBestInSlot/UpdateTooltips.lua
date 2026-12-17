@@ -6,28 +6,25 @@ local function iconOffset(col, row)
 	return offsetString .. ":" .. (row * 64 + iconCutoff) .. ":" .. ((row + 1) * 64 - iconCutoff)
 end
 
--- Number of specs per class that have tooltips enabled and are not overridden by a custom list.
-local function countEnabledSpecs(foundCustom)
+local function countEnabledSpecs()
 	local enabled = {};
 	for specId, classSpec in pairs(LBIS.ClassSpec) do
-		if LBISSettings.Tooltip[specId] and foundCustom[specId] == nil then
+		if LBISSettings.Tooltip[specId] or classSpec.Custom then
 			enabled[classSpec.Class] = (enabled[classSpec.Class] or 0) + 1;
 		end
 	end
 	return enabled;
 end
 
-local function buildCombinedTooltip(entry, combinedTooltip, foundCustom)
+local function buildCombinedTooltip(entry, combinedTooltip)
 
 	local classCount = {};
 	local combinedSpecs = {};
-	local enabledSpecs = countEnabledSpecs(foundCustom);
+	local enabledSpecs = countEnabledSpecs();
 
 	for k, v in pairs(entry) do
 		local classSpec = LBIS.ClassSpec[k];
-		local defaultItems = LBIS.ItemsBySpecAndId and LBIS.ItemsBySpecAndId[k];
-		local replacedItem = classSpec and classSpec.Custom and defaultItems and defaultItems[v.Id] == v;
-		if classSpec and LBISSettings.Tooltip[k] and foundCustom[k] == nil and not replacedItem then
+		if classSpec and (LBISSettings.Tooltip[k] or v.UserCreated) then
 
 			classCount[classSpec.Class..v.Bis] = (classCount[classSpec.Class..v.Bis] or 0) + 1;
 			if (combinedSpecs[classSpec.Class..v.Bis] == nil) then
@@ -45,22 +42,6 @@ local function buildCombinedTooltip(entry, combinedTooltip, foundCustom)
 		end
 		table.insert(combinedTooltip, { Class = v.Class, Spec = v.Spec, Bis = v.Bis })
 	end
-end
-
-local function buildCustomTooltip(priorityEntry, combinedTooltip, foundCustom)
-
-	if priorityEntry ~= nil then
-		for k, v in pairs(priorityEntry) do
-
-			local classSpec = LBIS.ClassSpec[k]
-			if classSpec then
-				foundCustom[k] = true;
-				table.insert(combinedTooltip, { Class = classSpec.Class, Spec = classSpec.Spec, Bis = v.TooltipText })
-			end
-		end
-	end
-
-	return foundCustom;
 end
 
 local function buildTooltip(tooltip, combinedTooltip)
@@ -89,27 +70,17 @@ local function onTooltipSetItem(tooltip)
 	if not itemId then return end
 
 	local combinedTooltip = {};
-	local foundCustom = {};
-
-	if LBIS.CustomEditList.Items[itemId] then
-		buildCustomTooltip(LBIS.CustomEditList.Items[itemId], combinedTooltip, foundCustom)
-	end
-
 	local itemEntries = LBIS:GetEntriesForId(itemId);
 
 	if LBIS.TierSources[itemId] then
 		for k, v in pairs(LBIS.TierSources[itemId]) do
-			if LBIS.CustomEditList.Items[v] then
-				buildCustomTooltip(LBIS.CustomEditList.Items[v], combinedTooltip, foundCustom)
-			end
-
 			for key, entry in pairs(LBIS:GetEntriesForId(v)) do
 				itemEntries[key] = entry;
 			end
 		end
 	end
 
-	buildCombinedTooltip(itemEntries, combinedTooltip, foundCustom);
+	buildCombinedTooltip(itemEntries, combinedTooltip);
 	buildTooltip(tooltip, combinedTooltip);
 end
 
@@ -121,7 +92,7 @@ local function onTooltipSetSpell(tooltip)
 	local combinedTooltip = {};
 
 	if LBIS.SpellsByIdAndSpec[spellId] then
-		buildCombinedTooltip(LBIS.SpellsByIdAndSpec[spellId], combinedTooltip, {})
+		buildCombinedTooltip(LBIS.SpellsByIdAndSpec[spellId], combinedTooltip)
 	end
 
 	buildTooltip(tooltip, combinedTooltip);

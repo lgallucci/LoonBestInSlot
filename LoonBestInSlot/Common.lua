@@ -53,20 +53,7 @@ function LBIS:PreCacheItems()
 
     for prioSpec in pairs(LBISServerSettings.CustomList) do
         for prioSlot in pairs(LBISServerSettings.CustomList[prioSpec]) do
-            local itemCount = 1;
-
             LBIS:ConvertCustomList(LBISServerSettings.CustomList[prioSpec][prioSlot]);
-
-            for _, item in pairs(LBISServerSettings.CustomList[prioSpec][prioSlot]) do
-
-                if LBIS.CustomEditList.Items[item.ItemId] == nil then
-                    LBIS.CustomEditList.Items[item.ItemId] = {};
-                end
-
-                LBIS.CustomEditList.Items[item.ItemId][prioSpec] = item;
-
-                itemCount = itemCount + 1;
-            end
         end
     end
 
