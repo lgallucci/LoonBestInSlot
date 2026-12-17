@@ -163,6 +163,10 @@ public class WowheadImporter : GuideImporter
         return result;
     }
 
+    protected virtual (Dictionary<int, EnchantSpec>, Dictionary<int, ItemSpec>) ParseGuide(
+        ClassGuideMapping classGuide, string gearSet, IHtmlDocument doc, Action<string> logFunc)
+        => new WowheadGuideParser().ParseWowheadGuide(classGuide, doc, logFunc);
+
     private async Task<string> ImportClassInternal(ClassGuideMapping classGuideMapping, string gearSet, IHtmlDocument doc, Action<string> logFunc,  CancellationToken cancelToken)
     {
         var sb = new StringBuilder();
@@ -174,7 +178,7 @@ public class WowheadImporter : GuideImporter
             {
                 var guide = ItemSpecFileManager.ReadGuide(Constants.CombinePath(Constants.AddonPath, $@"\Guides\{className.Replace(" ", "")}.lua"));
 
-                itemsAndEnchants = new WowheadGuideParser().ParseWowheadGuide(classGuideMapping, doc, logFunc);
+                itemsAndEnchants = ParseGuide(classGuideMapping, gearSet, doc, logFunc);
 
                 var jsonFileString = File.ReadAllText(Constants.CombinePath(Constants.ItemDbPath, @$"\ItemSlots.json"));
                 var itemSlots = JsonConvert.DeserializeObject<Dictionary<int, string>>(jsonFileString) ?? new Dictionary<int, string>();

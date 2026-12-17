@@ -22,7 +22,11 @@
         </ScrollViewer>
         <ComboBox x:Name="cmbPhase" HorizontalAlignment="Left" Margin="160,9,0,0" VerticalAlignment="Top" Width="170" SelectedIndex="{Binding PhaseComboBoxSelectedIndex}" ItemsSource="{Binding PhaseComboBoxItems}" />
         <ComboBox x:Name="cmbSpec" HorizontalAlignment="Left" Margin="335,9,0,0" VerticalAlignment="Top" Width="170" SelectedIndex="0" ItemsSource="{Binding SpecComboBoxItems}" />
-        <Button x:Name="btnCancel" Content="Cancel" HorizontalAlignment="Left" Margin="515,10,0,10" VerticalAlignment="Top" Click="CancelClick"/>
+        <ComboBox x:Name="cmbSource" HorizontalAlignment="Left" Margin="515,9,0,0" VerticalAlignment="Top" Width="120" SelectedIndex="0" SelectionChanged="SourceChanged">
+            <ComboBoxItem>Wowhead</ComboBoxItem>
+            <ComboBoxItem>MythicSim</ComboBoxItem>
+        </ComboBox>
+        <Button x:Name="btnCancel" Content="Cancel" HorizontalAlignment="Left" Margin="640,10,0,10" VerticalAlignment="Top" Click="CancelClick"/>
             
         <Button x:Name="btnLocalize" Content="Localize" Margin="10,10,120,10" VerticalAlignment="Top" HorizontalAlignment="Right" Click="LocalizeClick"/>
         <Button x:Name="btnRefreshItems" Content="RefreshItems" Margin="10,10,10,10" VerticalAlignment="Top" HorizontalAlignment="Right" Click="RefreshClick"/>

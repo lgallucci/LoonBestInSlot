@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using AddonManager.Avalonia.ViewModels;
 using AddonManager.FileManagers;
 using AddonManager.Models;
+using AddonManager.MythicSim;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using DynamicData;
@@ -16,12 +17,24 @@ namespace AddonManager.Avalonia.Views;
 
 public partial class GuideImporterView : UserControl
 {
-    private GuideImporter importer;
+    private GuideImporter importer => IsMythicSim ? mythicSimImporter : wowheadImporter;
+    private readonly GuideImporter wowheadImporter = new WowheadImporter();
+    private readonly GuideImporter mythicSimImporter = new MythicSimImporter();
+    private bool IsMythicSim => (cmbSource?.SelectedItem as ComboBoxItem)?.Content?.ToString() == "MythicSim";
 
     public GuideImporterView()
     {
         InitializeComponent();
-        importer = new WowheadImporter();
+    }
+
+    private void SourceChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (DataContext is not GuideImporterViewModel vm)
+            return;
+
+        vm.UseSource(IsMythicSim);
+        cmbSpec.SelectedIndex = 0;
+        cmbPhase.SelectedIndex = 0;
     }
 
     CancellationTokenSource _importCancelToken = new CancellationTokenSource();
@@ -59,6 +72,9 @@ public partial class GuideImporterView : UserControl
     
     private IEnumerable<ClassGuideMapping> GetClassMappings(string selectedGearSet)
     {
+        if (IsMythicSim)
+            return MythicSimImporter.GetMappings(selectedGearSet ?? "Raid");
+
         return new ClassSpecGuideMappings().GuideMappings.Where(cm => cm.GearSet == selectedGearSet);
     }
     

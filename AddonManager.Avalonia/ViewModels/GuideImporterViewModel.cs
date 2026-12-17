@@ -7,6 +7,7 @@ using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using AddonManager.Models;
+using AddonManager.MythicSim;
 using System.Linq;
 using DynamicData;
 
@@ -20,9 +21,27 @@ public class GuideImporterViewModel : PageViewModelBase
     public GuideImporterViewModel()
     {
         SpecComboBoxItems.AddRange(new ClassSpecGuideMappings().GuideMappings.Select(gm => $"{gm.ClassName}{gm.SpecName}").Distinct());
-        PhaseComboBoxItems.AddRange(new[] { "PreRaid", "Phase 1", "Phase 2", "Phase 3", "Phase 4", "Phase 5" });
+        PhaseComboBoxItems.AddRange(WowheadPhases);
         PhaseComboBoxSelectedIndex = 0;
     }
+    private static readonly string[] WowheadPhases = { "PreRaid", "Phase 1", "Phase 2", "Phase 3", "Phase 4", "Phase 5" };
+
+    public void UseSource(bool mythicSim)
+    {
+        SpecComboBoxItems.Clear();
+        PhaseComboBoxItems.Clear();
+        if (mythicSim)
+        {
+            SpecComboBoxItems.AddRange(MythicSimImporter.SpecNames);
+            PhaseComboBoxItems.AddRange(MythicSimImporter.GearSets);
+        }
+        else
+        {
+            SpecComboBoxItems.AddRange(new ClassSpecGuideMappings().GuideMappings.Select(gm => $"{gm.ClassName}{gm.SpecName}").Distinct());
+            PhaseComboBoxItems.AddRange(WowheadPhases);
+        }
+    }
+
     public ObservableCollection<string> SpecComboBoxItems { get; set; } = new ObservableCollection<string>();
     public ObservableCollection<string> PhaseComboBoxItems { get; set; } = new ObservableCollection<string>();
     public int PhaseComboBoxSelectedIndex { get; set; }
