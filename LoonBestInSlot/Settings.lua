@@ -18,35 +18,66 @@ LBISSettingsDefault =
 		hide = false,
 		minimapPos = 180
 	},
-	Tooltip = {
-		[LBIS.L["Balance"]..LBIS.L["Druid"]] = true,
-		[LBIS.L["Bear"]..LBIS.L["Druid"]] = true,
-		[LBIS.L["Cat"]..LBIS.L["Druid"]] = true,
-		[LBIS.L["Restoration"]..LBIS.L["Druid"]] = true,
-		[LBIS.L["Beast Mastery"]..LBIS.L["Hunter"]] = true,
-		[LBIS.L["Marksmanship"]..LBIS.L["Hunter"]] = true,
-		[LBIS.L["Survival"]..LBIS.L["Hunter"]] = true,
-		[LBIS.L["Arcane"]..LBIS.L["Mage"]] = true,
-		[LBIS.L["Fire"]..LBIS.L["Mage"]] = true,
-		[LBIS.L["Frost"]..LBIS.L["Mage"]] = true,
-		[LBIS.L["Holy"]..LBIS.L["Paladin"]] = true,
-		[LBIS.L["Protection"]..LBIS.L["Paladin"]] = true,
-		[LBIS.L["Retribution"]..LBIS.L["Paladin"]] = true,
-		[LBIS.L["Discipline"]..LBIS.L["Priest"]] = true,
-		[LBIS.L["Holy"]..LBIS.L["Priest"]] = true,
-		[LBIS.L["Shadow"]..LBIS.L["Priest"]] = true,
-		[LBIS.L["Dps"]..LBIS.L["Rogue"]] = true,
-		[LBIS.L["Elemental"]..LBIS.L["Shaman"]] = true,
-		[LBIS.L["Enhancement"]..LBIS.L["Shaman"]] = true,
-		[LBIS.L["Restoration"]..LBIS.L["Shaman"]] = true,
-		[LBIS.L["Affliction"]..LBIS.L["Warlock"]] = true,
-		[LBIS.L["Demonology"]..LBIS.L["Warlock"]] = true,
-		[LBIS.L["Destruction"]..LBIS.L["Warlock"]] = true,
-		[LBIS.L["Arms"]..LBIS.L["Warrior"]] = true,
-		[LBIS.L["Fury"]..LBIS.L["Warrior"]] = true,
-		[LBIS.L["Protection"]..LBIS.L["Warrior"]] = true
-	}
+	Tooltip = {}
 };
+
+-- Every spec with a tooltip toggle. Tooltips default to on unless Default = false (niche variants).
+local Specs = {
+	{ Class = "Druid", Spec = "Balance" },
+	{ Class = "Druid", Spec = "Bear" },
+	{ Class = "Druid", Spec = "Cat" },
+	{ Class = "Druid", Spec = "Restoration" },
+	{ Class = "Hunter", Spec = "Beast Mastery" },
+	{ Class = "Hunter", Spec = "Beast Mastery Turret", Default = false },
+	{ Class = "Hunter", Spec = "Marksmanship" },
+	{ Class = "Hunter", Spec = "Marksmanship Turret", Default = false },
+	{ Class = "Hunter", Spec = "Survival" },
+	{ Class = "Hunter", Spec = "Survival Melee", Default = false },
+	{ Class = "Mage", Spec = "Arcane" },
+	{ Class = "Mage", Spec = "Fire" },
+	{ Class = "Mage", Spec = "Frost" },
+	{ Class = "Mage", Spec = "Frostfire", Default = false },
+	{ Class = "Paladin", Spec = "Holy" },
+	{ Class = "Paladin", Spec = "Holy Protection", Default = false },
+	{ Class = "Paladin", Spec = "Protection" },
+	{ Class = "Paladin", Spec = "Ret Protection", Default = false },
+	{ Class = "Paladin", Spec = "Retribution" },
+	{ Class = "Paladin", Spec = "Shockadin", Default = false },
+	{ Class = "Priest", Spec = "Discipline" },
+	{ Class = "Priest", Spec = "Holy" },
+	{ Class = "Priest", Spec = "Shadow" },
+	{ Class = "Priest", Spec = "Smite", Default = false },
+	{ Class = "Rogue", Spec = "Assassination" },
+	{ Class = "Rogue", Spec = "Combat" },
+	{ Class = "Rogue", Spec = "Subtlety" },
+	{ Class = "Shaman", Spec = "Elemental" },
+	{ Class = "Shaman", Spec = "Elehance", Default = false },
+	{ Class = "Shaman", Spec = "Enhancement" },
+	{ Class = "Shaman", Spec = "Restoration" },
+	{ Class = "Warlock", Spec = "Affliction" },
+	{ Class = "Warlock", Spec = "Demonology" },
+	{ Class = "Warlock", Spec = "Demonology Fire", Default = false },
+	{ Class = "Warlock", Spec = "Destruction" },
+	{ Class = "Warlock", Spec = "Destruction Fire", Default = false },
+	{ Class = "Warrior", Spec = "Arms" },
+	{ Class = "Warrior", Spec = "Fury" },
+	{ Class = "Warrior", Spec = "Fury Protection", Default = false },
+	{ Class = "Warrior", Spec = "Protection" },
+};
+
+local function TooltipKey(spec)
+	return LBIS.L[spec.Spec]..LBIS.L[spec.Class];
+end
+
+local function SetAllTooltips(value)
+	for _, spec in ipairs(Specs) do
+		LBISSettings.Tooltip[TooltipKey(spec)] = value;
+	end
+end
+
+for _, spec in ipairs(Specs) do
+	LBISSettingsDefault.Tooltip[TooltipKey(spec)] = spec.Default ~= false;
+end
 
 LBISServerSettingsDefault =
 {
@@ -63,7 +94,7 @@ local function CreateAdditionalOptions(lbis_options)
 		get = function(info) return LBISSettings.ShowCustom end,
 		set = function(info, val) LBISSettings.ShowCustom = val end,
 		width = 1.1,
-		order = 39,
+		order = 1001,
 	};
 	lbis_options.args["hideObsolete"] = {
 		type = "toggle",
@@ -72,7 +103,7 @@ local function CreateAdditionalOptions(lbis_options)
 		get = function(info) return LBISSettings.HideObsolete end,
 		set = function(info, val) LBISSettings.HideObsolete = val end,
 		width = 1.1,
-		order = 40,
+		order = 1002,
 	};
 	lbis_options.args["windowScale"] = {
         type = "select",
@@ -86,307 +117,41 @@ local function CreateAdditionalOptions(lbis_options)
 		get = function(info) return LBISSettings.WindowScale end,
 		set = function(info, val) LBISSettings.WindowScale = val end,
 		width = 1.1,
-		order = 41,
+		order = 1003,
 	};
 end
 
 local function CreateClassOptions(lbis_options)
-
-	lbis_options.args["showBalanceDruid"] = {
-		type = "toggle",
-		name = LBIS.L["Druid"]..": "..LBIS.L["Balance"],
-		desc = LBIS.L["Druid"]..": "..LBIS.L["Balance"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Balance"]..LBIS.L["Druid"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Balance"]..LBIS.L["Druid"]] = val end,
-		width = .825,
-		order = 7,
-	};
-	lbis_options.args["showBearDruid"] = {
-		type = "toggle",
-		name = LBIS.L["Druid"]..": "..LBIS.L["Bear"],
-		desc = LBIS.L["Druid"]..": "..LBIS.L["Bear"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Bear"]..LBIS.L["Druid"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Bear"]..LBIS.L["Druid"]] = val end,
-		width = .825,
-		order = 8,
-	};
-	lbis_options.args["showCatDruid"] = {
-		type = "toggle",
-		name = LBIS.L["Druid"]..": "..LBIS.L["Cat"],
-		desc = LBIS.L["Druid"]..": "..LBIS.L["Cat"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Cat"]..LBIS.L["Druid"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Cat"]..LBIS.L["Druid"]] = val end,
-		width = .825,
-		order = 9,
-	};
-	lbis_options.args["showRestorationDruid"] = {
-		type = "toggle",
-		name = LBIS.L["Druid"]..": "..LBIS.L["Restoration"],
-		desc = LBIS.L["Druid"]..": "..LBIS.L["Restoration"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Restoration"]..LBIS.L["Druid"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Restoration"]..LBIS.L["Druid"]] = val end,
-		width = .825,
-		order = 10,
-	};
-	lbis_options.args["showBmHunter"] = {
-		type = "toggle",
-		name = LBIS.L["Hunter"]..": "..LBIS.L["Beast Mastery"],
-		desc = LBIS.L["Hunter"]..": "..LBIS.L["Beast Mastery"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Beast Mastery"]..LBIS.L["Hunter"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Beast Mastery"]..LBIS.L["Hunter"]] = val end,
-		width = 1.1,
-		order = 11,
-	};
-	lbis_options.args["showMarksHunter"] = {
-		type = "toggle",
-		name = LBIS.L["Hunter"]..": "..LBIS.L["Marksmanship"],
-		desc = LBIS.L["Hunter"]..": "..LBIS.L["Marksmanship"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Marksmanship"]..LBIS.L["Hunter"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Marksmanship"]..LBIS.L["Hunter"]] = val end,
-		width = 1.1,
-		order = 12,
-	};
-	lbis_options.args["showSurvivalHunter"] = {
-		type = "toggle",
-		name = LBIS.L["Hunter"]..": "..LBIS.L["Survival"],
-		desc = LBIS.L["Hunter"]..": "..LBIS.L["Survival"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Survival"]..LBIS.L["Hunter"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Survival"]..LBIS.L["Hunter"]] = val end,
-		width = 1.1,
-		order = 13,
-	};
-	lbis_options.args["showArcaneMage"] = {
-		type = "toggle",
-		name = LBIS.L["Mage"]..": "..LBIS.L["Arcane"],
-		desc = LBIS.L["Mage"]..": "..LBIS.L["Arcane"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Arcane"]..LBIS.L["Mage"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Arcane"]..LBIS.L["Mage"]] = val end,
-		width = 1.1,
-		order = 14,
-	};
-	lbis_options.args["showFireMage"] = {
-		type = "toggle",
-		name = LBIS.L["Mage"]..": "..LBIS.L["Fire"],
-		desc = LBIS.L["Mage"]..": "..LBIS.L["Fire"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Fire"]..LBIS.L["Mage"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Fire"]..LBIS.L["Mage"]] = val end,
-		width = 1.1,
-		order = 15,
-	};
-	lbis_options.args["showFrostMage"] = {
-		type = "toggle",
-		name = LBIS.L["Mage"]..": "..LBIS.L["Frost"],
-		desc = LBIS.L["Mage"]..": "..LBIS.L["Frost"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Frost"]..LBIS.L["Mage"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Frost"]..LBIS.L["Mage"]] = val end,
-		width = 1.1,
-		order = 16,
-	};
-	lbis_options.args["showHolyPaladin"] = {
-		type = "toggle",
-		name = LBIS.L["Paladin"]..": "..LBIS.L["Holy"],
-		desc = LBIS.L["Paladin"]..": "..LBIS.L["Holy"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Holy"]..LBIS.L["Paladin"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Holy"]..LBIS.L["Paladin"]] = val end,
-		width = 1.1,
-		order = 19,
-	};
-	lbis_options.args["showProtPaladin"] = {
-		type = "toggle",
-		name = LBIS.L["Paladin"]..": "..LBIS.L["Protection"],
-		desc = LBIS.L["Paladin"]..": "..LBIS.L["Protection"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Protection"]..LBIS.L["Paladin"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Protection"]..LBIS.L["Paladin"]] = val end,
-		width = 1.1,
-		order = 20,
-	};
-	lbis_options.args["showRetPaladin"] = {
-		type = "toggle",
-		name = LBIS.L["Paladin"].." "..LBIS.L["Retribution"],
-		desc = LBIS.L["Paladin"].." "..LBIS.L["Retribution"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Retribution"]..LBIS.L["Paladin"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Retribution"]..LBIS.L["Paladin"]] = val end,
-		width = 1.1,
-		order = 21,
-	};
-	lbis_options.args["showHolyPriest"] = {
-		type = "toggle",
-		name = LBIS.L["Priest"]..": "..LBIS.L["Holy"],
-		desc = LBIS.L["Priest"]..": "..LBIS.L["Holy"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Holy"]..LBIS.L["Priest"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Holy"]..LBIS.L["Priest"]] = val end,
-		width = 1.1,
-		order = 23,
-	};
-	lbis_options.args["showShadowPriest"] = {
-		type = "toggle",
-		name = LBIS.L["Priest"]..": "..LBIS.L["Shadow"],
-		desc = LBIS.L["Priest"]..": "..LBIS.L["Shadow"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Shadow"]..LBIS.L["Priest"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Shadow"]..LBIS.L["Priest"]] = val end,
-		width = 1.1,
-		order = 24,
-	};
-	lbis_options.args["showAssRogue"] = {
-		type = "toggle",
-		name = LBIS.L["Rogue"]..": "..LBIS.L["Dps"],
-		desc = LBIS.L["Rogue"]..": "..LBIS.L["Dps"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Dps"]..LBIS.L["Rogue"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Dps"]..LBIS.L["Rogue"]] = val end,
-		width = 1.1,
-		order = 25,
-	};
-	lbis_options.args["showEleShaman"] = {
-		type = "toggle",
-		name = LBIS.L["Shaman"]..": "..LBIS.L["Elemental"],
-		desc = LBIS.L["Shaman"]..": "..LBIS.L["Elemental"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Elemental"]..LBIS.L["Shaman"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Elemental"]..LBIS.L["Shaman"]] = val end,
-		width = 1.1,
-		order = 28,
-	};
-	lbis_options.args["showEnhShaman"] = {
-		type = "toggle",
-		name = LBIS.L["Shaman"]..": "..LBIS.L["Enhancement"],
-		desc = LBIS.L["Shaman"]..": "..LBIS.L["Enhancement"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Enhancement"]..LBIS.L["Shaman"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Enhancement"]..LBIS.L["Shaman"]] = val end,
-		width = 1.1,
-		order = 29,
-	};
-	lbis_options.args["showRestShaman"] = {
-		type = "toggle",
-		name = LBIS.L["Shaman"]..": "..LBIS.L["Restoration"],
-		desc = LBIS.L["Shaman"]..": "..LBIS.L["Restoration"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Restoration"]..LBIS.L["Shaman"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Restoration"]..LBIS.L["Shaman"]] = val end,
-		width = 1.1,
-		order = 30,
-	};
-	lbis_options.args["showAfflicWarlock"] = {
-		type = "toggle",
-		name = LBIS.L["Warlock"]..": "..LBIS.L["Affliction"],
-		desc = LBIS.L["Warlock"]..": "..LBIS.L["Affliction"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Affliction"]..LBIS.L["Warlock"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Affliction"]..LBIS.L["Warlock"]] = val end,
-		width = 1.1,
-		order = 31,
-	};
-	lbis_options.args["showDemonWarlock"] = {
-		type = "toggle",
-		name = LBIS.L["Warlock"]..": "..LBIS.L["Demonology"],
-		desc = LBIS.L["Warlock"]..": "..LBIS.L["Demonology"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Demonology"]..LBIS.L["Warlock"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Demonology"]..LBIS.L["Warlock"]] = val end,
-		width = 1.1,
-		order = 32,
-	};
-	lbis_options.args["showDestWarlock"] = {
-		type = "toggle",
-		name = LBIS.L["Warlock"]..": "..LBIS.L["Destruction"],
-		desc = LBIS.L["Warlock"]..": "..LBIS.L["Destruction"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Destruction"]..LBIS.L["Warlock"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Destruction"]..LBIS.L["Warlock"]] = val end,
-		width = 1.1,
-		order = 33,
-	};
-	lbis_options.args["showArmsWarrior"] = {
-		type = "toggle",
-		name = LBIS.L["Warrior"]..": "..LBIS.L["Arms"],
-		desc = LBIS.L["Warrior"]..": "..LBIS.L["Arms"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Arms"]..LBIS.L["Warrior"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Arms"]..LBIS.L["Warrior"]] = val end,
-		width = 1.1,
-		order = 34,
-	};
-	lbis_options.args["showFuryWarrior"] = {
-		type = "toggle",
-		name = LBIS.L["Warrior"]..": "..LBIS.L["Fury"],
-		desc = LBIS.L["Warrior"]..": "..LBIS.L["Fury"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Fury"]..LBIS.L["Warrior"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Fury"]..LBIS.L["Warrior"]] = val end,
-		width = 1.1,
-		order = 35,
-	};
-	lbis_options.args["showProtWarrior"] = {
-		type = "toggle",
-		name = LBIS.L["Warrior"]..": "..LBIS.L["Protection"],
-		desc = LBIS.L["Warrior"]..": "..LBIS.L["Protection"],
-		get = function(info) return LBISSettings.Tooltip[LBIS.L["Protection"]..LBIS.L["Warrior"]] end,
-		set = function(info, val) LBISSettings.Tooltip[LBIS.L["Protection"]..LBIS.L["Warrior"]] = val end,
-		width = 1.1,
-		order = 36,
-	};
+	for index, spec in ipairs(Specs) do
+		local key = TooltipKey(spec);
+		local label = LBIS.L[spec.Class]..": "..LBIS.L[spec.Spec];
+		lbis_options.args["show"..spec.Spec..spec.Class] = {
+			type = "toggle",
+			name = label,
+			desc = label,
+			get = function(info) return LBISSettings.Tooltip[key] end,
+			set = function(info, val) LBISSettings.Tooltip[key] = val end,
+			width = 1.1,
+			order = 10 + index,
+		};
+	end
 	lbis_options.args["selectAll"] = {
 		type = "execute",
 		name = LBIS.L["Select"].." "..LBIS.L["All"],
 		desc = LBIS.L["Select"].." "..LBIS.L["All"],
 		confirm = false,
-		func = function(info, val)
-			LBISSettings.Tooltip[LBIS.L["Balance"]..LBIS.L["Druid"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Bear"]..LBIS.L["Druid"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Cat"]..LBIS.L["Druid"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Restoration"]..LBIS.L["Druid"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Beast Mastery"]..LBIS.L["Hunter"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Marksmanship"]..LBIS.L["Hunter"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Survival"]..LBIS.L["Hunter"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Arcane"]..LBIS.L["Mage"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Fire"]..LBIS.L["Mage"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Frost"]..LBIS.L["Mage"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Holy"]..LBIS.L["Paladin"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Protection"]..LBIS.L["Paladin"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Retribution"]..LBIS.L["Paladin"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Discipline"]..LBIS.L["Priest"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Holy"]..LBIS.L["Priest"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Shadow"]..LBIS.L["Priest"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Dps"]..LBIS.L["Rogue"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Elemental"]..LBIS.L["Shaman"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Enhancement"]..LBIS.L["Shaman"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Restoration"]..LBIS.L["Shaman"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Affliction"]..LBIS.L["Warlock"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Demonology"]..LBIS.L["Warlock"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Destruction"]..LBIS.L["Warlock"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Arms"]..LBIS.L["Warrior"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Fury"]..LBIS.L["Warrior"]] = true;
-			LBISSettings.Tooltip[LBIS.L["Protection"]..LBIS.L["Warrior"]] = true;
-		end,
+		func = function(info, val) SetAllTooltips(true); end,
 		width = 1.6,
-		order = 37,
+		order = 1000,
 	};
 	lbis_options.args["deSelectAll"] = {
 		type = "execute",
 		name = LBIS.L["Deselect"].." "..LBIS.L["All"],
 		desc = LBIS.L["Deselect"].." "..LBIS.L["All"],
 		confirm = false,
-		func = function(info, val)
-			LBISSettings.Tooltip[LBIS.L["Balance"]..LBIS.L["Druid"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Bear"]..LBIS.L["Druid"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Cat"]..LBIS.L["Druid"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Restoration"]..LBIS.L["Druid"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Beast Mastery"]..LBIS.L["Hunter"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Marksmanship"]..LBIS.L["Hunter"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Survival"]..LBIS.L["Hunter"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Arcane"]..LBIS.L["Mage"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Fire"]..LBIS.L["Mage"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Frost"]..LBIS.L["Mage"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Holy"]..LBIS.L["Paladin"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Protection"]..LBIS.L["Paladin"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Retribution"]..LBIS.L["Paladin"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Holy"]..LBIS.L["Priest"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Shadow"]..LBIS.L["Priest"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Dps"]..LBIS.L["Rogue"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Elemental"]..LBIS.L["Shaman"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Enhancement"]..LBIS.L["Shaman"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Restoration"]..LBIS.L["Shaman"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Affliction"]..LBIS.L["Warlock"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Demonology"]..LBIS.L["Warlock"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Destruction"]..LBIS.L["Warlock"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Arms"]..LBIS.L["Warrior"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Fury"]..LBIS.L["Warrior"]] = false;
-			LBISSettings.Tooltip[LBIS.L["Protection"]..LBIS.L["Warrior"]] = false;
-		end,
+		func = function(info, val) SetAllTooltips(false); end,
 		width = 1.6,
-		order = 38,
+		order = 1000.5,
 	};
 end
 

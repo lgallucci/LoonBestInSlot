@@ -53,7 +53,6 @@ public class ClassSpecGuideMappings
             .. new PaladinRetributionMapping().ToList(),
             .. new PriestHolyMapping().ToList(),
             .. new PriestShadowMapping().ToList(),
-            .. new RogueMapping().ToList(),
             .. new ShamanElementalMapping().ToList(),
             .. new ShamanEnhancementMapping().ToList(),
             .. new ShamanRestorationMapping().ToList(),
