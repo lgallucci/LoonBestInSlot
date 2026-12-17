@@ -6,10 +6,10 @@ local function itemSortFunction(table, k1, k2)
     local item1Score = 0;
     local item2Score = 0;
     
-    if LBIS.ItemSlotOrder[k1] < LBIS.ItemSlotOrder[k2] then
+    if (LBIS.ItemSlotOrder[k1] or 100) < (LBIS.ItemSlotOrder[k2] or 100) then
         item1Score = item1Score + 1000;
     end
-    if LBIS.ItemSlotOrder[k1] > LBIS.ItemSlotOrder[k2] then
+    if (LBIS.ItemSlotOrder[k1] or 100) > (LBIS.ItemSlotOrder[k2] or 100) then
         item2Score = item2Score +  1000;
     end
 
@@ -17,33 +17,28 @@ local function itemSortFunction(table, k1, k2)
 end
 
 local function assignItemsToFrame(f, itemList)
-
-    local itemCount = 1;
-
-    for orderId, item in pairs(itemList) do
-
-        if item.ItemId <= 0 then
-            table.remove(itemList, orderId);
-        else
-            LBIS:GetItemInfo(item.ItemId, function(item)
-                f.CustomButtons[itemCount].ItemButton:SetNormalTexture(item.Texture);
-                LBIS:SetTooltipOnButton(f.CustomButtons[itemCount].ItemButton, item);                        
+    for index = 1, 6 do
+        local item = itemList[index];
+        local buttons = f.CustomButtons[index];
+        if item then
+            buttons.ItemId = item.ItemId;
+            LBIS:GetItemInfo(item.ItemId, function(info)
+                if buttons.ItemId ~= item.ItemId then return end
+                buttons.ItemButton:SetNormalTexture(info.Texture);
+                LBIS:SetTooltipOnButton(buttons.ItemButton, info);
             end);
-
-            f.CustomButtons[itemCount].TooltipText:SetText(item.TooltipText);
-
-            f.CustomButtons[itemCount]:ShowButtons();
-
-            itemCount = itemCount + 1;
+            buttons.TooltipText:SetText(item.TooltipText);
+            buttons:ShowButtons();
+        else
+            buttons.ItemId = nil;
+            buttons:HideButtons();
         end
     end
-
-    for i = itemCount,6 do     
-        f.CustomButtons[i]:HideButtons();
-    end
+    f.MoreText:SetText(#itemList > 6 and ("+"..(#itemList - 6)) or "");
 end
 
-local function createCustomRow(f, slot, itemList)
+local function createCustomRow(f, slot, itemList, onChange)
+    f.Slot, f.ItemList, f.OnChange = slot, itemList, onChange;
             
     local t = f:CreateFontString(nil, nil, "GameFontNormal");
     t:SetText(slot..":");
@@ -51,7 +46,7 @@ local function createCustomRow(f, slot, itemList)
         
     f.CustomButtons = {};
 
-    for i=1,8 do
+    for i=1,6 do
 
         local b = CreateFrame("Button", nil, f);
         b:SetSize(32, 32);
@@ -80,6 +75,9 @@ local function createCustomRow(f, slot, itemList)
         }
     end
 
+    f.MoreText = f:CreateFontString(nil, nil, "GameFontNormalSmall");
+    f.MoreText:SetPoint("RIGHT", f, "RIGHT", -48, 0);
+
     local eb = CreateFrame("Button", nil, f);
     eb:SetPoint("RIGHT", f, "RIGHT", -10, 0)
     eb:SetSize(32, 32);
@@ -88,9 +86,9 @@ local function createCustomRow(f, slot, itemList)
     eb:SetScript("OnClick", 
         function(self, button)
             if button == "LeftButton" then                
-                LBIS.SearchFrame:ShowSearchFrame(slot, itemList, function()
-                    assignItemsToFrame(f, itemList);
-                end);
+                LBIS.SearchFrame:ShowSearchFrame(f.Slot, f.ItemList, function()
+                    assignItemsToFrame(f, f.ItemList);
+                end, f.OnChange);
             end
         end
     );
@@ -117,6 +115,12 @@ local defaultCustomList = {
 	[LBIS.L["Off Hand"]] = {},
 	[LBIS.L["Ranged"]] = {}
 };
+local drafts = {};
+
+function LBIS.CustomEditList:ClearDraft(specId)
+    drafts[specId] = nil;
+end
+
 function LBIS.CustomEditList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Hide();
@@ -133,28 +137,36 @@ function LBIS.CustomEditList:UpdateItems()
             return;
         end
         local savedCustomList = LBISServerSettings.CustomList[selectedSpec];
-
-        if savedCustomList == nil then
-            savedCustomList = LBIS:DeepCopy(defaultCustomList)
-            LBISServerSettings.CustomList[selectedSpec] = savedCustomList;
-        else
-            --Remove any slots that are not in the default list
-            for slot, itemList in pairs(savedCustomList) do
-                if defaultCustomList[slot] == nil then
-                    savedCustomList[slot] = nil;
-                end
-            end
-
-            --Add any missing slots from the default list
-            for slot, itemList in pairs(defaultCustomList) do
-                if savedCustomList[slot] == nil then
-                    savedCustomList[slot] = {};
-                end
+        local hasSavedItems = false;
+        for _, items in pairs(savedCustomList or {}) do
+            if next(items) then
+                hasSavedItems = true;
+                break;
             end
         end
 
+        if not savedCustomList or (not LBIS.ClassSpec[selectedSpec].Custom and not hasSavedItems) then
+            drafts[selectedSpec] = drafts[selectedSpec] or LBIS:CreateDefaultItemList(selectedSpec);
+            savedCustomList = drafts[selectedSpec];
+        end
+
+        for slot in pairs(defaultCustomList) do
+            if savedCustomList[slot] == nil then
+                savedCustomList[slot] = {};
+            end
+        end
+        local function saveChanges()
+            LBIS:SaveCustomOverride(selectedSpec, savedCustomList);
+            LBIS.BrowserWindow:RefreshCustomSpecButton();
+        end
         for slot, itemList in LBIS:spairs(savedCustomList, itemSortFunction) do            
-            point = LBIS.BrowserWindow:CreateItemRow(slot, itemList, "Custom"..LBISSettings.SelectedSpec..slot, point, createCustomRow);
+            point = LBIS.BrowserWindow:CreateItemRow(slot, itemList,
+                "Custom"..LBISSettings.SelectedSpec..slot,
+                point, function(f, rowSlot, rowItems) return createCustomRow(f, rowSlot, rowItems, saveChanges) end,
+                function(f, rowSlot, rowItems)
+                    f.Slot, f.ItemList, f.OnChange = rowSlot, rowItems, saveChanges;
+                    assignItemsToFrame(f, rowItems);
+                end);
         end
 
     end);

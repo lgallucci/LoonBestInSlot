@@ -24,9 +24,9 @@ function LBIS:Startup()
 
 	LBIS:CreateSettings();
 	LBIS:RegisterMiniMap();
-	LBIS:LoadCustomSpecs();
     LBIS:PreCacheItems();
 	LBIS:LoadGuides();
+	LBIS:LoadCustomSpecs();
 	LBIS:InitializeUI();
 
 	print("|cffffff00Loon Best In Slot loaded. Type /bis for options.|r");

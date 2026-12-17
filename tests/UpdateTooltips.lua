@@ -1,6 +1,7 @@
 -- Run from the repository root with: lua tests/UpdateTooltips.lua
 local secretSpellId = {}
 local spellCallback
+local itemCallback
 local startup
 
 issecretvalue = function(value) return value == secretSpellId end
@@ -9,6 +10,8 @@ TooltipDataProcessor = {
 	AddTooltipPostCall = function(tooltipType, callback)
 		if tooltipType == Enum.TooltipDataType.Spell then
 			spellCallback = callback
+		elseif tooltipType == Enum.TooltipDataType.Item then
+			itemCallback = callback
 		end
 	end,
 }
@@ -50,6 +53,33 @@ checkTooltip(secretSpellId, 0)
 checkTooltip(nil, 0)
 checkTooltip(456, 0)
 checkTooltip(123, 3)
+
+local defaultItem = { Id = 42, Bis = "Default" }
+LBIS.ItemsBySpecAndId = { test = { [42] = defaultItem } }
+LBIS.CustomEditList = { Items = {} }
+LBIS.TierSources = {}
+LBIS.GetEntriesForId = function() return { test = defaultItem } end
+local function checkItemTooltip(expected)
+	local shown = {}
+	local tooltip = {
+		IsForbidden = function() return false end,
+		GetItem = function() return nil, "item:42" end,
+		AddLine = function() end,
+		AddDoubleLine = function(_, _, text) table.insert(shown, text) end,
+	}
+	itemCallback(tooltip)
+	assert(#shown == #expected)
+	for index, text in ipairs(expected) do assert(shown[index] == text) end
+end
+
+checkItemTooltip({ "Default" })
+LBIS.ClassSpec.test.Custom = true
+checkItemTooltip({})
+LBIS.CustomEditList.Items[42] = { test = { TooltipText = "Custom" } }
+checkItemTooltip({ "Custom" })
+LBIS.CustomEditList.Items[42] = nil
+LBIS.ClassSpec.test.Custom = nil
+checkItemTooltip({ "Default" })
 issecretvalue = nil
 checkTooltip(nil, 0)
 checkTooltip(123, 3)

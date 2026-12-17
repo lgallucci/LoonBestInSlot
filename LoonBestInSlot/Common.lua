@@ -232,6 +232,10 @@ function LBIS:CreateDropdown(opts, width)
 
     dropdown:SetWidth(width)
     dropdown:SetDefaultText(selected)
+    function dropdown:SetSelectedValue(value)
+        selected = value;
+        self:SetDefaultText(value);
+    end
     -- Nested radios would otherwise display only their own text (the spec), so show the full value.
     dropdown:SetSelectionTranslator(function(selection)
         return selection.data
@@ -547,6 +551,7 @@ local function createSourceTypeText(specItemSource)
 end
 
 function LBIS.CreateItemRow(f, specItem, specItemSource)
+    f.SpecItem = specItem;
 
     LBIS:GetItemInfo(specItem.Id, function(item)
         local window = LBIS.BrowserWindow.Window;
@@ -580,8 +585,9 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         st:SetPoint("BOTTOMLEFT", b, "BOTTOMRIGHT", 2, 2);
 
         local pt = f:CreateFontString(nil, nil, "GameFontNormal");
-        pt:SetText("("..specItem.Bis..")");
+        pt:SetText("("..f.SpecItem.Bis..")");
         pt:SetPoint("TOPLEFT", t, "TOPRIGHT", 4, 0);
+        f.BisText = pt;
 
 		local d = f:CreateFontString(nil, nil, "GameFontNormal");
 		d:SetText(createSourceTypeText(specItemSource));

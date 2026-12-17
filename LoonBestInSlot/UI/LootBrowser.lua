@@ -33,6 +33,7 @@ function LBIS.BrowserWindow:ToggleWindow()
 end
 
 function LBIS.BrowserWindow:RefreshItems()    
+    self:RefreshCustomSpecButton();
     if LBISSettings.OpenTab == "ItemList" then
         PanelTemplates_SetTab(LBIS.BrowserWindow.Window.Container, 1);
         --LBIS:MeasureCode("RefreshItems", function()
@@ -50,6 +51,17 @@ end
 local failedLoad = false;
 local window_cache = {};
 
+function LBIS.BrowserWindow:RefreshCustomSpecButton()
+    local button = self.Window and self.Window.DeleteCustomSpecButton;
+    if not button then return end
+    local spec = LBIS.ClassSpec[LBIS:GetSpecId(LBISSettings.SelectedSpec)];
+    if LBISSettings.OpenTab == "CustomEditList" and spec and spec.Custom then
+        button:Show();
+    else
+        button:Hide();
+    end
+end
+
 function LBIS:InitializeUI()
     for specId, spec in pairs(LBIS.ClassSpec) do
         if strlen(spec.Spec) > 0 then
@@ -58,7 +70,7 @@ function LBIS:InitializeUI()
     end
 end
 
-function LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, frameName, point, rowFunc)
+function LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, frameName, point, rowFunc, updateFunc)
     local window = LBIS.BrowserWindow.Window;
     local spacing = 1;
     local reusing = false;
@@ -87,6 +99,8 @@ function LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, frameName, p
         f:SetSize(window.ScrollFrame:GetWidth(), rowHeight);
 
         tinsert(window_cache[LBISSettings.SelectedSpec], f);
+    elseif updateFunc then
+        updateFunc(f, specItem, specItemSource);
     end
 
     f:ClearAllPoints();
@@ -211,6 +225,18 @@ StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC"] = {
                 LBIS.BrowserWindow.CreateCustomSpecCallback(class, specName);
             end
         end
+    end,
+};
+
+StaticPopupDialogs["LBIS_DELETE_CUSTOM_SPEC"] = {
+    text = LBIS.L["Delete custom spec %s? If a default guide exists, it will be restored."],
+    button1 = LBIS.L["Delete"],
+    button2 = LBIS.L["Cancel"],
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    OnAccept = function(self, specId)
+        LBIS.BrowserWindow:DeleteCustomSpec(specId);
     end,
 };
 
@@ -355,8 +381,44 @@ local function createDropDowns(window)
         end
         LBISSettings.SelectedSpec = spec.Name;
         spec_opts.items = getSpecList();
-        window.SpecDropDown:SetDefaultText(spec.Name);
+        window.SpecDropDown:SetSelectedValue(spec.Name);
         LBIS.BrowserWindow:RefreshItems();
+    end
+
+    local deleteButton = CreateFrame("Button", nil, window, "UIPanelButtonTemplate");
+    deleteButton:SetSize(150, 20);
+    deleteButton:SetPoint("TOPLEFT", window, 220, -45);
+    deleteButton:SetText(LBIS.L["Delete Custom Spec"]);
+    deleteButton:SetScript("OnClick", function()
+        local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
+        local spec = LBIS.ClassSpec[specId];
+        if spec and spec.Custom then
+            StaticPopup_Show("LBIS_DELETE_CUSTOM_SPEC", spec.Name, nil, specId);
+        end
+    end);
+    deleteButton:Hide();
+    window.DeleteCustomSpecButton = deleteButton;
+
+    function LBIS.BrowserWindow:DeleteCustomSpec(specId)
+        local spec = LBIS.ClassSpec[specId];
+        if not spec or not spec.Custom then return end
+        local specName, class = spec.Name, spec.Class;
+        LBIS:DeleteCustomSpec(specId);
+        LBIS.CustomEditList:ClearDraft(specId);
+        spec_opts.items = getSpecList();
+        if LBISSettings.SelectedSpec == specName and not LBIS.ClassSpec[specId] then
+            local replacement;
+            for _, group in ipairs(spec_opts.items) do
+                if group.name == class and #group.items > 0 then
+                    replacement = group.items[1].value;
+                    break;
+                end
+            end
+            LBISSettings.SelectedSpec = replacement or "";
+            window.SpecDropDown:SetSelectedValue(LBISSettings.SelectedSpec);
+        end
+        SetLinkButtonText("View "..LBISSettings.SelectedSpec.." Guide on Wowhead");
+        self:RefreshItems();
     end
     SetLinkButtonText("View "..LBISSettings.SelectedSpec.." Guide on Wowhead");
 

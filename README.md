@@ -9,6 +9,7 @@ Loon Best in Slot addon for WOW TBC Classic
 - Fully functional loot browser that allows filtering by class / spec / gearset / slot / source / zone, including dungeons
 - Browser filters and panels use the WoW Forever client UI.
 - Show recommended enchants for your class and spec
+- Create custom specs from the spec menu, or edit a default spec on the Edit tab. Changes override the default items; deleting the custom spec restores the original guide.
 - Loot browser will show you any item you are currently wearing or is in your bags.  With bagnon installed will also show what's in your bank.
 
 ## Slash Commands

@@ -132,7 +132,7 @@ function LBIS.ItemList:UpdateItems()
                     return item1Score < item2Score;
                 end) do
                     local customRank = 0;
-                    for _, item in pairs(slotList) do
+                    for _, item in ipairs(slotList) do
                         if item.ItemId and item.ItemId > 0 then
                             hasItems = true;
                             customRank = customRank + 1;
@@ -145,10 +145,15 @@ function LBIS.ItemList:UpdateItems()
                             };
                             local specItemSource = LBIS.ItemSources[item.ItemId];
                             if specItemSource == nil then
-                                specItemSource = { Name = "Not Available", SourceType = "Not Available", Zone = "Not Available", Source = "Not Available", SourceLocation = "Not Available", SourceNumber = "0" };
+                                specItemSource = { Name = "Not Available", SourceType = "Not Available", Zone = "Not Available", Source = "Not Available", SourceLocation = "Not Available", SourceNumber = "0", SourceFaction = "B" };
                             end
                             if IsInFaction(specItemSource) and LBIS:IsInSlot(specItem) and LBIS:IsInSource(specItemSource) and LBIS:IsInZone(specItemSource) then
-                                point = LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, "C_"..LBISSettings.SelectedSpec.."_"..specItemSource.Name.."_"..specItem.Id, point, LBIS.CreateItemRow);
+                                point = LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource,
+                                    "C_"..LBISSettings.SelectedSpec.."_"..slot.."_"..specItemSource.Name.."_"..specItem.Id,
+                                    point, LBIS.CreateItemRow, function(f, updatedItem)
+                                        f.SpecItem = updatedItem;
+                                        if f.BisText then f.BisText:SetText("("..updatedItem.Bis..")") end
+                                    end);
                             end
                         end
                     end

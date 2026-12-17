@@ -53,6 +53,7 @@ function LBIS:RegisterCustomSpec(class, spec)
 
 	local customSpec = LBIS:RegisterSpec(class, spec, "Custom", "");
 	customSpec.Custom = true;
+	customSpec.CustomOnly = true;
 	LBISServerSettings.CustomSpecs = LBISServerSettings.CustomSpecs or {};
 	table.insert(LBISServerSettings.CustomSpecs, { Class = class, Spec = spec });
 	LBISServerSettings.CustomList = LBISServerSettings.CustomList or {};
@@ -69,11 +70,78 @@ function LBIS:LoadCustomSpecs()
 	LBISServerSettings.CustomSpecs = LBISServerSettings.CustomSpecs or {};
 	for _, customSpec in ipairs(LBISServerSettings.CustomSpecs) do
 		if customSpec.Class and customSpec.Spec then
-			LBIS:RegisterSpec(customSpec.Class, customSpec.Spec, "Custom", "").Custom = true;
 			local specId = customSpec.Spec..customSpec.Class;
+			local spec = LBIS.ClassSpec[specId];
+			if not spec then
+				spec = LBIS:RegisterSpec(customSpec.Class, customSpec.Spec, "Custom", "");
+				spec.CustomOnly = true;
+			end
+			spec.Custom = true;
 			LBISServerSettings.CustomList = LBISServerSettings.CustomList or {};
 			LBISServerSettings.CustomList[specId] = LBISServerSettings.CustomList[specId] or {};
 		end
+	end
+end
+
+function LBIS:CreateDefaultItemList(specId)
+	local entries, list = {}, {};
+	for _, entry in pairs(LBIS.ItemsBySpecAndId[specId] or {}) do
+		table.insert(entries, entry);
+	end
+	table.sort(entries, function(a, b) return a.SortOrder < b.SortOrder end);
+	for _, entry in ipairs(entries) do
+		for _, slot in ipairs(LBIS:GetSlots(entry)) do
+			list[slot] = list[slot] or {};
+			table.insert(list[slot], { ItemId = entry.Id, TooltipText = entry.Bis });
+		end
+	end
+	return list;
+end
+
+function LBIS:RebuildCustomItemIndex(specId)
+	for itemId, specs in pairs(LBIS.CustomEditList.Items) do
+		specs[specId] = nil;
+		if not next(specs) then
+			LBIS.CustomEditList.Items[itemId] = nil;
+		end
+	end
+	for _, items in pairs(LBISServerSettings.CustomList[specId] or {}) do
+		for _, item in ipairs(items) do
+			LBIS.CustomEditList.Items[item.ItemId] = LBIS.CustomEditList.Items[item.ItemId] or {};
+			LBIS.CustomEditList.Items[item.ItemId][specId] = item;
+		end
+	end
+end
+
+function LBIS:SaveCustomOverride(specId, list)
+	local spec = LBIS.ClassSpec[specId];
+	if not spec.Custom then
+		table.insert(LBISServerSettings.CustomSpecs, { Class = spec.Class, Spec = spec.Spec });
+		spec.Custom = true;
+	end
+	LBISServerSettings.CustomList[specId] = list;
+	LBIS:RebuildCustomItemIndex(specId);
+end
+
+function LBIS:DeleteCustomSpec(specId)
+	local spec = LBIS.ClassSpec[specId];
+	if not spec or not spec.Custom then
+		return;
+	end
+	for i = #LBISServerSettings.CustomSpecs, 1, -1 do
+		local saved = LBISServerSettings.CustomSpecs[i];
+		if saved.Class == spec.Class and saved.Spec == spec.Spec then
+			table.remove(LBISServerSettings.CustomSpecs, i);
+		end
+	end
+	LBISServerSettings.CustomList[specId] = nil;
+	LBIS:RebuildCustomItemIndex(specId);
+	if spec.CustomOnly then
+		LBIS.ClassSpec[specId] = nil;
+		LBIS.NameToSpecId[spec.Name] = nil;
+		LBISSettings.Tooltip[specId] = nil;
+	else
+		spec.Custom = nil;
 	end
 end
 
