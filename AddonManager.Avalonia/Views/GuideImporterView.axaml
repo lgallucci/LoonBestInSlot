@@ -14,25 +14,27 @@
     <Design.DataContext>
         <vm:GuideImporterViewModel />
     </Design.DataContext>
-    <Grid>
-        <Button x:Name="btnImport" Content="Import" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Click="ImportClick"/>
-        <Button x:Name="btnImportAll" Content="ImportAll" HorizontalAlignment="Left" Margin="75,10,0,0" VerticalAlignment="Top" Click="ImportAllClick"/>
-        <ScrollViewer Margin="0,50,0,0" BorderBrush="Gray" BorderThickness="1">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <WrapPanel Grid.Row="0" Margin="10,10,10,0" Orientation="Horizontal">
+            <Button x:Name="btnImport" Content="Import" Margin="0,0,8,8" VerticalAlignment="Center" Click="ImportClick"/>
+            <Button x:Name="btnImportAll" Content="ImportAll" Margin="0,0,8,8" VerticalAlignment="Center" Click="ImportAllClick"/>
+            <ComboBox x:Name="cmbSource" Width="120" Margin="0,0,8,8" SelectedIndex="0" SelectionChanged="SourceChanged">
+                <ComboBoxItem>Wowhead</ComboBoxItem>
+                <ComboBoxItem>MythicSim</ComboBoxItem>
+            </ComboBox>
+            <ComboBox x:Name="cmbPhase" Width="170" Margin="0,0,8,8" SelectedIndex="{Binding PhaseComboBoxSelectedIndex}" ItemsSource="{Binding PhaseComboBoxItems}" />
+            <ComboBox x:Name="cmbSpec" Width="220" Margin="0,0,8,8" SelectedIndex="0" ItemsSource="{Binding SpecComboBoxItems}" />
+            <Button x:Name="btnCancel" Content="Cancel" Margin="0,0,8,8" VerticalAlignment="Center" Click="CancelClick"/>
+        </WrapPanel>
+        <WrapPanel Grid.Row="1" Margin="10,0,10,8" Orientation="Horizontal">
+            <Button x:Name="btnVerify" Content="Verify" Margin="0,0,8,0" Click="VerifyClick"/>
+            <Button x:Name="btnRefreshAll" Content="Refresh All" Margin="0,0,8,0" Click="RefreshAllClick"/>
+            <Button x:Name="btnRefreshItems" Content="RefreshItems" Margin="0,0,8,0" Click="RefreshClick"/>
+            <Button x:Name="btnLocalize" Content="Localize" Margin="0,0,8,0" Click="LocalizeClick"/>
+        </WrapPanel>
+        <ScrollViewer Grid.Row="2" BorderBrush="Gray" BorderThickness="1">
             <TextBox x:Name="ConsoleOut" TextWrapping="Wrap" />
         </ScrollViewer>
-        <ComboBox x:Name="cmbPhase" HorizontalAlignment="Left" Margin="160,9,0,0" VerticalAlignment="Top" Width="170" SelectedIndex="{Binding PhaseComboBoxSelectedIndex}" ItemsSource="{Binding PhaseComboBoxItems}" />
-        <ComboBox x:Name="cmbSpec" HorizontalAlignment="Left" Margin="335,9,0,0" VerticalAlignment="Top" Width="170" SelectedIndex="0" ItemsSource="{Binding SpecComboBoxItems}" />
-        <ComboBox x:Name="cmbSource" HorizontalAlignment="Left" Margin="515,9,0,0" VerticalAlignment="Top" Width="120" SelectedIndex="0" SelectionChanged="SourceChanged">
-            <ComboBoxItem>Wowhead</ComboBoxItem>
-            <ComboBoxItem>MythicSim</ComboBoxItem>
-        </ComboBox>
-        <Button x:Name="btnCancel" Content="Cancel" HorizontalAlignment="Left" Margin="640,10,0,10" VerticalAlignment="Top" Click="CancelClick"/>
-            
-        <Button x:Name="btnLocalize" Content="Localize" Margin="10,10,120,10" VerticalAlignment="Top" HorizontalAlignment="Right" Click="LocalizeClick"/>
-        <Button x:Name="btnRefreshItems" Content="RefreshItems" Margin="10,10,10,10" VerticalAlignment="Top" HorizontalAlignment="Right" Click="RefreshClick"/>
-        <Button x:Name="btnRefreshAll" Content="Refresh All" Margin="10,10,200,10" VerticalAlignment="Top" HorizontalAlignment="Right" Click="RefreshAllClick"/>
-        <Button x:Name="btnVerify" Content="Verify" Margin="10,10,310,10" VerticalAlignment="Top" HorizontalAlignment="Right" Click="VerifyClick"/>
-        <!-- <Button x:Name="btnTemp" Content="Temp" Margin="10,10,435,10" VerticalAlignment="Top" HorizontalAlignment="Right" Click="Temp_Click"/>IsEnabled="False"/>-->
     </Grid>
 </UserControl>
 

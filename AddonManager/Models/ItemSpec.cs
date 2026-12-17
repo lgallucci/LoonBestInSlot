@@ -78,8 +78,9 @@ public class EnchantSpec : IComparable<EnchantSpec>
         { "Trinket", 11 },  
         { "Main Hand", 12 }, 
         { "Off Hand", 13 },
-        { "Ranged", 14 },
-        { "unknown", 15 } 
+        { "Two Hand", 14 }, 
+        { "Ranged", 15 },
+        { "unknown", 16 } 
     };
 
     public int CompareTo(EnchantSpec? other)

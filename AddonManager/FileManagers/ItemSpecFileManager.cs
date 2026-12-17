@@ -1,5 +1,6 @@
 ﻿using AddonManager.Models;
 using AngleSharp.Dom;
+using System.Text.RegularExpressions;
 
 namespace AddonManager.FileManagers;
 
@@ -13,11 +14,6 @@ public static class ItemSpecFileManager
 
         itemSB.AppendLine($"function LBIS:Load{className.Replace(" ", "")}{specName.Replace(" ", "")}()");
         itemSB.AppendLine($"    local specPreRaid = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], \"0\", \"{classUri}\")");
-        itemSB.AppendLine($"    local spec1 = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], \"1\", \"{classUri}\")");
-        itemSB.AppendLine($"    local spec2 = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], \"2\", \"{classUri}\")");
-        itemSB.AppendLine($"    local spec3 = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], \"3\", \"{classUri}\")");
-        itemSB.AppendLine($"    local spec4 = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], \"4\", \"{classUri}\")");
-        itemSB.AppendLine($"    local spec5 = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], \"5\", \"{classUri}\")");
 
         itemSB.AppendLine();
         foreach (var phaseEnchants in enchantsList)
@@ -27,7 +23,7 @@ public static class ItemSpecFileManager
 
             foreach (var enchant in enchants)
             {
-                itemSB.AppendLine($"    LBIS:AddEnchant(spec{phaseEnchants.Key}, \"{enchant.EnchantId}\", LBIS.L[\"{enchant.Slot}\"]) --{enchant.Name}");
+                itemSB.AppendLine($"    LBIS:AddEnchant(spec{phaseEnchants.Key}, \"{enchant.EnchantId}\", {FormatSlot(enchant.Slot)}) --{enchant.Name}");
             }
         }
 
@@ -39,13 +35,24 @@ public static class ItemSpecFileManager
 
             foreach (var item in items)
             {
-                itemSB.AppendLine($"    LBIS:AddItem(spec{phaseItems.Key}, \"{item.ItemId}\", LBIS.L[\"{item.Slot}\"], \"{item.BisStatus}\") --{item.Name}");
+                itemSB.AppendLine($"    LBIS:AddItem(spec{phaseItems.Key}, \"{item.ItemId}\", {FormatSlot(item.Slot)}, \"{item.BisStatus}\") --{item.Name}");
             }
         }
 
         itemSB.AppendLine($"end");
         System.IO.File.WriteAllText(path, itemSB.ToString());
     }
+
+    private static readonly Regex EnchantLine = new(@"^\s*LBIS:AddEnchant\(spec(\w+), ""(\d+)"", (.+)\) --(.*)$");
+    private static readonly Regex ItemLine = new(@"^\s*LBIS:AddItem\(spec(\w+), ""(\d+)"", (.+?), ""([^""]*)""\) --(.*)$");
+    private static readonly Regex LocalizedSlot = new(@"LBIS\.L\[""([^""]*)""\]");
+
+    // Multi-slot entries are written as LBIS.L["A"].."~"..LBIS.L["B"] and held as "A~B".
+    private static string FormatSlot(string slot) =>
+        string.Join("..\"~\"..", slot.Split('~').Select(s => $"LBIS.L[\"{s}\"]"));
+
+    private static string ParseSlot(string slotExpression) =>
+        string.Join("~", LocalizedSlot.Matches(slotExpression).Select(m => m.Groups[1].Value));
 
     public static Tuple<Dictionary<string, List<EnchantSpec>>, Dictionary<string, List<ItemSpec>>> ReadGuide(string path)
     {
@@ -62,41 +69,35 @@ public static class ItemSpecFileManager
                 continue;
             }
 
-            if (itemSpecLine.Contains("LBIS:AddEnchant(spec"))
+            var enchantMatch = EnchantLine.Match(itemSpecLine);
+            if (enchantMatch.Success)
             {
-                var itemSplit = itemSpecLine.Replace("LBIS:AddEnchant(spec", "").Trim().Split('"');
-
-                var enchantId = Int32.Parse(itemSplit[1]);
-                var gearSet = itemSplit[0].Replace(", ", "");
-                var slot = itemSplit[3];
-
+                var gearSet = enchantMatch.Groups[1].Value;
                 if (!enchants.ContainsKey(gearSet))
                     enchants.Add(gearSet, new List<EnchantSpec>());
 
                 enchants[gearSet].Add(new EnchantSpec
                 {
-                    EnchantId = enchantId,
-                    Name = itemSplit[4].Replace("]) --", ""),
-                    Slot = slot                    
+                    EnchantId = Int32.Parse(enchantMatch.Groups[2].Value),
+                    Name = enchantMatch.Groups[4].Value,
+                    Slot = ParseSlot(enchantMatch.Groups[3].Value)
                 });
+                continue;
             }
-            
-            if (itemSpecLine.Contains("LBIS:AddItem(spec"))
+
+            var itemMatch = ItemLine.Match(itemSpecLine);
+            if (itemMatch.Success)
             {
-                var itemSplit = itemSpecLine.Replace("LBIS:AddItem(spec", "").Trim().Split('"');
-
-                var itemId = Int32.Parse(itemSplit[1]);
-                var gearSet = itemSplit[0].Replace(", ", "");
-
+                var gearSet = itemMatch.Groups[1].Value;
                 if (!items.ContainsKey(gearSet))
                     items.Add(gearSet, new List<ItemSpec>());
 
                 items[gearSet].Add(new ItemSpec
                 {
-                    ItemId = itemId,
-                    Slot = itemSplit[3],
-                    Name = itemSplit[6].Replace(") --", ""),
-                    BisStatus = itemSplit[5],
+                    ItemId = Int32.Parse(itemMatch.Groups[2].Value),
+                    Slot = ParseSlot(itemMatch.Groups[3].Value),
+                    Name = itemMatch.Groups[5].Value,
+                    BisStatus = itemMatch.Groups[4].Value,
                     ItemOrder = count
                 });
                 count++;

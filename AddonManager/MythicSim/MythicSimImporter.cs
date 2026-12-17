@@ -13,8 +13,8 @@ public class MythicSimImporter : WowheadImporter
     private static readonly (string Class, string Spec, string Slug)[] Specs =
     {
         ("Druid", "Balance", "balance-druid"),
-        ("Druid", "Feral", "feral-druid"),
-        ("Druid", "Feral Bear", "feral-bear-druid"),
+        ("Druid", "Cat", "feral-druid"),
+        ("Druid", "Bear", "feral-bear-druid"),
         ("Druid", "Restoration", "restoration-druid"),
         ("Hunter", "Beast Mastery", "hunter"),
         ("Hunter", "Beast Mastery Turret", "hunter-turret"),

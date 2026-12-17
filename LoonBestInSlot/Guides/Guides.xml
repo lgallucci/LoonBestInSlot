@@ -15,7 +15,6 @@
 	<Script file="PaladinProtection.lua" />
 	<Script file="PriestHoly.lua" />
 	<Script file="PriestShadow.lua" />
-	<Script file="RogueDps.lua" />
 	<Script file="ShamanElemental.lua" />
 	<Script file="ShamanEnhancement.lua" />
 	<Script file="ShamanRestoration.lua" />
@@ -26,4 +25,20 @@
 	<Script file="WarriorArms.lua" />
 	<Script file="WarriorProtection.lua" />
 
+	<Script file="HunterBeastMasteryTurret.lua" />
+	<Script file="HunterMarksmanshipTurret.lua" />
+	<Script file="HunterSurvivalMelee.lua" />
+	<Script file="MageFrostfire.lua" />
+	<Script file="PaladinHolyProtection.lua" />
+	<Script file="PaladinRetProtection.lua" />
+	<Script file="PaladinShockadin.lua" />
+	<Script file="PriestDiscipline.lua" />
+	<Script file="PriestSmite.lua" />
+	<Script file="RogueAssassination.lua" />
+	<Script file="RogueCombat.lua" />
+	<Script file="RogueSubtlety.lua" />
+	<Script file="ShamanElehance.lua" />
+	<Script file="WarlockDemonologyFire.lua" />
+	<Script file="WarlockDestructionFire.lua" />
+	<Script file="WarriorFuryProtection.lua" />
 </Ui>
