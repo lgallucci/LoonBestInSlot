@@ -31,3 +31,14 @@ Run the parser checks with `dotnet run --project tests/WowheadGuideParser.Tests`
 
 Import All displays skipped enchant messages with their class, spec, gear set, and slot.
 Its output is also appended to `AddonManager/ItemDatabase/GuideImport.log`.
+
+## Raid source data
+
+Forever raid sources include drops from the
+[WoWSims Forever database](https://github.com/wowsims/forever/blob/90ac6342980a6248278ad1833b285864d84d47f9/assets/database/db.json)
+and additional drops listed by [MythicSim](https://mythicsim.com/wow-forever).
+These sources may not cover every drop. The legacy Raid Importer still targets older
+raids and replaces `RaidItemList.json`; running it will overwrite these records.
+
+The [WoWSims Forever MIT license](LoonBestInSlot/DB/LICENSE-WOWSIMS.txt) is
+included with the addon.

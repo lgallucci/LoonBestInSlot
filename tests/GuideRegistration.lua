@@ -38,6 +38,17 @@ strsplit = function(separator, value)
 	return table.unpack(parts)
 end
 dofile("LoonBestInSlot/DB/ItemSources.lua")
+local raidSources = {
+	{ 278457, "Council of Thorns", "Hyjal Summit" },
+	{ 278615, "Chillhowl", "Barrow Deeps" },
+	{ 278552, "Onyxia", "Onyxia's Lair" },
+	{ 280999, "Kathris", "Hyjal Summit" },
+}
+for _, expected in ipairs(raidSources) do
+	local source = assert(LBIS.ItemSources[expected[1]])
+	assert(source.SourceType == "Drop" and source.Source == expected[2] and source.SourceLocation == expected[3],
+		"incorrect raid source for item "..expected[1])
+end
 dofile("LoonBestInSlot/DB/EnchantSources.lua")
 dofile("LoonBestInSlot/Model.lua")
 function LBIS:Error() end
