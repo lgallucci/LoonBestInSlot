@@ -223,6 +223,7 @@ end
 ---     name (string): Name of the dropdown (lowercase)
 ---     parent (Frame): Parent frame of the dropdown.
 ---     items (Table): Strings or tables with name and items for a submenu.
+---     actionItems (Table): Optional buttons, with items for a submenu.
 ---     defaultVal (String): String value for the dropdown to default to (empty otherwise).
 ---     changeFunc (Function): A custom function to be called, after selecting a dropdown option.
 function LBIS:CreateDropdown(opts, width)
@@ -264,7 +265,14 @@ function LBIS:CreateDropdown(opts, width)
         if opts.actionItems and #opts.actionItems > 0 then
             root:CreateDivider();
             for _, action in ipairs(opts.actionItems) do
-                root:CreateButton(action.text, action.func);
+                if action.items then
+                    local submenu = root:CreateButton(action.text);
+                    for _, item in ipairs(action.items) do
+                        submenu:CreateButton(item.text, item.func);
+                    end
+                else
+                    root:CreateButton(action.text, action.func);
+                end
             end
         end
     end)

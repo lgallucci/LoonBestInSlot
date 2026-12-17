@@ -311,21 +311,27 @@ local function createDropDowns(window)
         return classList;
     end
     
+    local specList = getSpecList();
+    local createSpecClasses = {};
+    for _, class in ipairs(specList) do
+        local className = class.name;
+        table.insert(createSpecClasses, {
+            text = className,
+            func = function()
+                StaticPopup_Show("LBIS_CREATE_CUSTOM_SPEC", className, nil, className);
+            end
+        });
+    end
+
     local spec_opts = {
         ['name']='spec',
         ['parent']=window,
         ['title']='Spec:',
-        ['items']= getSpecList(),
+        ['items']= specList,
         ['actionItems']= {
             {
                 text = "Create Custom Spec",
-                func = function()
-                    local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
-                    local spec = LBIS.ClassSpec[specId];
-                    if spec then
-                        StaticPopup_Show("LBIS_CREATE_CUSTOM_SPEC", spec.Class, nil, spec.Class);
-                    end
-                end
+                items = createSpecClasses
             }
         },
         ['defaultVal']=LBISSettings.SelectedSpec,
