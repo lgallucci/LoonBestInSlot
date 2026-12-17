@@ -1,6 +1,7 @@
 function LBIS:LoadWarriorArms()
     local specPreRaid = LBIS:RegisterSpec(LBIS.L["Warrior"], LBIS.L["Arms"], LBIS.L["PreRaid"])
 
+    LBIS:AddEnchant(specPreRaid, "15397", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity (+8 Strength)
     LBIS:AddEnchant(specPreRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility
     LBIS:AddEnchant(specPreRaid, "20025", LBIS.L["Chest"]) --Enchant Chest - Greater Stats
     LBIS:AddEnchant(specPreRaid, "20010", LBIS.L["Wrist"]) --Enchant Bracer - Superior Strength

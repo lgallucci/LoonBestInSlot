@@ -1,8 +1,11 @@
 function LBIS:LoadDruidRestoration()
     local specPreRaid = LBIS:RegisterSpec(LBIS.L["Druid"], LBIS.L["Restoration"], LBIS.L["PreRaid"])
 
+    LBIS:AddEnchant(specPreRaid, "15406", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity (+8 Spirit)
+    LBIS:AddEnchant(specPreRaid, "20028", LBIS.L["Chest"]) --Enchant Chest - Major Intellect
     LBIS:AddEnchant(specPreRaid, "1220624", LBIS.L["Wrist"]) --Enchant Bracer - Greater Spellpower
     LBIS:AddEnchant(specPreRaid, "1254770", LBIS.L["Hands"]) --Mystic Rugged Armor Kit
+    LBIS:AddEnchant(specPreRaid, "20024", LBIS.L["Feet"]) --Enchant Boots - Spirit
     LBIS:AddEnchant(specPreRaid, "1249058", LBIS.L["Neck"]) --Enchant Necklace - Healing Power
     LBIS:AddEnchant(specPreRaid, "1248636", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Mighty Healing Power
 
