@@ -204,17 +204,7 @@ public class WowheadImporter : GuideImporter
 
                 if (!guide.Item1.ContainsKey(gearSet))
                     guide.Item1.Add(gearSet, new List<EnchantSpec>());
-                // else
-                //     guide.Item2[phaseNumber].Clear();
-
-                
-                // foreach (var enchant in itemsAndEnchants.Item1)
-                // {
-                //     if (!guide.Item1.Any(e => e.Value.Any(e => e.EnchantId == enchant.Key)))
-                //     {
-                //         guide.Item1[phaseNumber].Add(enchant.Value);
-                //     }
-                // }
+                UpdateEnchants(guide.Item1[gearSet], itemsAndEnchants.Item1);
 
                 if (!guide.Item2.ContainsKey(gearSet))
                     guide.Item2.Add(gearSet, new List<ItemSpec>());

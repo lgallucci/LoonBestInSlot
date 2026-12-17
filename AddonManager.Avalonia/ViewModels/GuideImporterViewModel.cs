@@ -20,8 +20,7 @@ public class GuideImporterViewModel : PageViewModelBase
 {
     public GuideImporterViewModel()
     {
-        SpecComboBoxItems.AddRange(new ClassSpecGuideMappings().GuideMappings.Select(gm => $"{gm.ClassName}{gm.SpecName}").Distinct());
-        PhaseComboBoxItems.AddRange(WowheadPhases);
+        UseSource(true);
         PhaseComboBoxSelectedIndex = 0;
     }
     private static readonly string[] WowheadPhases = { "PreRaid", "Phase 1", "Phase 2", "Phase 3", "Phase 4", "Phase 5" };

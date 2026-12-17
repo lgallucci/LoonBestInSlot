@@ -1,9 +1,10 @@
 using AddonManager;
+using AddonManager.MythicSim;
 using AddonManager.Models;
 using AngleSharp.Html.Parser;
 
 var parser = new WowheadGuideParser();
-var guide = new ClassGuideMapping("https://example.test/guide", "Spec", "Class", 4, "");
+var guide = new ClassGuideMapping("https://example.test/guide", "Spec", "Class") { GearSet = "4" };
 var logs = new List<string>();
 
 Dictionary<int, ItemSpec> Parse(string html) =>
@@ -101,3 +102,97 @@ ExpectFormatError("""
     """);
 
 Console.WriteLine("Wowhead guide parser tests passed.");
+
+var mythicSimGuide = new ClassGuideMapping("https://example.test/mysticsim", "Spec", "Class");
+var mythicSimLogs = new List<string>();
+const string mythicSimHtml = """
+    <section id="raid">
+      <div>
+        <h3>Head</h3>
+        <div>
+          <div>
+            <a href="https://www.wowhead.com/forever/item=201">BIS head</a>
+            <span class="text-q-uncommon/90 block">Enchant Head - Intellect (+8 Intellect)</span>
+          </div>
+          <a href="https://www.wowhead.com/forever/item=202">Alternative head</a>
+        </div>
+      </div>
+      <div>
+        <h3>Wrists</h3>
+        <div>
+          <div>
+            <a href="https://www.wowhead.com/forever/item=203">BIS wrists</a>
+            <span class="text-q-uncommon/90 block">Greater Spellpower</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Chest</h3>
+        <div>
+          <div>
+            <a href="https://www.wowhead.com/forever/item=204">BIS chest</a>
+            <span class="text-q-uncommon/90 block">Mystic Rugged Armor Kit</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Feet</h3>
+        <div>
+          <div>
+            <a href="https://www.wowhead.com/forever/item=205">BIS feet</a>
+            <span class="text-q-uncommon/90 block">Mystic Rugged Armor Kit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    """;
+var enchantCatalog = new[]
+{
+    new EnchantSource { EnchantId = 301, Name = "Enchant Head - Intellect", TextureId = "texture301" },
+    new EnchantSource { EnchantId = 302, Name = "Enchant Bracer - Greater Spellpower", TextureId = "texture302" },
+    new EnchantSource { EnchantId = 303, Name = "Mystic Rugged Armor Kit", TextureId = "texture303" }
+};
+var parsedMythicSim = MythicSimGuideParser.Parse(mythicSimGuide, "Raid",
+    new HtmlParser().ParseDocument(mythicSimHtml), mythicSimLogs.Add, enchantCatalog);
+Assert(parsedMythicSim.Item1.Count == 3 &&
+    parsedMythicSim.Item1[301].Slot == "Head" &&
+    parsedMythicSim.Item1[301].Name == "Enchant Head - Intellect" &&
+    parsedMythicSim.Item1[302].Slot == "Wrist" &&
+    parsedMythicSim.Item1[303].Slot == "Chest~Feet",
+    "MythicSim enchant labels should resolve through the catalog and use the gear slot.");
+Assert(parsedMythicSim.Item2.Count == 5 &&
+    parsedMythicSim.Item2[202].BisStatus == "Alt",
+    "Alternative gear should remain imported as items without duplicating the BIS enchant.");
+
+const string mythicSimNonEnchantHtml = """
+    <section id="pre-raid">
+      <div><h3>Head</h3><a href="/item=401">Head</a>
+        <span class="text-q-uncommon/90">Lesser Arcanum of Voracity (+8 Intellect)</span></div>
+      <div><h3>Legs</h3><a href="/item=402">Legs</a>
+        <span class="text-q-uncommon/90">Lesser Arcanum of Voracity (+8 Agility)</span></div>
+      <div><h3>Ranged</h3><a href="/item=403">Ranged</a>
+        <span class="text-q-uncommon/90">Sniper Scope</span></div>
+      <div><h3>Chest</h3><a href="/item=404">Chest</a>
+        <span class="text-q-uncommon/90">Rugged Armor Kit</span></div>
+      <div><h3>Feet</h3><a href="/item=405">Feet</a>
+        <span class="text-q-uncommon/90">Unknown Armor Kit</span></div>
+    </section>
+    """;
+var nonEnchantCatalog = new[]
+{
+    new EnchantSource { EnchantId = 15404, Name = "Lesser Arcanum of Voracity (+8 Intellect)" },
+    new EnchantSource { EnchantId = 15402, Name = "Lesser Arcanum of Voracity (+8 Agility)" },
+    new EnchantSource { EnchantId = 15400, Name = "Lesser Arcanum of Voracity" },
+    new EnchantSource { EnchantId = 12460, Name = "Sniper Scope" },
+    new EnchantSource { EnchantId = 19057, Name = "Rugged Armor Kit" }
+};
+mythicSimLogs.Clear();
+var nonEnchants = MythicSimGuideParser.Parse(mythicSimGuide, "PreRaid",
+    new HtmlParser().ParseDocument(mythicSimNonEnchantHtml), mythicSimLogs.Add, nonEnchantCatalog).Item1;
+Assert(nonEnchants.Count == 4 && nonEnchants[15404].Slot == "Head" &&
+    nonEnchants[15402].Slot == "Legs" && !nonEnchants.ContainsKey(15400) &&
+    nonEnchants[12460].Slot == "Ranged" && nonEnchants[19057].Slot == "Chest",
+    "Qualified arcanums, scopes, and armor kits should match their exact catalog entries.");
+Assert(mythicSimLogs.Any(log => log.Contains("Unknown Armor Kit") && log.Contains("not found")),
+    "Unknown enchant labels should be reported.");
+Console.WriteLine("MythicSim guide parser tests passed.");

@@ -1,4 +1,5 @@
 using AddonManager.Models;
+using AddonManager.FileManagers;
 using AngleSharp.Html.Dom;
 
 namespace AddonManager.MythicSim;
@@ -49,5 +50,6 @@ public class MythicSimImporter : WowheadImporter
 
     protected override (Dictionary<int, EnchantSpec>, Dictionary<int, ItemSpec>) ParseGuide(
         ClassGuideMapping classGuide, string gearSet, IHtmlDocument doc, Action<string> logFunc)
-        => MythicSimGuideParser.Parse(classGuide, gearSet, doc, logFunc);
+        => MythicSimGuideParser.Parse(classGuide, gearSet, doc, logFunc,
+            ItemSourceFileManager.ReadEnchantSources().Values);
 }

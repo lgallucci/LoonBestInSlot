@@ -43,8 +43,8 @@ public partial class GuideImporterView : UserControl
         ConsoleOut.Text = string.Empty;
         _importCancelToken = new CancellationTokenSource();
 
-        var spec = cmbSpec?.SelectedValue?.ToString();
-        var selectedGearSet = cmbPhase?.SelectedValue?.ToString();
+        var spec = cmbSpec?.SelectedItem as string;
+        var selectedGearSet = cmbPhase?.SelectedItem as string;
 
         var specMapping = GetClassMappings(selectedGearSet).FirstOrDefault(gm => spec == $"{gm.ClassName}{gm.SpecName}");
 
@@ -70,7 +70,7 @@ public partial class GuideImporterView : UserControl
         }
     }
     
-    private IEnumerable<ClassGuideMapping> GetClassMappings(string selectedGearSet)
+    private IEnumerable<ClassGuideMapping> GetClassMappings(string? selectedGearSet)
     {
         if (IsMythicSim)
             return MythicSimImporter.GetMappings(selectedGearSet ?? "Raid");
@@ -84,7 +84,7 @@ public partial class GuideImporterView : UserControl
         _importCancelToken = new CancellationTokenSource();
 
         string result = string.Empty;
-        var selectedGearSet = cmbPhase?.SelectedValue?.ToString();
+        var selectedGearSet = cmbPhase?.SelectedItem as string;
         var specMappingList = GetClassMappings(selectedGearSet);
         await importer.ImportClasses(specMappingList, specMappingList.First().GearSet, _importCancelToken.Token, (log) => ConsoleOut.Text += log + Environment.NewLine);
     }
@@ -104,7 +104,7 @@ public partial class GuideImporterView : UserControl
     private void VerifyClick(object sender, RoutedEventArgs e)
     {
         ConsoleOut.Text = string.Empty;
-        var selectedGearSet = cmbPhase?.SelectedValue?.ToString();
+        var selectedGearSet = cmbPhase?.SelectedItem as string;
 
         var specMappingList = GetClassMappings(selectedGearSet  );
 

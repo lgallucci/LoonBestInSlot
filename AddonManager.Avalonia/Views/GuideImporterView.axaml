@@ -19,8 +19,8 @@
             <Button x:Name="btnImport" Content="Import" Margin="0,0,8,8" VerticalAlignment="Center" Click="ImportClick"/>
             <Button x:Name="btnImportAll" Content="ImportAll" Margin="0,0,8,8" VerticalAlignment="Center" Click="ImportAllClick"/>
             <ComboBox x:Name="cmbSource" Width="120" Margin="0,0,8,8" SelectedIndex="0" SelectionChanged="SourceChanged">
-                <ComboBoxItem>Wowhead</ComboBoxItem>
                 <ComboBoxItem>MythicSim</ComboBoxItem>
+                <ComboBoxItem>Wowhead</ComboBoxItem>
             </ComboBox>
             <ComboBox x:Name="cmbPhase" Width="170" Margin="0,0,8,8" SelectedIndex="{Binding PhaseComboBoxSelectedIndex}" ItemsSource="{Binding PhaseComboBoxItems}" />
             <ComboBox x:Name="cmbSpec" Width="220" Margin="0,0,8,8" SelectedIndex="0" ItemsSource="{Binding SpecComboBoxItems}" />

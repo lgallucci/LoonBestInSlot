@@ -31,14 +31,17 @@ public static class MythicSimGuideParser
         string.Equals(gearSet, "PreRaid", StringComparison.OrdinalIgnoreCase) ? "pre-raid" : "raid";
 
     public static (Dictionary<int, EnchantSpec>, Dictionary<int, ItemSpec>) Parse(
-        ClassGuideMapping classGuide, string gearSet, IHtmlDocument doc, Action<string> logFunc)
+        ClassGuideMapping classGuide, string gearSet, IHtmlDocument doc, Action<string> logFunc,
+        IEnumerable<EnchantSource>? enchantCatalog = null)
     {
         var sectionId = GetSectionId(gearSet);
         var section = doc.QuerySelector($"section#{sectionId}")
             ?? throw new FormatException($"No '{sectionId}' section found for {classGuide.WebAddress}. The guide may not have this gear set yet.");
 
         var items = new Dictionary<int, ItemSpec>();
+        var enchants = new Dictionary<int, EnchantSpec>();
         var order = new Dictionary<string, int>();
+        var enchantSources = enchantCatalog?.ToList() ?? new List<EnchantSource>();
 
         foreach (var heading in section.QuerySelectorAll("h3"))
         {
@@ -53,6 +56,10 @@ public static class MythicSimGuideParser
             if (slotElement == null)
                 continue;
 
+            var enchantText = slotElement.QuerySelectorAll("[class]")
+                .FirstOrDefault(element => element.ClassList.Contains("text-q-uncommon/90"))
+                ?.TextContent.Trim();
+
             // The first link is the best in slot item, the rest are alternatives listed under it.
             var firstLink = true;
             foreach (var anchor in slotElement.QuerySelectorAll("a[href*='/item=']").OfType<IHtmlAnchorElement>())
@@ -62,6 +69,8 @@ public static class MythicSimGuideParser
                     continue;
 
                 var status = firstLink ? "BIS" : "Alt";
+                if (firstLink && !string.IsNullOrWhiteSpace(enchantText))
+                    AddEnchant(enchantText, slot, enchantSources, enchants, logFunc);
                 firstLink = false;
 
                 if (!items.TryGetValue(itemId, out var item))
@@ -92,7 +101,60 @@ public static class MythicSimGuideParser
         if (items.Count == 0)
             throw new FormatException($"No guide items found for {classGuide.WebAddress}. The MythicSim guide format may have changed.");
 
-        return (new Dictionary<int, EnchantSpec>(), items);
+        return (enchants, items);
+    }
+
+    private static void AddEnchant(string enchantText, string slot, List<EnchantSource> enchantCatalog,
+        Dictionary<int, EnchantSpec> enchants, Action<string> logFunc)
+    {
+        var matches = enchantCatalog
+            .Where(source => string.Equals(source.Name, enchantText, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        if (matches.Count == 0)
+        {
+            var suffix = $" - {enchantText}";
+            matches = enchantCatalog
+                .Where(source => source.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+        var qualifierStart = enchantText.LastIndexOf(" (", StringComparison.Ordinal);
+        if (matches.Count == 0 && qualifierStart > 0 && enchantText.EndsWith(')'))
+        {
+            var displayName = enchantText[..qualifierStart].Trim();
+            matches = enchantCatalog
+                .Where(source => string.Equals(source.Name, displayName, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            if (matches.Count == 0)
+            {
+                var suffix = $" - {displayName}";
+                matches = enchantCatalog
+                    .Where(source => source.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+        }
+
+        if (matches.Count != 1)
+        {
+            var reason = matches.Count == 0 ? "was not found" : "matched multiple enchant IDs";
+            logFunc($"Skipped MythicSim enchant '{enchantText}' because it {reason} in the enchant catalog.");
+            return;
+        }
+
+        var source = matches[0];
+        if (!enchants.TryGetValue(source.EnchantId, out var enchant))
+        {
+            enchants.Add(source.EnchantId, new EnchantSpec
+            {
+                EnchantId = source.EnchantId,
+                Name = source.Name,
+                TextureId = source.TextureId,
+                Slot = slot
+            });
+        }
+        else if (!enchant.Slot.Split('~').Contains(slot))
+        {
+            enchant.Slot = $"{enchant.Slot}~{slot}";
+        }
     }
 
     private static int GetItemId(IHtmlAnchorElement anchor)
