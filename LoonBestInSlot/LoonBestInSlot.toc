@@ -22,6 +22,8 @@ DB\EnchantSources.lua
 DB\TierSources.lua
 
 LoonBestInSlot.lua
+Events.lua
+Model.lua
 Common.lua
 Guides\Guides.xml
 UpdateTooltips.lua

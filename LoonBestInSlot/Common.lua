@@ -245,12 +245,16 @@ function LBIS:CreateDropdown(opts, width)
     dropdown:SetDefaultText(selected)
     dropdown:SetupMenu(function(_, root)
         local function addRadio(menu, value)
-            menu:CreateRadio(value, function(option)
+            local text, data = value, value
+            if type(value) == "table" then
+                text, data = value.text, value.value
+            end
+            menu:CreateRadio(text, function(option)
                 return option == selected
             end, function(option)
                 selected = option
                 opts.changeFunc(dropdown, option)
-            end, value)
+            end, data)
         end
 
         for _, value in ipairs(opts.items) do

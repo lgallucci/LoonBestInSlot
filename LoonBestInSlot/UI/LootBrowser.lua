@@ -294,18 +294,28 @@ end
 
 local function createDropDowns(window)
     local getSpecList = function()
-        local specList = {};
+        local classes = {};
+        local classList = {};
         for specId, spec in pairs(LBIS.ClassSpec) do
 
             local specString = spec.Class;
             if strlen(spec.Spec) > 0 then
                 specString = specString..": "..spec.Spec;
             end
-            table.insert(specList, specString)
             LBIS.NameToSpecId[specString] = specId;
+
+            if not classes[spec.Class] then
+                classes[spec.Class] = { name = spec.Class, items = {} };
+                table.insert(classList, classes[spec.Class]);
+            end
+            table.insert(classes[spec.Class].items, { text = strlen(spec.Spec) > 0 and spec.Spec or spec.Class, value = specString });
         end
-        table.sort(specList);
-        return specList;
+
+        table.sort(classList, function(a, b) return a.name < b.name end);
+        for _, class in ipairs(classList) do
+            table.sort(class.items, function(a, b) return a.text < b.text end);
+        end
+        return classList;
     end
     
     local spec_opts = {

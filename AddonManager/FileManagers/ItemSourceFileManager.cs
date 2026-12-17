@@ -32,6 +32,12 @@ public static class ItemSourceFileManager
         return items;
     }
 
+    // Only strips quotes from a lone string literal; concatenations like "123".."~"..LBIS.L["X"] are kept intact.
+    private static string TrimLiteral(string value) =>
+        value.Length >= 2 && value[0] == '"' && value[^1] == '"' && !value.Contains("\"..") && !value.Contains("..\"")
+            ? value.Substring(1, value.Length - 2)
+            : value;
+
     private static ItemSource SplitItemLine(int itemId, string itemSource)
     {
         var nameIndex = itemSource.IndexOf("Name =");
@@ -43,9 +49,11 @@ public static class ItemSourceFileManager
 
         var name = itemSource.Substring(nameIndex, sourceTypeIndex - nameIndex).Split("=")[1].Trim().Trim(',').Trim('"');
         var sourceType = itemSource.Substring(sourceTypeIndex, sourceIndex - sourceTypeIndex).Split("=")[1].Trim().Trim(',').Trim('"'); ;
-        var source = itemSource.Substring(sourceIndex, sourceNumberIndex - sourceIndex).Split("=")[1].Trim().Trim(',').Trim('"'); ;
+        var source = itemSource.Substring(sourceIndex, sourceNumberIndex - sourceIndex).Split("=")[1].Trim().Trim(',');
+        source = TrimLiteral(source);
         var sourceNumber = itemSource.Substring(sourceNumberIndex, sourceLocationIndex - sourceNumberIndex).Split("=")[1].Trim().Trim(',').Trim('"');
-        var sourceLocation = itemSource.Substring(sourceLocationIndex, sourceFactionIndex - sourceLocationIndex).Split("=")[1].Trim().Trim(',').Trim('"');
+        var sourceLocation = itemSource.Substring(sourceLocationIndex, sourceFactionIndex - sourceLocationIndex).Split("=")[1].Trim().Trim(',');
+        sourceLocation = TrimLiteral(sourceLocation);
         var sourceFaction = itemSource.Substring(sourceFactionIndex, itemSource.Length - sourceFactionIndex - 3).Split("=")[1].Trim().Trim('"');
 
         if (string.IsNullOrWhiteSpace(source))
@@ -109,8 +117,10 @@ public static class ItemSourceFileManager
 
         var name = enchantSource.Substring(nameIndex, designIndex - nameIndex).Split("=")[1].Trim().Trim(',').Trim('"');
         var designId = enchantSource.Substring(designIndex, sourceIndex - designIndex).Split("=")[1].Trim().Trim(',').Trim('"');
-        var source = enchantSource.Substring(sourceIndex, sourceLocationIndex - sourceIndex).Split("=")[1].Trim().Trim(',').Trim('"'); ;
-        var sourceLocation = enchantSource.Substring(sourceLocationIndex, textureIdIndex - sourceLocationIndex).Split("=")[1].Trim().Trim(',').Trim('"');
+        var source = enchantSource.Substring(sourceIndex, sourceLocationIndex - sourceIndex).Split("=")[1].Trim().Trim(',');
+        source = TrimLiteral(source);
+        var sourceLocation = enchantSource.Substring(sourceLocationIndex, textureIdIndex - sourceLocationIndex).Split("=")[1].Trim().Trim(',');
+        sourceLocation = TrimLiteral(sourceLocation);
         var textureId = enchantSource.Substring(textureIdIndex, enchantSource.Length - textureIdIndex - 3).Split("=")[1].Trim().Trim('"');
 
         if (string.IsNullOrWhiteSpace(source))
