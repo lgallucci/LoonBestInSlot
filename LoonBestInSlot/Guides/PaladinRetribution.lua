@@ -1,5 +1,6 @@
 function LBIS:LoadPaladinRetribution()
     local specPreRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Retribution"], LBIS.L["PreRaid"])
+    local specRaid = LBIS:RegisterSpec(LBIS.L["Paladin"], LBIS.L["Retribution"], LBIS.L["Raid"])
 
     LBIS:AddEnchant(specPreRaid, "15404", LBIS.L["Head"]) --Lesser Arcanum of Voracity (+8 Intellect)
     LBIS:AddEnchant(specPreRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility

@@ -30,7 +30,9 @@ function LBIS:RegisterSpec(class, spec, gearSet)
 	classSpec.Id = spec..class
 	classSpec.Name = strlen(spec) > 0 and (class..": "..spec) or class
 
-	LBIS.ClassSpec[classSpec.Id] = classSpec
+	if not LBIS.ClassSpec[classSpec.Id] then
+		LBIS.ClassSpec[classSpec.Id] = classSpec
+	end
 	LBIS.NameToSpecId[classSpec.Name] = classSpec.Id
 
 	return classSpec
@@ -201,6 +203,23 @@ local function store(registry, key, specId, entry)
 	registry[key][specId] = entry;
 end
 
+local function indexGuideItem(specId, itemId)
+	local memberships = {};
+	for _, item in pairs(LBIS.ItemsBySpecAndId[specId]) do
+		if item.Id == itemId then table.insert(memberships, item) end
+	end
+	table.sort(memberships, function(a, b) return a.SortOrder < b.SortOrder end);
+	local indexed = memberships[#memberships];
+	if #memberships > 1 then
+		local labels = {};
+		for _, item in ipairs(memberships) do table.insert(labels, item.Bis) end
+		indexed = {};
+		for field, value in pairs(memberships[#memberships]) do indexed[field] = value end
+		indexed.Bis = table.concat(labels, "; ");
+	end
+	store(LBIS.ItemsByIdAndSpec, itemId, specId, indexed);
+end
+
 local function addAlias(aliasId, targetId)
 	if aliasId and aliasId > 0 and aliasId ~= targetId then
 		if not LBIS.Aliases[aliasId] then
@@ -213,7 +232,7 @@ end
 local function clearGuideItems(specId)
 	for _, entry in pairs(LBIS.ItemsBySpecAndId[specId] or {}) do
 		local indexed = LBIS.ItemsByIdAndSpec[entry.Id];
-		if indexed and (indexed[specId] == entry or (indexed[specId] and indexed[specId].UserCreated)) then
+		if indexed and indexed[specId] then
 			local enchant = LBIS.EnchantsBySpecAndId[specId] and LBIS.EnchantsBySpecAndId[specId][entry.Id];
 			local source = LBIS.EnchantSources[entry.Id];
 			indexed[specId] = source and source.IsSpell == "False" and enchant or nil;
@@ -286,7 +305,7 @@ function LBIS:RestoreDefaultGuide(specId)
 	if entries then
 		LBIS.ItemsBySpecAndId[specId] = entries;
 		for _, entry in pairs(entries) do
-			store(LBIS.ItemsByIdAndSpec, entry.Id, specId, entry);
+			indexGuideItem(specId, entry.Id);
 		end
 		defaultGuideItems[specId] = nil;
 	end
@@ -336,7 +355,13 @@ function LBIS:AddItem(bisEntry, id, slot, bis)
 	end
 
 	local specId = bisEntry.Id;
-	local entry = LBIS.ItemsBySpecAndId[specId] and LBIS.ItemsBySpecAndId[specId][itemId];
+	local items = LBIS.ItemsBySpecAndId[specId];
+	local key = itemId;
+	local entry = items and items[key];
+	if entry and entry.GearSet ~= bisEntry.GearSet then
+		key = bisEntry.GearSet..":"..itemId;
+		entry = items[key];
+	end
 
 	if entry == nil then
 		entry = newEntry(itemId, slot, bisEntry.GearSet, bis);
@@ -346,8 +371,8 @@ function LBIS:AddItem(bisEntry, id, slot, bis)
 		setEntryRank(entry, bisEntry.GearSet, bis);
 	end
 
-	store(LBIS.ItemsByIdAndSpec, itemId, specId, entry);
-	store(LBIS.ItemsBySpecAndId, specId, itemId, entry);
+	store(LBIS.ItemsBySpecAndId, specId, key, entry);
+	indexGuideItem(specId, itemId);
 
 	if itemSource.SourceType == LBIS.L["Profession"] then
 		addAlias(tonumber(itemSource.SourceNumber), itemId);
@@ -369,7 +394,20 @@ function LBIS:AddEnchant(bisEntry, id, slot)
 	end
 
 	local specId = bisEntry.Id;
-	local entry = newEntry(enchantId, slot, bisEntry.GearSet, nil);
+	local entry = LBIS.EnchantsBySpecAndId[specId] and LBIS.EnchantsBySpecAndId[specId][enchantId];
+	if entry then
+		local seen = {};
+		for _, existingSlot in ipairs(LBIS:GetSlots(entry)) do seen[existingSlot] = true end
+		for _, newSlot in ipairs({ strsplit("~", slot) }) do
+			if not seen[newSlot] then
+				table.insert(entry.Slots, newSlot);
+				seen[newSlot] = true;
+			end
+		end
+		entry.Slot = table.concat(entry.Slots, "~");
+	else
+		entry = newEntry(enchantId, slot, bisEntry.GearSet, nil);
+	end
 
 	if enchantSource.IsSpell == "False" then
 		local guideItems = LBIS.ItemsBySpecAndId[specId];

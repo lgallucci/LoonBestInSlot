@@ -1,5 +1,6 @@
 function LBIS:LoadMageArcane()
     local specPreRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Arcane"], LBIS.L["PreRaid"])
+    local specRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Arcane"], LBIS.L["Raid"])
 
     LBIS:AddEnchant(specPreRaid, "15404", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity (+8 Intellect)
     LBIS:AddEnchant(specPreRaid, "20028", LBIS.L["Chest"]) --Enchant Chest - Major Intellect

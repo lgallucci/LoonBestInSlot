@@ -319,4 +319,37 @@ assert(editor.CustomButtons[1].NumberText.text == "13: " and not editor.CustomBu
 editor.CustomButtons[1].DeleteButton.scripts.OnClick(nil, "LeftButton")
 assert(editor.PageText.text == "2 / 2" and editor.CustomButtons[6].NumberText.text == "12: ",
 	"deleting the final item on a page must restore the previous page's positions")
+
+local preRaid = LBIS:RegisterSpec("Druid", "Balance", "PreRaid")
+local raid = LBIS:RegisterSpec("Druid", "Balance", "Raid")
+assert(LBIS.ClassSpec[preRaid.Id] == preRaid, "additional gear sets must not replace the registered spec")
+LBIS:AddItem(preRaid, "1", "Head", "Alt")
+LBIS:AddItem(raid, "1", "Head", "BIS")
+LBIS:AddItem(raid, "3", "Chest", "BIS")
+LBIS:AddEnchant(preRaid, "25", "Head")
+LBIS:AddEnchant(raid, "25", "Legs")
+local shippedSets = LBIS:GetGuideGearSets(preRaid.Id)
+assert(shippedSets.PreRaid.Head[1].Rank == "Alt" and shippedSets.Raid.Head[1].Rank == "BIS"
+	and shippedSets.Raid.Chest[1].Id == 3, "shipped sets must retain shared items and their ranks")
+assert(LBIS:GetEntriesForId(1)[preRaid.Id].Bis == "PreRaid Alt; Raid BIS",
+	"shared shipped items must show both sets in tooltips")
+assert(LBIS.EnchantsBySpecAndId[preRaid.Id][25].Slot == "Head~Legs",
+	"shared enchants must retain slots from both sets")
+LBISSettings.SelectedSpec = "Druid: Balance"
+LBISSettings.SelectedGearSet = "PreRaid"
+shown = {}
+LBIS.ItemList:UpdateItems()
+assert(#shown == 1 and shown[1].Id == 1 and shown[1].Bis == "PreRaid Alt",
+	"the browser must display shared items in the pre-raid set")
+LBISSettings.SelectedGearSet = "Raid"
+shown = {}
+LBIS.ItemList:UpdateItems()
+assert(#shown == 2 and shown[1].Id == 1 and shown[1].Bis == "Raid BIS",
+	"the browser must display shared items in the raid set")
+LBISServerSettings.CustomGuideSets[preRaid.Id] = { Custom = { Head = { { Id = 3, Rank = "Alt" } } } }
+LBIS:ApplyUserGuide(preRaid.Id)
+assert(not LBIS:GetEntriesForId(1)[preRaid.Id], "overrides must remove shared shipped item tooltips")
+LBIS:RestoreDefaultGuide(preRaid.Id)
+assert(LBIS:GetEntriesForId(1)[preRaid.Id].Bis == "PreRaid Alt; Raid BIS",
+	"restoring shipped sets must restore shared tooltips")
 print("Custom spec regression checks passed")

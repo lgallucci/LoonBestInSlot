@@ -1,5 +1,6 @@
 function LBIS:LoadHunterSurvival()
     local specPreRaid = LBIS:RegisterSpec(LBIS.L["Hunter"], LBIS.L["Survival"], LBIS.L["PreRaid"])
+    local specRaid = LBIS:RegisterSpec(LBIS.L["Hunter"], LBIS.L["Survival"], LBIS.L["Raid"])
 
     LBIS:AddEnchant(specPreRaid, "15402", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity (+8 Agility)
     LBIS:AddEnchant(specPreRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility

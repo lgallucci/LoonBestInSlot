@@ -13,7 +13,10 @@ public static class ItemSpecFileManager
         var itemSB = new StringBuilder();
 
         itemSB.AppendLine($"function LBIS:Load{className.Replace(" ", "")}{specName.Replace(" ", "")}()");
-        itemSB.AppendLine($"    local specPreRaid = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], LBIS.L[\"PreRaid\"])");
+        var gearSets = enchantsList.Keys.Union(itemsList.Keys)
+            .OrderBy(set => set == "PreRaid" ? 0 : 1).ThenBy(set => set, StringComparer.Ordinal);
+        foreach (var gearSet in gearSets)
+            itemSB.AppendLine($"    local spec{gearSet} = LBIS:RegisterSpec(LBIS.L[\"{className}\"], LBIS.L[\"{specName}\"], LBIS.L[\"{gearSet}\"])");
 
         itemSB.AppendLine();
         foreach (var phaseEnchants in enchantsList)

@@ -1,5 +1,6 @@
 function LBIS:LoadMageFire()
     local specPreRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Fire"], LBIS.L["PreRaid"])
+    local specRaid = LBIS:RegisterSpec(LBIS.L["Mage"], LBIS.L["Fire"], LBIS.L["Raid"])
 
     LBIS:AddEnchant(specPreRaid, "15404", LBIS.L["Head"]) --Lesser Arcanum of Voracity (+8 Intellect)
     LBIS:AddEnchant(specPreRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Hands"].."~"..LBIS.L["Legs"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit

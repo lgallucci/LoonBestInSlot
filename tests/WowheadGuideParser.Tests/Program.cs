@@ -1,4 +1,5 @@
 using AddonManager;
+using AddonManager.FileManagers;
 using AddonManager.MythicSim;
 using AddonManager.Models;
 using AngleSharp.Html.Parser;
@@ -236,3 +237,26 @@ Assert(mythicSimLogs.Any(log => log.Contains("Chest") && log.Contains("not found
     mythicSimLogs.Any(log => log.Contains("Main Hand") && log.Contains("multiple")),
     "Incompatible and ambiguous slot matches should be reported rather than guessed.");
 Console.WriteLine("MythicSim guide parser tests passed.");
+
+var guidePath = Path.GetTempFileName();
+try
+{
+    ItemSpecFileManager.WriteItemSpec(guidePath, "Druid", "Balance",
+        new Dictionary<string, List<EnchantSpec>>
+        {
+            ["Raid"] = new() { new EnchantSpec { EnchantId = 301, Name = "Enchant", Slot = "Head" } }
+        },
+        new Dictionary<string, List<ItemSpec>>
+        {
+            ["PreRaid"] = new() { new ItemSpec { ItemId = 201, Name = "Item", Slot = "Head", BisStatus = "BIS" } }
+        });
+    var generated = File.ReadAllText(guidePath);
+    Assert(generated.Contains("local specPreRaid = LBIS:RegisterSpec(LBIS.L[\"Druid\"], LBIS.L[\"Balance\"], LBIS.L[\"PreRaid\"])") &&
+        generated.Contains("local specRaid = LBIS:RegisterSpec(LBIS.L[\"Druid\"], LBIS.L[\"Balance\"], LBIS.L[\"Raid\"])") &&
+        generated.Contains("LBIS:AddEnchant(specRaid,") && generated.Contains("LBIS:AddItem(specPreRaid,"),
+        "Generated guides must register each gear set used by items or enchants.");
+}
+finally
+{
+    File.Delete(guidePath);
+}

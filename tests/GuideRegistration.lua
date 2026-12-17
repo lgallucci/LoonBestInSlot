@@ -13,10 +13,10 @@ function LBIS:RegisterSpec(...)
 	local class, spec, gearSet = ...
 	assert(class and spec and gearSet)
 	registrations = registrations + 1
-	return {}
+	return { Class = class, Spec = spec, GearSet = gearSet }
 end
-function LBIS:AddItem() entries = entries + 1 end
-function LBIS:AddEnchant() entries = entries + 1 end
+function LBIS:AddItem(spec) assert(spec and spec.GearSet, "item must have a registered gear set"); entries = entries + 1 end
+function LBIS:AddEnchant(spec) assert(spec and spec.GearSet, "enchant must have a registered gear set"); entries = entries + 1 end
 
 local manifest = read("LoonBestInSlot/Guides/Guides.xml")
 local guides = 0
@@ -29,5 +29,23 @@ for filename in manifest:gmatch('<Script file="([^"]+)"') do
 	LBIS[loader](LBIS)
 	guides = guides + 1
 end
-assert(guides > 0 and registrations == guides and entries > 0, "guides must still register and load their entries")
+assert(guides > 0 and registrations >= guides and entries > 0, "guides must still register and load their entries")
+
+strlen = string.len
+strsplit = function(separator, value)
+	local parts = {}
+	for part in (value..separator):gmatch("(.-)"..separator) do table.insert(parts, part) end
+	return table.unpack(parts)
+end
+dofile("LoonBestInSlot/DB/ItemSources.lua")
+dofile("LoonBestInSlot/DB/EnchantSources.lua")
+dofile("LoonBestInSlot/Model.lua")
+function LBIS:Error() end
+for filename in manifest:gmatch('<Script file="([^"]+)"') do
+	local source = read("LoonBestInSlot/Guides/"..filename)
+	local loader = assert(source:match("function LBIS:(%w+)%("))
+	LBIS[loader](LBIS)
+end
+local balanceSets = LBIS:GetGuideGearSets("BalanceDruid")
+assert(balanceSets.PreRaid and balanceSets.Raid, "the imported balance guide must load both gear sets")
 print("Guide registration regression checks passed")

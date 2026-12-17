@@ -1,5 +1,6 @@
 function LBIS:LoadRogueAssassination()
     local specPreRaid = LBIS:RegisterSpec(LBIS.L["Rogue"], LBIS.L["Assassination"], LBIS.L["PreRaid"])
+    local specRaid = LBIS:RegisterSpec(LBIS.L["Rogue"], LBIS.L["Assassination"], LBIS.L["Raid"])
 
     LBIS:AddEnchant(specPreRaid, "22840", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Rapidity
     LBIS:AddEnchant(specPreRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility
