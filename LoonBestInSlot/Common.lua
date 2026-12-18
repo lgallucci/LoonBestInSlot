@@ -65,22 +65,20 @@ function LBIS:PreCacheItems()
     return LBIS.AllItemsCached;
 end
 
---TODO: Remove this after a few months ?
 function LBIS:ConvertCustomList(list)
-
-    local itemCount = 1;
-    --Loop through all items in list
-    for _, item in pairs(list) do
+    for index, item in pairs(list) do
         if type(item) == "number" then
-            local itemId = item;
-            item = { Id = itemId, Rank = "#"..itemCount }
+            list[index] = { Id = item, Rank = "#"..index };
+        elseif type(item) == "table" then
+            if item.Id == nil and item.ItemId ~= nil then
+                item.Id = item.ItemId;
+            end
+            if item.Rank == nil and item.TooltipText ~= nil then
+                local text = item.TooltipText;
+                item.Rank = type(text) == "string" and (text:match("^Custom (#%d+)$") or text) or text;
+            end
         end
-
-        list[itemCount] = item;
-
-        itemCount = itemCount + 1;
     end
-
 end
 
 function LBIS:CacheItem(itemId)

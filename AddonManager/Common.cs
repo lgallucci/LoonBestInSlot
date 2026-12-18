@@ -171,25 +171,38 @@ public static class Common
     internal static void ReadWowheadDropsList(IHtmlDocument doc, string uri, Action<string, IElement, int, IElement> func)
     {
         var rowElements = doc.QuerySelectorAll("#tab-drops .listview-mode-default .listview-row");
+        var header = doc.QuerySelectorAll("#tab-drops .listview-mode-default thead tr");
 
-        ReadWowheadItemsList(doc, uri, rowElements, func);
+        var rowColumn = 2; // Default column for item links
+        if (header != null && header.Length > 0 && header[0].Children[1].TextContent == "Changes")
+            rowColumn = 3;
+
+        ReadWowheadItemsList(doc, uri, rowElements, func, rowColumn);
     }
 
     internal static void ReadWowheadDroppedByList(IHtmlDocument doc, string uri, Action<string, IElement, int, IElement> func)
     {
         var rowElements = doc.QuerySelectorAll("#tab-dropped-by .listview-mode-default .listview-row");
+        var header = doc.QuerySelectorAll("#tab-dropped-by .listview-mode-default thead tr");
 
-        ReadWowheadItemsList(doc, uri, rowElements, func);
+        var rowColumn = 2; // Default column for item links
+        if (header != null && header.Length > 0 && header[0].Children[1].TextContent == "Changes")
+            rowColumn = 3;
+        ReadWowheadItemsList(doc, uri, rowElements, func, rowColumn);
     }
     
     internal static void ReadWowheadContainsList(IHtmlDocument doc, string uri, Action<string, IElement, int, IElement> func)
     {
         var rowElements = doc.QuerySelectorAll("#tab-contains .listview-mode-default tr");
-
-        ReadWowheadItemsList(doc, uri, rowElements, func);
+        var header = doc.QuerySelectorAll("#tab-contains .listview-mode-default thead tr");
+    
+        var rowColumn = 2; // Default column for item links
+        if (header != null && header.Length > 0 && header[0].Children[1].TextContent == "Changes")
+            rowColumn = 3;
+        ReadWowheadItemsList(doc, uri, rowElements, func, rowColumn);
     }
 
-private static void ReadEvoWowItemsList(IHtmlDocument doc, string uri, IHtmlCollection<IElement> rowElements, Action<string, IElement, int, IElement> func)
+    private static void ReadEvoWowItemsList(IHtmlDocument doc, string uri, IHtmlCollection<IElement> rowElements, Action<string, IElement, int, IElement> func)
     {
         if (rowElements != null && rowElements.Length > 0)
         {
@@ -224,8 +237,9 @@ private static void ReadEvoWowItemsList(IHtmlDocument doc, string uri, IHtmlColl
         }
     }
 
-    private static void ReadWowheadItemsList(IHtmlDocument doc, string uri, IHtmlCollection<IElement> rowElements, Action<string, IElement, int, IElement> func)
+    private static void ReadWowheadItemsList(IHtmlDocument doc, string uri, IHtmlCollection<IElement> rowElements, Action<string, IElement, int, IElement> func, int rowColumn = 2)
     {
+
         if (rowElements != null && rowElements.Length > 0)
         {
             if (rowElements.Length == 50)
@@ -236,7 +250,7 @@ private static void ReadEvoWowItemsList(IHtmlDocument doc, string uri, IHtmlColl
                 var itemId = 0; // Get ItemId from Row
                 var itemName = "";
 
-                RecursiveBoxSearch(row.Children[3], (anchorObject) =>
+                RecursiveBoxSearch(row.Children[rowColumn], (anchorObject) =>
                 {
                     if (success) return true;
 

@@ -22,7 +22,12 @@ public class ReputationImporter : LootImporter
 
     internal override async Task<DatabaseItems> InnerConvert(DatabaseItems items, Action<string> writeToLog)
     {
+        var watchersRewards = items.Items.Where(item => item.Value.Source == "The Watchers").ToArray();
         items.Items.Clear();
+        foreach (var reward in watchersRewards)
+            items.Items.Add(reward.Key, reward.Value);
+
+        writeToLog($"Preserved {watchersRewards.Length} guide-sourced The Watchers reputation rewards.");
 
         await Common.ReadWowheadSellsList(wowheadUriList.Keys.ToList(), (uri, row, itemId, item) =>
         {

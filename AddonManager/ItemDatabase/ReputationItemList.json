@@ -751,6 +751,134 @@
       "SourceNumber": "0",
       "SourceLocation": "Exalted",
       "SourceFaction": "H"
+    },
+    "275968": {
+      "Name": "Initiate's Signet of Ferocity",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "B"
+    },
+    "275969": {
+      "Name": "Initiate's Signet of Brilliance",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "B"
+    },
+    "275970": {
+      "Name": "Initiate's Signet of Resolve",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "B"
+    },
+    "275971": {
+      "Name": "Initiate's Signet of Vigilance",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Friendly",
+      "SourceFaction": "B"
+    },
+    "275972": {
+      "Name": "Tracker's Signet of Ferocity",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "B"
+    },
+    "275973": {
+      "Name": "Tracker's Signet of Brilliance",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "B"
+    },
+    "275974": {
+      "Name": "Tracker's Signet of Resolve",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "B"
+    },
+    "275975": {
+      "Name": "Tracker's Signet of Vigilance",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Honored",
+      "SourceFaction": "B"
+    },
+    "275976": {
+      "Name": "Watcher's Signet of Ferocity",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "B"
+    },
+    "275977": {
+      "Name": "Watcher's Signet of Brilliance",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "B"
+    },
+    "275979": {
+      "Name": "Watcher's Signet of Resolve",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "B"
+    },
+    "275980": {
+      "Name": "Watcher's Signet of Vigilance",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Revered",
+      "SourceFaction": "B"
+    },
+    "275981": {
+      "Name": "Warden's Signet of Ferocity",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "B"
+    },
+    "275982": {
+      "Name": "Warden's Signet of Brilliance",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "B"
+    },
+    "275983": {
+      "Name": "Warden's Signet of Resolve",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "B"
+    },
+    "275984": {
+      "Name": "Warden's Signet of Vigilance",
+      "Source": "The Watchers",
+      "SourceType": "Reputation",
+      "SourceNumber": "0",
+      "SourceLocation": "Exalted",
+      "SourceFaction": "B"
     }
   }
 }

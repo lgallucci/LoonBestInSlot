@@ -94,10 +94,25 @@ function LBIS:LoadCustomSpecs()
 				spec.CustomOnly = true;
 			end
 			spec.Custom = true;
-			if not LBISServerSettings.CustomGuideSets[specId] then
-				LBISServerSettings.CustomGuideSets[specId] = {
-					[LBIS.L["Custom"]] = LBISServerSettings.CustomList[specId] or {}
-				};
+			local sets = LBISServerSettings.CustomGuideSets[specId];
+			local legacy = LBISServerSettings.CustomList[specId];
+			local customName = LBIS.L["Custom"];
+			if not sets then
+				sets = { [customName] = legacy or {} };
+				LBISServerSettings.CustomGuideSets[specId] = sets;
+			elseif legacy and next(legacy) and sets[customName] ~= legacy then
+				local name, suffix = customName, 1;
+				local function nameExists(candidate)
+					for existing in pairs(sets) do
+						if existing:lower() == candidate:lower() then return true end
+					end
+					return false;
+				end
+				while nameExists(name) do
+					name = customName.." ("..LBIS.L["Imported"]..(suffix > 1 and " "..suffix or "")..")";
+					suffix = suffix + 1;
+				end
+				sets[name] = legacy;
 			end
 			LBISServerSettings.CustomList[specId] = nil;
 			LBIS:ApplyUserGuide(specId);
@@ -264,6 +279,7 @@ function LBIS:ApplyUserGuide(specId)
 			return first < second;
 		end);
 		for _, slot in ipairs(slots) do
+			LBIS:ConvertCustomList(sets[setName][slot]);
 			for index, item in ipairs(sets[setName][slot]) do
 				if item.Id and item.Id > 0 then
 					sortOrder = sortOrder + 1;

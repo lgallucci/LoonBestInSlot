@@ -42,7 +42,7 @@
     },
     "18202": {
       "Name": "Eskhandar's Left Claw",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -71,6 +71,22 @@
       "SourceNumber": "0",
       "SourceLocation": "Onyxia's Lair",
       "SourceFaction": "B"
+    },
+    "18422": {
+      "Name": "Head of Onyxia",
+      "Source": "Onyxia",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Onyxia's Lair",
+      "SourceFaction": "H"
+    },
+    "18423": {
+      "Name": "Head of Onyxia",
+      "Source": "Onyxia",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Onyxia's Lair",
+      "SourceFaction": "A"
     },
     "18813": {
       "Name": "Ring of Binding",
@@ -104,9 +120,25 @@
       "SourceLocation": "Onyxia's Lair",
       "SourceFaction": "B"
     },
+    "266436": {
+      "Name": "Undying Leaf",
+      "Source": "Elder Minderel & Sylvestris Dusksong & Anara Chillwind",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "272403": {
+      "Name": "Valiant's Waistguard",
+      "Source": "Ancient of Decay",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
     "278202": {
       "Name": "Dreampiercer",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -114,7 +146,7 @@
     },
     "278203": {
       "Name": "Moonwoven Leggings",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -122,7 +154,7 @@
     },
     "278204": {
       "Name": "Wildkeeper's Cord",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -130,7 +162,7 @@
     },
     "278205": {
       "Name": "Longwatch Handguards",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -138,7 +170,7 @@
     },
     "278206": {
       "Name": "Dreamcaller's Visage",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -146,7 +178,7 @@
     },
     "278207": {
       "Name": "Ironoak Breastplate",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -154,7 +186,7 @@
     },
     "278208": {
       "Name": "Seed of Eternity",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -162,7 +194,7 @@
     },
     "278209": {
       "Name": "Bandalar's Grasp",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -170,7 +202,7 @@
     },
     "278210": {
       "Name": "Moonwake Bands",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -178,7 +210,7 @@
     },
     "278211": {
       "Name": "Grovewalker Treads",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -186,7 +218,7 @@
     },
     "278212": {
       "Name": "Mantle of the Greatstag",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -194,7 +226,7 @@
     },
     "278213": {
       "Name": "Stormroot Bindings",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -202,7 +234,7 @@
     },
     "278214": {
       "Name": "Rootbreaker Boots",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -210,7 +242,7 @@
     },
     "278215": {
       "Name": "Drape of the Black Thorn",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -234,7 +266,7 @@
     },
     "278218": {
       "Name": "Rumination",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -314,7 +346,7 @@
     },
     "278229": {
       "Name": "Soulrip Staff",
-      "Source": "Kathris",
+      "Source": "Kathris the Haunted",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -402,7 +434,7 @@
     },
     "278254": {
       "Name": "Footwraps of the Fallen Watch",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -410,7 +442,7 @@
     },
     "278255": {
       "Name": "Echoesworn Brigandine",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -418,7 +450,7 @@
     },
     "278256": {
       "Name": "Belt of Endless Marches",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -426,7 +458,7 @@
     },
     "278257": {
       "Name": "Spiritbound Wristguards",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -434,7 +466,7 @@
     },
     "278258": {
       "Name": "Greathelm of the Colossus",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -442,7 +474,7 @@
     },
     "278259": {
       "Name": "Phantom Commander Cloak",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -450,7 +482,7 @@
     },
     "278260": {
       "Name": "Wraithfang Knives",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -458,7 +490,7 @@
     },
     "278263": {
       "Name": "Spritewing Mantle",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -466,7 +498,7 @@
     },
     "278264": {
       "Name": "Vaelorian's Clutches",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -474,7 +506,7 @@
     },
     "278266": {
       "Name": "Legionstriders",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -482,7 +514,7 @@
     },
     "278267": {
       "Name": "Legguards of the Last Stand",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -490,7 +522,7 @@
     },
     "278268": {
       "Name": "Girdle of Living Granite",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -498,7 +530,7 @@
     },
     "278269": {
       "Name": "Basaltus' Seal",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -880,6 +912,14 @@
       "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
+    "278408": {
+      "Name": "Chaps of Faded Reverie",
+      "Source": "Nythus the Dreambound",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
     "278409": {
       "Name": "Ashleaf Treads",
       "Source": "Council of Thorns",
@@ -891,6 +931,14 @@
     "278410": {
       "Name": "Spaulders of the King's Hunt",
       "Source": "Tracker Stillwind",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "278411": {
+      "Name": "Legplates of Predatory Instinct",
+      "Source": "Council of Thorns",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1002,7 +1050,7 @@
     },
     "278427": {
       "Name": "Worldspine Maul",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1106,7 +1154,7 @@
     },
     "278441": {
       "Name": "Dreamless Sky Epaulets",
-      "Source": "Gharalis the Abyssal",
+      "Source": "Nythus the Dreambound",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1128,9 +1176,17 @@
       "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
+    "278444": {
+      "Name": "Boots of Emerald Lightning",
+      "Source": "Nythus the Dreambound",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
     "278445": {
       "Name": "Vambraces of Bound Spirit",
-      "Source": "Kathris",
+      "Source": "Kathris the Haunted",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1152,9 +1208,17 @@
       "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
+    "278448": {
+      "Name": "Lucid Slumber Leggings",
+      "Source": "Nythus the Dreambound",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
     "278449": {
       "Name": "Tunic of the Restless",
-      "Source": "Kathris",
+      "Source": "Kathris the Haunted",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1162,7 +1226,7 @@
     },
     "278450": {
       "Name": "Phantomspeaker Mask",
-      "Source": "Kathris",
+      "Source": "Kathris the Haunted",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1178,7 +1242,7 @@
     },
     "278453": {
       "Name": "Whisperchain Amulet",
-      "Source": "Kathris",
+      "Source": "Kathris the Haunted",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1240,9 +1304,17 @@
       "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
+    "278461": {
+      "Name": "Secare'alas, Edge of Shattering Skies",
+      "Source": "Nythus the Dreambound",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
     "278463": {
       "Name": "Shriekstep Slippers",
-      "Source": "Kathris",
+      "Source": "Kathris the Haunted",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1266,7 +1338,7 @@
     },
     "278474": {
       "Name": "Legplates of Mourning",
-      "Source": "Kathris",
+      "Source": "Kathris the Haunted",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1280,9 +1352,17 @@
       "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
+    "278476": {
+      "Name": "Bark of the Scale",
+      "Source": "Nythus the Dreambound",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
     "278477": {
       "Name": "Sorlandris, Branch of a Thousand Shapes",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1290,7 +1370,7 @@
     },
     "278478": {
       "Name": "Temerabor, Greatsword of Reckoning",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1306,7 +1386,15 @@
     },
     "278481": {
       "Name": "Final Bloom Spaulders",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "278486": {
+      "Name": "Mortal King Legguards",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1314,14 +1402,6 @@
     },
     "278487": {
       "Name": "Wild God's Favor",
-      "Source": "Valdrus Blackthorne",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "278488": {
-      "Name": "Thaloruun, Crown of the Wild King",
       "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
@@ -1330,7 +1410,7 @@
     },
     "278495": {
       "Name": "King's Covenant",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1338,7 +1418,7 @@
     },
     "278496": {
       "Name": "Starbreaker Gauntlets",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1354,7 +1434,7 @@
     },
     "278498": {
       "Name": "Astraea's Promise",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1410,15 +1490,7 @@
     },
     "278505": {
       "Name": "Shackles of Lost Sisters",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "278506": {
-      "Name": "Ring of Root and Star",
-      "Source": "Council of Thorns",
+      "Source": "Kathris the Haunted",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1442,7 +1514,7 @@
     },
     "278509": {
       "Name": "Vest of the Lightless Sky",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1466,7 +1538,7 @@
     },
     "278513": {
       "Name": "Belt of Fallen Kingdoms",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1482,7 +1554,7 @@
     },
     "278519": {
       "Name": "Votive Ring",
-      "Source": "Bandalar, Summit Guardian",
+      "Source": "Bandalar",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1490,7 +1562,7 @@
     },
     "278520": {
       "Name": "Moonscribe Trousers",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1514,7 +1586,7 @@
     },
     "278526": {
       "Name": "Pauldrons of Zin-Azshari",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1538,7 +1610,7 @@
     },
     "278539": {
       "Name": "Astral Veil",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1651,6 +1723,14 @@
     "278555": {
       "Name": "Deepscar Knucklebreaker",
       "Source": "Chillhowl",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278556": {
+      "Name": "Sayaadstep Sandals",
+      "Source": "Ravus and Darlissa",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -1800,6 +1880,14 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278670": {
+      "Name": "Edge of Obsession",
+      "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278914": {
       "Name": "Crystalheart Skullcap",
       "Source": "Amethrax",
@@ -1810,7 +1898,7 @@
     },
     "278916": {
       "Name": "Waistguard of Hidden Splendor",
-      "Source": "Darlissa",
+      "Source": "Ravus and Darlissa",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -2010,26 +2098,170 @@
     },
     "278964": {
       "Name": "Darlissa's Embrace",
-      "Source": "Darlissa",
+      "Source": "Ravus and Darlissa",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
-    "278991": {
-      "Name": "Ancient Verdict",
-      "Source": "Trash Mobs",
+    "278965": {
+      "Name": "Lover's Guile",
+      "Source": "Ravus and Darlissa",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
-    "278992": {
-      "Name": "Barrow Bastion",
-      "Source": "Trash Mobs",
+    "278966": {
+      "Name": "Footpads of Secret Trysts",
+      "Source": "Ravus and Darlissa",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278967": {
+      "Name": "Kilt of Eternal Devotion",
+      "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278968": {
+      "Name": "Mantle of Desire",
+      "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278969": {
+      "Name": "Idol of Primal Attraction",
+      "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "279024": {
+      "Name": "Corrupted Chestguard of the Warden",
+      "Source": "The Wild King",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "279025": {
+      "Name": "Corrupted Chestguard of the Sentinel",
+      "Source": "The Wild King",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "279026": {
+      "Name": "Corrupted Chestguard of the Harbinger",
+      "Source": "The Wild King",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "279028": {
+      "Name": "Corrupted Pauldrons of the Warden",
+      "Source": "Kathris the Haunted",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "279029": {
+      "Name": "Corrupted Pauldrons of the Sentinel",
+      "Source": "Kathris the Haunted",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "279030": {
+      "Name": "Corrupted Pauldrons of the Harbinger",
+      "Source": "Kathris the Haunted",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "279031": {
+      "Name": "Corrupted Helm of the Warden",
+      "Source": "Onyxia",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Onyxia's Lair",
+      "SourceFaction": "B"
+    },
+    "279032": {
+      "Name": "Corrupted Helm of the Sentinel",
+      "Source": "Onyxia",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Onyxia's Lair",
+      "SourceFaction": "B"
+    },
+    "279033": {
+      "Name": "Corrupted Helm of the Harbinger",
+      "Source": "Onyxia",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Onyxia's Lair",
+      "SourceFaction": "B"
+    },
+    "279034": {
+      "Name": "Corrupted Gloves of the Warden",
+      "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "279035": {
+      "Name": "Corrupted Gloves of the Sentinel",
+      "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "279036": {
+      "Name": "Corrupted Gloves of the Harbinger",
+      "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "279040": {
+      "Name": "Corrupted Boots of the Warden",
+      "Source": "Tracker Stillwind",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "279041": {
+      "Name": "Corrupted Boots of the Sentinel",
+      "Source": "Tracker Stillwind",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "279042": {
+      "Name": "Corrupted Boots of the Harbinger",
+      "Source": "Tracker Stillwind",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
     "279047": {
@@ -2042,7 +2274,7 @@
     },
     "279482": {
       "Name": "Mantle of Malignant Ascension",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -2090,7 +2322,7 @@
     },
     "279489": {
       "Name": "Starcaller Cord",
-      "Source": "Vaelorian",
+      "Source": "Time-Lost Battalion",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -2160,6 +2392,14 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "279498": {
+      "Name": "Locket of Forbidden Love",
+      "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "279511": {
       "Name": "Rootsilk Cuffs",
       "Source": "Trash Mobs",
@@ -2216,25 +2456,9 @@
       "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
-    "279518": {
-      "Name": "Nordrassil's Ward",
-      "Source": "Trash Mobs",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "279519": {
-      "Name": "Gift of Cenarius",
-      "Source": "Trash Mobs",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
     "280205": {
       "Name": "Cloak of Wild Majesty",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -2250,7 +2474,7 @@
     },
     "280207": {
       "Name": "Amalgamation Splitter",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -2258,7 +2482,15 @@
     },
     "280208": {
       "Name": "Bracers of the Unmade King",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "280209": {
+      "Name": "Gloves of Stolen Divinity",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -2266,7 +2498,23 @@
     },
     "280210": {
       "Name": "Ritualforged Breastplate",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "280211": {
+      "Name": "Bracers of Borrowed Power",
+      "Source": "The Wild King",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "280212": {
+      "Name": "Band of Fallen Ambition",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -2274,367 +2522,7 @@
     },
     "280213": {
       "Name": "Darkened Apotheosis Signet",
-      "Source": "Valdrus Blackthorne",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280450": {
-      "Name": "Manaflare Robes",
       "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280452": {
-      "Name": "Manaflare Boots",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280454": {
-      "Name": "Manaflare Mantle",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280455": {
-      "Name": "Manaflare Crown",
-      "Source": "Onyxia",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Onyxia's Lair",
-      "SourceFaction": "B"
-    },
-    "280876": {
-      "Name": "Grimstitch Spaulders",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280877": {
-      "Name": "Grimstitch Mask",
-      "Source": "Onyxia",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Onyxia's Lair",
-      "SourceFaction": "B"
-    },
-    "280878": {
-      "Name": "Grimstitch Boots",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280879": {
-      "Name": "Grimstitch Chestpiece",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280882": {
-      "Name": "Demonheart Spaulders",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280883": {
-      "Name": "Demonheart Robes",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280887": {
-      "Name": "Demonheart Skullcap",
-      "Source": "Onyxia",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Onyxia's Lair",
-      "SourceFaction": "B"
-    },
-    "280889": {
-      "Name": "Demonheart Boots",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280894": {
-      "Name": "Wildstalker's Greaves",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280896": {
-      "Name": "Wildstalker's Breastplate",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280897": {
-      "Name": "Wildstalker's Spaulders",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280898": {
-      "Name": "Wildstalker's Helm",
-      "Source": "Onyxia",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Onyxia's Lair",
-      "SourceFaction": "B"
-    },
-    "280900": {
-      "Name": "Greaves of Glory",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280902": {
-      "Name": "Breastplate of Glory",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280903": {
-      "Name": "Shoulders of Glory",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280904": {
-      "Name": "Helm of Glory",
-      "Source": "Onyxia",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Onyxia's Lair",
-      "SourceFaction": "B"
-    },
-    "280906": {
-      "Name": "Sabatons of Glory",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280908": {
-      "Name": "Chestguard of Glory",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280909": {
-      "Name": "Pauldrons of Glory",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280919": {
-      "Name": "Garb of Conviction",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280921": {
-      "Name": "Treads of Conviction",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280923": {
-      "Name": "Mantle of Conviction",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280924": {
-      "Name": "Crown of Conviction",
-      "Source": "Onyxia",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Onyxia's Lair",
-      "SourceFaction": "B"
-    },
-    "280926": {
-      "Name": "Justice Greaves",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280928": {
-      "Name": "Justice Breastplate",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280929": {
-      "Name": "Justice Spaulders",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280939": {
-      "Name": "Justice Sabatons",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280941": {
-      "Name": "Justice Chestguard",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280953": {
-      "Name": "Spiritcaller Treads",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280955": {
-      "Name": "Spiritcaller Armor",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280956": {
-      "Name": "Spiritcaller Spaulders",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280957": {
-      "Name": "Spiritcaller Crown",
-      "Source": "Onyxia",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Onyxia's Lair",
-      "SourceFaction": "B"
-    },
-    "280959": {
-      "Name": "Spiritcaller Boots",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280962": {
-      "Name": "Spiritcaller Mantle",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280963": {
-      "Name": "Spiritcaller Headdress",
-      "Source": "Onyxia",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Onyxia's Lair",
-      "SourceFaction": "B"
-    },
-    "280990": {
-      "Name": "Grovekeeper Treads",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280992": {
-      "Name": "Grovekeeper Antlers",
-      "Source": "Onyxia",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Onyxia's Lair",
-      "SourceFaction": "B"
-    },
-    "280996": {
-      "Name": "Grovekeeper Sandals",
-      "Source": "Tracker Stillwind",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "280999": {
-      "Name": "Grovekeeper Shoulderpads",
-      "Source": "Kathris",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "281000": {
-      "Name": "Grovekeeper Vest",
-      "Source": "The Wild King",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
-    "281002": {
-      "Name": "Grovekeeper Stompers",
-      "Source": "Tracker Stillwind",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -2642,7 +2530,7 @@
     },
     "291869": {
       "Name": "Wild God's Blessing",
-      "Source": "Valdrus Blackthorne",
+      "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",

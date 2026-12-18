@@ -42,12 +42,33 @@ local raidSources = {
 	{ 278457, "Council of Thorns", "Hyjal Summit" },
 	{ 278615, "Chillhowl", "Barrow Deeps" },
 	{ 278552, "Onyxia", "Onyxia's Lair" },
-	{ 280999, "Kathris", "Hyjal Summit" },
 }
 for _, expected in ipairs(raidSources) do
 	local source = assert(LBIS.ItemSources[expected[1]])
 	assert(source.SourceType == "Drop" and source.Source == expected[2] and source.SourceLocation == expected[3],
 		"incorrect raid source for item "..expected[1])
+end
+for _, itemId in ipairs({ 280452, 280455, 280999, 278224, 278259, 278269 }) do
+	local source = assert(LBIS.ItemSources[itemId])
+	assert(source.SourceType == "unknown" and source.Source == "unknown" and source.SourceLocation == "unknown",
+		"unconfirmed raid source must be unknown for item "..itemId)
+end
+local craftedBoots = assert(LBIS.ItemSources[273907])
+assert(craftedBoots.SourceType == "Profession" and craftedBoots.Source == "Tailoring (300)",
+	"crafted Manaflare Boots must retain their profession source")
+local watchersRings = {
+	Friendly = { 275968, 275969, 275970, 275971 },
+	Honored = { 275972, 275973, 275974, 275975 },
+	Revered = { 275976, 275977, 275979, 275980 },
+	Exalted = { 275981, 275982, 275983, 275984 },
+}
+for standing, itemIds in pairs(watchersRings) do
+	for _, itemId in ipairs(itemIds) do
+		local source = assert(LBIS.ItemSources[itemId])
+		assert(source.SourceType == "Reputation" and source.Source == "The Watchers"
+			and source.SourceLocation == standing and source.SourceFaction == "B",
+			"incorrect Watchers reputation source for item "..itemId)
+	end
 end
 dofile("LoonBestInSlot/DB/EnchantSources.lua")
 dofile("LoonBestInSlot/Model.lua")

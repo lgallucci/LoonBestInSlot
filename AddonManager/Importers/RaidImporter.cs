@@ -9,88 +9,107 @@ public class RaidImporter : LootImporter
 {
     private Dictionary<string, string> wowheadUriList = new Dictionary<string, string>
     {
-        //Karazhan
-        { @"https://www.wowhead.com/forever/npc=16180/shadikith-the-glider", "Servant Quarters,  Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=16181/rokad-the-ravager", "Servant Quarters,  Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=16179/hyakiss-the-lurker", "Servant Quarters,  Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=15550/attumen-the-huntsman", "Attumen the Huntsman, Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=15687/moroes", "Moroes, Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=16457/maiden-of-virtue", "Maiden of Virtue, Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=18168/the-crone", "Opera Event (Oz), Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=17521/the-big-bad-wolf", "Opera Event (Wolf), Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=17533/romulo", "Opera Event (Romeo), Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=17534/julianne", "Opera Event (Romeo), Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=15691/the-curator", "The Curator, Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=15688/terestian-illhoof", "Terestian Illhoof, Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=16524/shade-of-aran", "Shade of Aran, Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=15689/netherspite", "Netherspite, Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=17225/nightbane", "Nightbane, Karazhan" },
-        { @"https://www.wowhead.com/forever/npc=15690/prince-malchezaar", "Prince Malchezaar, Karazhan" },
-
-        //Gruul's Lair
-        { @"https://www.wowhead.com/forever/npc=19044/gruul-the-dragonkiller", "Gruul, Gruul's Lair" },
-        { @"https://www.wowhead.com/forever/npc=18831/high-king-maulgar", "High King Maulgar, Gruul's Lair" },
-
-        //Magtheridon's Lair
-        { @"https://www.wowhead.com/forever/npc=17257/magtheridon", "Magtheridon, Magtheridon's Lair" },
-
-        //Serpentshrine Cavern
-        { @"https://www.wowhead.com/forever/npc=21216/hydross-the-unstable", "Hydross the Unstable, Serpentshrine Cavern" },
-        { @"https://www.wowhead.com/forever/npc=21217/the-lurker-below", "The Lurker Below, Serpentshrine Cavern" },
-        { @"https://www.wowhead.com/forever/npc=21215/leotheras-the-blind", "Leotheras the Blind, Serpentshrine Cavern" },
-        { @"https://www.wowhead.com/forever/npc=21214/fathom-lord-karathress", "Fathom-Lord Karathress, Serpentshrine Cavern" },
-        { @"https://www.wowhead.com/forever/npc=21213/morogrim-tidewalker", "Morogrim Tidewalker, Serpentshrine Cavern" },
-        { @"https://www.wowhead.com/forever/npc=21212/lady-vashj", "Lady Vashj, Serpentshrine Cavern" },
-
-        //Tempest Keep
-        { @"https://www.wowhead.com/forever/npc=19516/void-reaver", "Void Reaver, Tempest Keep" },
-        { @"https://www.wowhead.com/forever/npc=19514/alar", "Al'ar, Tempest Keep" },
-        { @"https://www.wowhead.com/forever/npc=18805/high-astromancer-solarian", "High Astromancer Solarian, Tempest Keep" },
-        { @"https://www.wowhead.com/forever/npc=19622/kaelthas-sunstrider", "Kael'thas Sunstrider, Tempest Keep" },
-
         //Hyjal Summit
-        { @"https://www.wowhead.com/forever/npc=17767/rage-winterchill", "Rage Winterchill, Hyjal Summit" },
-        { @"https://www.wowhead.com/forever/npc=17808/anetheron", "Anetheron, Hyjal Summit" },
-        { @"https://www.wowhead.com/forever/npc=17888/kazrogal", "Kaz'rogal, Hyjal Summit" },
-        { @"https://www.wowhead.com/forever/npc=17842/azgalor", "Azgalor, Hyjal Summit" },
-        { @"https://www.wowhead.com/forever/npc=17968/archimonde", "Archimonde, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=249790/bandalar-summit-guardian", "Bandalar, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250081/vaelorian", "Time-Lost Battalion, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250070/old-gloomlurker", "Old Gloomlurker, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250077/kathris", "Kathris the Haunted, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=253861/elder-minderel", "Elder Minderel, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250085/mave-whisperwind", "Council of Thorns, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250083/lady-starsong", "Council of Thorns, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250084/baelin-ashleaf", "Council of Thorns, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250082/elder-sendariel", "Council of Thorns, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250076/ancient-of-decay", "Ancient of Decay, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=257638/sylvestris-dusksong", "Sylvestris Dusksong, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250075/gharalis-the-abyssal", "Gharalis the Abyssal, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=249787/anara-chillwind", "Anara Chillwind, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250074/tracker-stillwind", "Tracker Stillwind, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250078/nythus-the-dreambound", "Nythus the Dreambound, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=256466/the-wild-king", "The Wild King, Hyjal Summit" },
+        { @"https://www.wowhead.com/forever/npc=250079/valdrus-blackthorne", "The Wild King, Hyjal Summit" },
 
-        //Black Temple
-        { @"https://www.wowhead.com/forever/npc=22887/high-warlord-najentus", "High Warlord Naj'entus, Black Temple" },
-        { @"https://www.wowhead.com/forever/npc=22898/supremus", "Supremus, Black Temple" },
-        { @"https://www.wowhead.com/forever/npc=22841/shade-of-akama", "Shade of Akama, Black Temple" },
-        { @"https://www.wowhead.com/forever/npc=22871/teron-gorefiend", "Teron Gorefiend, Black Temple" },
-        { @"https://www.wowhead.com/forever/npc=22948/gurtogg-bloodboil", "Gurtogg Bloodboil, Black Temple" },
-        { @"https://www.wowhead.com/forever/npc=23420/essence-of-anger", "Reliquary of Souls, Black Temple" },
-        { @"https://www.wowhead.com/forever/npc=22947/mother-shahraz", "Mother Shahraz, Black Temple" },
-        { @"https://www.wowhead.com/forever/npc=22949/gathios-the-shatterer", "The Illidari Council, Black Temple" },
-        { @"https://www.wowhead.com/forever/npc=22950/high-nethermancer-zerevor", "The Illidari Council, Black Temple" },
-        { @"https://www.wowhead.com/forever/npc=22917/illidan-stormrage", "Illidan Stormrage, Black Temple" },
+        //Barrow Deeps
+        { @"https://www.wowhead.com/forever/npc=259867/chillhowl", "Chillhowl, Barrow Deeps" },
+        { @"https://www.wowhead.com/forever/npc=259902/khalith-the-dreadspinner", "Khalith the Dreadspinner, Barrow Deeps" },
+        { @"https://www.wowhead.com/forever/npc=259907/amethrax", "Amethrax, Barrow Deeps" },
+        { @"https://www.wowhead.com/forever/npc=259904/elder-tangleclaw", "Elder Tangleclaw, Barrow Deeps" },
+        { @"https://www.wowhead.com/forever/npc=259866/well-of-sorrow", "Well of Sorrow, Barrow Deeps" },
+        { @"https://www.wowhead.com/forever/npc=259905/ravus", "Ravus and Darlissa, Barrow Deeps" },
+        { @"https://www.wowhead.com/forever/npc=259906/darlissa", "Ravus and Darlissa, Barrow Deeps" },
+        { @"https://www.wowhead.com/forever/npc=259911/dellynar-songwood", "Del'lynar Songwood, Barrow Deeps" },
+        { @"https://www.wowhead.com/forever/npc=259912/sonya-darkhallow", "Sonya Darkhallow, Barrow Deeps" },
 
-        //Zul'Aman
-        { @"https://www.wowhead.com/forever/npc=23574/akilzon", "Akil'zon, Zul'Aman" },
-        { @"https://www.wowhead.com/forever/npc=23576/nalorakk", "Nalorakk, Zul'Aman" },
-        { @"https://www.wowhead.com/forever/npc=23578/janalai", "Jan'alai, Zul'Aman" },
-        { @"https://www.wowhead.com/forever/npc=23577/halazzi", "Halazzi, Zul'Aman" },
-        { @"https://www.wowhead.com/forever/npc=24239/hex-lord-malacrass", "Hex Lord Malacrass, Zul'Aman" },
-        { @"https://www.wowhead.com/forever/npc=23863/zuljin", "Zul'jin, Zul'Aman" },
-
-        //Sunwell Plateau
-        { @"https://www.wowhead.com/forever/npc=24850/kalecgos", "Kalecgos, Sunwell Plateau" },
-        { @"https://www.wowhead.com/forever/npc=24882/brutallus", "Brutallus, Sunwell Plateau" },
-        { @"https://www.wowhead.com/forever/npc=25038/felmyst", "Felmyst, Sunwell Plateau" },
-        { @"https://www.wowhead.com/forever/npc=25166/grand-warlock-alythess", "Eredar Twins, Sunwell Plateau" },
-        { @"https://www.wowhead.com/forever/npc=25840/entropius", "M'uru, Sunwell Plateau" },
-        { @"https://www.wowhead.com/forever/npc=25315/kiljaeden", "Kil'Jaeden, Sunwell Plateau" },
+        //Onyxia's Lair
+        { @"https://www.wowhead.com/forever/npc=10184/onyxia#drops;mode:40player", "Onyxia, Onyxia's Lair" },
+        { @"https://www.wowhead.com/forever/npc=10184/onyxia#drops;mode:40player;50", "Onyxia, Onyxia's Lair" },
+        { @"https://www.wowhead.com/forever/npc=10184/onyxia#drops;mode:40player;100", "Onyxia, Onyxia's Lair" },
+        { @"https://www.wowhead.com/forever/npc=10184/onyxia#drops;mode:40player;150", "Onyxia, Onyxia's Lair" },
+        { @"https://www.wowhead.com/forever/npc=10184/onyxia#drops;mode:40player;200", "Onyxia, Onyxia's Lair" },
     };
 
     private Dictionary<string, string> wowheadContainsUriList = new Dictionary<string, string>
     {
-        { @"https://www.wowhead.com/forever/object=185119/dust-covered-chest", "Chess Event, Karazhan" },
+        {@"https://www.wowhead.com/forever/object=673725/dreambound-cache#contains", "Nythus the Dreambound, Hyjal Summit"}
     };
 
     private Dictionary<int, DatabaseItem> trashDrops = new Dictionary<int, DatabaseItem>()
     {
+        { 279511, new DatabaseItem() {
+      Name = "Rootsilk Cuffs",
+      Source = "Trash Mobs",
+      SourceType = "Drop",
+      SourceNumber = "0",
+      SourceLocation = "Barrow Deeps",
+      SourceFaction = "B"
+    }},
+    { 279512, new DatabaseItem {
+      Name = "Ring of Feral Hunger",
+      Source = "Trash Mobs",
+      SourceType = "Drop",
+      SourceNumber = "0",
+      SourceLocation = "Barrow Deeps",
+      SourceFaction = "B"
+    }},
+    { 279513, new DatabaseItem {
+      Name = "Dream's Divide",
+      Source = "Trash Mobs",
+      SourceType = "Drop",
+      SourceNumber = "0",
+      SourceLocation = "Hyjal Summit",
+      SourceFaction = "B"
+    }},
+    { 279514, new DatabaseItem {
+      Name = "Springtide Sash",
+      Source = "Trash Mobs",
+      SourceType = "Drop",
+      SourceNumber = "0",
+      SourceLocation = "Hyjal Summit",
+      SourceFaction = "B"
+    }},
+    { 279515, new DatabaseItem {
+      Name = "Howling Peak Helm",
+      Source = "Trash Mobs",
+      SourceType = "Drop",
+      SourceNumber = "0",
+      SourceLocation = "Hyjal Summit",
+      SourceFaction = "B"
+    }},
+    { 279516, new DatabaseItem {
+      Name = "Overgrowth Leggings",
+      Source = "Trash Mobs",
+      SourceType = "Drop",
+      SourceNumber = "0",
+      SourceLocation = "Hyjal Summit",
+      SourceFaction = "B"
+    }},
+    { 279517, new DatabaseItem {
+      Name = "Frost Giant Belt",
+      Source = "Trash Mobs",
+      SourceType = "Drop",
+      SourceNumber = "0",
+      SourceLocation = "Hyjal Summit",
+      SourceFaction = "B"
+    }}
     };
 
     private List<string> excludedWords = new List<string>()
@@ -105,6 +124,8 @@ public class RaidImporter : LootImporter
         "Shadowfrost Shard",
         "Sigil of Power",
         "Sigil of Wisdom",
+        "Draconic for Dummies",
+        "Mature Black Dragon Sinew"
     };
 
     public RaidImporter(CancellationToken cancellationToken) : base(cancellationToken)
@@ -118,14 +139,12 @@ public class RaidImporter : LootImporter
 
         await Common.ReadWowheadDropsList(wowheadUriList.Keys.ToList(), (webAddress, row, itemId, item) =>
         {
-            Int32.TryParse(row.Children[4].TextContent, out int itemLevel);
-            InternalItemsParse(wowheadUriList, webAddress, row, itemId, itemLevel, item, items);
+            InternalItemsParse(wowheadUriList, webAddress, row, itemId, item, items);
         }, writeToLog, _importCancelToken);
 
         await Common.ReadWowheadContainsList(wowheadContainsUriList.Keys.ToList(), (webAddress, row, itemId, item) =>
-        {
-            Int32.TryParse(row.Children[3].TextContent, out int itemLevel);
-            InternalItemsParse(wowheadContainsUriList, webAddress, row, itemId, itemLevel, item, items);
+        { 
+            InternalItemsParse(wowheadContainsUriList, webAddress, row, itemId, item, items);
         }, writeToLog, _importCancelToken);
 
         foreach (var trashDrop in trashDrops)
@@ -136,7 +155,7 @@ public class RaidImporter : LootImporter
         return items;
     }
 
-    private void InternalItemsParse(Dictionary<string, string> uriList, string webAddress, IElement row, int itemId, int itemLevel, IElement item, DatabaseItems items)
+    private void InternalItemsParse(Dictionary<string, string> uriList, string webAddress, IElement row, int itemId, IElement item, DatabaseItems items)
     {
         var itemName = item.TextContent;
         var isPurple = (item.ClassName?.Contains("q4") ?? false) || (item.ClassName?.Contains("q5") ?? false);

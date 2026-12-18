@@ -202,15 +202,66 @@ assert(not LBIS:RegisterCustomSpec("Mage", "Invalid", "") and not LBIS:RegisterC
 	and not LBIS:RegisterCustomSpec("Mage", "Invalid", nil), "invalid initial gear set names must be rejected")
 assert(#errors == errorCount + 3 and not LBIS:GetSpecId("Mage: Invalid"),
 	"invalid gear set names must report errors without creating a spec")
-LBISServerSettings.CustomList[default.Id] = { Head = { 1 } }
+LBISServerSettings.CustomList[default.Id] = { Head = {
+	{ ItemId = 1, TooltipText = "Custom #1" },
+	{ ItemId = 2, TooltipText = "Preferred healing" },
+	3,
+	{ Id = 4, Rank = "BIS" },
+} }
 LBIS:ConvertCustomList(LBISServerSettings.CustomList[default.Id].Head)
 LBIS:LoadCustomSpecs()
-assert(default.Custom and LBIS:GetEntriesForId(1)[default.Id].Bis == "Custom #1", "numeric custom lists must load into active guides")
+assert(default.Custom and LBIS:GetEntriesForId(1)[default.Id].Bis == "Custom #1",
+	"old default tooltip labels must not gain a duplicate Custom prefix")
+assert(LBIS:GetEntriesForId(2)[default.Id].Bis == "Custom Preferred healing"
+	and LBIS:GetEntriesForId(3)[default.Id].Bis == "Custom #3"
+	and LBIS:GetEntriesForId(4)[default.Id].Bis == "Custom BIS",
+	"old item tables, numeric items, and current entries must all migrate")
 assert(#LBISServerSettings.CustomSpecs == 1, "legacy guides must be persisted as overrides")
-assert(LBISServerSettings.CustomGuideSets[default.Id].Custom.Head[1].Id == 1
+local migrated = LBISServerSettings.CustomGuideSets[default.Id].Custom.Head
+assert(migrated[1].Id == 1 and migrated[1].ItemId == 1 and migrated[1].TooltipText == "Custom #1"
+	and migrated[2].Rank == "Preferred healing" and migrated[3].Rank == "#3"
 	and not LBISServerSettings.CustomList[default.Id], "legacy slots must migrate into a gear set")
+LBIS:LoadCustomSpecs()
+assert(LBIS:GetEntriesForId(1)[default.Id].Bis == "Custom #1" and migrated[2].Rank == "Preferred healing",
+	"reloading must not change previously migrated labels")
 LBIS:DeleteCustomSpec(default.Id)
 LBIS.CustomEditList:ClearDraft(default.Id)
+
+LBISServerSettings.CustomSpecs = { { Class = "Mage", Spec = "Legacy" } }
+LBISServerSettings.CustomGuideSets.LegacyMage = {
+	Custom = { Head = { { ItemId = 5, TooltipText = "Custom #1" }, 6, { Id = 7, Rank = "Alt" } } },
+	["Custom (Imported)"] = { Head = { { Id = 9, Rank = "Existing" } } },
+}
+LBISServerSettings.CustomList.LegacyMage = { Head = { { ItemId = 8, TooltipText = "Backup choice" } } }
+LBIS:LoadCustomSpecs()
+local recovered = LBISServerSettings.CustomGuideSets.LegacyMage.Custom.Head
+assert(recovered[1].Id == 5 and recovered[1].Rank == "#1" and recovered[2].Id == 6 and recovered[2].Rank == "#2"
+	and recovered[3].Id == 7 and recovered[3].Rank == "Alt",
+	"legacy items already moved into gear sets must be recovered without changing current items")
+assert(LBIS:GetEntriesForId(5).LegacyMage.Bis == "Custom #1" and LBIS:GetEntriesForId(6).LegacyMage.Bis == "Custom #2",
+	"recovered custom-spec items must be indexed for tooltips")
+LBISSettings.SelectedSpec, LBISSettings.SelectedEditGearSet = "Mage: Legacy", "Custom"
+LBIS.CustomEditList:UpdateItems()
+assert(rows.Head.ItemList == recovered and rows.Head.CustomButtons[1].ItemId == 5,
+	"recovered items must be available in the editor")
+local imported = LBISServerSettings.CustomGuideSets.LegacyMage["Custom (Imported 2)"]
+assert(imported and imported.Head[1].Id == 8 and imported.Head[1].Rank == "Backup choice"
+	and LBIS:GetEntriesForId(9).LegacyMage.Bis == "Custom (Imported) Existing"
+	and not LBISServerSettings.CustomList.LegacyMage,
+	"overlapping legacy and current lists must both survive migration without overwriting existing sets")
+LBIS:LoadCustomSpecs()
+assert(recovered[1].Rank == "#1" and LBIS:GetEntriesForId(5).LegacyMage.Bis == "Custom #1"
+	and LBISServerSettings.CustomGuideSets.LegacyMage["Custom (Imported 2)"] == imported
+	and not LBISServerSettings.CustomGuideSets.LegacyMage["Custom (Imported 3)"],
+	"recovering a gear set must be idempotent")
+dofile("LoonBestInSlot/Model.lua")
+default = loadDefault()
+LBIS:LoadCustomSpecs()
+assert(LBIS:GetEntriesForId(5).LegacyMage.Bis == "Custom #1"
+	and LBIS:GetEntriesForId(8).LegacyMage.Bis == "Custom (Imported 2) Backup choice",
+	"migrated items and their labels must survive a fresh model load")
+LBIS:DeleteCustomSpec("LegacyMage")
+LBISSettings.SelectedSpec = "Mage: Fire"
 
 assert(LBIS.CustomEditList:CreateGearSet(default.Id, " Raid "), "a gear set should be created")
 local sets = LBISServerSettings.CustomGuideSets[default.Id]
