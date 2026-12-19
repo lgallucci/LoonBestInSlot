@@ -120,12 +120,28 @@
       "SourceLocation": "Onyxia's Lair",
       "SourceFaction": "B"
     },
+    "266151": {
+      "Name": "Twisted Bough of the World Tree",
+      "Source": "Nythus the Dreambound",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
     "266436": {
       "Name": "Undying Leaf",
       "Source": "Elder Minderel & Sylvestris Dusksong & Anara Chillwind",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "269027": {
+      "Name": "Sonya's Darkened Glaive",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
     "272403": {
@@ -1408,6 +1424,14 @@
       "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
+    "278488": {
+      "Name": "Thaloruun, Crown of the Wild King",
+      "Source": "The Wild King",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
     "278495": {
       "Name": "King's Covenant",
       "Source": "The Wild King",
@@ -1491,6 +1515,14 @@
     "278505": {
       "Name": "Shackles of Lost Sisters",
       "Source": "Kathris the Haunted",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "278506": {
+      "Name": "Ring of Root and Star",
+      "Source": "Council of Thorns",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -2048,6 +2080,14 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278957": {
+      "Name": "Buriza-Do Kyanon",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278958": {
       "Name": "Greatbear Legguards",
       "Source": "Elder Tangleclaw",
@@ -2144,6 +2184,46 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278976": {
+      "Name": "Footpads of Final Judgment",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278977": {
+      "Name": "Nightwarden Bindings",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278979": {
+      "Name": "Warden's Resolve",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278980": {
+      "Name": "Hunter's Trophy",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278981": {
+      "Name": "Signet of Darkhallow",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "279024": {
       "Name": "Corrupted Chestguard of the Warden",
       "Source": "The Wild King",
@@ -2235,6 +2315,30 @@
     "279036": {
       "Name": "Corrupted Gloves of the Harbinger",
       "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "279037": {
+      "Name": "Corrupted Leggings of the Warden",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "279038": {
+      "Name": "Corrupted Leggings of the Sentinel",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "279039": {
+      "Name": "Corrupted Leggings of the Harbinger",
+      "Source": "Sonya Darkhallow",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -2522,6 +2626,14 @@
     },
     "280213": {
       "Name": "Darkened Apotheosis Signet",
+      "Source": "The Wild King",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
+    "280603": {
+      "Name": "Gray Druid Moose Mount",
       "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",

@@ -1,4 +1,868 @@
 {
-  "Items": {    
+  "Items": {
+    "280450": {
+      "Name": "Manaflare Robes",
+      "Source": "Corrupted Chestguard of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279024",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280451": {
+      "Name": "Manaflare Gloves",
+      "Source": "Corrupted Gloves of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279034",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280452": {
+      "Name": "Manaflare Boots",
+      "Source": "Corrupted Boots of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279040",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280453": {
+      "Name": "Manaflare Pants",
+      "Source": "Corrupted Leggings of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279037",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280454": {
+      "Name": "Manaflare Mantle",
+      "Source": "Corrupted Pauldrons of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279028",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280455": {
+      "Name": "Manaflare Crown",
+      "Source": "Corrupted Helm of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279031",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280872": {
+      "Name": "Grimstitch Pants",
+      "Source": "Corrupted Leggings of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279038",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280875": {
+      "Name": "Grimstitch Gloves",
+      "Source": "Corrupted Gloves of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279035",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280876": {
+      "Name": "Grimstitch Spaulders",
+      "Source": "Corrupted Pauldrons of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279029",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280877": {
+      "Name": "Grimstitch Mask",
+      "Source": "Corrupted Helm of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279032",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280878": {
+      "Name": "Grimstitch Boots",
+      "Source": "Corrupted Boots of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279041",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280879": {
+      "Name": "Grimstitch Chestpiece",
+      "Source": "Corrupted Chestguard of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279025",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280882": {
+      "Name": "Demonheart Spaulders",
+      "Source": "Corrupted Pauldrons of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279030",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280883": {
+      "Name": "Demonheart Robes",
+      "Source": "Corrupted Chestguard of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279026",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280886": {
+      "Name": "Demonheart Leggings",
+      "Source": "Corrupted Leggings of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279039",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280887": {
+      "Name": "Demonheart Skullcap",
+      "Source": "Corrupted Helm of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279033",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280888": {
+      "Name": "Demonheart Gloves",
+      "Source": "Corrupted Gloves of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279036",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280889": {
+      "Name": "Demonheart Boots",
+      "Source": "Corrupted Boots of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279042",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280893": {
+      "Name": "Wildstalker's Gauntlets",
+      "Source": "Corrupted Gloves of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279034",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280894": {
+      "Name": "Wildstalker's Greaves",
+      "Source": "Corrupted Boots of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279040",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280895": {
+      "Name": "Wildstalker's Legguards",
+      "Source": "Corrupted Leggings of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279037",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280896": {
+      "Name": "Wildstalker's Breastplate",
+      "Source": "Corrupted Chestguard of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279024",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280897": {
+      "Name": "Wildstalker's Spaulders",
+      "Source": "Corrupted Pauldrons of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279028",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280898": {
+      "Name": "Wildstalker's Helm",
+      "Source": "Corrupted Helm of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279031",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280899": {
+      "Name": "Gauntlets of Glory",
+      "Source": "Corrupted Gloves of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279036",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280900": {
+      "Name": "Greaves of Glory",
+      "Source": "Corrupted Boots of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279042",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280901": {
+      "Name": "Legplates of Glory",
+      "Source": "Corrupted Leggings of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279039",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280902": {
+      "Name": "Breastplate of Glory",
+      "Source": "Corrupted Chestguard of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279026",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280903": {
+      "Name": "Shoulders of Glory",
+      "Source": "Corrupted Pauldrons of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279030",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280904": {
+      "Name": "Helm of Glory",
+      "Source": "Corrupted Helm of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279033",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280905": {
+      "Name": "Handguards of Glory",
+      "Source": "Corrupted Gloves of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279036",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280906": {
+      "Name": "Sabatons of Glory",
+      "Source": "Corrupted Boots of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279042",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280907": {
+      "Name": "Legguards of Glory",
+      "Source": "Corrupted Leggings of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279039",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280908": {
+      "Name": "Chestguard of Glory",
+      "Source": "Corrupted Chestguard of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279026",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280909": {
+      "Name": "Pauldrons of Glory",
+      "Source": "Corrupted Pauldrons of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279030",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280910": {
+      "Name": "Greathelm of Glory",
+      "Source": "Corrupted Helm of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279033",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280912": {
+      "Name": "Robes of Conviction",
+      "Source": "Corrupted Chestguard of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279025",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280913": {
+      "Name": "Handguards of Conviction",
+      "Source": "Corrupted Gloves of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279035",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280914": {
+      "Name": "Boots of Conviction",
+      "Source": "Corrupted Boots of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279041",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280915": {
+      "Name": "Leggings of Conviction",
+      "Source": "Corrupted Leggings of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279038",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280917": {
+      "Name": "Pauldrons of Conviction",
+      "Source": "Corrupted Pauldrons of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279029",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280918": {
+      "Name": "Halo of Conviction",
+      "Source": "Corrupted Helm of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279032",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280919": {
+      "Name": "Garb of Conviction",
+      "Source": "Corrupted Chestguard of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279025",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280920": {
+      "Name": "Gloves of Conviction",
+      "Source": "Corrupted Gloves of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279035",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280921": {
+      "Name": "Treads of Conviction",
+      "Source": "Corrupted Boots of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279041",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280922": {
+      "Name": "Pants of Conviction",
+      "Source": "Corrupted Leggings of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279038",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280923": {
+      "Name": "Mantle of Conviction",
+      "Source": "Corrupted Pauldrons of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279029",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280924": {
+      "Name": "Crown of Conviction",
+      "Source": "Corrupted Helm of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279032",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280925": {
+      "Name": "Justice Gauntlets",
+      "Source": "Corrupted Gloves of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279035",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280926": {
+      "Name": "Justice Greaves",
+      "Source": "Corrupted Boots of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279041",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280927": {
+      "Name": "Justice Leggings",
+      "Source": "Corrupted Leggings of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279038",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280928": {
+      "Name": "Justice Breastplate",
+      "Source": "Corrupted Chestguard of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279025",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280929": {
+      "Name": "Justice Spaulders",
+      "Source": "Corrupted Pauldrons of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279029",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280930": {
+      "Name": "Justice Crown",
+      "Source": "Corrupted Helm of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279032",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280931": {
+      "Name": "Justice Gloves",
+      "Source": "Corrupted Gloves of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279035",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280932": {
+      "Name": "Justice Treads",
+      "Source": "Corrupted Boots of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279041",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280933": {
+      "Name": "Justice Legplates",
+      "Source": "Corrupted Leggings of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279038",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280934": {
+      "Name": "Justice Tunic",
+      "Source": "Corrupted Chestguard of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279025",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280935": {
+      "Name": "Justice Epaulets",
+      "Source": "Corrupted Pauldrons of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279029",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280936": {
+      "Name": "Justice Headpiece",
+      "Source": "Corrupted Helm of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279032",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280937": {
+      "Name": "Justice Greathelm",
+      "Source": "Corrupted Helm of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279032",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280938": {
+      "Name": "Justice Handguards",
+      "Source": "Corrupted Gloves of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279035",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280939": {
+      "Name": "Justice Sabatons",
+      "Source": "Corrupted Boots of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279041",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280940": {
+      "Name": "Justice Legguards",
+      "Source": "Corrupted Leggings of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279038",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280941": {
+      "Name": "Justice Chestguard",
+      "Source": "Corrupted Chestguard of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279025",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280942": {
+      "Name": "Justice Pauldrons",
+      "Source": "Corrupted Pauldrons of the Sentinel",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279029",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280944": {
+      "Name": "Spiritcaller Epaulets",
+      "Source": "Corrupted Pauldrons of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279030",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280945": {
+      "Name": "Spiritcaller Greaves",
+      "Source": "Corrupted Boots of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279042",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280947": {
+      "Name": "Spiritcaller Pants",
+      "Source": "Corrupted Leggings of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279039",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280949": {
+      "Name": "Spiritcaller Gauntlets",
+      "Source": "Corrupted Gloves of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279036",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280950": {
+      "Name": "Spiritcaller Breastplate",
+      "Source": "Corrupted Chestguard of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279026",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280951": {
+      "Name": "Spiritcaller Helmet",
+      "Source": "Corrupted Helm of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279033",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280952": {
+      "Name": "Spiritcaller Grips",
+      "Source": "Corrupted Gloves of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279036",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280953": {
+      "Name": "Spiritcaller Treads",
+      "Source": "Corrupted Boots of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279042",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280954": {
+      "Name": "Spiritcaller Leggings",
+      "Source": "Corrupted Leggings of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279039",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280955": {
+      "Name": "Spiritcaller Armor",
+      "Source": "Corrupted Chestguard of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279026",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280956": {
+      "Name": "Spiritcaller Spaulders",
+      "Source": "Corrupted Pauldrons of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279030",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280957": {
+      "Name": "Spiritcaller Crown",
+      "Source": "Corrupted Helm of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279033",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280958": {
+      "Name": "Spiritcaller Gloves",
+      "Source": "Corrupted Gloves of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279036",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280959": {
+      "Name": "Spiritcaller Boots",
+      "Source": "Corrupted Boots of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279042",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280960": {
+      "Name": "Spiritcaller Kilt",
+      "Source": "Corrupted Leggings of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279039",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280961": {
+      "Name": "Spiritcaller Embrace",
+      "Source": "Corrupted Chestguard of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279026",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280962": {
+      "Name": "Spiritcaller Mantle",
+      "Source": "Corrupted Pauldrons of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279030",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280963": {
+      "Name": "Spiritcaller Headdress",
+      "Source": "Corrupted Helm of the Harbinger",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279033",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280965": {
+      "Name": "Grovekeeper Handguards",
+      "Source": "Corrupted Gloves of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279034",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280967": {
+      "Name": "Grovekeeper Boots",
+      "Source": "Corrupted Boots of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279040",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280971": {
+      "Name": "Grovekeeper Legguards",
+      "Source": "Corrupted Leggings of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279037",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280974": {
+      "Name": "Grovekeeper Chestguard",
+      "Source": "Corrupted Chestguard of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279024",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280976": {
+      "Name": "Grovekeeper Pauldrons",
+      "Source": "Corrupted Pauldrons of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279028",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280977": {
+      "Name": "Grovekeeper Cover",
+      "Source": "Corrupted Helm of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279031",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280986": {
+      "Name": "Grovekeeper Headdress",
+      "Source": "Corrupted Helm of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279031",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280987": {
+      "Name": "Grovekeeper Spaulders",
+      "Source": "Corrupted Pauldrons of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279028",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280988": {
+      "Name": "Grovekeeper Armor",
+      "Source": "Corrupted Chestguard of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279024",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280989": {
+      "Name": "Grovekeeper Leggings",
+      "Source": "Corrupted Leggings of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279037",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280990": {
+      "Name": "Grovekeeper Treads",
+      "Source": "Corrupted Boots of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279040",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280991": {
+      "Name": "Grovekeeper Gauntlets",
+      "Source": "Corrupted Gloves of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279034",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280992": {
+      "Name": "Grovekeeper Antlers",
+      "Source": "Corrupted Helm of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279031",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280993": {
+      "Name": "Grovekeeper Mantle",
+      "Source": "Corrupted Pauldrons of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279028",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280994": {
+      "Name": "Grovekeeper Leathers",
+      "Source": "Corrupted Chestguard of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279024",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280995": {
+      "Name": "Grovekeeper Kilt",
+      "Source": "Corrupted Leggings of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279037",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280996": {
+      "Name": "Grovekeeper Sandals",
+      "Source": "Corrupted Boots of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279040",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280997": {
+      "Name": "Grovekeeper Mitts",
+      "Source": "Corrupted Gloves of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279034",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280998": {
+      "Name": "Grovekeeper Cowl",
+      "Source": "Corrupted Helm of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279031",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "280999": {
+      "Name": "Grovekeeper Shoulderpads",
+      "Source": "Corrupted Pauldrons of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279028",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "281000": {
+      "Name": "Grovekeeper Vest",
+      "Source": "Corrupted Chestguard of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279024",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "281001": {
+      "Name": "Grovekeeper Trousers",
+      "Source": "Corrupted Leggings of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279037",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "281002": {
+      "Name": "Grovekeeper Stompers",
+      "Source": "Corrupted Boots of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279040",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    },
+    "281003": {
+      "Name": "Grovekeeper Grips",
+      "Source": "Corrupted Gloves of the Warden",
+      "SourceType": "Tier Token",
+      "SourceNumber": "279034",
+      "SourceLocation": "unknown",
+      "SourceFaction": "B"
+    }
   }
 }

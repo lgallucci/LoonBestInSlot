@@ -72,9 +72,14 @@ public class WowheadImporter : GuideImporter
     { "Head", "Shoulder", "Back", "Chest", "Wrist", "Hands", "Waist", "Legs", "Feet", "Neck", "Ring",
     "Trinket", "Main Hand", "Off Hand", "Main Hand~Off Hand", "Ranged"};
 
-    private static HashSet<int> _tierPieces = new HashSet<int>
+    private static HashSet<int> _tierTokens = new HashSet<int>
     {
-        
+        279024, 279025, 279026,
+        279028, 279029, 279030,
+        279031, 279032, 279033,
+        279034, 279035, 279036,
+        279037, 279038, 279039,
+        279040, 279041, 279042,
     };
 
     public override bool VerifyGuide(List<ItemSpec> items)
@@ -390,7 +395,7 @@ public class WowheadImporter : GuideImporter
                     itemSources[csvItem.Key].SourceFaction = string.Join("..\"~\"..", csvItem.Value.ItemSource.First().SourceFaction);
                 }
             }
-            if (_tierPieces.Contains(csvItem.Key))
+            if (_tierTokens.Contains(csvItem.Key))
             {
                 itemSources[csvItem.Key].SourceType = "LBIS.L[\"Token\"]";
             }
@@ -459,12 +464,12 @@ public class WowheadImporter : GuideImporter
             foreach (var key in tokenKeys)
             {
                 var intKey = Int32.Parse(key);
-                if (_tierPieces.Contains(intKey))
+                if (_tierTokens.Contains(intKey))
                     tokenKey = intKey;
                 continue;
             }
 
-            if (itemSources.ContainsKey(tierPiece.Key) && _tierPieces.Contains(tokenKey))
+            if (itemSources.ContainsKey(tierPiece.Key) && _tierTokens.Contains(tokenKey))
             {
                 if (csvLootTable.ContainsKey(tierPiece.Key))
                 {

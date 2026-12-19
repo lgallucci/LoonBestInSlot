@@ -24,7 +24,7 @@ public class RaidImporter : LootImporter
         { @"https://www.wowhead.com/forever/npc=250075/gharalis-the-abyssal", "Gharalis the Abyssal, Hyjal Summit" },
         { @"https://www.wowhead.com/forever/npc=249787/anara-chillwind", "Anara Chillwind, Hyjal Summit" },
         { @"https://www.wowhead.com/forever/npc=250074/tracker-stillwind", "Tracker Stillwind, Hyjal Summit" },
-        { @"https://www.wowhead.com/forever/npc=250078/nythus-the-dreambound", "Nythus the Dreambound, Hyjal Summit" },
+        //{ @"https://www.wowhead.com/forever/npc=250078/nythus-the-dreambound", "Nythus the Dreambound, Hyjal Summit" },
         { @"https://www.wowhead.com/forever/npc=256466/the-wild-king", "The Wild King, Hyjal Summit" },
         { @"https://www.wowhead.com/forever/npc=250079/valdrus-blackthorne", "The Wild King, Hyjal Summit" },
 
@@ -37,7 +37,7 @@ public class RaidImporter : LootImporter
         { @"https://www.wowhead.com/forever/npc=259905/ravus", "Ravus and Darlissa, Barrow Deeps" },
         { @"https://www.wowhead.com/forever/npc=259906/darlissa", "Ravus and Darlissa, Barrow Deeps" },
         { @"https://www.wowhead.com/forever/npc=259911/dellynar-songwood", "Del'lynar Songwood, Barrow Deeps" },
-        { @"https://www.wowhead.com/forever/npc=259912/sonya-darkhallow", "Sonya Darkhallow, Barrow Deeps" },
+        //{ @"https://www.wowhead.com/forever/npc=259912/sonya-darkhallow", "Sonya Darkhallow, Barrow Deeps" },
 
         //Onyxia's Lair
         { @"https://www.wowhead.com/forever/npc=10184/onyxia#drops;mode:40player", "Onyxia, Onyxia's Lair" },
@@ -49,7 +49,8 @@ public class RaidImporter : LootImporter
 
     private Dictionary<string, string> wowheadContainsUriList = new Dictionary<string, string>
     {
-        {@"https://www.wowhead.com/forever/object=673725/dreambound-cache#contains", "Nythus the Dreambound, Hyjal Summit"}
+        {@"https://www.wowhead.com/forever/object=673725/dreambound-cache#contains", "Nythus the Dreambound, Hyjal Summit"},
+        {@"https://www.wowhead.com/forever/object=651023/cache-of-the-warden#contains", "Sonya Darkhallow, Barrow Deeps"}
     };
 
     private Dictionary<int, DatabaseItem> trashDrops = new Dictionary<int, DatabaseItem>()
