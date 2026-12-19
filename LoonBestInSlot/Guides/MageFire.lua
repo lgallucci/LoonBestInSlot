@@ -14,14 +14,14 @@ function LBIS:LoadMageFire()
     LBIS:AddEnchant(specRaid, "1219580", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Spellblasting
 
     LBIS:AddItem(specPreRaid, "22267", LBIS.L["Head"], "BIS") --Spellweaver's Turban
-    LBIS:AddItem(specPreRaid, "226935", LBIS.L["Head"], "Alt") --Sorcerer's Crown
     LBIS:AddItem(specPreRaid, "3075", LBIS.L["Head"], "Alt") --Eye of Flame
     LBIS:AddItem(specPreRaid, "18727", LBIS.L["Head"], "Alt") --Crimson Felt Hat
     LBIS:AddItem(specPreRaid, "13390", LBIS.L["Head"], "Alt") --The Postmaster's Band
+    LBIS:AddItem(specPreRaid, "10041", LBIS.L["Head"], "Alt") --Dreamweave Circlet
     LBIS:AddItem(specPreRaid, "16698", LBIS.L["Head"], "Alt") --Dreadmist Mask
     LBIS:AddItem(specPreRaid, "19050", LBIS.L["Shoulder"], "BIS") --Mantle of the Timbermaw
-    LBIS:AddItem(specPreRaid, "13185", LBIS.L["Shoulder"], "Alt") --Sunderseer Mantle
     LBIS:AddItem(specPreRaid, "18681", LBIS.L["Shoulder"], "Alt") --Burial Shawl
+    LBIS:AddItem(specPreRaid, "13185", LBIS.L["Shoulder"], "Alt") --Sunderseer Mantle
     LBIS:AddItem(specPreRaid, "271953", LBIS.L["Shoulder"], "Alt") --Theramore Shoulderpads
     LBIS:AddItem(specPreRaid, "272103", LBIS.L["Shoulder"], "Alt") --Darkspear Shoulderpads
     LBIS:AddItem(specPreRaid, "22412", LBIS.L["Shoulder"], "Alt") --Thuzadin Mantle
@@ -63,10 +63,10 @@ function LBIS:LoadMageFire()
     LBIS:AddItem(specPreRaid, "13170", LBIS.L["Legs"], "Alt") --Skyshroud Leggings
     LBIS:AddItem(specPreRaid, "226931", LBIS.L["Feet"], "BIS") --Sorcerer's Sandals
     LBIS:AddItem(specPreRaid, "13369", LBIS.L["Feet"], "Alt") --Fire Striders
-    LBIS:AddItem(specPreRaid, "275606", LBIS.L["Feet"], "Alt") --Venomspew Footpads
     LBIS:AddItem(specPreRaid, "11822", LBIS.L["Feet"], "Alt") --Omnicast Boots
+    LBIS:AddItem(specPreRaid, "275606", LBIS.L["Feet"], "Alt") --Venomspew Footpads
     LBIS:AddItem(specPreRaid, "18102", LBIS.L["Feet"], "Alt") --Dragonrider Boots
-    LBIS:AddItem(specPreRaid, "13101", LBIS.L["Feet"], "Alt") --Wolfrunner Shoes
+    LBIS:AddItem(specPreRaid, "16682", LBIS.L["Feet"], "Alt") --Magister's Boots
     LBIS:AddItem(specPreRaid, "22403", LBIS.L["Neck"], "BIS") --Nacreous Shell Necklace
     LBIS:AddItem(specPreRaid, "19426", LBIS.L["Neck"], "Alt") --Orb of the Darkmoon
     LBIS:AddItem(specPreRaid, "1443", LBIS.L["Neck"], "Alt") --Jeweled Amulet of Cainwyn
@@ -75,9 +75,9 @@ function LBIS:LoadMageFire()
     LBIS:AddItem(specPreRaid, "18397", LBIS.L["Neck"], "Alt") --Elder Magus Pendant
     LBIS:AddItem(specPreRaid, "22339", LBIS.L["Ring"], "BIS") --Rune Band of Wizardry
     LBIS:AddItem(specPreRaid, "21563", LBIS.L["Ring"], "BIS") --Don Rodrigo's Band
-    LBIS:AddItem(specPreRaid, "13001", LBIS.L["Ring"], "Alt") --Maiden's Circle
     LBIS:AddItem(specPreRaid, "12543", LBIS.L["Ring"], "Alt") --Songstone of Ironforge
     LBIS:AddItem(specPreRaid, "12545", LBIS.L["Ring"], "Alt") --Eye of Orgrimmar
+    LBIS:AddItem(specPreRaid, "13001", LBIS.L["Ring"], "Alt") --Maiden's Circle
     LBIS:AddItem(specPreRaid, "13392", LBIS.L["Ring"], "Alt") --The Postmaster's Seal
     LBIS:AddItem(specPreRaid, "12926", LBIS.L["Ring"], "Alt") --Flaming Band
     LBIS:AddItem(specPreRaid, "6440", LBIS.L["Ring"], "Alt") --Brainlash
@@ -92,16 +92,16 @@ function LBIS:LoadMageFire()
     LBIS:AddItem(specPreRaid, "18371", LBIS.L["Trinket"], "Alt") --Mindtap Talisman
     LBIS:AddItem(specPreRaid, "944", LBIS.L["Main Hand"], "BIS") --Elemental Mage Staff
     LBIS:AddItem(specPreRaid, "20069", LBIS.L["Main Hand"], "Alt") --Ironbark Staff
-    LBIS:AddItem(specPreRaid, "280082", LBIS.L["Main Hand"], "Alt") --Staff of Sorrow
     LBIS:AddItem(specPreRaid, "13937", LBIS.L["Main Hand"], "Alt") --Headmaster's Charge
-    LBIS:AddItem(specPreRaid, "873", LBIS.L["Main Hand"], "Alt") --Staff of Jordan
+    LBIS:AddItem(specPreRaid, "280082", LBIS.L["Main Hand"], "Alt") --Staff of Sorrow
     LBIS:AddItem(specPreRaid, "18534", LBIS.L["Main Hand"], "Alt") --Rod of the Ogre Magi
+    LBIS:AddItem(specPreRaid, "873", LBIS.L["Main Hand"], "Alt") --Staff of Jordan
     LBIS:AddItem(specPreRaid, "22408", LBIS.L["Ranged"], "BIS") --Ritssyn's Wand of Bad Mojo
-    LBIS:AddItem(specPreRaid, "18761", LBIS.L["Ranged"], "Alt") --Oblivion's Touch
-    LBIS:AddItem(specPreRaid, "249385", LBIS.L["Ranged"], "Alt") --Brilliant Wand
-    LBIS:AddItem(specPreRaid, "275837", LBIS.L["Ranged"], "Alt") --Felflick's Fire Flicker
     LBIS:AddItem(specPreRaid, "7513", LBIS.L["Ranged"], "Alt") --Ragefire Wand
+    LBIS:AddItem(specPreRaid, "275837", LBIS.L["Ranged"], "Alt") --Felflick's Fire Flicker
     LBIS:AddItem(specPreRaid, "18301", LBIS.L["Ranged"], "Alt") --Lethtendris's Wand
+    LBIS:AddItem(specPreRaid, "249237", LBIS.L["Ranged"], "Alt") --Greater Eternal Wand
+    LBIS:AddItem(specPreRaid, "22254", LBIS.L["Ranged"], "Alt") --Wand of Eternal Light
 
     LBIS:AddItem(specRaid, "278615", LBIS.L["Head"], "BIS") --Crown of the Hollow Queen
     LBIS:AddItem(specRaid, "278280", LBIS.L["Head"], "Alt") --Tempestwing Circlet

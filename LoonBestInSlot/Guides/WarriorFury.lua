@@ -39,7 +39,7 @@ function LBIS:LoadWarriorFury()
     LBIS:AddItem(specPreRaid, "20073", LBIS.L["Back"], "Alt") --Cloak of the Honor Guard
     LBIS:AddItem(specPreRaid, "22337", LBIS.L["Back"], "Alt") --Shroud of Domination
     LBIS:AddItem(specPreRaid, "11626", LBIS.L["Back"], "Alt") --Blackveil Cape
-    LBIS:AddItem(specPreRaid, "18328", LBIS.L["Back"], "Alt") --Shadewood Cloak
+    LBIS:AddItem(specPreRaid, "18496", LBIS.L["Back"], "Alt") --Heliotrope Cloak
     LBIS:AddItem(specPreRaid, "20068", LBIS.L["Back"], "Alt") --Deathguard's Cloak
     LBIS:AddItem(specPreRaid, "252484", LBIS.L["Chest"], "BIS") --Timbermaw Tunic
     LBIS:AddItem(specPreRaid, "252483", LBIS.L["Chest"], "Alt") --Dawn Armor
@@ -48,11 +48,11 @@ function LBIS:LoadWarriorFury()
     LBIS:AddItem(specPreRaid, "15141", LBIS.L["Chest"], "Alt") --Onyxia Scale Breastplate
     LBIS:AddItem(specPreRaid, "13944", LBIS.L["Chest"], "Alt") --Tombstone Breastplate
     LBIS:AddItem(specPreRaid, "12936", LBIS.L["Wrist"], "BIS") --Battleborn Armbraces
+    LBIS:AddItem(specPreRaid, "19578", LBIS.L["Wrist"], "Alt") --Berserker Bracers
     LBIS:AddItem(specPreRaid, "13400", LBIS.L["Wrist"], "Alt") --Vambraces of the Sadist
     LBIS:AddItem(specPreRaid, "18375", LBIS.L["Wrist"], "Alt") --Bracers of the Eclipse
     LBIS:AddItem(specPreRaid, "13120", LBIS.L["Wrist"], "Alt") --Deepfury Bracers
-    LBIS:AddItem(specPreRaid, "18533", LBIS.L["Wrist"], "Alt") --Gordok Bracers of Power
-    LBIS:AddItem(specPreRaid, "22204", LBIS.L["Wrist"], "Alt") --Wristguards of Renown
+    LBIS:AddItem(specPreRaid, "280061", LBIS.L["Wrist"], "Alt") --Spike Crested Bracers
     LBIS:AddItem(specPreRaid, "15063", LBIS.L["Hands"], "BIS") --Devilsaur Gauntlets
     LBIS:AddItem(specPreRaid, "271940", LBIS.L["Hands"], "Alt") --Theramore Gauntlets
     LBIS:AddItem(specPreRaid, "226861", LBIS.L["Hands"], "Alt") --Gauntlets of Heroism
@@ -64,9 +64,10 @@ function LBIS:LoadWarriorFury()
     LBIS:AddItem(specPreRaid, "20041", LBIS.L["Waist"], "Alt") --Highlander's Plate Girdle
     LBIS:AddItem(specPreRaid, "13959", LBIS.L["Waist"], "Alt") --Omokk's Girth Restrainer
     LBIS:AddItem(specPreRaid, "18393", LBIS.L["Waist"], "Alt") --Warpwood Binding
+    LBIS:AddItem(specPreRaid, "19091", LBIS.L["Waist"], "Alt") --Stormpike Plate Girdle
     LBIS:AddItem(specPreRaid, "13252", LBIS.L["Waist"], "Alt") --Cloudrunner Girdle
-    LBIS:AddItem(specPreRaid, "252473", LBIS.L["Waist"], "Alt") --Prowler's Leather Waistguard
     LBIS:AddItem(specPreRaid, "20204", LBIS.L["Waist"], "Alt") --Defiler's Plate Girdle
+    LBIS:AddItem(specPreRaid, "19087", LBIS.L["Waist"], "Alt") --Frostwolf Plate Belt
     LBIS:AddItem(specPreRaid, "15062", LBIS.L["Legs"], "BIS") --Devilsaur Leggings
     LBIS:AddItem(specPreRaid, "22672", LBIS.L["Legs"], "Alt") --Sentinel's Plate Legguards
     LBIS:AddItem(specPreRaid, "15065", LBIS.L["Legs"], "Alt") --Warbear Woolies
@@ -75,11 +76,11 @@ function LBIS:LoadWarriorFury()
     LBIS:AddItem(specPreRaid, "226859", LBIS.L["Legs"], "Alt") --Legplates of Heroism
     LBIS:AddItem(specPreRaid, "22651", LBIS.L["Legs"], "Alt") --Outrider's Plate Legguards
     LBIS:AddItem(specPreRaid, "226857", LBIS.L["Feet"], "BIS") --Battleboots of Heroism
-    LBIS:AddItem(specPreRaid, "13967", LBIS.L["Feet"], "Alt") --Windreaver Greaves
     LBIS:AddItem(specPreRaid, "12555", LBIS.L["Feet"], "Alt") --Battlechaser's Greaves
-    LBIS:AddItem(specPreRaid, "275618", LBIS.L["Feet"], "Alt") --Scalegut Treaders
+    LBIS:AddItem(specPreRaid, "13967", LBIS.L["Feet"], "Alt") --Windreaver Greaves
     LBIS:AddItem(specPreRaid, "14616", LBIS.L["Feet"], "Alt") --Bloodmail Boots
     LBIS:AddItem(specPreRaid, "20048", LBIS.L["Feet"], "Alt") --Highlander's Plate Greaves
+    LBIS:AddItem(specPreRaid, "275618", LBIS.L["Feet"], "Alt") --Scalegut Treaders
     LBIS:AddItem(specPreRaid, "20208", LBIS.L["Feet"], "Alt") --Defiler's Plate Greaves
     LBIS:AddItem(specPreRaid, "15411", LBIS.L["Neck"], "BIS") --Mark of Fordring
     LBIS:AddItem(specPreRaid, "19491", LBIS.L["Neck"], "Alt") --Amulet of the Darkmoon
@@ -96,7 +97,6 @@ function LBIS:LoadWarriorFury()
     LBIS:AddItem(specPreRaid, "18500", LBIS.L["Ring"], "Alt") --Tarnished Elven Ring
     LBIS:AddItem(specPreRaid, "12548", LBIS.L["Ring"], "Alt") --Magni's Will
     LBIS:AddItem(specPreRaid, "19514", LBIS.L["Ring"], "Alt") --Protector's Band
-    LBIS:AddItem(specPreRaid, "284282", LBIS.L["Ring"], "Alt") --Queen Guard's Royal Seal
     LBIS:AddItem(specPreRaid, "19510", LBIS.L["Ring"], "Alt") --Legionnaire's Band
     LBIS:AddItem(specPreRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specPreRaid, "19289", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Maelstrom
@@ -115,13 +115,13 @@ function LBIS:LoadWarriorFury()
     LBIS:AddItem(specPreRaid, "22322", LBIS.L["Off Hand"], "Alt") --The Jaw Breaker
     LBIS:AddItem(specPreRaid, "10847", LBIS.L["Off Hand"], "Alt") --Dragon's Call
     LBIS:AddItem(specPreRaid, "15806", LBIS.L["Off Hand"], "Alt") --Mirah's Song
-    LBIS:AddItem(specPreRaid, "280012", LBIS.L["Off Hand"], "Alt") --Talon of Tor'Rel
+    LBIS:AddItem(specPreRaid, "18392", LBIS.L["Off Hand"], "Alt") --Distracting Dagger
     LBIS:AddItem(specPreRaid, "12651", LBIS.L["Ranged"], "BIS") --Blackcrow
-    LBIS:AddItem(specPreRaid, "13139", LBIS.L["Ranged"], "Alt") --Guttbuster
-    LBIS:AddItem(specPreRaid, "11628", LBIS.L["Ranged"], "Alt") --Houndmaster's Bow
-    LBIS:AddItem(specPreRaid, "13173", LBIS.L["Ranged"], "Alt") --Flightblade Throwing Axe
-    LBIS:AddItem(specPreRaid, "270106", LBIS.L["Ranged"], "Alt") --Vicious Throwing Stars
-    LBIS:AddItem(specPreRaid, "9426", LBIS.L["Ranged"], "Alt") --Monolithic Bow
+    LBIS:AddItem(specPreRaid, "280020", LBIS.L["Ranged"], "Alt") --Deep Jungle Rifle
+    LBIS:AddItem(specPreRaid, "280083", LBIS.L["Ranged"], "Alt") --Truesight Rifle
+    LBIS:AddItem(specPreRaid, "287070", LBIS.L["Ranged"], "Alt") --Skypierce Javelin
+    LBIS:AddItem(specPreRaid, "18323", LBIS.L["Ranged"], "Alt") --Satyr's Bow
+    LBIS:AddItem(specPreRaid, "10624", LBIS.L["Ranged"], "Alt") --Stinging Bow
 
     LBIS:AddItem(specRaid, "278488", LBIS.L["Head"], "BIS") --Thaloruun, Crown of the Wild King
     LBIS:AddItem(specRaid, "12640", LBIS.L["Head"], "Alt") --Lionheart Helm

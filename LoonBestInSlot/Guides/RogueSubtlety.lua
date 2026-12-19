@@ -20,8 +20,8 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddEnchant(specRaid, "20034", LBIS.L["Main Hand"].."~"..LBIS.L["Off Hand"]) --Enchant Weapon - Crusader
 
     LBIS:AddItem(specPreRaid, "226829", LBIS.L["Head"], "BIS") --Darkmantle Cap
-    LBIS:AddItem(specPreRaid, "12587", LBIS.L["Head"], "Alt") --Eye of Rend
     LBIS:AddItem(specPreRaid, "19984", LBIS.L["Head"], "Alt") --Ebon Mask
+    LBIS:AddItem(specPreRaid, "12587", LBIS.L["Head"], "Alt") --Eye of Rend
     LBIS:AddItem(specPreRaid, "13404", LBIS.L["Head"], "Alt") --Mask of the Unforgiven
     LBIS:AddItem(specPreRaid, "11735", LBIS.L["Head"], "Alt") --Ragefury Eyepatch
     LBIS:AddItem(specPreRaid, "252482", LBIS.L["Head"], "Alt") --Blue Suede Hat
@@ -41,8 +41,8 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specPreRaid, "252484", LBIS.L["Chest"], "Alt") --Timbermaw Tunic
     LBIS:AddItem(specPreRaid, "12757", LBIS.L["Chest"], "Alt") --Breastplate of Bloodthirst
     LBIS:AddItem(specPreRaid, "226825", LBIS.L["Chest"], "Alt") --Darkmantle Tunic
-    LBIS:AddItem(specPreRaid, "16721", LBIS.L["Chest"], "Alt") --Shadowcraft Tunic
     LBIS:AddItem(specPreRaid, "12603", LBIS.L["Chest"], "Alt") --Nightbrace Tunic
+    LBIS:AddItem(specPreRaid, "16721", LBIS.L["Chest"], "Alt") --Shadowcraft Tunic
     LBIS:AddItem(specPreRaid, "226830", LBIS.L["Wrist"], "BIS") --Darkmantle Bracers
     LBIS:AddItem(specPreRaid, "19587", LBIS.L["Wrist"], "Alt") --Forest Stalker's Bracers
     LBIS:AddItem(specPreRaid, "18375", LBIS.L["Wrist"], "Alt") --Bracers of the Eclipse
@@ -62,9 +62,9 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specPreRaid, "22325", LBIS.L["Waist"], "Alt") --Belt of the Trickster
     LBIS:AddItem(specPreRaid, "13252", LBIS.L["Waist"], "Alt") --Cloudrunner Girdle
     LBIS:AddItem(specPreRaid, "15062", LBIS.L["Legs"], "BIS") --Devilsaur Leggings
+    LBIS:AddItem(specPreRaid, "18736", LBIS.L["Legs"], "Alt") --Plaguehound Leggings
     LBIS:AddItem(specPreRaid, "22740", LBIS.L["Legs"], "Alt") --Outrider's Leather Pants
     LBIS:AddItem(specPreRaid, "22749", LBIS.L["Legs"], "Alt") --Sentinel's Leather Pants
-    LBIS:AddItem(specPreRaid, "18736", LBIS.L["Legs"], "Alt") --Plaguehound Leggings
     LBIS:AddItem(specPreRaid, "15065", LBIS.L["Legs"], "Alt") --Warbear Woolies
     LBIS:AddItem(specPreRaid, "12963", LBIS.L["Legs"], "Alt") --Blademaster Leggings
     LBIS:AddItem(specPreRaid, "226831", LBIS.L["Feet"], "BIS") --Darkmantle Footpads
@@ -104,13 +104,13 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specPreRaid, "14555", LBIS.L["Off Hand"], "Alt") --Alcor's Sunrazor
     LBIS:AddItem(specPreRaid, "14024", LBIS.L["Off Hand"], "Alt") --Frightalon
     LBIS:AddItem(specPreRaid, "5267", LBIS.L["Off Hand"], "Alt") --Scarlet Kris
-    LBIS:AddItem(specPreRaid, "22322", LBIS.L["Off Hand"], "Alt") --The Jaw Breaker
+    LBIS:AddItem(specPreRaid, "280021", LBIS.L["Off Hand"], "Alt") --Tooth of the Matriarch
     LBIS:AddItem(specPreRaid, "2100", LBIS.L["Ranged"], "BIS") --Precisely Calibrated Boomstick
     LBIS:AddItem(specPreRaid, "12653", LBIS.L["Ranged"], "Alt") --Riphook
     LBIS:AddItem(specPreRaid, "280020", LBIS.L["Ranged"], "Alt") --Deep Jungle Rifle
+    LBIS:AddItem(specPreRaid, "12651", LBIS.L["Ranged"], "Alt") --Blackcrow
     LBIS:AddItem(specPreRaid, "18680", LBIS.L["Ranged"], "Alt") --Ancient Bone Bow
     LBIS:AddItem(specPreRaid, "287026", LBIS.L["Ranged"], "Alt") --Escape Plan
-    LBIS:AddItem(specPreRaid, "12651", LBIS.L["Ranged"], "Alt") --Blackcrow
 
     LBIS:AddItem(specRaid, "278488", LBIS.L["Head"], "BIS") --Thaloruun, Crown of the Wild King
     LBIS:AddItem(specRaid, "278237", LBIS.L["Head"], "Alt") --Mask of Festering Madness

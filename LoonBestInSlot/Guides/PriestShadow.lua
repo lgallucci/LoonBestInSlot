@@ -104,8 +104,8 @@ function LBIS:LoadPriestShadow()
     LBIS:AddItem(specPreRaid, "20536", LBIS.L["Main Hand"], "Alt") --Soul Harvester
     LBIS:AddItem(specPreRaid, "13396", LBIS.L["Ranged"], "BIS") --Skul's Ghastly Touch
     LBIS:AddItem(specPreRaid, "13938", LBIS.L["Ranged"], "Alt") --Bonecreeper Stylus
-    LBIS:AddItem(specPreRaid, "22408", LBIS.L["Ranged"], "Alt") --Ritssyn's Wand of Bad Mojo
     LBIS:AddItem(specPreRaid, "20082", LBIS.L["Ranged"], "Alt") --Woestave
+    LBIS:AddItem(specPreRaid, "22408", LBIS.L["Ranged"], "Alt") --Ritssyn's Wand of Bad Mojo
     LBIS:AddItem(specPreRaid, "18761", LBIS.L["Ranged"], "Alt") --Oblivion's Touch
     LBIS:AddItem(specPreRaid, "249385", LBIS.L["Ranged"], "Alt") --Brilliant Wand
 

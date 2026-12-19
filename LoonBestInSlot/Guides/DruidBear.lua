@@ -68,10 +68,10 @@ function LBIS:LoadDruidBear()
     LBIS:AddItem(specPreRaid, "22750", LBIS.L["Legs"], "Alt") --Sentinel's Lizardhide Pants
     LBIS:AddItem(specPreRaid, "16711", LBIS.L["Feet"], "BIS") --Shadowcraft Boots
     LBIS:AddItem(specPreRaid, "252468", LBIS.L["Feet"], "Alt") --Prowler's Leather Boots
-    LBIS:AddItem(specPreRaid, "252469", LBIS.L["Feet"], "Alt") --Skulker's Leather Boots
-    LBIS:AddItem(specPreRaid, "12553", LBIS.L["Feet"], "Alt") --Swiftwalker Boots
-    LBIS:AddItem(specPreRaid, "280078", LBIS.L["Feet"], "Alt") --Apprentice's Protective Treads
     LBIS:AddItem(specPreRaid, "13210", LBIS.L["Feet"], "Alt") --Pads of the Dread Wolf
+    LBIS:AddItem(specPreRaid, "226794", LBIS.L["Feet"], "Alt") --Feralheart Walkers
+    LBIS:AddItem(specPreRaid, "252469", LBIS.L["Feet"], "Alt") --Skulker's Leather Boots
+    LBIS:AddItem(specPreRaid, "280078", LBIS.L["Feet"], "Alt") --Apprentice's Protective Treads
     LBIS:AddItem(specPreRaid, "22150", LBIS.L["Neck"], "BIS") --Beads of Ogre Might
     LBIS:AddItem(specPreRaid, "276740", LBIS.L["Neck"], "Alt") --Sentimental Locket
     LBIS:AddItem(specPreRaid, "22340", LBIS.L["Neck"], "Alt") --Pendant of Celerity
@@ -104,11 +104,11 @@ function LBIS:LoadDruidBear()
     LBIS:AddItem(specPreRaid, "12583", LBIS.L["Main Hand"], "Alt") --Blackhand Doomsaw
     LBIS:AddItem(specPreRaid, "287046", LBIS.L["Main Hand"], "Alt") --Pylon Poker
     LBIS:AddItem(specPreRaid, "272428", LBIS.L["Ranged"], "BIS") --Enraged Idol
-    LBIS:AddItem(specPreRaid, "23198", LBIS.L["Ranged"], "Alt") --Idol of Brutality
     LBIS:AddItem(specPreRaid, "22397", LBIS.L["Ranged"], "Alt") --Idol of Ferocity
     LBIS:AddItem(specPreRaid, "22398", LBIS.L["Ranged"], "Alt") --Idol of Rejuvenation
     LBIS:AddItem(specPreRaid, "220606", LBIS.L["Ranged"], "Alt") --Idol of the Dream
     LBIS:AddItem(specPreRaid, "249396", LBIS.L["Ranged"], "Alt") --Mystic Mushroom
+    LBIS:AddItem(specPreRaid, "249441", LBIS.L["Ranged"], "Alt") --Talons of Wrath
 
     LBIS:AddItem(specRaid, "278488", LBIS.L["Head"], "BIS") --Thaloruun, Crown of the Wild King
     LBIS:AddItem(specRaid, "12587", LBIS.L["Head"], "Alt") --Eye of Rend

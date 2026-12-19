@@ -22,8 +22,8 @@ function LBIS:LoadMageFrost()
     LBIS:AddItem(specPreRaid, "13390", LBIS.L["Head"], "Alt") --The Postmaster's Band
     LBIS:AddItem(specPreRaid, "254135", LBIS.L["Head"], "Alt") --Ghostweave Hood
     LBIS:AddItem(specPreRaid, "19050", LBIS.L["Shoulder"], "BIS") --Mantle of the Timbermaw
-    LBIS:AddItem(specPreRaid, "18681", LBIS.L["Shoulder"], "Alt") --Burial Shawl
     LBIS:AddItem(specPreRaid, "11782", LBIS.L["Shoulder"], "Alt") --Boreal Mantle
+    LBIS:AddItem(specPreRaid, "18681", LBIS.L["Shoulder"], "Alt") --Burial Shawl
     LBIS:AddItem(specPreRaid, "13185", LBIS.L["Shoulder"], "Alt") --Sunderseer Mantle
     LBIS:AddItem(specPreRaid, "271953", LBIS.L["Shoulder"], "Alt") --Theramore Shoulderpads
     LBIS:AddItem(specPreRaid, "272103", LBIS.L["Shoulder"], "Alt") --Darkspear Shoulderpads
@@ -47,8 +47,8 @@ function LBIS:LoadMageFrost()
     LBIS:AddItem(specPreRaid, "11962", LBIS.L["Wrist"], "Alt") --Manacle Cuffs
     LBIS:AddItem(specPreRaid, "226930", LBIS.L["Hands"], "BIS") --Sorcerer's Gauntlets
     LBIS:AddItem(specPreRaid, "13253", LBIS.L["Hands"], "Alt") --Hands of Power
-    LBIS:AddItem(specPreRaid, "22256", LBIS.L["Hands"], "Alt") --Mana Shaping Handwraps
     LBIS:AddItem(specPreRaid, "254097", LBIS.L["Hands"], "Alt") --Frothing Gloves
+    LBIS:AddItem(specPreRaid, "22256", LBIS.L["Hands"], "Alt") --Mana Shaping Handwraps
     LBIS:AddItem(specPreRaid, "18693", LBIS.L["Hands"], "Alt") --Shivery Handwraps
     LBIS:AddItem(specPreRaid, "10019", LBIS.L["Hands"], "Alt") --Dreamweave Gloves
     LBIS:AddItem(specPreRaid, "11662", LBIS.L["Waist"], "BIS") --Ban'thok Sash
@@ -65,8 +65,8 @@ function LBIS:LoadMageFrost()
     LBIS:AddItem(specPreRaid, "12965", LBIS.L["Legs"], "Alt") --Spiritshroud Leggings
     LBIS:AddItem(specPreRaid, "22231", LBIS.L["Feet"], "BIS") --Kayser's Boots of Precision
     LBIS:AddItem(specPreRaid, "275606", LBIS.L["Feet"], "Alt") --Venomspew Footpads
-    LBIS:AddItem(specPreRaid, "11822", LBIS.L["Feet"], "Alt") --Omnicast Boots
     LBIS:AddItem(specPreRaid, "18102", LBIS.L["Feet"], "Alt") --Dragonrider Boots
+    LBIS:AddItem(specPreRaid, "11822", LBIS.L["Feet"], "Alt") --Omnicast Boots
     LBIS:AddItem(specPreRaid, "18307", LBIS.L["Feet"], "Alt") --Riptide Shoes
     LBIS:AddItem(specPreRaid, "13101", LBIS.L["Feet"], "Alt") --Wolfrunner Shoes
     LBIS:AddItem(specPreRaid, "22403", LBIS.L["Neck"], "BIS") --Nacreous Shell Necklace
@@ -91,16 +91,16 @@ function LBIS:LoadMageFrost()
     LBIS:AddItem(specPreRaid, "22268", LBIS.L["Trinket"], "Alt") --Draconic Infused Emblem
     LBIS:AddItem(specPreRaid, "944", LBIS.L["Main Hand"], "BIS") --Elemental Mage Staff
     LBIS:AddItem(specPreRaid, "20069", LBIS.L["Main Hand"], "Alt") --Ironbark Staff
-    LBIS:AddItem(specPreRaid, "280082", LBIS.L["Main Hand"], "Alt") --Staff of Sorrow
     LBIS:AddItem(specPreRaid, "13937", LBIS.L["Main Hand"], "Alt") --Headmaster's Charge
-    LBIS:AddItem(specPreRaid, "22335", LBIS.L["Main Hand"], "Alt") --Lord Valthalak's Staff of Command
     LBIS:AddItem(specPreRaid, "280023", LBIS.L["Main Hand"], "Alt") --Nanaya's Control Spire
+    LBIS:AddItem(specPreRaid, "18534", LBIS.L["Main Hand"], "Alt") --Rod of the Ogre Magi
+    LBIS:AddItem(specPreRaid, "18353", LBIS.L["Main Hand"], "Alt") --Stoneflower Staff
     LBIS:AddItem(specPreRaid, "13938", LBIS.L["Ranged"], "BIS") --Bonecreeper Stylus
     LBIS:AddItem(specPreRaid, "18761", LBIS.L["Ranged"], "Alt") --Oblivion's Touch
     LBIS:AddItem(specPreRaid, "249385", LBIS.L["Ranged"], "Alt") --Brilliant Wand
     LBIS:AddItem(specPreRaid, "22408", LBIS.L["Ranged"], "Alt") --Ritssyn's Wand of Bad Mojo
     LBIS:AddItem(specPreRaid, "275837", LBIS.L["Ranged"], "Alt") --Felflick's Fire Flicker
-    LBIS:AddItem(specPreRaid, "7514", LBIS.L["Ranged"], "Alt") --Icefury Wand
+    LBIS:AddItem(specPreRaid, "18301", LBIS.L["Ranged"], "Alt") --Lethtendris's Wand
 
     LBIS:AddItem(specRaid, "278615", LBIS.L["Head"], "BIS") --Crown of the Hollow Queen
     LBIS:AddItem(specRaid, "22267", LBIS.L["Head"], "Alt") --Spellweaver's Turban

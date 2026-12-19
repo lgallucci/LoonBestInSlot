@@ -24,15 +24,15 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specPreRaid, "12640", LBIS.L["Head"], "BIS") --Lionheart Helm
     LBIS:AddItem(specPreRaid, "20521", LBIS.L["Head"], "Alt") --Fury Visor
     LBIS:AddItem(specPreRaid, "226860", LBIS.L["Head"], "Alt") --Crown of Heroism
+    LBIS:AddItem(specPreRaid, "14849", LBIS.L["Head"], "Alt") --Sunscale Helmet
+    LBIS:AddItem(specPreRaid, "16731", LBIS.L["Head"], "Alt") --Helm of Valor
     LBIS:AddItem(specPreRaid, "7937", LBIS.L["Head"], "Alt") --Ornate Mithril Helm
-    LBIS:AddItem(specPreRaid, "275006", LBIS.L["Head"], "Alt") --Krol'dok Warplate Helmet
-    LBIS:AddItem(specPreRaid, "12427", LBIS.L["Head"], "Alt") --Imperial Plate Helm
     LBIS:AddItem(specPreRaid, "287022", LBIS.L["Shoulder"], "BIS") --Spaulders of Containment
     LBIS:AddItem(specPreRaid, "20057", LBIS.L["Shoulder"], "Alt") --Highlander's Plate Spaulders
     LBIS:AddItem(specPreRaid, "20212", LBIS.L["Shoulder"], "Alt") --Defiler's Plate Spaulders
     LBIS:AddItem(specPreRaid, "271959", LBIS.L["Shoulder"], "Alt") --Theramore Spaulders
     LBIS:AddItem(specPreRaid, "272108", LBIS.L["Shoulder"], "Alt") --Darkspear Spaulders
-    LBIS:AddItem(specPreRaid, "277236", LBIS.L["Shoulder"], "Alt") --Pauldrons of Vindication
+    LBIS:AddItem(specPreRaid, "226858", LBIS.L["Shoulder"], "Alt") --Spaulders of Heroism
     LBIS:AddItem(specPreRaid, "272414", LBIS.L["Back"], "BIS") --Howler's Furs
     LBIS:AddItem(specPreRaid, "20068", LBIS.L["Back"], "Alt") --Deathguard's Cloak
     LBIS:AddItem(specPreRaid, "20073", LBIS.L["Back"], "Alt") --Cloak of the Honor Guard
@@ -43,12 +43,12 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specPreRaid, "226862", LBIS.L["Chest"], "Alt") --Breastplate of Heroism
     LBIS:AddItem(specPreRaid, "12895", LBIS.L["Chest"], "Alt") --Breastplate of the Chromatic Flight
     LBIS:AddItem(specPreRaid, "250594", LBIS.L["Chest"], "Alt") --Blessed Plate Chest
-    LBIS:AddItem(specPreRaid, "226872", LBIS.L["Chest"], "Alt") --Chestguard of Heroism
     LBIS:AddItem(specPreRaid, "16730", LBIS.L["Chest"], "Alt") --Breastplate of Valor
+    LBIS:AddItem(specPreRaid, "226872", LBIS.L["Chest"], "Alt") --Chestguard of Heroism
     LBIS:AddItem(specPreRaid, "12936", LBIS.L["Wrist"], "BIS") --Battleborn Armbraces
     LBIS:AddItem(specPreRaid, "19578", LBIS.L["Wrist"], "Alt") --Berserker Bracers
-    LBIS:AddItem(specPreRaid, "13400", LBIS.L["Wrist"], "Alt") --Vambraces of the Sadist
     LBIS:AddItem(specPreRaid, "18533", LBIS.L["Wrist"], "Alt") --Gordok Bracers of Power
+    LBIS:AddItem(specPreRaid, "13400", LBIS.L["Wrist"], "Alt") --Vambraces of the Sadist
     LBIS:AddItem(specPreRaid, "15860", LBIS.L["Wrist"], "Alt") --Blinkstrike Armguards
     LBIS:AddItem(specPreRaid, "226863", LBIS.L["Wrist"], "Alt") --Bracers of Heroism
     LBIS:AddItem(specPreRaid, "226861", LBIS.L["Hands"], "BIS") --Gauntlets of Heroism
@@ -58,15 +58,14 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specPreRaid, "18366", LBIS.L["Hands"], "Alt") --Gordok's Handguards
     LBIS:AddItem(specPreRaid, "250551", LBIS.L["Hands"], "Alt") --Officer's Gloves
     LBIS:AddItem(specPreRaid, "276742", LBIS.L["Waist"], "BIS") --Girdle of Extracted Answers
-    LBIS:AddItem(specPreRaid, "19087", LBIS.L["Waist"], "Alt") --Frostwolf Plate Belt
-    LBIS:AddItem(specPreRaid, "19091", LBIS.L["Waist"], "Alt") --Stormpike Plate Girdle
     LBIS:AddItem(specPreRaid, "260184", LBIS.L["Waist"], "Alt") --Cliff Walker's Cinch
     LBIS:AddItem(specPreRaid, "226864", LBIS.L["Waist"], "Alt") --Belt of Heroism
     LBIS:AddItem(specPreRaid, "13959", LBIS.L["Waist"], "Alt") --Omokk's Girth Restrainer
+    LBIS:AddItem(specPreRaid, "16736", LBIS.L["Waist"], "Alt") --Belt of Valor
     LBIS:AddItem(specPreRaid, "13498", LBIS.L["Legs"], "BIS") --Handcrafted Mastersmith Leggings
+    LBIS:AddItem(specPreRaid, "16732", LBIS.L["Legs"], "Alt") --Legplates of Valor
     LBIS:AddItem(specPreRaid, "22651", LBIS.L["Legs"], "Alt") --Outrider's Plate Legguards
     LBIS:AddItem(specPreRaid, "22672", LBIS.L["Legs"], "Alt") --Sentinel's Plate Legguards
-    LBIS:AddItem(specPreRaid, "16732", LBIS.L["Legs"], "Alt") --Legplates of Valor
     LBIS:AddItem(specPreRaid, "14554", LBIS.L["Legs"], "Alt") --Cloudkeeper Legplates
     LBIS:AddItem(specPreRaid, "226859", LBIS.L["Legs"], "Alt") --Legplates of Heroism
     LBIS:AddItem(specPreRaid, "226857", LBIS.L["Feet"], "BIS") --Battleboots of Heroism
@@ -84,9 +83,9 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specPreRaid, "17713", LBIS.L["Ring"], "BIS") --Blackstone Ring
     LBIS:AddItem(specPreRaid, "19325", LBIS.L["Ring"], "BIS") --Don Julio's Band
     LBIS:AddItem(specPreRaid, "284102", LBIS.L["Ring"], "Alt") --Signet of the Soulless Rider
+    LBIS:AddItem(specPreRaid, "12548", LBIS.L["Ring"], "Alt") --Magni's Will
     LBIS:AddItem(specPreRaid, "19510", LBIS.L["Ring"], "Alt") --Legionnaire's Band
     LBIS:AddItem(specPreRaid, "19514", LBIS.L["Ring"], "Alt") --Protector's Band
-    LBIS:AddItem(specPreRaid, "12548", LBIS.L["Ring"], "Alt") --Magni's Will
     LBIS:AddItem(specPreRaid, "13098", LBIS.L["Ring"], "Alt") --Painweaver Band
     LBIS:AddItem(specPreRaid, "272437", LBIS.L["Trinket"], "BIS") --Adaptive Combat Assistant
     LBIS:AddItem(specPreRaid, "18466", LBIS.L["Trinket"], "BIS") --Royal Seal of Eldre'Thalas
@@ -98,9 +97,9 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specPreRaid, "12590", LBIS.L["Main Hand"], "BIS") --Felstriker
     LBIS:AddItem(specPreRaid, "11684", LBIS.L["Main Hand"], "Alt") --Ironfoe
     LBIS:AddItem(specPreRaid, "14555", LBIS.L["Main Hand"], "Alt") --Alcor's Sunrazor
+    LBIS:AddItem(specPreRaid, "13952", LBIS.L["Main Hand"], "Alt") --Iceblade Hacker
     LBIS:AddItem(specPreRaid, "12709", LBIS.L["Main Hand"], "Alt") --Pip's Skinner
     LBIS:AddItem(specPreRaid, "13368", LBIS.L["Main Hand"], "Alt") --Bonescraper
-    LBIS:AddItem(specPreRaid, "13952", LBIS.L["Main Hand"], "Alt") --Iceblade Hacker
     LBIS:AddItem(specPreRaid, "1169", LBIS.L["Off Hand"], "BIS") --Blackskull Shield
     LBIS:AddItem(specPreRaid, "13375", LBIS.L["Off Hand"], "Alt") --Crest of Retribution
     LBIS:AddItem(specPreRaid, "1979", LBIS.L["Off Hand"], "Alt") --Wall of the Dead

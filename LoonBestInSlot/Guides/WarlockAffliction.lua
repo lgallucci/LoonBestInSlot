@@ -39,8 +39,8 @@ function LBIS:LoadWarlockAffliction()
     LBIS:AddItem(specPreRaid, "18385", LBIS.L["Chest"], "Alt") --Robe of Everlasting Night
     LBIS:AddItem(specPreRaid, "13314", LBIS.L["Chest"], "Alt") --Alanna's Embrace
     LBIS:AddItem(specPreRaid, "19595", LBIS.L["Wrist"], "BIS") --Dryad's Wrist Bindings
-    LBIS:AddItem(specPreRaid, "254067", LBIS.L["Wrist"], "Alt") --Netherpearl Cuffs
     LBIS:AddItem(specPreRaid, "18497", LBIS.L["Wrist"], "Alt") --Sublime Wristguards
+    LBIS:AddItem(specPreRaid, "254067", LBIS.L["Wrist"], "Alt") --Netherpearl Cuffs
     LBIS:AddItem(specPreRaid, "254123", LBIS.L["Wrist"], "Alt") --Runecloth Cuffs
     LBIS:AddItem(specPreRaid, "275390", LBIS.L["Wrist"], "Alt") --Shallow Bindings
     LBIS:AddItem(specPreRaid, "226907", LBIS.L["Wrist"], "Alt") --Deathmist Bracers
@@ -55,7 +55,7 @@ function LBIS:LoadWarlockAffliction()
     LBIS:AddItem(specPreRaid, "20163", LBIS.L["Waist"], "Alt") --Defiler's Cloth Girdle
     LBIS:AddItem(specPreRaid, "254087", LBIS.L["Waist"], "Alt") --Black Waistcord
     LBIS:AddItem(specPreRaid, "19090", LBIS.L["Waist"], "Alt") --Frostwolf Cloth Belt
-    LBIS:AddItem(specPreRaid, "12083", LBIS.L["Waist"], "Alt") --Valconian Sash
+    LBIS:AddItem(specPreRaid, "17755", LBIS.L["Waist"], "Alt") --Satyrmane Sash
     LBIS:AddItem(specPreRaid, "20047", LBIS.L["Waist"], "Alt") --Highlander's Cloth Girdle
     LBIS:AddItem(specPreRaid, "19094", LBIS.L["Waist"], "Alt") --Stormpike Cloth Girdle
     LBIS:AddItem(specPreRaid, "22342", LBIS.L["Legs"], "BIS") --Leggings of Torment
@@ -66,8 +66,8 @@ function LBIS:LoadWarlockAffliction()
     LBIS:AddItem(specPreRaid, "9484", LBIS.L["Legs"], "Alt") --Spellshock Leggings
     LBIS:AddItem(specPreRaid, "22752", LBIS.L["Legs"], "Alt") --Sentinel's Silk Leggings
     LBIS:AddItem(specPreRaid, "18735", LBIS.L["Feet"], "BIS") --Maleki's Footwraps
-    LBIS:AddItem(specPreRaid, "254129", LBIS.L["Feet"], "Alt") --Ghostweave Boots
     LBIS:AddItem(specPreRaid, "14631", LBIS.L["Feet"], "Alt") --Necropile Boots
+    LBIS:AddItem(specPreRaid, "254129", LBIS.L["Feet"], "Alt") --Ghostweave Boots
     LBIS:AddItem(specPreRaid, "13101", LBIS.L["Feet"], "Alt") --Wolfrunner Shoes
     LBIS:AddItem(specPreRaid, "226908", LBIS.L["Feet"], "Alt") --Deathmist Sandals
     LBIS:AddItem(specPreRaid, "254007", LBIS.L["Feet"], "Alt") --Black Slippers
@@ -81,8 +81,8 @@ function LBIS:LoadWarlockAffliction()
     LBIS:AddItem(specPreRaid, "21563", LBIS.L["Ring"], "BIS") --Don Rodrigo's Band
     LBIS:AddItem(specPreRaid, "12545", LBIS.L["Ring"], "Alt") --Eye of Orgrimmar
     LBIS:AddItem(specPreRaid, "13001", LBIS.L["Ring"], "Alt") --Maiden's Circle
-    LBIS:AddItem(specPreRaid, "1980", LBIS.L["Ring"], "Alt") --Underworld Band
     LBIS:AddItem(specPreRaid, "19518", LBIS.L["Ring"], "Alt") --Advisor's Ring
+    LBIS:AddItem(specPreRaid, "1980", LBIS.L["Ring"], "Alt") --Underworld Band
     LBIS:AddItem(specPreRaid, "17045", LBIS.L["Ring"], "Alt") --Blood of the Martyr
     LBIS:AddItem(specPreRaid, "12543", LBIS.L["Ring"], "Alt") --Songstone of Ironforge
     LBIS:AddItem(specPreRaid, "19522", LBIS.L["Ring"], "Alt") --Lorekeeper's Ring
