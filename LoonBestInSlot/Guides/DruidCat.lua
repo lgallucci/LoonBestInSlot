@@ -155,7 +155,7 @@ function LBIS:LoadDruidCat()
     LBIS:AddItem(specRaid, "278497", LBIS.L["Waist"], "Alt") --Cord of Ancient Burden
     LBIS:AddItem(specRaid, "278616", LBIS.L["Waist"], "Alt") --Winterhide Cinch
     LBIS:AddItem(specRaid, "13252", LBIS.L["Waist"], "Alt") --Cloudrunner Girdle
-    LBIS:AddItem(specRaid, "226789", LBIS.L["Waist"], "Alt") --Feralheart Girdle
+    LBIS:AddItem(specRaid, "252473", LBIS.L["Waist"], "Alt") --Prowler's Leather Waistguard
     LBIS:AddItem(specRaid, "278294", LBIS.L["Legs"], "BIS") --Dusksong Dungarees
     LBIS:AddItem(specRaid, "15065", LBIS.L["Legs"], "Alt") --Warbear Woolies
     LBIS:AddItem(specRaid, "278958", LBIS.L["Legs"], "Alt") --Greatbear Legguards
@@ -199,6 +199,6 @@ function LBIS:LoadDruidCat()
     LBIS:AddItem(specRaid, "220606", LBIS.L["Ranged"], "BIS") --Idol of the Dream
     LBIS:AddItem(specRaid, "22397", LBIS.L["Ranged"], "Alt") --Idol of Ferocity
     LBIS:AddItem(specRaid, "272427", LBIS.L["Ranged"], "Alt") --Howling Idol
+    LBIS:AddItem(specRaid, "249396", LBIS.L["Ranged"], "Alt") --Mystic Mushroom
     LBIS:AddItem(specRaid, "22398", LBIS.L["Ranged"], "Alt") --Idol of Rejuvenation
-    LBIS:AddItem(specRaid, "23198", LBIS.L["Ranged"], "Alt") --Idol of Brutality
 end

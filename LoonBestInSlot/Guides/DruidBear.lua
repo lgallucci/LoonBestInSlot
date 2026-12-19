@@ -197,4 +197,5 @@ function LBIS:LoadDruidBear()
     LBIS:AddItem(specRaid, "22397", LBIS.L["Ranged"], "Alt") --Idol of Ferocity
     LBIS:AddItem(specRaid, "22398", LBIS.L["Ranged"], "Alt") --Idol of Rejuvenation
     LBIS:AddItem(specRaid, "220606", LBIS.L["Ranged"], "Alt") --Idol of the Dream
+    LBIS:AddItem(specRaid, "249396", LBIS.L["Ranged"], "Alt") --Mystic Mushroom
 end

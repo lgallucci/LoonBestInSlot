@@ -135,11 +135,11 @@ function LBIS:LoadMageArcane()
     LBIS:AddItem(specRaid, "278420", LBIS.L["Chest"], "Alt") --Robe of Unseen Whispers
     LBIS:AddItem(specRaid, "12462", LBIS.L["Chest"], "Alt") --Embrace of the Wind Serpent
     LBIS:AddItem(specRaid, "278210", LBIS.L["Wrist"], "BIS") --Moonwake Bands
-    LBIS:AddItem(specRaid, "19595", LBIS.L["Wrist"], "Alt") --Dryad's Wrist Bindings
     LBIS:AddItem(specRaid, "279047", LBIS.L["Wrist"], "Alt") --Black Court Bindings
     LBIS:AddItem(specRaid, "278505", LBIS.L["Wrist"], "Alt") --Shackles of Lost Sisters
     LBIS:AddItem(specRaid, "280208", LBIS.L["Wrist"], "Alt") --Bracers of the Unmade King
     LBIS:AddItem(specRaid, "18497", LBIS.L["Wrist"], "Alt") --Sublime Wristguards
+    LBIS:AddItem(specRaid, "278434", LBIS.L["Wrist"], "Alt") --Specterskin Bracers
     LBIS:AddItem(specRaid, "280451", LBIS.L["Hands"], "BIS") --Manaflare Gloves
     LBIS:AddItem(specRaid, "226930", LBIS.L["Hands"], "Alt") --Sorcerer's Gauntlets
     LBIS:AddItem(specRaid, "278413", LBIS.L["Hands"], "Alt") --Mirewoven Mitts
@@ -176,8 +176,9 @@ function LBIS:LoadMageArcane()
     LBIS:AddItem(specRaid, "278519", LBIS.L["Ring"], "Alt") --Votive Ring
     LBIS:AddItem(specRaid, "13001", LBIS.L["Ring"], "Alt") --Maiden's Circle
     LBIS:AddItem(specRaid, "13392", LBIS.L["Ring"], "Alt") --The Postmaster's Seal
-    LBIS:AddItem(specRaid, "18403", LBIS.L["Ring"], "Alt") --Dragonslayer's Signet
+    LBIS:AddItem(specRaid, "12543", LBIS.L["Ring"], "Alt") --Songstone of Ironforge
     LBIS:AddItem(specRaid, "22339", LBIS.L["Ring"], "Alt") --Rune Band of Wizardry
+    LBIS:AddItem(specRaid, "18403", LBIS.L["Ring"], "Alt") --Dragonslayer's Signet
     LBIS:AddItem(specRaid, "19288", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Blue Dragon
     LBIS:AddItem(specRaid, "11832", LBIS.L["Trinket"], "BIS") --Burst of Knowledge
     LBIS:AddItem(specRaid, "18371", LBIS.L["Trinket"], "Alt") --Mindtap Talisman
@@ -194,5 +195,5 @@ function LBIS:LoadMageArcane()
     LBIS:AddItem(specRaid, "13064", LBIS.L["Ranged"], "Alt") --Jaina's Firestarter
     LBIS:AddItem(specRaid, "22408", LBIS.L["Ranged"], "Alt") --Ritssyn's Wand of Bad Mojo
     LBIS:AddItem(specRaid, "275837", LBIS.L["Ranged"], "Alt") --Felflick's Fire Flicker
-    LBIS:AddItem(specRaid, "11748", LBIS.L["Ranged"], "Alt") --Pyric Caduceus
+    LBIS:AddItem(specRaid, "11860", LBIS.L["Ranged"], "Alt") --Charged Lightning Rod
 end

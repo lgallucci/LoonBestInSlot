@@ -156,10 +156,10 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specRaid, "279485", LBIS.L["Hands"], "Alt") --Gloves of Unbound Thought
     LBIS:AddItem(specRaid, "278308", LBIS.L["Waist"], "BIS") --Moonsplitter Cord
     LBIS:AddItem(specRaid, "278256", LBIS.L["Waist"], "Alt") --Belt of Endless Marches
+    LBIS:AddItem(specRaid, "22232", LBIS.L["Waist"], "Alt") --Marksman's Girdle
     LBIS:AddItem(specRaid, "272397", LBIS.L["Waist"], "Alt") --Ranger's Belt
     LBIS:AddItem(specRaid, "278616", LBIS.L["Waist"], "Alt") --Winterhide Cinch
     LBIS:AddItem(specRaid, "18393", LBIS.L["Waist"], "Alt") --Warpwood Binding
-    LBIS:AddItem(specRaid, "279497", LBIS.L["Waist"], "Alt") --Warbelt of the Wildlord
     LBIS:AddItem(specRaid, "280895", LBIS.L["Legs"], "BIS") --Wildstalker's Legguards
     LBIS:AddItem(specRaid, "278436", LBIS.L["Legs"], "Alt") --Leggings of Borrowed Flesh
     LBIS:AddItem(specRaid, "278294", LBIS.L["Legs"], "Alt") --Dusksong Dungarees
@@ -175,9 +175,9 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specRaid, "278271", LBIS.L["Neck"], "BIS") --Seed of Unreason
     LBIS:AddItem(specRaid, "15411", LBIS.L["Neck"], "Alt") --Mark of Fordring
     LBIS:AddItem(specRaid, "19491", LBIS.L["Neck"], "Alt") --Amulet of the Darkmoon
+    LBIS:AddItem(specRaid, "18205", LBIS.L["Neck"], "Alt") --Eskhandar's Collar
     LBIS:AddItem(specRaid, "278298", LBIS.L["Neck"], "Alt") --Skywarden Pendant
     LBIS:AddItem(specRaid, "18404", LBIS.L["Neck"], "Alt") --Onyxia Tooth Pendant
-    LBIS:AddItem(specRaid, "278933", LBIS.L["Neck"], "Alt") --Riptide Pendant
     LBIS:AddItem(specRaid, "19325", LBIS.L["Ring"], "BIS") --Don Julio's Band
     LBIS:AddItem(specRaid, "278433", LBIS.L["Ring"], "BIS") --Loop of Lingering Echoes
     LBIS:AddItem(specRaid, "278311", LBIS.L["Ring"], "Alt") --Ring of Last Light
@@ -186,6 +186,7 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specRaid, "18403", LBIS.L["Ring"], "Alt") --Dragonslayer's Signet
     LBIS:AddItem(specRaid, "278921", LBIS.L["Ring"], "Alt") --Ring of Violet Diamonds
     LBIS:AddItem(specRaid, "22326", LBIS.L["Ring"], "Alt") --Amalgam's Band
+    LBIS:AddItem(specRaid, "13098", LBIS.L["Ring"], "Alt") --Painweaver Band
     LBIS:AddItem(specRaid, "278547", LBIS.L["Ring"], "Alt") --Nighthunt Signet
     LBIS:AddItem(specRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Maelstrom
@@ -206,5 +207,5 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specRaid, "2099", LBIS.L["Ranged"], "Alt") --Dwarven Hand Cannon
     LBIS:AddItem(specRaid, "280020", LBIS.L["Ranged"], "Alt") --Deep Jungle Rifle
     LBIS:AddItem(specRaid, "12651", LBIS.L["Ranged"], "Alt") --Blackcrow
-    LBIS:AddItem(specRaid, "13040", LBIS.L["Ranged"], "Alt") --Heartseeking Crossbow
+    LBIS:AddItem(specRaid, "13023", LBIS.L["Ranged"], "Alt") --Eaglehorn Long Bow
 end

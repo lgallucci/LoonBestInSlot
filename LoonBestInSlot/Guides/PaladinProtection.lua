@@ -193,7 +193,7 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "278221", LBIS.L["Main Hand"], "Alt") --Eventide Blade
     LBIS:AddItem(specRaid, "871", LBIS.L["Main Hand"], "Alt") --Flurry Axe
     LBIS:AddItem(specRaid, "278222", LBIS.L["Main Hand"], "Alt") --Beastbreaker
-    LBIS:AddItem(specRaid, "8190", LBIS.L["Main Hand"], "Alt") --Hanzo Sword
+    LBIS:AddItem(specRaid, "22322", LBIS.L["Main Hand"], "Alt") --The Jaw Breaker
     LBIS:AddItem(specRaid, "278447", LBIS.L["Main Hand"], "Alt") --Sacred Glade Talwar
     LBIS:AddItem(specRaid, "278658", LBIS.L["Off Hand"], "BIS") --Crystalline Rampart
     LBIS:AddItem(specRaid, "22336", LBIS.L["Off Hand"], "Alt") --Draconian Aegis of the Legion
@@ -205,6 +205,6 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "22401", LBIS.L["Ranged"], "Alt") --Libram of Hope
     LBIS:AddItem(specRaid, "22400", LBIS.L["Ranged"], "Alt") --Libram of Truth
     LBIS:AddItem(specRaid, "23201", LBIS.L["Ranged"], "Alt") --Libram of Divinity
-    LBIS:AddItem(specRaid, "249442", LBIS.L["Ranged"], "Alt") --Libram of Invocation
+    LBIS:AddItem(specRaid, "249397", LBIS.L["Ranged"], "Alt") --Tenets of the Silver Hand
     LBIS:AddItem(specRaid, "278278", LBIS.L["Ranged"], "Alt") --Libram of the Wild Sky
 end

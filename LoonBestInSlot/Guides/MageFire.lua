@@ -107,8 +107,8 @@ function LBIS:LoadMageFire()
     LBIS:AddItem(specRaid, "278280", LBIS.L["Head"], "Alt") --Tempestwing Circlet
     LBIS:AddItem(specRaid, "22267", LBIS.L["Head"], "Alt") --Spellweaver's Turban
     LBIS:AddItem(specRaid, "278247", LBIS.L["Head"], "Alt") --Hood of Twisted Renewal
-    LBIS:AddItem(specRaid, "226935", LBIS.L["Head"], "Alt") --Sorcerer's Crown
     LBIS:AddItem(specRaid, "280455", LBIS.L["Head"], "Alt") --Manaflare Crown
+    LBIS:AddItem(specRaid, "3075", LBIS.L["Head"], "Alt") --Eye of Flame
     LBIS:AddItem(specRaid, "280454", LBIS.L["Shoulder"], "BIS") --Manaflare Mantle
     LBIS:AddItem(specRaid, "278441", LBIS.L["Shoulder"], "Alt") --Dreamless Sky Epaulets
     LBIS:AddItem(specRaid, "19050", LBIS.L["Shoulder"], "Alt") --Mantle of the Timbermaw
@@ -184,8 +184,8 @@ function LBIS:LoadMageFire()
     LBIS:AddItem(specRaid, "944", LBIS.L["Main Hand"], "Alt") --Elemental Mage Staff
     LBIS:AddItem(specRaid, "278226", LBIS.L["Ranged"], "BIS") --Wand of Forgotten Wails
     LBIS:AddItem(specRaid, "278667", LBIS.L["Ranged"], "Alt") --Sorrow's Reflection
-    LBIS:AddItem(specRaid, "18761", LBIS.L["Ranged"], "Alt") --Oblivion's Touch
-    LBIS:AddItem(specRaid, "249385", LBIS.L["Ranged"], "Alt") --Brilliant Wand
     LBIS:AddItem(specRaid, "22408", LBIS.L["Ranged"], "Alt") --Ritssyn's Wand of Bad Mojo
     LBIS:AddItem(specRaid, "275837", LBIS.L["Ranged"], "Alt") --Felflick's Fire Flicker
+    LBIS:AddItem(specRaid, "7513", LBIS.L["Ranged"], "Alt") --Ragefire Wand
+    LBIS:AddItem(specRaid, "18301", LBIS.L["Ranged"], "Alt") --Lethtendris's Wand
 end

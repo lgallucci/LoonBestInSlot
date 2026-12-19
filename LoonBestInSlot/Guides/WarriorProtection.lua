@@ -192,9 +192,9 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specRaid, "12590", LBIS.L["Main Hand"], "BIS") --Felstriker
     LBIS:AddItem(specRaid, "11684", LBIS.L["Main Hand"], "Alt") --Ironfoe
     LBIS:AddItem(specRaid, "278220", LBIS.L["Main Hand"], "Alt") --Stormwraith's Talon
+    LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "Alt") --Deathbringer
+    LBIS:AddItem(specRaid, "17075", LBIS.L["Main Hand"], "Alt") --Vis'kag the Bloodletter
     LBIS:AddItem(specRaid, "278447", LBIS.L["Main Hand"], "Alt") --Sacred Glade Talwar
-    LBIS:AddItem(specRaid, "278222", LBIS.L["Main Hand"], "Alt") --Beastbreaker
-    LBIS:AddItem(specRaid, "278555", LBIS.L["Main Hand"], "Alt") --Deepscar Knucklebreaker
     LBIS:AddItem(specRaid, "18168", LBIS.L["Off Hand"], "BIS") --Force Reactive Disk
     LBIS:AddItem(specRaid, "13375", LBIS.L["Off Hand"], "Alt") --Crest of Retribution
     LBIS:AddItem(specRaid, "1169", LBIS.L["Off Hand"], "Alt") --Blackskull Shield
