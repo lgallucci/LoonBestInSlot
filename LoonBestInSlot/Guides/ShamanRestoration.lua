@@ -3,8 +3,9 @@ function LBIS:LoadShamanRestoration()
 
     LBIS:AddEnchant(specPreRaid, "15404", LBIS.L["Head"]) --Lesser Arcanum of Voracity (+8 Intellect)
     LBIS:AddEnchant(specPreRaid, "20028", LBIS.L["Chest"]) --Enchant Chest - Major Intellect
-    LBIS:AddEnchant(specPreRaid, "1220624", LBIS.L["Wrist"]) --Enchant Bracer - Greater Spellpower
-    LBIS:AddEnchant(specPreRaid, "1254770", LBIS.L["Hands"].."~"..LBIS.L["Legs"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit
+    LBIS:AddEnchant(specPreRaid, "23802", LBIS.L["Wrist"]) --Enchant Bracer - Healing Power
+    LBIS:AddEnchant(specPreRaid, "1254770", LBIS.L["Hands"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit
+    LBIS:AddEnchant(specPreRaid, "22844", LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specPreRaid, "1249058", LBIS.L["Neck"]) --Enchant Necklace - Healing Power
     LBIS:AddEnchant(specPreRaid, "1248636", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Mighty Healing Power
 
@@ -64,10 +65,10 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddItem(specPreRaid, "227015", LBIS.L["Feet"], "Alt") --Greaves of The Five Thunders
     LBIS:AddItem(specPreRaid, "13141", LBIS.L["Neck"], "BIS") --Tooth of Gnarr
     LBIS:AddItem(specPreRaid, "18723", LBIS.L["Neck"], "Alt") --Animated Chain Necklace
+    LBIS:AddItem(specPreRaid, "14558", LBIS.L["Neck"], "Alt") --Lady Maye's Pendant
     LBIS:AddItem(specPreRaid, "10769", LBIS.L["Neck"], "Alt") --Glowing Eye of Mordresh
     LBIS:AddItem(specPreRaid, "22149", LBIS.L["Neck"], "Alt") --Beads of Ogre Mojo
     LBIS:AddItem(specPreRaid, "13960", LBIS.L["Neck"], "Alt") --Heart of the Fiend
-    LBIS:AddItem(specPreRaid, "17707", LBIS.L["Neck"], "Alt") --Gemshard Heart
     LBIS:AddItem(specPreRaid, "18395", LBIS.L["Ring"], "BIS") --Emerald Flame Ring
     LBIS:AddItem(specPreRaid, "16058", LBIS.L["Ring"], "BIS") --Fordring's Seal
     LBIS:AddItem(specPreRaid, "13178", LBIS.L["Ring"], "Alt") --Rosewine Circle
@@ -79,11 +80,11 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddItem(specPreRaid, "286428", LBIS.L["Ring"], "Alt") --Band of Bossman
     LBIS:AddItem(specPreRaid, "11819", LBIS.L["Trinket"], "BIS") --Second Wind
     LBIS:AddItem(specPreRaid, "272439", LBIS.L["Trinket"], "BIS") --Serenity Field
-    LBIS:AddItem(specPreRaid, "19288", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Blue Dragon
+    LBIS:AddItem(specPreRaid, "18371", LBIS.L["Trinket"], "Alt") --Mindtap Talisman
+    LBIS:AddItem(specPreRaid, "11832", LBIS.L["Trinket"], "Alt") --Burst of Knowledge
+    LBIS:AddItem(specPreRaid, "20503", LBIS.L["Trinket"], "Alt") --Enamored Water Spirit
     LBIS:AddItem(specPreRaid, "11302", LBIS.L["Trinket"], "Alt") --Uther's Strength
     LBIS:AddItem(specPreRaid, "18471", LBIS.L["Trinket"], "Alt") --Royal Seal of Eldre'Thalas
-    LBIS:AddItem(specPreRaid, "20503", LBIS.L["Trinket"], "Alt") --Enamored Water Spirit
-    LBIS:AddItem(specPreRaid, "11832", LBIS.L["Trinket"], "Alt") --Burst of Knowledge
     LBIS:AddItem(specPreRaid, "272438", LBIS.L["Trinket"], "Alt") --Weakness Analyzer
     LBIS:AddItem(specPreRaid, "12930", LBIS.L["Trinket"], "Alt") --Briarwood Reed
     LBIS:AddItem(specPreRaid, "276744", LBIS.L["Trinket"], "Alt") --Zarla's Snack Pouch

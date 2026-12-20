@@ -149,6 +149,15 @@ public static class MythicSimGuideParser
             }
         }
 
+        if (slot == "Main Hand" && matches.Count == 2 &&
+            matches.Count(source => source.Name.StartsWith("Enchant Weapon - ", StringComparison.OrdinalIgnoreCase)) == 1 &&
+            matches.Count(source => source.Name.StartsWith("Enchant 2H Weapon - ", StringComparison.OrdinalIgnoreCase)) == 1)
+        {
+            matches = matches
+                .Where(source => source.Name.StartsWith("Enchant 2H Weapon - ", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
         if (matches.Count != 1)
         {
             var reason = matches.Count == 0 ? "was not found" : "matched multiple enchant IDs";

@@ -79,11 +79,11 @@ public static class ItemSourceFileManager
     }
 
 
-    public static SortedDictionary<int, EnchantSource> ReadEnchantSources()
+    public static SortedDictionary<int, EnchantSource> ReadEnchantSources(string? path = null)
     {
         SortedDictionary<int, EnchantSource> enchants = new SortedDictionary<int, EnchantSource>();
 
-        string[] enchantSources = System.IO.File.ReadAllLines(Constants.CombinePath(Constants.AddonPath, @$"\DB\EnchantSources.lua"));
+        string[] enchantSources = System.IO.File.ReadAllLines(path ?? Constants.CombinePath(Constants.AddonPath, @$"\DB\EnchantSources.lua"));
 
         foreach (var enchantSource in enchantSources)
         {

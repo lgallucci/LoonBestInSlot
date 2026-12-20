@@ -7,5 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../AddonManager/AddonManager.csproj" />
+    <None Include="../../LoonBestInSlot/DB/EnchantSources.lua" Link="EnchantSources.lua" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

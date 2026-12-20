@@ -47,6 +47,7 @@ LBIS.EnchantSources =
     [23799] = { Name = "Enchant Weapon - Strength", DesignId = "19444", Source = LBIS.L["Thorium Brotherhood"], SourceLocation = LBIS.L["Blackrock Depths"], TextureId = "" },
     [23800] = { Name = "Enchant Weapon - Agility", DesignId = "19445", Source = LBIS.L["Timbermaw Hold - Honored"], SourceLocation = LBIS.L["Felwood"], TextureId = "" },
     [23802] = { Name = "Enchant Bracer - Healing Power", DesignId = "19447", Source = LBIS.L["Argent Dawn - Revered"], SourceLocation = LBIS.L["Eastern Plaguelands"], TextureId = "" },
+    [23804] = { Name = "Enchant Weapon - Mighty Intellect", DesignId = "19449", Source = LBIS.L["Thorium Brotherhood - Revered"], SourceLocation = LBIS.L["Blackrock Depths"], TextureId = "" },
     [27837] = { Name = "Enchant 2H Weapon - Agility", DesignId = "22392", Source = LBIS.L["Timbermaw Hold - Friendly"], SourceLocation = LBIS.L["Felwood"], TextureId = "22392" },
     [1213622] = { Name = "Enchant Gloves - Holy Power", DesignId = "249536", Source = LBIS.L["Azeroth Commerce Vendor"], SourceLocation = LBIS.L["Merchant's Favor(240)"], TextureId = "249536" },
     [1213626] = { Name = "Enchant Gloves - Arcane Power", DesignId = "249534", Source = LBIS.L["Azeroth Commerce Vendor"], SourceLocation = LBIS.L["Merchant's Favor(240)"], TextureId = "249534" },
@@ -75,5 +76,6 @@ LBIS.EnchantSources =
     [1249060] = { Name = "Enchant Necklace - Deflection", DesignId = "249505", Source = LBIS.L["Azeroth Commerce Vendor"], SourceLocation = LBIS.L["Merchant's Favor(120)"], TextureId = "249505" },
     [1254770] = { Name = "Mystic Rugged Armor Kit", DesignId = "252487", Source = LBIS.L["Leatherworking Trainer"], SourceLocation = LBIS.L["Faction Capital"], TextureId = "252487" },
     [1254772] = { Name = "Forceful Rugged Armor Kit", DesignId = "252488", Source = LBIS.L["Leatherworking Trainer"], SourceLocation = LBIS.L["Faction Capital"], TextureId = "252488" },
+    [1306546] = { Name = "SAF-T Ultra Precision Scope", DesignId = "279321", Source = LBIS.L["Trash Mobs"], SourceLocation = LBIS.L["The Barrow Deeps"], TextureId = "279272" },
     [1328948] = { Name = "Enchant Boots - Speed", DesignId = "289560", Source = LBIS.L["Azeroth Commerce Vendor"], SourceLocation = LBIS.L["Merchant's Favor(180)"], TextureId = "289560" },
 }

@@ -229,13 +229,32 @@ var slotEnchantCatalog = new[]
 mythicSimLogs.Clear();
 var slotEnchants = MythicSimGuideParser.Parse(mythicSimGuide, "PreRaid",
     new HtmlParser().ParseDocument(slotEnchantsHtml), mythicSimLogs.Add, slotEnchantCatalog).Item1;
-Assert(slotEnchants.Count == 5 && slotEnchants[1249059].Slot == "Neck" &&
+Assert(slotEnchants.Count == 6 && slotEnchants[1249059].Slot == "Neck" &&
     slotEnchants[1219587].Slot == "Back" && slotEnchants[20012].Slot == "Hands" &&
-    slotEnchants[20023].Slot == "Feet" && slotEnchants[13882].Slot == "Wrist",
+    slotEnchants[20023].Slot == "Feet" && slotEnchants[13882].Slot == "Wrist" &&
+    slotEnchants[27837].Slot == "Main Hand" && !slotEnchants.ContainsKey(23800),
     "Abbreviated enchant names should resolve using the gear slot, including with a qualifier.");
 Assert(mythicSimLogs.Any(log => log.Contains("Chest") && log.Contains("not found")) &&
-    mythicSimLogs.Any(log => log.Contains("Main Hand") && log.Contains("multiple")),
-    "Incompatible and ambiguous slot matches should be reported rather than guessed.");
+    !mythicSimLogs.Any(log => log.Contains("Main Hand") && log.Contains("multiple")),
+    "Incompatible slot matches should be reported, while a Main Hand agility enchant should prefer the 2H entry.");
+
+const string marksmanshipEnchantsHtml = """
+    <section id="pre-raid">
+      <div><h3>Main hand</h3><a href="/item=280068">Bloody Claws of Attack</a>
+        <span class="text-q-uncommon/90">Superior Agility</span></div>
+      <div><h3>Off hand</h3><a href="/item=12590">Felstriker</a>
+        <span class="text-q-uncommon/90">Mighty Intellect</span></div>
+    </section>
+    """;
+mythicSimLogs.Clear();
+var marksmanshipEnchants = MythicSimGuideParser.Parse(mythicSimGuide, "PreRaid",
+    new HtmlParser().ParseDocument(marksmanshipEnchantsHtml), mythicSimLogs.Add,
+    ItemSourceFileManager.ReadEnchantSources(Path.Combine(AppContext.BaseDirectory, "EnchantSources.lua")).Values).Item1;
+Assert(marksmanshipEnchants.Count == 1 && marksmanshipEnchants[23804].Slot == "Off Hand" &&
+    marksmanshipEnchants[23804].Name == "Enchant Weapon - Mighty Intellect",
+    "Mighty Intellect should resolve for an off-hand weapon using the actual enchant catalog.");
+Assert(mythicSimLogs.Any(log => log.Contains("Superior Agility") && log.Contains("Main Hand") && log.Contains("not found")),
+    "Superior Agility must not be assigned to a weapon without a matching weapon enchant.");
 Console.WriteLine("MythicSim guide parser tests passed.");
 
 var guidePath = Path.GetTempFileName();
