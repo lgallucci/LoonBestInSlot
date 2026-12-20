@@ -125,8 +125,8 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specRaid, "20194", LBIS.L["Shoulder"], "Alt") --Defiler's Leather Shoulders
     LBIS:AddItem(specRaid, "278660", LBIS.L["Shoulder"], "Alt") --Twin Fang Mantle
     LBIS:AddItem(specRaid, "18204", LBIS.L["Back"], "BIS") --Eskhandar's Pelt
-    LBIS:AddItem(specRaid, "278259", LBIS.L["Back"], "Alt") --Phantom Commander Cloak
     LBIS:AddItem(specRaid, "278962", LBIS.L["Back"], "Alt") --Omenfur Pelt
+    LBIS:AddItem(specRaid, "278259", LBIS.L["Back"], "Alt") --Phantom Commander Cloak
     LBIS:AddItem(specRaid, "278215", LBIS.L["Back"], "Alt") --Drape of the Black Thorn
     LBIS:AddItem(specRaid, "13340", LBIS.L["Back"], "Alt") --Cape of the Black Baron
     LBIS:AddItem(specRaid, "278412", LBIS.L["Back"], "Alt") --Cloak of the Unerring
@@ -168,10 +168,10 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specRaid, "278503", LBIS.L["Feet"], "Alt") --Boots of Hidden Tracks
     LBIS:AddItem(specRaid, "18205", LBIS.L["Neck"], "BIS") --Eskhandar's Collar
     LBIS:AddItem(specRaid, "278271", LBIS.L["Neck"], "Alt") --Seed of Unreason
-    LBIS:AddItem(specRaid, "278298", LBIS.L["Neck"], "Alt") --Skywarden Pendant
     LBIS:AddItem(specRaid, "18404", LBIS.L["Neck"], "Alt") --Onyxia Tooth Pendant
+    LBIS:AddItem(specRaid, "278298", LBIS.L["Neck"], "Alt") --Skywarden Pendant
     LBIS:AddItem(specRaid, "15411", LBIS.L["Neck"], "Alt") --Mark of Fordring
-    LBIS:AddItem(specRaid, "278475", LBIS.L["Neck"], "Alt") --Gorget of Remorse
+    LBIS:AddItem(specRaid, "19491", LBIS.L["Neck"], "Alt") --Amulet of the Darkmoon
     LBIS:AddItem(specRaid, "278433", LBIS.L["Ring"], "BIS") --Loop of Lingering Echoes
     LBIS:AddItem(specRaid, "19325", LBIS.L["Ring"], "BIS") --Don Julio's Band
     LBIS:AddItem(specRaid, "278311", LBIS.L["Ring"], "Alt") --Ring of Last Light
@@ -183,11 +183,11 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Maelstrom
     LBIS:AddItem(specRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
+    LBIS:AddItem(specRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
     LBIS:AddItem(specRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
     LBIS:AddItem(specRaid, "278939", LBIS.L["Trinket"], "Alt") --The Hanging Thread
     LBIS:AddItem(specRaid, "11815", LBIS.L["Trinket"], "Alt") --Hand of Justice
     LBIS:AddItem(specRaid, "19120", LBIS.L["Trinket"], "Alt") --Rune of the Guard Captain
-    LBIS:AddItem(specRaid, "270275", LBIS.L["Trinket"], "Alt") --Cleansed Vilebranch Medallion
     LBIS:AddItem(specRaid, "12590", LBIS.L["Main Hand"], "BIS") --Felstriker
     LBIS:AddItem(specRaid, "278461", LBIS.L["Main Hand"].."~"..LBIS.L["Off Hand"], "BIS") --Secare'alas, Edge of Shattering Skies
     LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "Alt") --Deathbringer
@@ -197,8 +197,8 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specRaid, "18202", LBIS.L["Off Hand"], "BIS") --Eskhandar's Left Claw
     LBIS:AddItem(specRaid, "18392", LBIS.L["Off Hand"], "Alt") --Distracting Dagger
     LBIS:AddItem(specRaid, "13368", LBIS.L["Off Hand"], "Alt") --Bonescraper
+    LBIS:AddItem(specRaid, "278220", LBIS.L["Off Hand"], "Alt") --Stormwraith's Talon
     LBIS:AddItem(specRaid, "14555", LBIS.L["Off Hand"], "Alt") --Alcor's Sunrazor
-    LBIS:AddItem(specRaid, "14024", LBIS.L["Off Hand"], "Alt") --Frightalon
     LBIS:AddItem(specRaid, "278666", LBIS.L["Ranged"], "BIS") --Crystalstring Hornbow
     LBIS:AddItem(specRaid, "278260", LBIS.L["Ranged"], "Alt") --Wraithfang Knives
     LBIS:AddItem(specRaid, "2100", LBIS.L["Ranged"], "Alt") --Precisely Calibrated Boomstick

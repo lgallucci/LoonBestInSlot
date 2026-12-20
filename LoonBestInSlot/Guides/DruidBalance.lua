@@ -8,10 +8,10 @@ function LBIS:LoadDruidBalance()
     LBIS:AddEnchant(specPreRaid, "1213626", LBIS.L["Hands"]) --Enchant Gloves - Arcane Power
     LBIS:AddEnchant(specPreRaid, "1249057", LBIS.L["Neck"]) --Enchant Necklace - Spell Power
     LBIS:AddEnchant(specPreRaid, "1219580", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Spellblasting
-    LBIS:AddEnchant(specRaid, "15404", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Lesser Arcanum of Voracity (+8 Intellect)
+    LBIS:AddEnchant(specRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit
     LBIS:AddEnchant(specRaid, "1220624", LBIS.L["Wrist"]) --Enchant Bracer - Greater Spellpower
-    LBIS:AddEnchant(specRaid, "1248645", LBIS.L["Hands"]) --Enchant Gloves - Natural Power
+    LBIS:AddEnchant(specRaid, "1213626", LBIS.L["Hands"]) --Enchant Gloves - Arcane Power
     LBIS:AddEnchant(specRaid, "1249057", LBIS.L["Neck"]) --Enchant Necklace - Spell Power
     LBIS:AddEnchant(specRaid, "1219580", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Spellblasting
 
@@ -138,13 +138,13 @@ function LBIS:LoadDruidBalance()
     LBIS:AddItem(specRaid, "278542", LBIS.L["Wrist"], "Alt") --Dreamsap Wristguards
     LBIS:AddItem(specRaid, "19595", LBIS.L["Wrist"], "Alt") --Dryad's Wrist Bindings
     LBIS:AddItem(specRaid, "280208", LBIS.L["Wrist"], "Alt") --Bracers of the Unmade King
-    LBIS:AddItem(specRaid, "18497", LBIS.L["Wrist"], "Alt") --Sublime Wristguards
     LBIS:AddItem(specRaid, "278505", LBIS.L["Wrist"], "Alt") --Shackles of Lost Sisters
+    LBIS:AddItem(specRaid, "18497", LBIS.L["Wrist"], "Alt") --Sublime Wristguards
     LBIS:AddItem(specRaid, "278552", LBIS.L["Hands"], "BIS") --Grips of Influence
     LBIS:AddItem(specRaid, "279485", LBIS.L["Hands"], "Alt") --Gloves of Unbound Thought
     LBIS:AddItem(specRaid, "281003", LBIS.L["Hands"], "Alt") --Grovekeeper Grips
     LBIS:AddItem(specRaid, "13253", LBIS.L["Hands"], "Alt") --Hands of Power
-    LBIS:AddItem(specRaid, "278947", LBIS.L["Hands"], "Alt") --Hands of the Ancestors
+    LBIS:AddItem(specRaid, "278407", LBIS.L["Hands"], "Alt") --Gloves of Flourishing Grace
     LBIS:AddItem(specRaid, "226777", LBIS.L["Hands"], "Alt") --Feralheart Hands
     LBIS:AddItem(specRaid, "18405", LBIS.L["Waist"], "BIS") --Belt of the Archmage
     LBIS:AddItem(specRaid, "278204", LBIS.L["Waist"], "Alt") --Wildkeeper's Cord
@@ -154,8 +154,8 @@ function LBIS:LoadDruidBalance()
     LBIS:AddItem(specRaid, "20163", LBIS.L["Waist"], "Alt") --Defiler's Cloth Girdle
     LBIS:AddItem(specRaid, "278414", LBIS.L["Legs"], "BIS") --Miststalker Leggings
     LBIS:AddItem(specRaid, "252486", LBIS.L["Legs"], "Alt") --Ironfeather Leggings
-    LBIS:AddItem(specRaid, "278520", LBIS.L["Legs"], "Alt") --Moonscribe Trousers
     LBIS:AddItem(specRaid, "278934", LBIS.L["Legs"], "Alt") --Dreadspun Legwraps
+    LBIS:AddItem(specRaid, "278520", LBIS.L["Legs"], "Alt") --Moonscribe Trousers
     LBIS:AddItem(specRaid, "278663", LBIS.L["Legs"], "Alt") --Cabochon-Stitched Leggings
     LBIS:AddItem(specRaid, "278389", LBIS.L["Legs"], "Alt") --Wildweave Pants
     LBIS:AddItem(specRaid, "278274", LBIS.L["Feet"], "BIS") --Summitrider Footpads
@@ -179,9 +179,9 @@ function LBIS:LoadDruidBalance()
     LBIS:AddItem(specRaid, "18403", LBIS.L["Ring"], "Alt") --Dragonslayer's Signet
     LBIS:AddItem(specRaid, "22339", LBIS.L["Ring"], "Alt") --Rune Band of Wizardry
     LBIS:AddItem(specRaid, "12930", LBIS.L["Trinket"], "BIS") --Briarwood Reed
-    LBIS:AddItem(specRaid, "22268", LBIS.L["Trinket"], "BIS") --Draconic Infused Emblem
+    LBIS:AddItem(specRaid, "270276", LBIS.L["Trinket"], "BIS") --Cleansed Vilebranch Icon
+    LBIS:AddItem(specRaid, "22268", LBIS.L["Trinket"], "Alt") --Draconic Infused Emblem
     LBIS:AddItem(specRaid, "270225", LBIS.L["Trinket"], "Alt") --Jewel of the Guard Captain
-    LBIS:AddItem(specRaid, "270276", LBIS.L["Trinket"], "Alt") --Cleansed Vilebranch Icon
     LBIS:AddItem(specRaid, "219345", LBIS.L["Trinket"], "Alt") --Infernal Lasso
     LBIS:AddItem(specRaid, "276744", LBIS.L["Trinket"], "Alt") --Zarla's Snack Pouch
     LBIS:AddItem(specRaid, "13968", LBIS.L["Trinket"], "Alt") --Eye of the Beast
@@ -190,8 +190,9 @@ function LBIS:LoadDruidBalance()
     LBIS:AddItem(specRaid, "20069", LBIS.L["Main Hand"], "Alt") --Ironbark Staff
     LBIS:AddItem(specRaid, "13937", LBIS.L["Main Hand"], "Alt") --Headmaster's Charge
     LBIS:AddItem(specRaid, "272430", LBIS.L["Ranged"], "BIS") --Swarming Idol
+    LBIS:AddItem(specRaid, "249396", LBIS.L["Ranged"], "Alt") --Mystic Mushroom
     LBIS:AddItem(specRaid, "22397", LBIS.L["Ranged"], "Alt") --Idol of Ferocity
     LBIS:AddItem(specRaid, "22398", LBIS.L["Ranged"], "Alt") --Idol of Rejuvenation
     LBIS:AddItem(specRaid, "23198", LBIS.L["Ranged"], "Alt") --Idol of Brutality
-    LBIS:AddItem(specRaid, "220606", LBIS.L["Ranged"], "Alt") --Idol of the Dream
+    LBIS:AddItem(specRaid, "278460", LBIS.L["Ranged"], "Alt") --Idol of the Wild Court
 end

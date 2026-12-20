@@ -7,8 +7,8 @@ function LBIS:LoadMageFire()
     LBIS:AddEnchant(specPreRaid, "1220624", LBIS.L["Wrist"]) --Enchant Bracer - Greater Spellpower
     LBIS:AddEnchant(specPreRaid, "1249057", LBIS.L["Neck"]) --Enchant Necklace - Spell Power
     LBIS:AddEnchant(specPreRaid, "1219580", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Spellblasting
-    LBIS:AddEnchant(specRaid, "15404", LBIS.L["Head"]) --Lesser Arcanum of Voracity (+8 Intellect)
-    LBIS:AddEnchant(specRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Hands"].."~"..LBIS.L["Legs"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit
+    LBIS:AddEnchant(specRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
+    LBIS:AddEnchant(specRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Hands"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit
     LBIS:AddEnchant(specRaid, "1220624", LBIS.L["Wrist"]) --Enchant Bracer - Greater Spellpower
     LBIS:AddEnchant(specRaid, "1249057", LBIS.L["Neck"]) --Enchant Necklace - Spell Power
     LBIS:AddEnchant(specRaid, "1219580", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Spellblasting
@@ -105,57 +105,57 @@ function LBIS:LoadMageFire()
     LBIS:AddItem(specRaid, "278615", LBIS.L["Head"], "BIS") --Crown of the Hollow Queen
     LBIS:AddItem(specRaid, "278280", LBIS.L["Head"], "Alt") --Tempestwing Circlet
     LBIS:AddItem(specRaid, "22267", LBIS.L["Head"], "Alt") --Spellweaver's Turban
-    LBIS:AddItem(specRaid, "278247", LBIS.L["Head"], "Alt") --Hood of Twisted Renewal
+    LBIS:AddItem(specRaid, "226935", LBIS.L["Head"], "Alt") --Sorcerer's Crown
     LBIS:AddItem(specRaid, "280455", LBIS.L["Head"], "Alt") --Manaflare Crown
-    LBIS:AddItem(specRaid, "3075", LBIS.L["Head"], "Alt") --Eye of Flame
+    LBIS:AddItem(specRaid, "278247", LBIS.L["Head"], "Alt") --Hood of Twisted Renewal
     LBIS:AddItem(specRaid, "280454", LBIS.L["Shoulder"], "BIS") --Manaflare Mantle
     LBIS:AddItem(specRaid, "278441", LBIS.L["Shoulder"], "Alt") --Dreamless Sky Epaulets
     LBIS:AddItem(specRaid, "19050", LBIS.L["Shoulder"], "Alt") --Mantle of the Timbermaw
     LBIS:AddItem(specRaid, "278263", LBIS.L["Shoulder"], "Alt") --Spritewing Mantle
-    LBIS:AddItem(specRaid, "13185", LBIS.L["Shoulder"], "Alt") --Sunderseer Mantle
     LBIS:AddItem(specRaid, "18681", LBIS.L["Shoulder"], "Alt") --Burial Shawl
+    LBIS:AddItem(specRaid, "13185", LBIS.L["Shoulder"], "Alt") --Sunderseer Mantle
     LBIS:AddItem(specRaid, "278270", LBIS.L["Back"], "BIS") --Decayer's Drape
     LBIS:AddItem(specRaid, "278539", LBIS.L["Back"], "Alt") --Astral Veil
     LBIS:AddItem(specRaid, "272411", LBIS.L["Back"], "Alt") --Arcanoweave Cloak
     LBIS:AddItem(specRaid, "17078", LBIS.L["Back"], "Alt") --Sapphiron Drape
     LBIS:AddItem(specRaid, "18204", LBIS.L["Back"], "Alt") --Eskhandar's Pelt
-    LBIS:AddItem(specRaid, "278317", LBIS.L["Back"], "Alt") --Shroud of Vitality
+    LBIS:AddItem(specRaid, "278962", LBIS.L["Back"], "Alt") --Omenfur Pelt
     LBIS:AddItem(specRaid, "280450", LBIS.L["Chest"], "BIS") --Manaflare Robes
-    LBIS:AddItem(specRaid, "14152", LBIS.L["Chest"], "Alt") --Robe of the Archmage
     LBIS:AddItem(specRaid, "278236", LBIS.L["Chest"], "Alt") --Robe of Withered Boughs
+    LBIS:AddItem(specRaid, "14152", LBIS.L["Chest"], "Alt") --Robe of the Archmage
     LBIS:AddItem(specRaid, "278541", LBIS.L["Chest"], "Alt") --Vest of Unshackled Beasts
-    LBIS:AddItem(specRaid, "226932", LBIS.L["Chest"], "Alt") --Sorcerer's Robes
     LBIS:AddItem(specRaid, "13314", LBIS.L["Chest"], "Alt") --Alanna's Embrace
+    LBIS:AddItem(specRaid, "278964", LBIS.L["Chest"], "Alt") --Darlissa's Embrace
     LBIS:AddItem(specRaid, "279047", LBIS.L["Wrist"], "BIS") --Black Court Bindings
     LBIS:AddItem(specRaid, "278210", LBIS.L["Wrist"], "Alt") --Moonwake Bands
     LBIS:AddItem(specRaid, "19595", LBIS.L["Wrist"], "Alt") --Dryad's Wrist Bindings
     LBIS:AddItem(specRaid, "280208", LBIS.L["Wrist"], "Alt") --Bracers of the Unmade King
-    LBIS:AddItem(specRaid, "18497", LBIS.L["Wrist"], "Alt") --Sublime Wristguards
     LBIS:AddItem(specRaid, "226929", LBIS.L["Wrist"], "Alt") --Sorcerer's Bindings
+    LBIS:AddItem(specRaid, "18497", LBIS.L["Wrist"], "Alt") --Sublime Wristguards
     LBIS:AddItem(specRaid, "280451", LBIS.L["Hands"], "BIS") --Manaflare Gloves
+    LBIS:AddItem(specRaid, "226930", LBIS.L["Hands"], "Alt") --Sorcerer's Gauntlets
     LBIS:AddItem(specRaid, "14146", LBIS.L["Hands"], "Alt") --Gloves of Spell Mastery
+    LBIS:AddItem(specRaid, "18408", LBIS.L["Hands"], "Alt") --Inferno Gloves
     LBIS:AddItem(specRaid, "278413", LBIS.L["Hands"], "Alt") --Mirewoven Mitts
     LBIS:AddItem(specRaid, "13253", LBIS.L["Hands"], "Alt") --Hands of Power
-    LBIS:AddItem(specRaid, "18408", LBIS.L["Hands"], "Alt") --Inferno Gloves
-    LBIS:AddItem(specRaid, "278407", LBIS.L["Hands"], "Alt") --Gloves of Flourishing Grace
     LBIS:AddItem(specRaid, "18405", LBIS.L["Waist"], "BIS") --Belt of the Archmage
-    LBIS:AddItem(specRaid, "278272", LBIS.L["Waist"], "Alt") --Belt of Restorative Gales
     LBIS:AddItem(specRaid, "278428", LBIS.L["Waist"], "Alt") --Cincture of Possession
+    LBIS:AddItem(specRaid, "278272", LBIS.L["Waist"], "Alt") --Belt of Restorative Gales
     LBIS:AddItem(specRaid, "272393", LBIS.L["Waist"], "Alt") --Magician's Cord
     LBIS:AddItem(specRaid, "20047", LBIS.L["Waist"], "Alt") --Highlander's Cloth Girdle
     LBIS:AddItem(specRaid, "20163", LBIS.L["Waist"], "Alt") --Defiler's Cloth Girdle
     LBIS:AddItem(specRaid, "280453", LBIS.L["Legs"], "BIS") --Manaflare Pants
     LBIS:AddItem(specRaid, "278520", LBIS.L["Legs"], "Alt") --Moonscribe Trousers
-    LBIS:AddItem(specRaid, "278389", LBIS.L["Legs"], "Alt") --Wildweave Pants
     LBIS:AddItem(specRaid, "278934", LBIS.L["Legs"], "Alt") --Dreadspun Legwraps
+    LBIS:AddItem(specRaid, "278389", LBIS.L["Legs"], "Alt") --Wildweave Pants
     LBIS:AddItem(specRaid, "22747", LBIS.L["Legs"], "Alt") --Outrider's Silk Leggings
     LBIS:AddItem(specRaid, "22752", LBIS.L["Legs"], "Alt") --Sentinel's Silk Leggings
     LBIS:AddItem(specRaid, "280452", LBIS.L["Feet"], "BIS") --Manaflare Boots
     LBIS:AddItem(specRaid, "278455", LBIS.L["Feet"], "Alt") --Footwraps of Serenity
     LBIS:AddItem(specRaid, "226931", LBIS.L["Feet"], "Alt") --Sorcerer's Sandals
     LBIS:AddItem(specRaid, "278254", LBIS.L["Feet"], "Alt") --Footwraps of the Fallen Watch
-    LBIS:AddItem(specRaid, "11822", LBIS.L["Feet"], "Alt") --Omnicast Boots
     LBIS:AddItem(specRaid, "13369", LBIS.L["Feet"], "Alt") --Fire Striders
+    LBIS:AddItem(specRaid, "11822", LBIS.L["Feet"], "Alt") --Omnicast Boots
     LBIS:AddItem(specRaid, "278495", LBIS.L["Neck"], "BIS") --King's Covenant
     LBIS:AddItem(specRaid, "278546", LBIS.L["Neck"], "Alt") --Shockseed Amulet
     LBIS:AddItem(specRaid, "22403", LBIS.L["Neck"], "Alt") --Nacreous Shell Necklace
@@ -164,27 +164,27 @@ function LBIS:LoadMageFire()
     LBIS:AddItem(specRaid, "278298", LBIS.L["Neck"], "Alt") --Skywarden Pendant
     LBIS:AddItem(specRaid, "22339", LBIS.L["Ring"], "BIS") --Rune Band of Wizardry
     LBIS:AddItem(specRaid, "278395", LBIS.L["Ring"], "BIS") --Band of the Bound Wyrm
-    LBIS:AddItem(specRaid, "278498", LBIS.L["Ring"], "Alt") --Astraea's Promise
     LBIS:AddItem(specRaid, "12543", LBIS.L["Ring"], "Alt") --Songstone of Ironforge
     LBIS:AddItem(specRaid, "12545", LBIS.L["Ring"], "Alt") --Eye of Orgrimmar
     LBIS:AddItem(specRaid, "278311", LBIS.L["Ring"], "Alt") --Ring of Last Light
+    LBIS:AddItem(specRaid, "278921", LBIS.L["Ring"], "Alt") --Ring of Violet Diamonds
     LBIS:AddItem(specRaid, "18403", LBIS.L["Ring"], "Alt") --Dragonslayer's Signet
     LBIS:AddItem(specRaid, "278426", LBIS.L["Ring"], "Alt") --Gloomrunner's Ring
     LBIS:AddItem(specRaid, "12930", LBIS.L["Trinket"], "BIS") --Briarwood Reed
-    LBIS:AddItem(specRaid, "270276", LBIS.L["Trinket"], "BIS") --Cleansed Vilebranch Icon
+    LBIS:AddItem(specRaid, "22268", LBIS.L["Trinket"], "BIS") --Draconic Infused Emblem
     LBIS:AddItem(specRaid, "270225", LBIS.L["Trinket"], "Alt") --Jewel of the Guard Captain
-    LBIS:AddItem(specRaid, "13968", LBIS.L["Trinket"], "Alt") --Eye of the Beast
-    LBIS:AddItem(specRaid, "22268", LBIS.L["Trinket"], "Alt") --Draconic Infused Emblem
+    LBIS:AddItem(specRaid, "270276", LBIS.L["Trinket"], "Alt") --Cleansed Vilebranch Icon
     LBIS:AddItem(specRaid, "20036", LBIS.L["Trinket"], "Alt") --Fire Ruby
-    LBIS:AddItem(specRaid, "18371", LBIS.L["Trinket"], "Alt") --Mindtap Talisman
+    LBIS:AddItem(specRaid, "13968", LBIS.L["Trinket"], "Alt") --Eye of the Beast
+    LBIS:AddItem(specRaid, "13382", LBIS.L["Trinket"], "Alt") --Cannonball Runner
     LBIS:AddItem(specRaid, "278229", LBIS.L["Main Hand"], "BIS") --Soulrip Staff
     LBIS:AddItem(specRaid, "228166", LBIS.L["Main Hand"], "Alt") --Key to the Kingdom
     LBIS:AddItem(specRaid, "20069", LBIS.L["Main Hand"], "Alt") --Ironbark Staff
     LBIS:AddItem(specRaid, "944", LBIS.L["Main Hand"], "Alt") --Elemental Mage Staff
     LBIS:AddItem(specRaid, "278226", LBIS.L["Ranged"], "BIS") --Wand of Forgotten Wails
     LBIS:AddItem(specRaid, "278667", LBIS.L["Ranged"], "Alt") --Sorrow's Reflection
+    LBIS:AddItem(specRaid, "11748", LBIS.L["Ranged"], "Alt") --Pyric Caduceus
+    LBIS:AddItem(specRaid, "18761", LBIS.L["Ranged"], "Alt") --Oblivion's Touch
+    LBIS:AddItem(specRaid, "249385", LBIS.L["Ranged"], "Alt") --Brilliant Wand
     LBIS:AddItem(specRaid, "22408", LBIS.L["Ranged"], "Alt") --Ritssyn's Wand of Bad Mojo
-    LBIS:AddItem(specRaid, "275837", LBIS.L["Ranged"], "Alt") --Felflick's Fire Flicker
-    LBIS:AddItem(specRaid, "7513", LBIS.L["Ranged"], "Alt") --Ragefire Wand
-    LBIS:AddItem(specRaid, "18301", LBIS.L["Ranged"], "Alt") --Lethtendris's Wand
 end

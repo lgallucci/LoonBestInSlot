@@ -16,8 +16,8 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddEnchant(specRaid, "20025", LBIS.L["Chest"]) --Enchant Chest - Greater Stats
     LBIS:AddEnchant(specRaid, "20010", LBIS.L["Wrist"]) --Enchant Bracer - Superior Strength
     LBIS:AddEnchant(specRaid, "1248640", LBIS.L["Hands"]) --Enchant Gloves - Superior Strength
-    LBIS:AddEnchant(specRaid, "20023", LBIS.L["Feet"]) --Enchant Boots - Greater Agility
-    LBIS:AddEnchant(specRaid, "1249059", LBIS.L["Neck"]) --Enchant Necklace - Agility
+    LBIS:AddEnchant(specRaid, "1254772", LBIS.L["Feet"]) --Forceful Rugged Armor Kit
+    LBIS:AddEnchant(specRaid, "1249019", LBIS.L["Neck"]) --Enchant Necklace - Strength
     LBIS:AddEnchant(specRaid, "20034", LBIS.L["Main Hand"]) --Enchant Weapon - Crusader
     LBIS:AddEnchant(specRaid, "1220623", LBIS.L["Off Hand"]) --Enchant Shield - Critical Strike
 
@@ -124,14 +124,14 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specRaid, "278297", LBIS.L["Shoulder"], "Alt") --Thundercrest Pauldrons
     LBIS:AddItem(specRaid, "278526", LBIS.L["Shoulder"], "Alt") --Pauldrons of Zin-Azshari
     LBIS:AddItem(specRaid, "280909", LBIS.L["Shoulder"], "Alt") --Pauldrons of Glory
-    LBIS:AddItem(specRaid, "287022", LBIS.L["Shoulder"], "Alt") --Spaulders of Containment
-    LBIS:AddItem(specRaid, "278394", LBIS.L["Shoulder"], "Alt") --Drake Root Pauldrons
+    LBIS:AddItem(specRaid, "23243", LBIS.L["Shoulder"], "Alt") --Champion's Plate Shoulders
+    LBIS:AddItem(specRaid, "23315", LBIS.L["Shoulder"], "Alt") --Lieutenant Commander's Plate Shoulders
     LBIS:AddItem(specRaid, "278446", LBIS.L["Back"], "BIS") --Cloak of the Verdant Conclave
     LBIS:AddItem(specRaid, "278215", LBIS.L["Back"], "Alt") --Drape of the Black Thorn
     LBIS:AddItem(specRaid, "278412", LBIS.L["Back"], "Alt") --Cloak of the Unerring
     LBIS:AddItem(specRaid, "18204", LBIS.L["Back"], "Alt") --Eskhandar's Pelt
-    LBIS:AddItem(specRaid, "22337", LBIS.L["Back"], "Alt") --Shroud of Domination
-    LBIS:AddItem(specRaid, "278514", LBIS.L["Back"], "Alt") --Shroud of Bygone Thrones
+    LBIS:AddItem(specRaid, "20068", LBIS.L["Back"], "Alt") --Deathguard's Cloak
+    LBIS:AddItem(specRaid, "20073", LBIS.L["Back"], "Alt") --Cloak of the Honor Guard
     LBIS:AddItem(specRaid, "280902", LBIS.L["Chest"], "BIS") --Breastplate of Glory
     LBIS:AddItem(specRaid, "279486", LBIS.L["Chest"], "Alt") --Dynastic Breastplate
     LBIS:AddItem(specRaid, "278500", LBIS.L["Chest"], "Alt") --Convergence Plate
@@ -166,8 +166,8 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specRaid, "278961", LBIS.L["Feet"], "Alt") --Earthshaker Sabatons
     LBIS:AddItem(specRaid, "278459", LBIS.L["Feet"], "Alt") --Direclaw Greaves
     LBIS:AddItem(specRaid, "280906", LBIS.L["Feet"], "Alt") --Sabatons of Glory
-    LBIS:AddItem(specRaid, "278214", LBIS.L["Feet"], "Alt") --Rootbreaker Boots
     LBIS:AddItem(specRaid, "226857", LBIS.L["Feet"], "Alt") --Battleboots of Heroism
+    LBIS:AddItem(specRaid, "278214", LBIS.L["Feet"], "Alt") --Rootbreaker Boots
     LBIS:AddItem(specRaid, "278475", LBIS.L["Neck"], "BIS") --Gorget of Remorse
     LBIS:AddItem(specRaid, "278323", LBIS.L["Neck"], "Alt") --Great Bear's Mark
     LBIS:AddItem(specRaid, "278933", LBIS.L["Neck"], "Alt") --Riptide Pendant
@@ -187,14 +187,14 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specRaid, "272437", LBIS.L["Trinket"], "Alt") --Adaptive Combat Assistant
     LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
-    LBIS:AddItem(specRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
+    LBIS:AddItem(specRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
     LBIS:AddItem(specRaid, "11815", LBIS.L["Trinket"], "Alt") --Hand of Justice
-    LBIS:AddItem(specRaid, "278939", LBIS.L["Trinket"], "Alt") --The Hanging Thread
+    LBIS:AddItem(specRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
     LBIS:AddItem(specRaid, "12590", LBIS.L["Main Hand"], "BIS") --Felstriker
     LBIS:AddItem(specRaid, "11684", LBIS.L["Main Hand"], "Alt") --Ironfoe
     LBIS:AddItem(specRaid, "278220", LBIS.L["Main Hand"], "Alt") --Stormwraith's Talon
-    LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "Alt") --Deathbringer
     LBIS:AddItem(specRaid, "17075", LBIS.L["Main Hand"], "Alt") --Vis'kag the Bloodletter
+    LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "Alt") --Deathbringer
     LBIS:AddItem(specRaid, "278447", LBIS.L["Main Hand"], "Alt") --Sacred Glade Talwar
     LBIS:AddItem(specRaid, "18168", LBIS.L["Off Hand"], "BIS") --Force Reactive Disk
     LBIS:AddItem(specRaid, "13375", LBIS.L["Off Hand"], "Alt") --Crest of Retribution

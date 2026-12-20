@@ -8,8 +8,8 @@ function LBIS:LoadShamanElemental()
     LBIS:AddEnchant(specPreRaid, "1248645", LBIS.L["Hands"]) --Enchant Gloves - Natural Power
     LBIS:AddEnchant(specPreRaid, "1249057", LBIS.L["Neck"]) --Enchant Necklace - Spell Power
     LBIS:AddEnchant(specPreRaid, "1219580", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Spellblasting
-    LBIS:AddEnchant(specRaid, "15404", LBIS.L["Head"]) --Lesser Arcanum of Voracity (+8 Intellect)
-    LBIS:AddEnchant(specRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Legs"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit
+    LBIS:AddEnchant(specRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
+    LBIS:AddEnchant(specRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit
     LBIS:AddEnchant(specRaid, "1220624", LBIS.L["Wrist"]) --Enchant Bracer - Greater Spellpower
     LBIS:AddEnchant(specRaid, "1248645", LBIS.L["Hands"]) --Enchant Gloves - Natural Power
     LBIS:AddEnchant(specRaid, "1249057", LBIS.L["Neck"]) --Enchant Necklace - Spell Power
@@ -118,8 +118,8 @@ function LBIS:LoadShamanElemental()
     LBIS:AddItem(specRaid, "278615", LBIS.L["Head"], "Alt") --Crown of the Hollow Queen
     LBIS:AddItem(specRaid, "280963", LBIS.L["Head"], "Alt") --Spiritcaller Headdress
     LBIS:AddItem(specRaid, "278417", LBIS.L["Head"], "Alt") --Helm of the Murkwatch
-    LBIS:AddItem(specRaid, "252604", LBIS.L["Head"], "Alt") --Blue Dragonscale Helm
     LBIS:AddItem(specRaid, "227002", LBIS.L["Head"], "Alt") --Coif of The Five Thunders
+    LBIS:AddItem(specRaid, "252604", LBIS.L["Head"], "Alt") --Blue Dragonscale Helm
     LBIS:AddItem(specRaid, "278959", LBIS.L["Shoulder"], "BIS") --Skyhowl Spaulder
     LBIS:AddItem(specRaid, "278607", LBIS.L["Shoulder"], "Alt") --Auroral Epaulets
     LBIS:AddItem(specRaid, "278441", LBIS.L["Shoulder"], "Alt") --Dreamless Sky Epaulets
@@ -146,9 +146,9 @@ function LBIS:LoadShamanElemental()
     LBIS:AddItem(specRaid, "280208", LBIS.L["Wrist"], "Alt") --Bracers of the Unmade King
     LBIS:AddItem(specRaid, "278510", LBIS.L["Hands"], "BIS") --Thunderwake Handguards
     LBIS:AddItem(specRaid, "278552", LBIS.L["Hands"], "Alt") --Grips of Influence
-    LBIS:AddItem(specRaid, "280958", LBIS.L["Hands"], "Alt") --Spiritcaller Gloves
-    LBIS:AddItem(specRaid, "12632", LBIS.L["Hands"], "Alt") --Storm Gauntlets
     LBIS:AddItem(specRaid, "279485", LBIS.L["Hands"], "Alt") --Gloves of Unbound Thought
+    LBIS:AddItem(specRaid, "12632", LBIS.L["Hands"], "Alt") --Storm Gauntlets
+    LBIS:AddItem(specRaid, "280958", LBIS.L["Hands"], "Alt") --Spiritcaller Gloves
     LBIS:AddItem(specRaid, "280952", LBIS.L["Hands"], "Alt") --Spiritcaller Grips
     LBIS:AddItem(specRaid, "278204", LBIS.L["Waist"], "BIS") --Wildkeeper's Cord
     LBIS:AddItem(specRaid, "278320", LBIS.L["Waist"], "Alt") --Waistband of Ala'ro
@@ -163,11 +163,11 @@ function LBIS:LoadShamanElemental()
     LBIS:AddItem(specRaid, "278934", LBIS.L["Legs"], "Alt") --Dreadspun Legwraps
     LBIS:AddItem(specRaid, "278520", LBIS.L["Legs"], "Alt") --Moonscribe Trousers
     LBIS:AddItem(specRaid, "278301", LBIS.L["Feet"], "BIS") --Phasewalkers
-    LBIS:AddItem(specRaid, "278274", LBIS.L["Feet"], "Alt") --Summitrider Footpads
     LBIS:AddItem(specRaid, "280959", LBIS.L["Feet"], "Alt") --Spiritcaller Boots
+    LBIS:AddItem(specRaid, "278274", LBIS.L["Feet"], "Alt") --Summitrider Footpads
     LBIS:AddItem(specRaid, "280953", LBIS.L["Feet"], "Alt") --Spiritcaller Treads
     LBIS:AddItem(specRaid, "22240", LBIS.L["Feet"], "Alt") --Greaves of Withering Despair
-    LBIS:AddItem(specRaid, "227007", LBIS.L["Feet"], "Alt") --Slippers of The Five Thunders
+    LBIS:AddItem(specRaid, "278656", LBIS.L["Feet"], "Alt") --Snowrunners
     LBIS:AddItem(specRaid, "278495", LBIS.L["Neck"], "BIS") --King's Covenant
     LBIS:AddItem(specRaid, "278546", LBIS.L["Neck"], "Alt") --Shockseed Amulet
     LBIS:AddItem(specRaid, "18404", LBIS.L["Neck"], "Alt") --Onyxia Tooth Pendant
@@ -189,8 +189,9 @@ function LBIS:LoadShamanElemental()
     LBIS:AddItem(specRaid, "22268", LBIS.L["Trinket"], "Alt") --Draconic Infused Emblem
     LBIS:AddItem(specRaid, "13213", LBIS.L["Trinket"], "Alt") --Smolderweb's Eye
     LBIS:AddItem(specRaid, "249469", LBIS.L["Trinket"], "Alt") --Frozen Heart of the Mountain
-    LBIS:AddItem(specRaid, "278304", LBIS.L["Trinket"], "Alt") --Prism of Duality
     LBIS:AddItem(specRaid, "270225", LBIS.L["Trinket"], "Alt") --Jewel of the Guard Captain
+    LBIS:AddItem(specRaid, "270276", LBIS.L["Trinket"], "Alt") --Cleansed Vilebranch Icon
+    LBIS:AddItem(specRaid, "278304", LBIS.L["Trinket"], "Alt") --Prism of Duality
     LBIS:AddItem(specRaid, "278229", LBIS.L["Main Hand"], "BIS") --Soulrip Staff
     LBIS:AddItem(specRaid, "228166", LBIS.L["Main Hand"], "Alt") --Key to the Kingdom
     LBIS:AddItem(specRaid, "20220", LBIS.L["Main Hand"], "Alt") --Ironbark Staff
