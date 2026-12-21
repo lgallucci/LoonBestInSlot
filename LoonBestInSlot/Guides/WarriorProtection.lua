@@ -28,11 +28,11 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specPreRaid, "7937", LBIS.L["Head"], "Alt") --Ornate Mithril Helm
     LBIS:AddItem(specPreRaid, "275006", LBIS.L["Head"], "Alt") --Krol'dok Warplate Helmet
     LBIS:AddItem(specPreRaid, "287022", LBIS.L["Shoulder"], "BIS") --Spaulders of Containment
-    LBIS:AddItem(specPreRaid, "23243", LBIS.L["Shoulder"], "Alt") --Champion's Plate Shoulders
-    LBIS:AddItem(specPreRaid, "23315", LBIS.L["Shoulder"], "Alt") --Lieutenant Commander's Plate Shoulders
     LBIS:AddItem(specPreRaid, "20057", LBIS.L["Shoulder"], "Alt") --Highlander's Plate Spaulders
     LBIS:AddItem(specPreRaid, "20212", LBIS.L["Shoulder"], "Alt") --Defiler's Plate Spaulders
     LBIS:AddItem(specPreRaid, "271959", LBIS.L["Shoulder"], "Alt") --Theramore Spaulders
+    LBIS:AddItem(specPreRaid, "272108", LBIS.L["Shoulder"], "Alt") --Darkspear Spaulders
+    LBIS:AddItem(specPreRaid, "226858", LBIS.L["Shoulder"], "Alt") --Spaulders of Heroism
     LBIS:AddItem(specPreRaid, "272414", LBIS.L["Back"], "BIS") --Howler's Furs
     LBIS:AddItem(specPreRaid, "20068", LBIS.L["Back"], "Alt") --Deathguard's Cloak
     LBIS:AddItem(specPreRaid, "20073", LBIS.L["Back"], "Alt") --Cloak of the Honor Guard

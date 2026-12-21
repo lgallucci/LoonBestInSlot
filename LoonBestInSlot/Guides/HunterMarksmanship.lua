@@ -104,11 +104,11 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specPreRaid, "11832", LBIS.L["Trinket"], "Alt") --Burst of Knowledge
     LBIS:AddItem(specPreRaid, "18371", LBIS.L["Trinket"], "Alt") --Mindtap Talisman
     LBIS:AddItem(specPreRaid, "280068", LBIS.L["Main Hand"], "BIS") --Bloody Claws of Attack
-    LBIS:AddItem(specPreRaid, "12621", LBIS.L["Main Hand"], "Alt") --Demonfork
     LBIS:AddItem(specPreRaid, "811", LBIS.L["Main Hand"], "Alt") --Axe of the Deep Woods
     LBIS:AddItem(specPreRaid, "19554", LBIS.L["Main Hand"], "Alt") --Protector's Sword
     LBIS:AddItem(specPreRaid, "14576", LBIS.L["Main Hand"], "Alt") --Ebon Hilt of Marduk
     LBIS:AddItem(specPreRaid, "9478", LBIS.L["Main Hand"], "Alt") --Ripsaw
+    LBIS:AddItem(specPreRaid, "13361", LBIS.L["Main Hand"], "Alt") --Skullforge Reaver
     LBIS:AddItem(specPreRaid, "19103", LBIS.L["Main Hand"], "Alt") --Frostbite
     LBIS:AddItem(specPreRaid, "19550", LBIS.L["Main Hand"], "Alt") --Legionnaire's Sword
     LBIS:AddItem(specPreRaid, "12590", LBIS.L["Off Hand"], "BIS") --Felstriker

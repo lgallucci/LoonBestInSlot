@@ -28,14 +28,12 @@ function LBIS:LoadWarriorFury()
     LBIS:AddItem(specPreRaid, "20134", LBIS.L["Head"], "Alt") --Skyfury Helm
     LBIS:AddItem(specPreRaid, "271956", LBIS.L["Shoulder"], "BIS") --Theramore Epaulets
     LBIS:AddItem(specPreRaid, "272105", LBIS.L["Shoulder"], "Alt") --Darkspear Pauldrons
-    LBIS:AddItem(specPreRaid, "23315", LBIS.L["Shoulder"], "Alt") --Lieutenant Commander's Plate Shoulders
     LBIS:AddItem(specPreRaid, "20057", LBIS.L["Shoulder"], "Alt") --Highlander's Plate Spaulders
     LBIS:AddItem(specPreRaid, "22241", LBIS.L["Shoulder"], "Alt") --Dark Warder's Pauldrons
     LBIS:AddItem(specPreRaid, "287022", LBIS.L["Shoulder"], "Alt") --Spaulders of Containment
-    LBIS:AddItem(specPreRaid, "13955", LBIS.L["Shoulder"], "Alt") --Stoneform Shoulders
-    LBIS:AddItem(specPreRaid, "23243", LBIS.L["Shoulder"], "Alt") --Champion's Plate Shoulders
+    LBIS:AddItem(specPreRaid, "14503", LBIS.L["Shoulder"], "Alt") --Death's Clutch
+    LBIS:AddItem(specPreRaid, "19058", LBIS.L["Shoulder"], "Alt") --Golden Mantle of the Dawn
     LBIS:AddItem(specPreRaid, "20212", LBIS.L["Shoulder"], "Alt") --Defiler's Plate Spaulders
-    LBIS:AddItem(specPreRaid, "16995", LBIS.L["Shoulder"], "Alt") --Duskwing Mantle
     LBIS:AddItem(specPreRaid, "272414", LBIS.L["Back"], "BIS") --Howler's Furs
     LBIS:AddItem(specPreRaid, "13340", LBIS.L["Back"], "Alt") --Cape of the Black Baron
     LBIS:AddItem(specPreRaid, "20073", LBIS.L["Back"], "Alt") --Cloak of the Honor Guard

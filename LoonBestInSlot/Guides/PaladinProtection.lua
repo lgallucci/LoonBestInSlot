@@ -34,9 +34,9 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specPreRaid, "272411", LBIS.L["Back"], "BIS") --Arcanoweave Cloak
     LBIS:AddItem(specPreRaid, "280045", LBIS.L["Back"], "Alt") --Regal Direhorn Drape
     LBIS:AddItem(specPreRaid, "18510", LBIS.L["Back"], "Alt") --Hide of the Wild
-    LBIS:AddItem(specPreRaid, "11623", LBIS.L["Back"], "Alt") --Spritecaster Cape
     LBIS:AddItem(specPreRaid, "18350", LBIS.L["Back"], "Alt") --Amplifying Cloak
     LBIS:AddItem(specPreRaid, "19085", LBIS.L["Back"], "Alt") --Frostwolf Advisor's Cloak
+    LBIS:AddItem(specPreRaid, "19086", LBIS.L["Back"], "Alt") --Stormpike Sage's Cloak
     LBIS:AddItem(specPreRaid, "226973", LBIS.L["Chest"], "BIS") --Soulforge Breastplate
     LBIS:AddItem(specPreRaid, "13168", LBIS.L["Chest"], "Alt") --Plate of the Shaman King
     LBIS:AddItem(specPreRaid, "18312", LBIS.L["Chest"], "Alt") --Energized Chestplate
@@ -44,17 +44,17 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specPreRaid, "11633", LBIS.L["Chest"], "Alt") --Spiderfang Carapace
     LBIS:AddItem(specPreRaid, "280027", LBIS.L["Chest"], "Alt") --Crownroar Chestplate
     LBIS:AddItem(specPreRaid, "226970", LBIS.L["Wrist"], "BIS") --Soulforge Bracers
-    LBIS:AddItem(specPreRaid, "250585", LBIS.L["Wrist"], "Alt") --Justicar's Wristguards
     LBIS:AddItem(specPreRaid, "12936", LBIS.L["Wrist"], "Alt") --Battleborn Armbraces
+    LBIS:AddItem(specPreRaid, "250585", LBIS.L["Wrist"], "Alt") --Justicar's Wristguards
     LBIS:AddItem(specPreRaid, "19578", LBIS.L["Wrist"], "Alt") --Berserker Bracers
     LBIS:AddItem(specPreRaid, "13400", LBIS.L["Wrist"], "Alt") --Vambraces of the Sadist
-    LBIS:AddItem(specPreRaid, "250590", LBIS.L["Wrist"], "Alt") --Blessed Plate Bracers
+    LBIS:AddItem(specPreRaid, "250584", LBIS.L["Wrist"], "Alt") --Prefect's Wristguards
     LBIS:AddItem(specPreRaid, "226975", LBIS.L["Hands"], "BIS") --Soulforge Gauntlets
     LBIS:AddItem(specPreRaid, "226990", LBIS.L["Hands"], "Alt") --Soulforge Handguards
     LBIS:AddItem(specPreRaid, "250555", LBIS.L["Hands"], "Alt") --Justicar's Gloves
     LBIS:AddItem(specPreRaid, "271940", LBIS.L["Hands"], "Alt") --Theramore Gauntlets
     LBIS:AddItem(specPreRaid, "272095", LBIS.L["Hands"], "Alt") --Raider Gauntlets
-    LBIS:AddItem(specPreRaid, "13162", LBIS.L["Hands"], "Alt") --Reiver Claws
+    LBIS:AddItem(specPreRaid, "250545", LBIS.L["Hands"], "Alt") --Shining Mithril Gauntlet
     LBIS:AddItem(specPreRaid, "272404", LBIS.L["Waist"], "BIS") --Vindicator's Belt
     LBIS:AddItem(specPreRaid, "250575", LBIS.L["Waist"], "Alt") --Justicar's Waistguard
     LBIS:AddItem(specPreRaid, "13384", LBIS.L["Waist"], "Alt") --Rainbow Girdle
@@ -72,13 +72,13 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specPreRaid, "250550", LBIS.L["Feet"], "Alt") --Justicar's Boots
     LBIS:AddItem(specPreRaid, "18692", LBIS.L["Feet"], "Alt") --Death Knight Sabatons
     LBIS:AddItem(specPreRaid, "250542", LBIS.L["Feet"], "Alt") --Shining Mithril Boots
-    LBIS:AddItem(specPreRaid, "275438", LBIS.L["Feet"], "Alt") --Greaves of Mourning
+    LBIS:AddItem(specPreRaid, "250563", LBIS.L["Feet"], "Alt") --Warder's Sabatons
     LBIS:AddItem(specPreRaid, "19426", LBIS.L["Neck"], "BIS") --Orb of the Darkmoon
     LBIS:AddItem(specPreRaid, "20037", LBIS.L["Neck"], "Alt") --Arcane Crystal Pendant
     LBIS:AddItem(specPreRaid, "12929", LBIS.L["Neck"], "Alt") --Emberfury Talisman
-    LBIS:AddItem(specPreRaid, "15411", LBIS.L["Neck"], "Alt") --Mark of Fordring
-    LBIS:AddItem(specPreRaid, "19491", LBIS.L["Neck"], "Alt") --Amulet of the Darkmoon
     LBIS:AddItem(specPreRaid, "22149", LBIS.L["Neck"], "Alt") --Beads of Ogre Mojo
+    LBIS:AddItem(specPreRaid, "19491", LBIS.L["Neck"], "Alt") --Amulet of the Darkmoon
+    LBIS:AddItem(specPreRaid, "274384", LBIS.L["Neck"], "Alt") --Illegible Dogtags
     LBIS:AddItem(specPreRaid, "19325", LBIS.L["Ring"], "BIS") --Don Julio's Band
     LBIS:AddItem(specPreRaid, "22433", LBIS.L["Ring"], "BIS") --Don Mauricio's Band of Domination
     LBIS:AddItem(specPreRaid, "12543", LBIS.L["Ring"], "Alt") --Songstone of Ironforge
@@ -91,10 +91,11 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specPreRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specPreRaid, "20512", LBIS.L["Trinket"], "Alt") --Sanctified Orb
     LBIS:AddItem(specPreRaid, "12930", LBIS.L["Trinket"], "Alt") --Briarwood Reed
+    LBIS:AddItem(specPreRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
     LBIS:AddItem(specPreRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
     LBIS:AddItem(specPreRaid, "219345", LBIS.L["Trinket"], "Alt") --Infernal Lasso
-    LBIS:AddItem(specPreRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
     LBIS:AddItem(specPreRaid, "270225", LBIS.L["Trinket"], "Alt") --Jewel of the Guard Captain
+    LBIS:AddItem(specPreRaid, "270276", LBIS.L["Trinket"], "Alt") --Cleansed Vilebranch Icon
     LBIS:AddItem(specPreRaid, "22383", LBIS.L["Main Hand"], "BIS") --Sageblade
     LBIS:AddItem(specPreRaid, "22332", LBIS.L["Main Hand"], "Alt") --Blade of Necromancy
     LBIS:AddItem(specPreRaid, "2243", LBIS.L["Main Hand"], "Alt") --Hand of Edward the Odd
@@ -106,7 +107,7 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specPreRaid, "13375", LBIS.L["Off Hand"], "Alt") --Crest of Retribution
     LBIS:AddItem(specPreRaid, "9643", LBIS.L["Off Hand"], "Alt") --Optomatic Deflector
     LBIS:AddItem(specPreRaid, "1168", LBIS.L["Off Hand"], "Alt") --Skullflame Shield
-    LBIS:AddItem(specPreRaid, "7747", LBIS.L["Off Hand"], "Alt") --Vile Protector
+    LBIS:AddItem(specPreRaid, "1979", LBIS.L["Off Hand"], "Alt") --Wall of the Dead
     LBIS:AddItem(specPreRaid, "272434", LBIS.L["Ranged"], "BIS") --Sentinel's Libram
     LBIS:AddItem(specPreRaid, "249442", LBIS.L["Ranged"], "Alt") --Libram of Invocation
     LBIS:AddItem(specPreRaid, "22400", LBIS.L["Ranged"], "Alt") --Libram of Truth

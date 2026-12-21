@@ -10,11 +10,11 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddEnchant(specPreRaid, "1248636", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Mighty Healing Power
 
     LBIS:AddItem(specPreRaid, "12960", LBIS.L["Head"], "BIS") --Tribal War Feathers
-    LBIS:AddItem(specPreRaid, "13102", LBIS.L["Head"], "Alt") --Cassandra's Grace
+    LBIS:AddItem(specPreRaid, "254137", LBIS.L["Head"], "Alt") --Earthenweave Crown
     LBIS:AddItem(specPreRaid, "18727", LBIS.L["Head"], "Alt") --Crimson Felt Hat
-    LBIS:AddItem(specPreRaid, "9534", LBIS.L["Head"], "Alt") --Engineer's Guild Headpiece
+    LBIS:AddItem(specPreRaid, "13102", LBIS.L["Head"], "Alt") --Cassandra's Grace
     LBIS:AddItem(specPreRaid, "16693", LBIS.L["Head"], "Alt") --Devout Crown
-    LBIS:AddItem(specPreRaid, "18807", LBIS.L["Head"], "Alt") --Helm of Latent Power
+    LBIS:AddItem(specPreRaid, "9534", LBIS.L["Head"], "Alt") --Engineer's Guild Headpiece
     LBIS:AddItem(specPreRaid, "16718", LBIS.L["Shoulder"], "BIS") --Wildheart Spaulders
     LBIS:AddItem(specPreRaid, "272957", LBIS.L["Shoulder"], "Alt") --Theramore Shoulderguards
     LBIS:AddItem(specPreRaid, "272958", LBIS.L["Shoulder"], "Alt") --Darkspear Shoulderguards
@@ -41,16 +41,16 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddItem(specPreRaid, "252543", LBIS.L["Wrist"], "Alt") --Mender's Leather Bracers
     LBIS:AddItem(specPreRaid, "18527", LBIS.L["Hands"], "BIS") --Harmonious Gauntlets
     LBIS:AddItem(specPreRaid, "12554", LBIS.L["Hands"], "Alt") --Hands of the Exalted Herald
+    LBIS:AddItem(specPreRaid, "271945", LBIS.L["Hands"], "Alt") --Theramore Handwraps
+    LBIS:AddItem(specPreRaid, "272097", LBIS.L["Hands"], "Alt") --Raider Handwraps
     LBIS:AddItem(specPreRaid, "252551", LBIS.L["Hands"], "Alt") --Mender's Leather Gauntlets
     LBIS:AddItem(specPreRaid, "252587", LBIS.L["Hands"], "Alt") --Mender's Mail Gauntlets
-    LBIS:AddItem(specPreRaid, "254095", LBIS.L["Hands"], "Alt") --Gilded Gloves
-    LBIS:AddItem(specPreRaid, "271945", LBIS.L["Hands"], "Alt") --Theramore Handwraps
     LBIS:AddItem(specPreRaid, "18391", LBIS.L["Waist"], "BIS") --Eyestalk Cord
     LBIS:AddItem(specPreRaid, "18327", LBIS.L["Waist"], "Alt") --Whipvine Cord
     LBIS:AddItem(specPreRaid, "252477", LBIS.L["Waist"], "Alt") --Mender's Leather Waistguard
     LBIS:AddItem(specPreRaid, "252591", LBIS.L["Waist"], "Alt") --Mender's Mail Belt
     LBIS:AddItem(specPreRaid, "227010", LBIS.L["Waist"], "Alt") --Sash of The Five Thunders
-    LBIS:AddItem(specPreRaid, "272402", LBIS.L["Waist"], "Alt") --Prophet's Waistcord
+    LBIS:AddItem(specPreRaid, "11783", LBIS.L["Waist"], "Alt") --Chillsteel Girdle
     LBIS:AddItem(specPreRaid, "18386", LBIS.L["Legs"], "BIS") --Padre's Trousers
     LBIS:AddItem(specPreRaid, "12945", LBIS.L["Legs"], "Alt") --Legplates of the Chromatic Defier
     LBIS:AddItem(specPreRaid, "12756", LBIS.L["Legs"], "Alt") --Leggings of Arcana
@@ -93,7 +93,7 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddItem(specPreRaid, "18717", LBIS.L["Main Hand"], "Alt") --Hammer of the Grand Crusader
     LBIS:AddItem(specPreRaid, "22394", LBIS.L["Main Hand"], "Alt") --Staff of Metanoia
     LBIS:AddItem(specPreRaid, "22333", LBIS.L["Main Hand"], "Alt") --Hammer of Divine Might
-    LBIS:AddItem(specPreRaid, "22406", LBIS.L["Main Hand"], "Alt") --Redemption
+    LBIS:AddItem(specPreRaid, "18311", LBIS.L["Main Hand"], "Alt") --Quel'dorai Channeling Rod
     LBIS:AddItem(specPreRaid, "228176", LBIS.L["Ranged"], "BIS") --Totem of Thunder
     LBIS:AddItem(specPreRaid, "23199", LBIS.L["Ranged"], "Alt") --Totem of the Storm
     LBIS:AddItem(specPreRaid, "249398", LBIS.L["Ranged"], "Alt") --Polished Driftwood Icon
