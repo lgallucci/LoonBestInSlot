@@ -133,7 +133,7 @@ function LBIS:LoadWarriorFury()
     LBIS:AddItem(specRaid, "271956", LBIS.L["Shoulder"], "Alt") --Theramore Epaulets
     LBIS:AddItem(specRaid, "272105", LBIS.L["Shoulder"], "Alt") --Darkspear Pauldrons
     LBIS:AddItem(specRaid, "278660", LBIS.L["Shoulder"], "Alt") --Twin Fang Mantle
-    LBIS:AddItem(specRaid, "23243", LBIS.L["Shoulder"], "Alt") --Champion's Plate Shoulders
+    LBIS:AddItem(specRaid, "278394", LBIS.L["Shoulder"], "Alt") --Drake Root Pauldrons
     LBIS:AddItem(specRaid, "18204", LBIS.L["Back"], "BIS") --Eskhandar's Pelt
     LBIS:AddItem(specRaid, "278412", LBIS.L["Back"], "Alt") --Cloak of the Unerring
     LBIS:AddItem(specRaid, "278962", LBIS.L["Back"], "Alt") --Omenfur Pelt

@@ -123,12 +123,12 @@ function LBIS:LoadPaladinRetribution()
     LBIS:AddItem(specRaid, "278280", LBIS.L["Head"], "Alt") --Tempestwing Circlet
     LBIS:AddItem(specRaid, "252605", LBIS.L["Head"], "Alt") --Black Dragonscale Helm
     LBIS:AddItem(specRaid, "278247", LBIS.L["Head"], "Alt") --Hood of Twisted Renewal
-    LBIS:AddItem(specRaid, "12640", LBIS.L["Head"], "Alt") --Lionheart Helm
+    LBIS:AddItem(specRaid, "226976", LBIS.L["Head"], "Alt") --Soulforge Greathelm
     LBIS:AddItem(specRaid, "280929", LBIS.L["Shoulder"], "BIS") --Justice Spaulders
     LBIS:AddItem(specRaid, "278607", LBIS.L["Shoulder"], "Alt") --Auroral Epaulets
-    LBIS:AddItem(specRaid, "278526", LBIS.L["Shoulder"], "Alt") --Pauldrons of Zin-Azshari
     LBIS:AddItem(specRaid, "278441", LBIS.L["Shoulder"], "Alt") --Dreamless Sky Epaulets
     LBIS:AddItem(specRaid, "278431", LBIS.L["Shoulder"], "Alt") --Pauldrons of the Hollow God
+    LBIS:AddItem(specRaid, "278526", LBIS.L["Shoulder"], "Alt") --Pauldrons of Zin-Azshari
     LBIS:AddItem(specRaid, "278959", LBIS.L["Shoulder"], "Alt") --Skyhowl Spaulder
     LBIS:AddItem(specRaid, "278539", LBIS.L["Back"], "BIS") --Astral Veil
     LBIS:AddItem(specRaid, "18204", LBIS.L["Back"], "Alt") --Eskhandar's Pelt
@@ -147,7 +147,7 @@ function LBIS:LoadPaladinRetribution()
     LBIS:AddItem(specRaid, "278322", LBIS.L["Wrist"], "Alt") --Bearclaw Bracers
     LBIS:AddItem(specRaid, "278300", LBIS.L["Wrist"], "Alt") --Astral Bindings
     LBIS:AddItem(specRaid, "278321", LBIS.L["Wrist"], "Alt") --Snowdrift Bindings
-    LBIS:AddItem(specRaid, "19587", LBIS.L["Wrist"], "Alt") --Forest Stalker's Bracers
+    LBIS:AddItem(specRaid, "278499", LBIS.L["Wrist"], "Alt") --Kindred Bands
     LBIS:AddItem(specRaid, "278277", LBIS.L["Hands"], "BIS") --Huntmaster's Gauntlets
     LBIS:AddItem(specRaid, "278239", LBIS.L["Hands"], "Alt") --Grips of Fading Life
     LBIS:AddItem(specRaid, "278496", LBIS.L["Hands"], "Alt") --Starbreaker Gauntlets
@@ -169,9 +169,9 @@ function LBIS:LoadPaladinRetribution()
     LBIS:AddItem(specRaid, "278459", LBIS.L["Feet"], "BIS") --Direclaw Greaves
     LBIS:AddItem(specRaid, "280926", LBIS.L["Feet"], "Alt") --Justice Greaves
     LBIS:AddItem(specRaid, "278961", LBIS.L["Feet"], "Alt") --Earthshaker Sabatons
-    LBIS:AddItem(specRaid, "280939", LBIS.L["Feet"], "Alt") --Justice Sabatons
-    LBIS:AddItem(specRaid, "287033", LBIS.L["Feet"], "Alt") --Furbolg Berserker's Boots
     LBIS:AddItem(specRaid, "278301", LBIS.L["Feet"], "Alt") --Phasewalkers
+    LBIS:AddItem(specRaid, "287033", LBIS.L["Feet"], "Alt") --Furbolg Berserker's Boots
+    LBIS:AddItem(specRaid, "280939", LBIS.L["Feet"], "Alt") --Justice Sabatons
     LBIS:AddItem(specRaid, "278495", LBIS.L["Neck"], "BIS") --King's Covenant
     LBIS:AddItem(specRaid, "278475", LBIS.L["Neck"], "Alt") --Gorget of Remorse
     LBIS:AddItem(specRaid, "18404", LBIS.L["Neck"], "Alt") --Onyxia Tooth Pendant
@@ -191,16 +191,16 @@ function LBIS:LoadPaladinRetribution()
     LBIS:AddItem(specRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Maelstrom
     LBIS:AddItem(specRaid, "11815", LBIS.L["Trinket"], "Alt") --Hand of Justice
-    LBIS:AddItem(specRaid, "272437", LBIS.L["Trinket"], "Alt") --Adaptive Combat Assistant
     LBIS:AddItem(specRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
+    LBIS:AddItem(specRaid, "272437", LBIS.L["Trinket"], "Alt") --Adaptive Combat Assistant
     LBIS:AddItem(specRaid, "270225", LBIS.L["Trinket"], "Alt") --Jewel of the Guard Captain
     LBIS:AddItem(specRaid, "270276", LBIS.L["Trinket"], "Alt") --Cleansed Vilebranch Icon
     LBIS:AddItem(specRaid, "278217", LBIS.L["Main Hand"], "BIS") --Wyr'raendor, the Rotcleaver
     LBIS:AddItem(specRaid, "278427", LBIS.L["Main Hand"], "Alt") --Worldspine Maul
-    LBIS:AddItem(specRaid, "278661", LBIS.L["Main Hand"], "Alt") --Hexcalibur
     LBIS:AddItem(specRaid, "278614", LBIS.L["Main Hand"], "Alt") --Strataspike
+    LBIS:AddItem(specRaid, "278661", LBIS.L["Main Hand"], "Alt") --Hexcalibur
     LBIS:AddItem(specRaid, "278478", LBIS.L["Main Hand"], "Alt") --Temerabor, Greatsword of Reckoning
-    LBIS:AddItem(specRaid, "280206", LBIS.L["Main Hand"], "Alt") --Abysswalker Greathammer
+    LBIS:AddItem(specRaid, "647", LBIS.L["Main Hand"], "Alt") --Destiny
     LBIS:AddItem(specRaid, "272435", LBIS.L["Ranged"], "BIS") --Libram of Law
     LBIS:AddItem(specRaid, "22400", LBIS.L["Ranged"], "Alt") --Libram of Truth
     LBIS:AddItem(specRaid, "22401", LBIS.L["Ranged"], "Alt") --Libram of Hope

@@ -207,7 +207,7 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specRaid, "278227", LBIS.L["Main Hand"], "Alt") --Dreadmire Hatchet
     LBIS:AddItem(specRaid, "17075", LBIS.L["Main Hand"], "Alt") --Vis'kag the Bloodletter
     LBIS:AddItem(specRaid, "278218", LBIS.L["Main Hand"], "Alt") --Rumination
-    LBIS:AddItem(specRaid, "12621", LBIS.L["Main Hand"], "Alt") --Demonfork
+    LBIS:AddItem(specRaid, "19103", LBIS.L["Main Hand"], "Alt") --Frostbite
     LBIS:AddItem(specRaid, "12590", LBIS.L["Off Hand"], "BIS") --Felstriker
     LBIS:AddItem(specRaid, "19099", LBIS.L["Off Hand"], "Alt") --Glacial Blade
     LBIS:AddItem(specRaid, "19100", LBIS.L["Off Hand"], "Alt") --Electrified Dagger

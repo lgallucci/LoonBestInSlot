@@ -124,8 +124,8 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddItem(specRaid, "278297", LBIS.L["Shoulder"], "Alt") --Thundercrest Pauldrons
     LBIS:AddItem(specRaid, "278526", LBIS.L["Shoulder"], "Alt") --Pauldrons of Zin-Azshari
     LBIS:AddItem(specRaid, "280909", LBIS.L["Shoulder"], "Alt") --Pauldrons of Glory
-    LBIS:AddItem(specRaid, "23243", LBIS.L["Shoulder"], "Alt") --Champion's Plate Shoulders
-    LBIS:AddItem(specRaid, "23315", LBIS.L["Shoulder"], "Alt") --Lieutenant Commander's Plate Shoulders
+    LBIS:AddItem(specRaid, "287022", LBIS.L["Shoulder"], "Alt") --Spaulders of Containment
+    LBIS:AddItem(specRaid, "20057", LBIS.L["Shoulder"], "Alt") --Highlander's Plate Spaulders
     LBIS:AddItem(specRaid, "278446", LBIS.L["Back"], "BIS") --Cloak of the Verdant Conclave
     LBIS:AddItem(specRaid, "278215", LBIS.L["Back"], "Alt") --Drape of the Black Thorn
     LBIS:AddItem(specRaid, "278412", LBIS.L["Back"], "Alt") --Cloak of the Unerring

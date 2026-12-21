@@ -118,8 +118,8 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "250599", LBIS.L["Head"], "BIS") --Stalwart Helm
     LBIS:AddItem(specRaid, "12640", LBIS.L["Head"], "Alt") --Lionheart Helm
     LBIS:AddItem(specRaid, "20521", LBIS.L["Head"], "Alt") --Fury Visor
-    LBIS:AddItem(specRaid, "278258", LBIS.L["Head"], "Alt") --Greathelm of the Colossus
     LBIS:AddItem(specRaid, "278432", LBIS.L["Head"], "Alt") --Helm of the Empty Vessel
+    LBIS:AddItem(specRaid, "278258", LBIS.L["Head"], "Alt") --Greathelm of the Colossus
     LBIS:AddItem(specRaid, "279490", LBIS.L["Head"], "Alt") --Vanguard Greathelm
     LBIS:AddItem(specRaid, "278526", LBIS.L["Shoulder"], "BIS") --Pauldrons of Zin-Azshari
     LBIS:AddItem(specRaid, "278297", LBIS.L["Shoulder"], "Alt") --Thundercrest Pauldrons
@@ -137,25 +137,25 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "280928", LBIS.L["Chest"], "Alt") --Justice Breastplate
     LBIS:AddItem(specRaid, "226973", LBIS.L["Chest"], "Alt") --Soulforge Breastplate
     LBIS:AddItem(specRaid, "279486", LBIS.L["Chest"], "Alt") --Dynastic Breastplate
-    LBIS:AddItem(specRaid, "13168", LBIS.L["Chest"], "Alt") --Plate of the Shaman King
     LBIS:AddItem(specRaid, "280941", LBIS.L["Chest"], "Alt") --Justice Chestguard
+    LBIS:AddItem(specRaid, "13168", LBIS.L["Chest"], "Alt") --Plate of the Shaman King
     LBIS:AddItem(specRaid, "278507", LBIS.L["Wrist"], "BIS") --Dream Prison Shackles
     LBIS:AddItem(specRaid, "278322", LBIS.L["Wrist"], "Alt") --Bearclaw Bracers
     LBIS:AddItem(specRaid, "278657", LBIS.L["Wrist"], "Alt") --Deepwell Armguards
     LBIS:AddItem(specRaid, "250585", LBIS.L["Wrist"], "Alt") --Justicar's Wristguards
+    LBIS:AddItem(specRaid, "226970", LBIS.L["Wrist"], "Alt") --Soulforge Bracers
     LBIS:AddItem(specRaid, "278549", LBIS.L["Wrist"], "Alt") --Bracers of Royal Authority
-    LBIS:AddItem(specRaid, "12936", LBIS.L["Wrist"], "Alt") --Battleborn Armbraces
     LBIS:AddItem(specRaid, "278277", LBIS.L["Hands"], "BIS") --Huntmaster's Gauntlets
     LBIS:AddItem(specRaid, "280925", LBIS.L["Hands"], "Alt") --Justice Gauntlets
     LBIS:AddItem(specRaid, "279493", LBIS.L["Hands"], "Alt") --Chillhowl's Dominion
     LBIS:AddItem(specRaid, "278537", LBIS.L["Hands"], "Alt") --Great-Horn Gauntlets
-    LBIS:AddItem(specRaid, "278239", LBIS.L["Hands"], "Alt") --Grips of Fading Life
     LBIS:AddItem(specRaid, "250555", LBIS.L["Hands"], "Alt") --Justicar's Gloves
+    LBIS:AddItem(specRaid, "278239", LBIS.L["Hands"], "Alt") --Grips of Fading Life
     LBIS:AddItem(specRaid, "278393", LBIS.L["Waist"], "BIS") --Primeval Beast Girdle
     LBIS:AddItem(specRaid, "272404", LBIS.L["Waist"], "Alt") --Vindicator's Belt
+    LBIS:AddItem(specRaid, "278240", LBIS.L["Waist"], "Alt") --Rootbound Girdle
     LBIS:AddItem(specRaid, "278424", LBIS.L["Waist"], "Alt") --Girdle of the Drowned
     LBIS:AddItem(specRaid, "278916", LBIS.L["Waist"], "Alt") --Waistguard of Hidden Splendor
-    LBIS:AddItem(specRaid, "278240", LBIS.L["Waist"], "Alt") --Rootbound Girdle
     LBIS:AddItem(specRaid, "278268", LBIS.L["Waist"], "Alt") --Girdle of Living Granite
     LBIS:AddItem(specRaid, "250598", LBIS.L["Legs"], "BIS") --Champion's Legplates
     LBIS:AddItem(specRaid, "22753", LBIS.L["Legs"], "Alt") --Sentinel's Lamellar Legguards
@@ -165,37 +165,38 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "22651", LBIS.L["Legs"], "Alt") --Outrider's Plate Legguards
     LBIS:AddItem(specRaid, "278459", LBIS.L["Feet"], "BIS") --Direclaw Greaves
     LBIS:AddItem(specRaid, "280926", LBIS.L["Feet"], "Alt") --Justice Greaves
-    LBIS:AddItem(specRaid, "278961", LBIS.L["Feet"], "Alt") --Earthshaker Sabatons
     LBIS:AddItem(specRaid, "279496", LBIS.L["Feet"], "Alt") --Broodweaver's Sabatons
+    LBIS:AddItem(specRaid, "278961", LBIS.L["Feet"], "Alt") --Earthshaker Sabatons
     LBIS:AddItem(specRaid, "280939", LBIS.L["Feet"], "Alt") --Justice Sabatons
-    LBIS:AddItem(specRaid, "250565", LBIS.L["Feet"], "Alt") --Justicar's Sabatons
+    LBIS:AddItem(specRaid, "226974", LBIS.L["Feet"], "Alt") --Soulforge Warboots
     LBIS:AddItem(specRaid, "278495", LBIS.L["Neck"], "BIS") --King's Covenant
     LBIS:AddItem(specRaid, "278546", LBIS.L["Neck"], "Alt") --Shockseed Amulet
     LBIS:AddItem(specRaid, "278475", LBIS.L["Neck"], "Alt") --Gorget of Remorse
     LBIS:AddItem(specRaid, "19426", LBIS.L["Neck"], "Alt") --Orb of the Darkmoon
     LBIS:AddItem(specRaid, "18404", LBIS.L["Neck"], "Alt") --Onyxia Tooth Pendant
-    LBIS:AddItem(specRaid, "278933", LBIS.L["Neck"], "Alt") --Riptide Pendant
+    LBIS:AddItem(specRaid, "278453", LBIS.L["Neck"], "Alt") --Whisperchain Amulet
     LBIS:AddItem(specRaid, "278506", LBIS.L["Ring"], "BIS") --Ring of Root and Star
     LBIS:AddItem(specRaid, "278921", LBIS.L["Ring"], "BIS") --Ring of Violet Diamonds
     LBIS:AddItem(specRaid, "278547", LBIS.L["Ring"], "Alt") --Nighthunt Signet
     LBIS:AddItem(specRaid, "278395", LBIS.L["Ring"], "Alt") --Band of the Bound Wyrm
-    LBIS:AddItem(specRaid, "278927", LBIS.L["Ring"], "Alt") --Purified Loop
     LBIS:AddItem(specRaid, "279512", LBIS.L["Ring"], "Alt") --Ring of Feral Hunger
+    LBIS:AddItem(specRaid, "278927", LBIS.L["Ring"], "Alt") --Purified Loop
     LBIS:AddItem(specRaid, "278311", LBIS.L["Ring"], "Alt") --Ring of Last Light
     LBIS:AddItem(specRaid, "22433", LBIS.L["Ring"], "Alt") --Don Mauricio's Band of Domination
-    LBIS:AddItem(specRaid, "20512", LBIS.L["Trinket"], "BIS") --Sanctified Orb
     LBIS:AddItem(specRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
-    LBIS:AddItem(specRaid, "12930", LBIS.L["Trinket"], "Alt") --Briarwood Reed
-    LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
-    LBIS:AddItem(specRaid, "219345", LBIS.L["Trinket"], "Alt") --Infernal Lasso
+    LBIS:AddItem(specRaid, "12930", LBIS.L["Trinket"], "BIS") --Briarwood Reed
+    LBIS:AddItem(specRaid, "20512", LBIS.L["Trinket"], "Alt") --Sanctified Orb
     LBIS:AddItem(specRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
+    LBIS:AddItem(specRaid, "219345", LBIS.L["Trinket"], "Alt") --Infernal Lasso
+    LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
     LBIS:AddItem(specRaid, "270225", LBIS.L["Trinket"], "Alt") --Jewel of the Guard Captain
+    LBIS:AddItem(specRaid, "270276", LBIS.L["Trinket"], "Alt") --Cleansed Vilebranch Icon
     LBIS:AddItem(specRaid, "22383", LBIS.L["Main Hand"], "BIS") --Sageblade
-    LBIS:AddItem(specRaid, "278221", LBIS.L["Main Hand"], "Alt") --Eventide Blade
     LBIS:AddItem(specRaid, "871", LBIS.L["Main Hand"], "Alt") --Flurry Axe
+    LBIS:AddItem(specRaid, "278221", LBIS.L["Main Hand"], "Alt") --Eventide Blade
     LBIS:AddItem(specRaid, "278222", LBIS.L["Main Hand"], "Alt") --Beastbreaker
     LBIS:AddItem(specRaid, "8190", LBIS.L["Main Hand"], "Alt") --Hanzo Sword
-    LBIS:AddItem(specRaid, "278447", LBIS.L["Main Hand"], "Alt") --Sacred Glade Talwar
+    LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "Alt") --Deathbringer
     LBIS:AddItem(specRaid, "278658", LBIS.L["Off Hand"], "BIS") --Crystalline Rampart
     LBIS:AddItem(specRaid, "22336", LBIS.L["Off Hand"], "Alt") --Draconian Aegis of the Legion
     LBIS:AddItem(specRaid, "13205", LBIS.L["Off Hand"], "Alt") --Rhombeard Protector
@@ -203,9 +204,9 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "18168", LBIS.L["Off Hand"], "Alt") --Force Reactive Disk
     LBIS:AddItem(specRaid, "9643", LBIS.L["Off Hand"], "Alt") --Optomatic Deflector
     LBIS:AddItem(specRaid, "272434", LBIS.L["Ranged"], "BIS") --Sentinel's Libram
+    LBIS:AddItem(specRaid, "249442", LBIS.L["Ranged"], "Alt") --Libram of Invocation
     LBIS:AddItem(specRaid, "22400", LBIS.L["Ranged"], "Alt") --Libram of Truth
     LBIS:AddItem(specRaid, "23201", LBIS.L["Ranged"], "Alt") --Libram of Divinity
     LBIS:AddItem(specRaid, "249397", LBIS.L["Ranged"], "Alt") --Tenets of the Silver Hand
-    LBIS:AddItem(specRaid, "249442", LBIS.L["Ranged"], "Alt") --Libram of Invocation
     LBIS:AddItem(specRaid, "278278", LBIS.L["Ranged"], "Alt") --Libram of the Wild Sky
 end
