@@ -121,6 +121,7 @@ function LBIS.ItemList:UpdateItems()
                     point, LBIS.CreateItemRow, function(f, updatedItem)
                         f.SpecItem = updatedItem;
                         if f.BisText then f.BisText:SetText("("..updatedItem.Bis..")") end
+                        LBIS:UpdateItemOwnership(f);
                     end);
             end
         end

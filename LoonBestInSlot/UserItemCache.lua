@@ -6,8 +6,10 @@ LBIS.UserItemCacheBuilt = false
 local wowSlotCodes = {
     "HEADSLOT", "NECKSLOT", "SHOULDERSLOT", "CHESTSLOT", "WAISTSLOT", "LEGSSLOT", 
     "FEETSLOT", "WRISTSLOT", "HANDSSLOT", "FINGER0SLOT", "FINGER1SLOT", 
-    "TRINKET0SLOT", "TRINKET1SLOT", "BACKSLOT", "MAINHANDSLOT", "SECONDARYHANDSLOT"
+    "TRINKET0SLOT", "TRINKET1SLOT", "BACKSLOT", "MAINHANDSLOT", "SECONDARYHANDSLOT", "RANGEDSLOT"
 }
+
+local bankOpen = false
 
 --- ====================================================================
 --- CLASSIC API WRAPPER LAYER
@@ -24,20 +26,31 @@ else
     GetContainerLink = _G["GetContainerItemLink"]
 end
 
--- Classic inventory structures:
--- 0 = Backpack
--- 1 through 4 = Character Bag Slots
--- -1 = Main Bank Tab
--- 5 through 11 = Bank Bag Slots (Classic caps out at 11 total bag containers)
-local classicContainerIds = { 0, 1, 2, 3, 4, -1, 5, 6, 7, 8, 9, 10, 11 }
+local function GetBagContainerIds()
+    local containerIds = { 0 }
+    local numBagSlots = NUM_BAG_SLOTS or 4
 
--- Helper to check if a bag ID belongs to the bank in Classic
-local function IsBankBag(bagId)
-    return bagId == -1 or (bagId >= 5 and bagId <= 11)
+    for bag = 1, numBagSlots do
+        containerIds[#containerIds + 1] = bag
+    end
+
+    return containerIds
 end
 
-local readBagsWithApi = function()
-    for _, bag in ipairs(classicContainerIds) do        
+local function GetBankContainerIds()
+    local containerIds = { -1 }
+    local firstBankBag = (NUM_BAG_SLOTS or 4) + 1
+    local numBankBagSlots = NUM_BANKBAGSLOTS or 7
+
+    for bag = firstBankBag, firstBankBag + numBankBagSlots - 1 do
+        containerIds[#containerIds + 1] = bag
+    end
+
+    return containerIds
+end
+
+local function ReadContainerItems(containerIds, location, items)
+    for _, bag in ipairs(containerIds) do
         local numSlots = GetContainerSlots(bag)
         if numSlots and numSlots > 0 then
             for slot = 1, numSlots do
@@ -45,8 +58,7 @@ local readBagsWithApi = function()
                 if itemLink then
                     local itemId = LBIS:GetItemIdFromLink(itemLink)
                     if itemId then
-                        local loc = IsBankBag(bag) and "bank" or "bag"
-                        LBIS.UserItems[tonumber(itemId)] = loc
+                        items[tonumber(itemId)] = location
                     end
                 end
             end
@@ -55,11 +67,37 @@ local readBagsWithApi = function()
 end
 
 function LBIS:BuildItemCache()
-    -- Clear previous cache safely
     table.wipe(LBIS.UserItems)
     table.wipe(LBIS.UserSlotCache)
 
-    -- 1. Cache equipped items
+    if type(LBISSettings) ~= "table" then
+        LBISSettings = {}
+    end
+    if type(LBISSettings.BankItems) ~= "table" then
+        LBISSettings.BankItems = {}
+    end
+
+    local bankItems = LBISSettings.BankItems
+    local bankSlots = GetContainerSlots(-1)
+    if bankOpen and bankSlots and bankSlots > 0 then
+        table.wipe(bankItems)
+        local scannedBankItems = {}
+        ReadContainerItems(GetBankContainerIds(), "bank", scannedBankItems)
+        for itemId in pairs(scannedBankItems) do
+            bankItems[itemId] = true
+        end
+    end
+
+    for itemId in pairs(bankItems) do
+        LBIS.UserItems[tonumber(itemId)] = "bank"
+    end
+
+    local bagItems = {}
+    ReadContainerItems(GetBagContainerIds(), "bag", bagItems)
+    for itemId in pairs(bagItems) do
+        LBIS.UserItems[itemId] = "bag"
+    end
+
     for i, slotCode in ipairs(wowSlotCodes) do
         local slotId = GetInventorySlotInfo(slotCode)
         if slotId then
@@ -74,10 +112,10 @@ function LBIS:BuildItemCache()
         end
     end
 
-    -- 2. Cache bag & bank items
-    readBagsWithApi()
-
     LBIS.UserItemCacheBuilt = true
+    if LBIS.BrowserWindow and LBIS.BrowserWindow.RefreshItemOwnership then
+        LBIS.BrowserWindow:RefreshItemOwnership()
+    end
 end
 
 --- ====================================================================
@@ -92,6 +130,7 @@ eventFrame:RegisterEvent("BAG_UPDATE")
 -- We fall back to 'UNIT_INVENTORY_CHANGED' to ensure compatibility with all Classic clients.
 eventFrame:RegisterEvent("UNIT_INVENTORY_CHANGED")
 eventFrame:RegisterEvent("BANKFRAME_OPENED")
+eventFrame:RegisterEvent("BANKFRAME_CLOSED")
 
 eventFrame:SetScript("OnEvent", function(self, event, ...)
     if event == "PLAYER_LOGIN" then
@@ -104,8 +143,9 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
             LBIS:BuildItemCache()
         end
     elseif event == "BANKFRAME_OPENED" then
-        -- The WoW client will not supply bank inventory data over the API 
-        -- until the player physically interacts with a bank NPC.
+        bankOpen = true
         LBIS:BuildItemCache()
+    elseif event == "BANKFRAME_CLOSED" then
+        bankOpen = false
     end
 end)

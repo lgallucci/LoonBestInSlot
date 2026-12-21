@@ -412,12 +412,7 @@ function LBIS:Error(startString, object)
 end
 
 function LBIS:GetItemIdFromLink(itemLink)
-
-    local _, _, Color, Ltype, Id, Enchant, Gem1, Gem2, Gem3, Gem4,
-    Suffix, Unique, LinkLvl, Name = string.find(itemLink,
-    "|?c?f?f?(%x*)|?H?([^:]*):?(%d+):?(%d*):?(%d*):?(%d*):?(%d*):?(%d*):?(%-?%d*):?(%-?%d*):?(%d*):?(%d*):?(%-?%d*)|?h?%[?([^%[%]]*)%]?|?h?|?r?")
-
-    return Id;
+    return itemLink:match("item:(%d+)");
 end
 
 function LBIS:DeepCopy(src, dst)
@@ -535,8 +530,28 @@ local function createSourceTypeText(specItemSource)
 	return text;
 end
 
+local ownershipTextures = {
+    player = "Interface/AddOns/LoonBestInSlot/Icons/checkmark.tga",
+    bag = "Interface/AddOns/LoonBestInSlot/Icons/bag.tga",
+    bank = "Interface/AddOns/LoonBestInSlot/Icons/bank.tga",
+};
+
+function LBIS:UpdateItemOwnership(f)
+    local texture = ownershipTextures[LBIS.UserItems[f.SpecItem.Id]];
+    if texture then
+        f.OwnershipTexture:SetTexture(texture);
+        f.OwnershipTexture:Show();
+    else
+        f.OwnershipTexture:Hide();
+    end
+end
+
 function LBIS.CreateItemRow(f, specItem, specItemSource)
     f.SpecItem = specItem;
+    f.OwnershipTexture = f:CreateTexture(nil, "BACKGROUND");
+    f.OwnershipTexture:SetSize(24, 24);
+    f.OwnershipTexture:SetPoint("TOPRIGHT", -2, -6);
+    LBIS:UpdateItemOwnership(f);
 
     LBIS:GetItemInfo(specItem.Id, function(item)
         local window = LBIS.BrowserWindow.Window;
@@ -650,20 +665,6 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
             dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
         end
         dl:SetJustifyH("LEFT");
-
-        local userItemCache = LBIS.UserItems[item.Id];
-        if userItemCache then
-            local ot = f:CreateTexture(nil,"BACKGROUND")
-            ot:SetSize(24, 24);
-            if userItemCache == "player" then
-                ot:SetTexture("Interface/AddOns/LoonBestInSlot/Icons/checkmark.tga")
-            elseif userItemCache == "bag" then
-                ot:SetTexture("Interface/AddOns/LoonBestInSlot/Icons/bag.tga")
-            elseif userItemCache == "bank" then
-                ot:SetTexture("Interface/AddOns/LoonBestInSlot/Icons/bank.tga")
-            end
-            ot:SetPoint("TOPRIGHT", -2, -6);
-        end
     end);
 
     -- even if we are reusing, it may not be in the same order

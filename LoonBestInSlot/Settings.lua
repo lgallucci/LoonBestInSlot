@@ -18,7 +18,8 @@ LBISSettingsDefault =
 		hide = false,
 		minimapPos = 180
 	},
-	Tooltip = {}
+	Tooltip = {},
+	BankItems = {}
 };
 
 -- Every default spec with a tooltip toggle.

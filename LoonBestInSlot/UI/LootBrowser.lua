@@ -52,6 +52,17 @@ end
 local failedLoad = false;
 local window_cache = {};
 
+function LBIS.BrowserWindow:RefreshItemOwnership()
+    if not self.Window or not self.Window:IsShown() then return end
+    local rows = window_cache[LBISSettings.SelectedSpec];
+    if not rows then return end
+    for _, row in ipairs(rows) do
+        if row.OwnershipTexture and row:IsShown() then
+            LBIS:UpdateItemOwnership(row);
+        end
+    end
+end
+
 function LBIS.BrowserWindow:RefreshCustomSpecButton()
     local button = self.Window and self.Window.DeleteCustomSpecButton;
     if not button then return end
