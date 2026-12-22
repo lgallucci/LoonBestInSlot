@@ -1,5 +1,6 @@
 LBIS.ReCacheDate = time({year=2025, month=11, day=20, hour=00})
 LBIS.SpellCache = {};
+LBIS.ItemCacheRetryCount = {};
 
 function LBIS:LoadGuides()
     LBIS:LoadDruidBalance()
@@ -83,13 +84,25 @@ end
 
 function LBIS:CacheItem(itemId)
     LBIS:GetItemInfo(itemId, function(cacheItem)
-        if not cacheItem or cacheItem.Name == nil then
+        if cacheItem and cacheItem.Name ~= nil then
+            LBIS.ItemCacheRetryCount[itemId] = nil;
+        else
             LBIS:ReCacheItem(itemId)
         end
     end);
 end
 
 function LBIS:ReCacheItem(itemId)
+
+    LBIS.ItemCacheRetryCount[itemId] = (LBIS.ItemCacheRetryCount[itemId] or 0) + 1;
+
+    if LBIS.ItemCacheRetryCount[itemId] <= 5 and C_Timer and C_Timer.After then
+        C_Timer.After(1, function()
+            LBIS:CacheItem(itemId)
+        end);
+        return;
+    end
+
     LBIS:GetItemInfo(itemId, function(cacheItem)
         if not cacheItem or cacheItem.Name == nil then
             LBIS:Error("Failed to cache ("..itemId.."): ", cacheItem);

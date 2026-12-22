@@ -488,14 +488,6 @@
       "SourceLocation": "Honored",
       "SourceFaction": "H"
     },
-    "272078": {
-      "Name": "Darkspear Raider's Cloak",
-      "Source": "Darkspear Raiders",
-      "SourceType": "Reputation",
-      "SourceNumber": "0",
-      "SourceLocation": "Honored",
-      "SourceFaction": "H"
-    },
     "272079": {
       "Name": "Darkspear Raider's Reaper",
       "Source": "Darkspear Raiders",
@@ -513,14 +505,6 @@
       "SourceFaction": "H"
     },
     "272081": {
-      "Name": "Darkspear Raider's Reaper",
-      "Source": "Darkspear Raiders",
-      "SourceType": "Reputation",
-      "SourceNumber": "0",
-      "SourceLocation": "Revered",
-      "SourceFaction": "H"
-    },
-    "272082": {
       "Name": "Darkspear Raider's Reaper",
       "Source": "Darkspear Raiders",
       "SourceType": "Reputation",
@@ -552,14 +536,6 @@
       "SourceLocation": "Revered",
       "SourceFaction": "H"
     },
-    "272086": {
-      "Name": "Darkspear Insurgent's Spellblade",
-      "Source": "Darkspear Raiders",
-      "SourceType": "Reputation",
-      "SourceNumber": "0",
-      "SourceLocation": "Revered",
-      "SourceFaction": "H"
-    },
     "272087": {
       "Name": "Tome of the Darkspear Prophecy",
       "Source": "Darkspear Raiders",
@@ -584,14 +560,6 @@
       "SourceLocation": "Revered",
       "SourceFaction": "H"
     },
-    "272090": {
-      "Name": "Tome of the Darkspear Prophecy",
-      "Source": "Darkspear Raiders",
-      "SourceType": "Reputation",
-      "SourceNumber": "0",
-      "SourceLocation": "Revered",
-      "SourceFaction": "H"
-    },
     "272091": {
       "Name": "Darkspear Skirmisher's Bludgeon",
       "Source": "Darkspear Raiders",
@@ -609,14 +577,6 @@
       "SourceFaction": "H"
     },
     "272093": {
-      "Name": "Darkspear Skirmisher's Bludgeon",
-      "Source": "Darkspear Raiders",
-      "SourceType": "Reputation",
-      "SourceNumber": "0",
-      "SourceLocation": "Revered",
-      "SourceFaction": "H"
-    },
-    "272094": {
       "Name": "Darkspear Skirmisher's Bludgeon",
       "Source": "Darkspear Raiders",
       "SourceType": "Reputation",
