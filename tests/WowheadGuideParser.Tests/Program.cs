@@ -308,6 +308,22 @@ Assert(sixtySimMappings.Any(mapping => mapping.ClassName == "Warrior" && mapping
     "SixtySim mappings should use the selected fight and Phase 1 gear page.");
 Console.WriteLine("SixtySim guide parser tests passed.");
 
+if (args.Contains("--sixtysim-live"))
+{
+    var restoration = SixtySimImporter.GetMappings("Phase 1")
+        .Single(mapping => mapping.ClassName == "Druid" && mapping.SpecName == "Restoration");
+    Dictionary<int, ItemSpec>? liveItems = null;
+    await Common.LoadFromWebPages(new[] { restoration.WebAddress }, (address, doc) =>
+    {
+        var catalog = ItemSourceFileManager.ReadEnchantSources(Path.Combine(AppContext.BaseDirectory, "EnchantSources.lua"));
+        liveItems = SixtySimGuideParser.Parse(restoration, doc, Console.WriteLine, catalog.Values).Item2;
+    }, Console.WriteLine);
+    Assert(liveItems != null && liveItems.Values.Any(item => item.Slot == "Head" && item.BisStatus == "BIS") &&
+        liveItems.Values.Any(item => item.BisStatus == "Alt"),
+        "The SixtySim page loader should retrieve a gear list with BIS and alternative items.");
+    Console.WriteLine("SixtySim live page loader test passed.");
+}
+
 var guidePath = Path.GetTempFileName();
 try
 {

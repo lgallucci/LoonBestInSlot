@@ -1227,7 +1227,8 @@
       "Wanted: Uvuros, Scourge of Shadowmoon": "Se busca: Uvuros, plaga de Sombraluna",
       "Fhwoor Smash!": "¡Fhwoor da el golpe!",
       "Measuring Warp Energies": "Medir energías de distorsión",
-      "Firemaw": "Faucefogo"
+      "Firemaw": "Faucefogo",
+      "Dungeons": "Mazmorras"
     },
     "esMX": {
       "# Best for:": "# Mejor para",
@@ -2365,7 +2366,8 @@
       "Transmute": "Transmutar",
       "Warsong Gulch Marks": "Marcas de la Quebrada Grito de Guerra",
       "World Drop": "Gota mundial",
-      "Yor": "Yor"
+      "Yor": "Yor",
+      "Dungeons": "Mazmorras"
     },
     "deDE": {
       "# Best for:": "# Beste für",
@@ -2682,7 +2684,6 @@
       "Icecrown Citadel": "Die Eiskronenzitadelle",
       "Idol": "Götze",
       "Libram": "Buchband",
-      "Ranged": "Distanz",
       "Relic": "Relikt",
       "Shield": "Schild",
       "The Ruby Sanctum": "Das Rubinsanktum",
@@ -3698,7 +3699,8 @@
       "Wanted: Uvuros, Scourge of Shadowmoon": "Gesucht: Uvuros, Geißel von Schattenmond",
       "Fhwoor Smash!": "Fhwoor zerschmettern!",
       "Measuring Warp Energies": "Warpenergien messen",
-      "Firemaw": "Feuerschwinge"
+      "Firemaw": "Feuerschwinge",
+      "Dungeons": "Dungeons"
     },
     "frFR": {
       "# Best for:": "# Meilleur pour",
@@ -5060,7 +5062,8 @@
       "Warsong Gulch Marks": "Marques de la Gorge des chants de guerre",
       "World Drop": "Butin mondial",
       "Ythyar": "Ythyar",
-      "Zangarmarsh Field Scout": "Eclaireur du champ de Marécage de Zangar"
+      "Zangarmarsh Field Scout": "Eclaireur du champ de Marécage de Zangar",
+      "Dungeons": "Donjons"
     },
     "ruRU": {
       "# Best for:": "# Лучшее для",
@@ -6304,7 +6307,8 @@
       "Wanted: Uvuros, Scourge of Shadowmoon": "Разыскивается: Увурос, бич долины Призрачной Луны",
       "Fhwoor Smash!": "Фхвур крушить!",
       "Measuring Warp Energies": "Измерение энергии Искажения",
-      "Firemaw": "Огнечрев"
+      "Firemaw": "Огнечрев",
+      "Dungeons": "Подземелья"
     },
     "zhCN": {
       "# Best for:": "# 最适合",
@@ -7550,7 +7554,8 @@
       "Wanted: Uvuros, Scourge of Shadowmoon": "通缉：乌鲁洛斯，影月谷的祸患",
       "Fhwoor Smash!": "弗沃尔发怒了！",
       "Measuring Warp Energies": "测量迁跃能量",
-      "Firemaw": "费尔默"
+      "Firemaw": "费尔默",
+      "Dungeons": "地下城"
     },
     "koKR": {
       "# Best for:": "# BIS 직업:",
@@ -7918,7 +7923,6 @@
       "Judgement at the Eye of Eternity": "영원의 눈에서의 심판 (10인)",
       "Libram": "성서",
       "Naxxramas": "낙스라마스",
-      "Ranged": "원거리 장비",
       "Relic": "성물",
       "Shield": "방패",
       "Show Custom": "커스텀 보이기",
@@ -8886,7 +8890,8 @@
       "Wanted: Uvuros, Scourge of Shadowmoon": "현상 수배: 어둠달의 재앙, 우부로스",
       "Fhwoor Smash!": "프우르의 공격!",
       "Measuring Warp Energies": "초공간 에너지 측정",
-      "Firemaw": "화염아귀"
+      "Firemaw": "화염아귀",
+      "Dungeons": "던전"
     },
     "zhTW": {
       "# Best for:": "# 最适合",
@@ -10079,7 +10084,8 @@
       "Wanted: Uvuros, Scourge of Shadowmoon": "懸賞:烏伏洛斯，影月谷的天譴軍團",
       "Fhwoor Smash!": "擊潰費斯伍爾!",
       "Measuring Warp Energies": "測量扭曲能量",
-      "Firemaw": "費爾默"
+      "Firemaw": "費爾默",
+      "Dungeons": "地城"
     }
   }
 }

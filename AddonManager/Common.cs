@@ -100,8 +100,10 @@ public static class Common
                     page.DefaultTimeout = 30000; // or you can set this as 0
 
                     await page.GoToAsync(pageAddress);
-                    // MythicSim has no #main-contents; wait for its gear sections instead.
-                    await page.WaitForSelectorAsync(pageAddress.Contains("mythicsim.com") ? "section#raid, section#pre-raid" : "#main-contents");
+                    var selector = pageAddress.Contains("mythicsim.com") ? "section#raid, section#pre-raid"
+                        : pageAddress.Contains("sixtysim.com") ? "ol.gd-gear"
+                        : "#main-contents";
+                    await page.WaitForSelectorAsync(selector);
 
                     var content = await page.GetContentAsync();
 

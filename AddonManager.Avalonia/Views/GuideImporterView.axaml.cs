@@ -80,7 +80,7 @@ public partial class GuideImporterView : UserControl
         if (IsMythicSim)
             return MythicSimImporter.GetMappings(selectedGearSet ?? "Raid");
         if (IsSixtySim)
-            return SixtySimImporter.GetMappings(selectedGearSet ?? "Phase 1");
+            return SixtySimImporter.GetMappings(selectedGearSet ?? "Raid");
 
         return new ClassSpecGuideMappings().GuideMappings.Where(cm => cm.GearSet == selectedGearSet);
     }

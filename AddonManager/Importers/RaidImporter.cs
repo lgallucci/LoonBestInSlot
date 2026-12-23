@@ -38,6 +38,7 @@ public class RaidImporter : LootImporter
         { @"https://www.wowhead.com/forever/npc=259906/darlissa", "Ravus and Darlissa, Barrow Deeps" },
         { @"https://www.wowhead.com/forever/npc=259911/dellynar-songwood", "Del'lynar Songwood, Barrow Deeps" },
         //{ @"https://www.wowhead.com/forever/npc=259912/sonya-darkhallow", "Sonya Darkhallow, Barrow Deeps" },
+        { @"https://www.wowhead.com/forever/npc=259913/umbrinoth", "Umbrinoth, Barrow Deeps" },
 
         //Onyxia's Lair
         { @"https://www.wowhead.com/forever/npc=10184/onyxia#drops;mode:40player", "Onyxia, Onyxia's Lair" },

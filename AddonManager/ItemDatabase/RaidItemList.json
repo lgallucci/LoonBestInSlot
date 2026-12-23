@@ -130,7 +130,7 @@
     },
     "266436": {
       "Name": "Undying Leaf",
-      "Source": "Elder Minderel & Sylvestris Dusksong & Anara Chillwind",
+      "Source": "Elder Minderel",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Hyjal Summit",
@@ -1256,6 +1256,14 @@
       "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
+    "278452": {
+      "Name": "Warplate of Burden",
+      "Source": "Nythus the Dreambound",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Hyjal Summit",
+      "SourceFaction": "B"
+    },
     "278453": {
       "Name": "Whisperchain Amulet",
       "Source": "Kathris the Haunted",
@@ -1776,9 +1784,25 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278608": {
+      "Name": "Demonhide Harness",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278611": {
       "Name": "Legguards of Bitter Cold",
       "Source": "Chillhowl",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278613": {
+      "Name": "Pit Lord Pauldrons",
+      "Source": "Umbrinoth",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -1920,9 +1944,33 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278685": {
+      "Name": "Armplates of Dominion",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278913": {
+      "Name": "Umbrinoth's Heart",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278914": {
       "Name": "Crystalheart Skullcap",
       "Source": "Amethrax",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278915": {
+      "Name": "Pauldrons of Shattered Summits",
+      "Source": "Umbrinoth",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -1963,6 +2011,46 @@
     "278921": {
       "Name": "Ring of Violet Diamonds",
       "Source": "Amethrax",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278922": {
+      "Name": "Legion Commander Mantle",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278923": {
+      "Name": "Grips of Tortured Worlds",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278924": {
+      "Name": "Mooncrusher Handguards",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278925": {
+      "Name": "Skullforged Pauldrons",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278926": {
+      "Name": "Fallen World Girdle",
+      "Source": "Umbrinoth",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -2072,9 +2160,25 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278944": {
+      "Name": "Waistguard of the Inexorable",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278947": {
       "Name": "Hands of the Ancestors",
       "Source": "Elder Tangleclaw",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278951": {
+      "Name": "Darklash Girdle",
+      "Source": "Umbrinoth",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -2184,6 +2288,22 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278970": {
+      "Name": "Legwraps of Gathering Flame",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278973": {
+      "Name": "Warhide Vest",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278976": {
       "Name": "Footpads of Final Judgment",
       "Source": "Sonya Darkhallow",
@@ -2194,6 +2314,14 @@
     },
     "278977": {
       "Name": "Nightwarden Bindings",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278978": {
+      "Name": "Bracers of Unending Watch",
       "Source": "Sonya Darkhallow",
       "SourceType": "Drop",
       "SourceNumber": "0",
@@ -2219,6 +2347,30 @@
     "278981": {
       "Name": "Signet of Darkhallow",
       "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278985": {
+      "Name": "Felbrand",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278986": {
+      "Name": "Defiance Waistcord",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278988": {
+      "Name": "Legionmaster's Handgrips",
+      "Source": "Umbrinoth",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -2504,6 +2656,14 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "279503": {
+      "Name": "Talons of the Iron Raven",
+      "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "279511": {
       "Name": "Rootsilk Cuffs",
       "Source": "Trash Mobs",
@@ -2633,7 +2793,7 @@
       "SourceFaction": "B"
     },
     "280603": {
-      "Name": "Gray Druid Moose Mount",
+      "Name": "Mossmane Groverunner",
       "Source": "The Wild King",
       "SourceType": "Drop",
       "SourceNumber": "0",

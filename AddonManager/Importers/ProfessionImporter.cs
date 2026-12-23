@@ -117,7 +117,7 @@ public class ProfessionImporter : LootImporter
 
     private int GetItemQualityFromAnchor(IHtmlAnchorElement anchor)
     {
-        var classNames = anchor.ClassName.Split(' ');
+        var classNames = anchor.ClassName?.Split(' ') ?? Array.Empty<string>();
         foreach (var className in classNames)
         {
             if (className.StartsWith("q"))
