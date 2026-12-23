@@ -535,6 +535,7 @@ local function createDropDowns(window)
         ['items']= { LBIS.L["All"], LBIS.L["Drop"], LBIS.L["Profession"], LBIS.L["Reputation"], LBIS.L["Token"], 
             LBIS.L["Vendor"], LBIS.L["Transmute"],  LBIS.L["Quest"], LBIS.L["PvP"] },
         ['defaultVal']= LBISSettings.SelectedSourceType,
+        ['displayFunc']= function(value) return LBIS:GetSourceTypeDisplay(value) end,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
             LBISSettings.SelectedSourceType = dropdown_val;
             LBIS.BrowserWindow:RefreshItems();

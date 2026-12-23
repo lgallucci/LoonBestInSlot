@@ -30,6 +30,8 @@ Translations should be reviewed by native speakers.
 
 Common UI labels use the WoW client's own translations when available, falling
 back to the addon catalog if a client string is absent or only in English.
+Drop, quest, vendor, profession, and reputation source types also use client
+translations for display without changing stored filter values.
 Item and spell names already come from the client. Source names and zones cannot
 yet be looked up reliably because the source data does not contain client IDs.
 

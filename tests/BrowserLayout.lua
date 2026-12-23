@@ -17,6 +17,9 @@ local function widget()
 	function frame:SetPoint(point, ...) self.points[point] = { ... } end
 	function frame:SetScript(name, callback) self.scripts[name] = callback end
 	function frame:SetText(text) self.text = text end
+	function frame:SetDefaultText(text) self.defaultText = text end
+	function frame:SetSelectionTranslator(translator) self.translator = translator end
+	function frame:SetupMenu(callback) self.setupMenu = callback end
 	function frame:SetSize(width, height) self.width, self.height = width, height end
 	function frame:SetWidth(width) self.width = width end
 	function frame:Show() self.showCount = (self.showCount or 0) + 1 end
@@ -294,4 +297,45 @@ assertSourceCaption("Transmute", "2", "", "Localized source:")
 assertSourceCaption("Profession", "0", "2", "Localized skill:")
 SKILL = nil
 assertSourceCaption("Profession", "0", "2", "Skill:")
+
+BATTLE_PET_SOURCE_1, BATTLE_PET_SOURCE_2 = "Client drop", "Client quest"
+assert(dropdowns[5].options.displayFunc("Drop") == "Client drop",
+	"the browser's source filter must use the client display translation")
+LBIS.L.Drop = "Saved drop"
+BATTLE_PET_SOURCE_3, BATTLE_PET_SOURCE_4, REPUTATION = "Client vendor", "Client profession", "Client reputation"
+for key, expected in pairs({
+	["Saved drop"] = "Client drop", Quest = "Client quest", Vendor = "Client vendor",
+	Profession = "Client profession", Reputation = "Client reputation",
+}) do
+	assert(LBIS:GetSourceTypeDisplay(key) == expected, "source type must use the client translation")
+end
+assertSourceCaption("Saved drop~Quest", "0", "", "|cFF7727FFClient drop|cFFFFD100/|cFFFFEF27Client quest")
+local selectedSource
+local dropdown = LBIS:CreateDropdown({
+	parent = {}, title = "", items = { "Saved drop", "Quest" }, defaultVal = "Saved drop",
+	displayFunc = function(value) return LBIS:GetSourceTypeDisplay(value) end,
+	changeFunc = function(_, value) selectedSource = value end,
+}, 100)
+local radios = {}
+local menu = {
+	CreateRadio = function(_, text, isSelected, onSelect, value)
+		table.insert(radios, { text = text, isSelected = isSelected, onSelect = onSelect, value = value })
+	end,
+}
+dropdown.setupMenu(nil, menu)
+assert(dropdown.defaultText == "Client drop" and radios[1].text == "Client drop"
+	and radios[1].value == "Saved drop" and radios[1].isSelected("Saved drop"))
+radios[2].onSelect(radios[2].value)
+assert(selectedSource == "Quest" and dropdown.translator({ data = "Quest" }) == "Client quest",
+	"display translations must not change stored filter values")
+dropdown:SetSelectedValue("Saved drop")
+assert(dropdown.defaultText == "Client drop")
+local previousLocale = GetLocale
+GetLocale = function() return "deDE" end
+BATTLE_PET_SOURCE_1 = "Drop"
+assert(LBIS:GetSourceTypeDisplay("Saved drop") == "Saved drop",
+	"an untranslated client string must not replace an existing translation")
+BATTLE_PET_SOURCE_1 = nil
+assert(LBIS:GetSourceTypeDisplay("Saved drop") == "Saved drop", "missing client strings must fall back")
+GetLocale = previousLocale
 print("Browser layout regression checks passed")

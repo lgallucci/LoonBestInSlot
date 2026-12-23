@@ -217,26 +217,53 @@ function LBIS:GetSpellInfo(spellId, returnFunc)
     end
 end
 
+local clientSourceTypes = {
+    { key = "Drop", global = "BATTLE_PET_SOURCE_1" },
+    { key = "Quest", global = "BATTLE_PET_SOURCE_2" },
+    { key = "Vendor", global = "BATTLE_PET_SOURCE_3" },
+    { key = "Profession", global = "BATTLE_PET_SOURCE_4" },
+    { key = "Reputation", global = "REPUTATION" },
+};
+
+function LBIS:GetSourceTypeDisplay(sourceType)
+    for _, entry in ipairs(clientSourceTypes) do
+        if sourceType == LBIS.L[entry.key] then
+            local text = _G[entry.global];
+            if type(text) == "string" and text ~= "" and
+                (GetLocale() == "enUS" or text ~= entry.key or sourceType == entry.key) then
+                return text;
+            end
+            break;
+        end
+    end
+    return sourceType;
+end
+
 --- Opts:
 ---     name (string): Name of the dropdown (lowercase)
 ---     parent (Frame): Parent frame of the dropdown.
 ---     items (Table): Strings or tables with name and items for a submenu.
 ---     actionItems (Table): Optional buttons, with items for a submenu.
 ---     defaultVal (String): String value for the dropdown to default to (empty otherwise).
+---     displayFunc (Function): Optional display text for a stored option value.
 ---     changeFunc (Function): A custom function to be called, after selecting a dropdown option.
 function LBIS:CreateDropdown(opts, width)
     local dropdown = CreateFrame("DropdownButton", nil, opts.parent, "WowStyle1DropdownTemplate")
     local selected = opts.defaultVal or ""
 
+    local function display(value)
+        return opts.displayFunc and opts.displayFunc(value) or value
+    end
+
     dropdown:SetWidth(width)
-    dropdown:SetDefaultText(selected)
+    dropdown:SetDefaultText(display(selected))
     function dropdown:SetSelectedValue(value)
         selected = value;
-        self:SetDefaultText(value);
+        self:SetDefaultText(display(value));
     end
     -- Nested radios would otherwise display only their own text (the spec), so show the full value.
     dropdown:SetSelectionTranslator(function(selection)
-        return selection.data
+        return display(selection.data)
     end)
     dropdown:SetupMenu(function(_, root)
         local function addRadio(menu, value)
@@ -244,6 +271,7 @@ function LBIS:CreateDropdown(opts, width)
             if type(value) == "table" then
                 text, data = value.text, value.value
             end
+            text = display(text)
             menu:CreateRadio(text, function(option)
                 return option == selected
             end, function(option)
@@ -534,11 +562,11 @@ local function createSourceTypeText(specItemSource)
 
     --Create Drop Text
     local dtColor = getSourceColor(sourceType1);
-    local text = dtColor..sourceType1;
+    local text = dtColor..LBIS:GetSourceTypeDisplay(sourceType1);
 
     if sourceType2 ~= nil then
         dtColor = getSourceColor(sourceType2);
-        text = text.."|cFFFFD100/"..dtColor..sourceType2;
+        text = text.."|cFFFFD100/"..dtColor..LBIS:GetSourceTypeDisplay(sourceType2);
     end
 	return text;
 end
