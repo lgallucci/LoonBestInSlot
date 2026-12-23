@@ -12,9 +12,15 @@ public static class LocalizationReport
     };
 
     private static readonly Regex LuaTokens = new(
-        """--\[(?<commentEquals>=*)\[.*?\]\k<commentEquals>\]|--[^\r\n]*|(?<reference>LBIS\.[LZ]\s*\[\s*(?:"(?<key>(?:\\.|[^"\\])*)"|'(?<key>(?:\\.|[^'\\])*)')\s*\])|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\[(?<stringEquals>=*)\[.*?\]\k<stringEquals>\]""",
+        """--\[(?<commentEquals>=*)\[.*?\]\k<commentEquals>\]|--[^\r\n]*|(?<reference>LBIS\.(?<catalog>[LZ])\s*\[\s*(?:"(?<key>(?:\\.|[^"\\])*)"|'(?<key>(?:\\.|[^'\\])*)')\s*\])|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\[(?<stringEquals>=*)\[.*?\]\k<stringEquals>\]""",
         RegexOptions.Singleline | RegexOptions.Compiled);
 
+    private static readonly Regex ClientAreaTable = new(
+        """local\s+clientAreas\s*=\s*\{(?<entries>.*?)^\};""",
+        RegexOptions.Multiline | RegexOptions.Singleline | RegexOptions.Compiled);
+    private static readonly Regex ClientAreaEntry = new(
+        """^\s*\{\s*"(?<key>(?:\\.|[^"\\])*)"\s*,\s*\d+\s*\}\s*,\s*$""",
+        RegexOptions.Multiline | RegexOptions.Compiled);
     private static readonly Regex Translation = new(
         """^\s*LBIS\.L\s*\[\s*"(?<key>(?:\\.|[^"\\])*)"\s*\]\s*=\s*"(?<value>(?:\\.|[^"\\])*)"\s*;?\s*(?:--.*)?$""",
         RegexOptions.Compiled);
@@ -30,7 +36,7 @@ public static class LocalizationReport
         var report = new StringBuilder();
         report.AppendLine("Legacy localization coverage");
         report.AppendLine("Static string LBIS.L and LBIS.Z references only; dynamic keys are not included.");
-        report.AppendLine("Class names supplied by the game client are excluded.");
+        report.AppendLine("Class names and area-ID zone references supplied by the game client are excluded.");
         report.AppendLine("Non-empty translations count as present, even if they match English; correctness is not verified.");
         report.AppendLine();
 
@@ -54,6 +60,15 @@ public static class LocalizationReport
     internal static SortedDictionary<string, SortedSet<string>> ReadReferences(string addonPath)
     {
         var references = new SortedDictionary<string, SortedSet<string>>(StringComparer.Ordinal);
+        var clientAreaPath = Path.Combine(addonPath, "Localization", "localization.zones.lua");
+        var areaTable = ClientAreaTable.Match(File.ReadAllText(clientAreaPath));
+        if (!areaTable.Success)
+            throw new InvalidDataException($"Client area table not found in {clientAreaPath}.");
+        var clientAreas = ClientAreaEntry.Matches(areaTable.Groups["entries"].Value)
+            .Select(match => DecodeLuaString(match.Groups["key"].Value))
+            .ToHashSet(StringComparer.Ordinal);
+        if (clientAreas.Count == 0)
+            throw new InvalidDataException($"Client area table is empty in {clientAreaPath}.");
         foreach (var path in Directory.EnumerateFiles(addonPath, "*.lua", SearchOption.AllDirectories))
         {
             var relativePath = Path.GetRelativePath(addonPath, path).Replace('\\', '/');
@@ -68,7 +83,8 @@ public static class LocalizationReport
                     continue;
 
                 var key = DecodeLuaString(token.Groups["key"].Value);
-                if (key.Length == 0 || ClientClasses.Contains(key))
+                if (key.Length == 0 || ClientClasses.Contains(key) ||
+                    (token.Groups["catalog"].Value == "Z" && clientAreas.Contains(key)))
                     continue;
                 if (!references.TryGetValue(key, out var files))
                 {

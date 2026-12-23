@@ -720,9 +720,9 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
 end
 
 local zoneAliases = {
-    [LBIS.L["Blackrock Spire"]] = { LBIS.L["Lower Blackrock Spire"], LBIS.L["Upper Blackrock Spire"] },
-    [LBIS.L["Scholomance"]] = { LBIS.L["Darkmaster Gandling - Scholomance"] },
-    [LBIS.L["Stratholme"]] = { LBIS.L["Stratholme Live"] },
+    [LBIS.Z["Blackrock Spire"]] = { LBIS.Z["Lower Blackrock Spire"], LBIS.Z["Upper Blackrock Spire"] },
+    [LBIS.Z["Scholomance"]] = { LBIS.Z["Darkmaster Gandling - Scholomance"] },
+    [LBIS.Z["Stratholme"]] = { LBIS.Z["Stratholme Live"] },
 };
 
 function LBIS:IsInZone(specItem)
@@ -731,15 +731,14 @@ function LBIS:IsInZone(specItem)
 
     if selectedZone == LBIS.L["All"] then
         return true;
-    elseif strfind(zone, LBIS:GetZoneDisplay(selectedZone), 1, true) ~= nil
-        or strfind(zone, selectedZone, 1, true) ~= nil then
+    elseif strfind(zone, selectedZone, 1, true) ~= nil then
         return true;
     end
 
     local aliases = zoneAliases[selectedZone];
     if aliases then
         for _, alias in ipairs(aliases) do
-            if zone == alias or zone == LBIS:GetZoneDisplay(alias) then
+            if zone == alias then
                 return true;
             end
         end

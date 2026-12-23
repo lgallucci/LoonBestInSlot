@@ -78,6 +78,12 @@ dofile("LoonBestInSlot/Localization/localization.ui.zhTW.lua")
 CALENDAR_CREATE = "Client Create"
 CANCEL = "Client Cancel"
 dofile("LoonBestInSlot/Localization/localization.ui.client.lua")
+local clientAreas = {
+	[16620] = "Client Alcaz", [1519] = "Client Stormwind",
+	[3] = "Client Badlands", [2057] = "Client Scholomance", [1583] = "Client Spire",
+}
+C_Map = { GetAreaInfo = function(id) return clientAreas[id] or "Area "..id end }
+dofile("LoonBestInSlot/Localization/localization.zones.lua")
 function LBIS:CreateDropdown(options, width)
 	local dropdown = widget()
 	dropdown.options = options
@@ -274,12 +280,6 @@ strsplit = function(separator, text)
 	end
 end
 gsub, strfind = string.gsub, string.find
-local clientAreas = {
-	[16620] = "Client Alcaz", [1519] = "Client Stormwind",
-	[3] = "Client Badlands", [2057] = "Client Scholomance", [1583] = "Client Spire",
-}
-C_Map = { GetAreaInfo = function(id) return clientAreas[id] end }
-dofile("LoonBestInSlot/Localization/localization.zones.lua")
 dofile("LoonBestInSlot/Common.lua")
 LBIS.UserItems = {}
 LBIS.BrowserWindow.Window.ScrollFrame = widget()
@@ -312,12 +312,12 @@ assertSourceCaption("Profession", "0", "2", "Skill:")
 
 local originalLocale = GetLocale
 GetLocale = function() return "deDE" end
-assert(LBIS:GetZoneDisplay("Saved Alcaz & Saved Stormwind~Unknown") ==
+assert(LBIS:GetZoneDisplay("Alcaz Prison & Stormwind City~Unknown") ==
 	"Client Alcaz & Client Stormwind~Unknown", "composite locations must preserve their separators")
 assert(LBIS:GetZoneDisplay("Badlands, Eastern Kingdoms") == "Client Badlands, Eastern Kingdoms",
 	"compound source descriptions must preserve their non-zone text")
-assert(LBIS:GetZoneDisplay("Saved Badlands - Scholomance") == "Client Badlands - Client Scholomance",
-	"compound locations may combine translated and English zone names")
+assert(LBIS:GetZoneDisplay("Badlands - Scholomance") == "Client Badlands - Client Scholomance",
+	"compound locations must translate both zone names")
 assertSourceCaption("Drop", "0", LBIS.Z["Alcaz Prison"], "Source - Client Alcaz")
 dofile("LoonBestInSlot/DB/ItemSources.lua")
 local alcazSource = LBIS.ItemSources[276732]
@@ -332,41 +332,63 @@ assert(foundAlcaz and alcazSource.SourceLocation == "Client Alcaz",
 assert(LBIS.ItemSources[279833].SourceLocation == "Client Stormwind & Client Alcaz",
 	"compound item source locations must use both client area names")
 local zoneDropdown = dropdowns[6]
-assert(zoneDropdown.options.displayFunc("Saved Alcaz") == "Client Alcaz",
-	"zone filters must display the client name")
-zoneDropdown.options.changeFunc(zoneDropdown, "Saved Alcaz")
-assert(LBISSettings.SelectedZone == "Saved Alcaz" and LBIS:IsInZone(alcazSource)
+zoneDropdown.options.changeFunc(zoneDropdown, "Client Alcaz")
+assert(LBISSettings.SelectedZone == "Client Alcaz" and LBIS:IsInZone(alcazSource)
 	and LBIS:IsInZone(LBIS.ItemSources[279833]),
-	"client display names must not change saved zone filters or matching")
-LBISSettings.SelectedZone = "Saved Scholomance"
+	"client zone selections must match individual and compound source locations")
+LBISSettings.SelectedZone = "Client Scholomance"
 assert(LBIS:IsInZone({ SourceLocation = LBIS.Z["Darkmaster Gandling - Scholomance"] }),
-	"saved zone filters must still match translated source aliases")
-LBISSettings.SelectedZone = "Saved Spire"
+	"client zone selections must match translated source aliases")
+LBISSettings.SelectedZone = "Client Spire"
 assert(LBIS:IsInZone({ SourceLocation = LBIS.Z["Lower Blackrock Spire"] }),
-	"saved filters must still match wing aliases when their client name differs")
-LBISSettings.SelectedZone = "Saved Alcaz"
-C_Map.GetAreaInfo = function(id) return "Area "..id end
+	"client zone selections must match wing aliases when their names differ")
+LBISSettings.SelectedZone = "Client Alcaz"
 for _, zone in ipairs(zoneDropdown.options.items) do
 	if type(zone) == "table" then
 		for _, dungeon in ipairs(zone.items) do
-			assert(zoneDropdown.options.displayFunc(dungeon):match("^Area %d+$"),
+			assert(dungeon:match("^Area %d+$") or dungeon:match("^Client "),
 				"missing client area for dungeon "..dungeon)
 		end
 	elseif zone ~= "All" then
-		assert(zoneDropdown.options.displayFunc(zone):match("^Area %d+$"),
+		assert(zone:match("^Area %d+$") or zone:match("^Client "),
 			"missing client area for raid "..zone)
 	end
 end
+local liveZoneDropdown = LBIS:CreateDropdown(zoneDropdown.options, 220)
+liveZoneDropdown:SetSelectedValue("Client Alcaz")
+local zoneRadios = {}
+local zoneMenu = {
+	CreateRadio = function(_, text, isSelected, onSelect, value)
+		table.insert(zoneRadios, { text = text, isSelected = isSelected, onSelect = onSelect, value = value })
+	end,
+	SetScrollMode = function() end,
+}
+zoneMenu.CreateButton = function() return zoneMenu end
+liveZoneDropdown.setupMenu(nil, zoneMenu)
+local alcazRadio, raidRadio
+for _, radio in ipairs(zoneRadios) do
+	if radio.value == "Client Alcaz" then alcazRadio = radio end
+	if radio.value == LBIS.Z["Hyjal Summit"] then raidRadio = radio end
+end
+assert(alcazRadio and alcazRadio.text == "Client Alcaz" and alcazRadio.isSelected("Client Alcaz")
+	and raidRadio and raidRadio.text == LBIS.Z["Hyjal Summit"],
+	"nested dungeon and top-level raid options must use client names")
+alcazRadio.onSelect(alcazRadio.value)
+assert(LBISSettings.SelectedZone == "Client Alcaz" and
+	liveZoneDropdown.translator({ data = "Client Alcaz" }) == "Client Alcaz",
+	"selecting a zone must store and display its client name")
 C_Map.GetAreaInfo = function(id) return clientAreas[id] end
 clientAreas[16620] = "Alcaz Prison"
-assert(LBIS:GetZoneDisplay("Saved Alcaz") == "Saved Alcaz",
-	"an English client name must not replace an existing translation")
+assert(LBIS.Z["Alcaz Prison"] == "Alcaz Prison",
+	"mapped zones must use the client name even when it matches English")
 clientAreas[16620] = ""
-assert(LBIS:GetZoneDisplay("Saved Alcaz") == "Saved Alcaz", "empty client names must fall back")
+assert(LBIS.Z["Alcaz Prison"] == "Alcaz Prison", "empty client names must retain the zone key")
 clientAreas[16620] = nil
-assert(LBIS:GetZoneDisplay("Saved Alcaz") == "Saved Alcaz", "missing client names must fall back")
+assert(LBIS.Z["Alcaz Prison"] == "Alcaz Prison", "missing client names must retain the zone key")
 C_Map = nil
-assert(LBIS:GetZoneDisplay("Saved Alcaz") == "Saved Alcaz", "a missing area API must fall back")
+assert(LBIS.Z["Alcaz Prison"] == "Alcaz Prison", "a missing area API must retain the zone key")
+assert(LBIS.Z["Lower Blackrock Spire"] == "Saved Lower Spire",
+	"unmapped locations must retain their legacy translations")
 clientAreas[16620] = "Client Alcaz"
 C_Map = { GetAreaInfo = function(id) return clientAreas[id] end }
 GetLocale = originalLocale

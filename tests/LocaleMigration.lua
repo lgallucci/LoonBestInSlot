@@ -11,6 +11,7 @@ LBIS = { L = setmetatable({ Mage = "Magier" }, { __index = function(_, key) retu
 GetLocale = function() return "deDE" end
 dofile("LoonBestInSlot/Localization/localization.deDE.lua")
 dofile("LoonBestInSlot/Localization/localization.ui.lua")
+dofile("LoonBestInSlot/Localization/localization.zones.lua")
 dofile("LoonBestInSlot/Common.lua")
 dofile("LoonBestInSlot/Settings.lua")
 LibStub = function(name)

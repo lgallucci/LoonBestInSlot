@@ -66,18 +66,9 @@ local clientAreas = {
     { "Zul'Gurub", 1977 },
 };
 
-local areasByStoredName = {};
-local function addAreaName(name, area)
-    local existing = areasByStoredName[name];
-    if existing == nil then
-        areasByStoredName[name] = area;
-    elseif existing and existing[2] ~= area[2] then
-        areasByStoredName[name] = false;
-    end
-end
+local areasByKey = {};
 for _, area in ipairs(clientAreas) do
-    addAreaName(area[1], area);
-    addAreaName(LBIS.L[area[1]], area);
+    areasByKey[area[1]] = area;
 end
 
 function LBIS:GetZoneDisplay(text)
@@ -85,13 +76,10 @@ function LBIS:GetZoneDisplay(text)
 
     local function translatePart(part)
         local leading, name, trailing = part:match("^(%s*)(.-)(%s*)$");
-        local area = areasByStoredName[name];
+        local area = areasByKey[name];
         if area then
             local clientName = C_Map.GetAreaInfo(area[2]);
-            local englishName = area[3] or area[1];
-            local locale = GetLocale();
-            if type(clientName) == "string" and clientName ~= "" and
-                (locale == "enUS" or locale == "enGB" or clientName ~= englishName or name == area[1]) then
+            if type(clientName) == "string" and clientName ~= "" then
                 return leading..clientName..trailing, true;
             end
             return part, true;
@@ -112,6 +100,9 @@ end
 
 LBIS.Z = setmetatable({}, {
     __index = function(_, key)
+        if areasByKey[key] then
+            return LBIS:GetZoneDisplay(key);
+        end
         return LBIS:GetZoneDisplay(LBIS.L[key]);
     end,
 });

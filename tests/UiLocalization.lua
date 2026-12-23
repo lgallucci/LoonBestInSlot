@@ -60,8 +60,6 @@ for locale in pairs(legacyLocales) do
     dofile("LoonBestInSlot/Localization/localization."..locale..".lua")
     dofile("LoonBestInSlot/Localization/localization.zones.lua")
     for zone, id in pairs({ ["Alcaz Prison"] = 16620, ["The Deadmines"] = 1581, ["Hyjal Summit"] = 16597 }) do
-        assert(LBIS:GetZoneDisplay(LBIS.L[zone]) == "Client area "..id,
-            locale.." must resolve the existing zone label for "..zone)
         assert(LBIS.Z[zone] == "Client area "..id, locale.." source locations must use the client name")
     end
 end

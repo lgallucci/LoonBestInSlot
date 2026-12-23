@@ -302,11 +302,11 @@ Assert(parsedSixtySim.Item2.Count == 3 &&
     parsedSixtySim.Item2[603].Slot == "Ring" &&
     parsedSixtySim.Item1[604].Slot == "Ring",
     "SixtySim gear pages should import BIS items, alternatives, normalized slots, and enchants.");
-var sixtySimMappings = SixtySimImporter.GetMappings("Phase 1");
+var sixtySimMappings = SixtySimImporter.GetMappings("Raid");
 Assert(sixtySimMappings.Any(mapping => mapping.ClassName == "Warrior" && mapping.SpecName == "Fury" &&
     mapping.WebAddress == "https://sixtysim.com/guides/warrior/fury/gear/?fight=bench3&gear=phase1"),
     "SixtySim mappings should use the selected fight and Phase 1 gear page.");
-Assert(SixtySimImporter.SpecNames.Contains("PriestDiscipline") &&
+Assert(SixtySimImporter.GearSets.Contains("Raid") && SixtySimImporter.SpecNames.Contains("PriestDiscipline") &&
     sixtySimMappings.Any(mapping => mapping.ClassName == "Priest" && mapping.SpecName == "Discipline" &&
         mapping.GearSet == "Raid" &&
         mapping.WebAddress == "https://sixtysim.com/guides/priest/discipline/gear/?fight=bench3&gear=phase1"),
@@ -315,7 +315,7 @@ Console.WriteLine("SixtySim guide parser tests passed.");
 
 if (args.Contains("--sixtysim-live"))
 {
-    var restoration = SixtySimImporter.GetMappings("Phase 1")
+    var restoration = SixtySimImporter.GetMappings("Raid")
         .Single(mapping => mapping.ClassName == "Druid" && mapping.SpecName == "Restoration");
     Dictionary<int, ItemSpec>? liveItems = null;
     await Common.LoadFromWebPages(new[] { restoration.WebAddress }, (address, doc) =>
@@ -363,6 +363,12 @@ try
     Directory.CreateDirectory(Path.Combine(localizationTestPath, "DB"));
     Directory.CreateDirectory(Path.Combine(localizationTestPath, "UI"));
     Directory.CreateDirectory(Path.Combine(localizationTestPath, "Localization"));
+    File.WriteAllText(Path.Combine(localizationTestPath, "Localization", "localization.zones.lua"), """
+        local clientAreas = {
+            { "Client Zone", 123 },
+            { "Shared Zone", 456 },
+        };
+        """);
     var itemSourcePath = Path.Combine(localizationTestPath, "DB", "roundtrip-items.lua");
     var itemSources = new SortedDictionary<int, ItemSource>
     {
@@ -452,6 +458,18 @@ try
         !localizationReport.Contains("  Druid [") &&
         before == File.ReadAllText(Path.Combine(localizationTestPath, "Localization", "localization.deDE.lua")),
         "Localization reports must count static keys, flag invalid assignments, and leave locale files unchanged.");
+
+    File.WriteAllText(Path.Combine(localizationTestPath, "UI", "Test.lua"), """
+        LBIS.Z["Client Zone"]
+        LBIS.Z["Shared Zone"]
+        LBIS.L["Shared Zone"]
+        LBIS.Z["Unknown Zone"]
+        """);
+    var zoneReport = LocalizationReport.Generate(localizationTestPath);
+    Assert(!zoneReport.Contains("  Client Zone [") &&
+        zoneReport.Contains("  Shared Zone [UI/Test.lua]") &&
+        zoneReport.Contains("  Unknown Zone [UI/Test.lua]"),
+        "Only mapped zone references should be excluded; direct legacy and unmapped zone references still need translations.");
 
     var professionKeys = new[] { "Engineering (125)", "Engineering (130)", "Engineering (140)", "Missing" };
     var professionLabels = new Dictionary<string, string> { ["Engineering"] = "Ingenieurskunst" };

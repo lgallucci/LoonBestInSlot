@@ -33,6 +33,7 @@ end
 
 LBIS = { L = setmetatable({}, { __index = function(_, key) return key end }) }
 dofile("LoonBestInSlot/Localization/localization.ui.lua")
+dofile("LoonBestInSlot/Localization/localization.zones.lua")
 LBISSettings = { SelectedSpec = "Mage: Fire", SelectedGearSet = "All", SelectedEditGearSet = "PreRaid", SelectedRank = "All", Tooltip = { FireMage = true } }
 LBISServerSettings = { CustomSpecs = {}, CustomList = {}, CustomGuideSets = {} }
 dofile("LoonBestInSlot/Common.lua")

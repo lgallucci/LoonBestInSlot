@@ -58,6 +58,7 @@ CreateFrame = function(_, name)
     return frame
 end
 
+dofile("LoonBestInSlot/Localization/localization.zones.lua")
 dofile("LoonBestInSlot/Common.lua")
 dofile("LoonBestInSlot/UserItemCache.lua")
 dofile("LoonBestInSlot/UI/LootBrowser.lua")
