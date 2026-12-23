@@ -60,6 +60,12 @@ LBIS = {
 	},
 	SearchFrame = { CreateSearch = function() end },
 }
+LBIS.L["Alcaz Prison"] = "Saved Alcaz"
+LBIS.L["Stormwind City"] = "Saved Stormwind"
+LBIS.L["Badlands"] = "Saved Badlands"
+LBIS.L["Scholomance"] = "Saved Scholomance"
+LBIS.L["Blackrock Spire"] = "Saved Spire"
+LBIS.L["Lower Blackrock Spire"] = "Saved Lower Spire"
 dofile("LoonBestInSlot/Localization/localization.ui.lua")
 GetLocale = function() return os.getenv("LBIS_TEST_LOCALE") or "enUS" end
 dofile("LoonBestInSlot/Localization/localization.ui.deDE.lua")
@@ -268,6 +274,12 @@ strsplit = function(separator, text)
 	end
 end
 gsub, strfind = string.gsub, string.find
+local clientAreas = {
+	[16620] = "Client Alcaz", [1519] = "Client Stormwind",
+	[3] = "Client Badlands", [2057] = "Client Scholomance", [1583] = "Client Spire",
+}
+C_Map = { GetAreaInfo = function(id) return clientAreas[id] end }
+dofile("LoonBestInSlot/Localization/localization.zones.lua")
 dofile("LoonBestInSlot/Common.lua")
 LBIS.UserItems = {}
 LBIS.BrowserWindow.Window.ScrollFrame = widget()
@@ -297,6 +309,67 @@ assertSourceCaption("Transmute", "2", "", "Localized source:")
 assertSourceCaption("Profession", "0", "2", "Localized skill:")
 SKILL = nil
 assertSourceCaption("Profession", "0", "2", "Skill:")
+
+local originalLocale = GetLocale
+GetLocale = function() return "deDE" end
+assert(LBIS:GetZoneDisplay("Saved Alcaz & Saved Stormwind~Unknown") ==
+	"Client Alcaz & Client Stormwind~Unknown", "composite locations must preserve their separators")
+assert(LBIS:GetZoneDisplay("Badlands, Eastern Kingdoms") == "Client Badlands, Eastern Kingdoms",
+	"compound source descriptions must preserve their non-zone text")
+assert(LBIS:GetZoneDisplay("Saved Badlands - Scholomance") == "Client Badlands - Client Scholomance",
+	"compound locations may combine translated and English zone names")
+assertSourceCaption("Drop", "0", LBIS.Z["Alcaz Prison"], "Source - Client Alcaz")
+dofile("LoonBestInSlot/DB/ItemSources.lua")
+local alcazSource = LBIS.ItemSources[276732]
+local start = #fontStrings
+LBIS.CreateItemRow(widget(), { Id = 276732, Slot = "Head", Bis = "BIS" }, alcazSource)
+local foundAlcaz
+for index = start + 1, #fontStrings do
+	if fontStrings[index].text == "Overseer Wrex - Client Alcaz" then foundAlcaz = true end
+end
+assert(foundAlcaz and alcazSource.SourceLocation == "Client Alcaz",
+	"item database source locations must use client area names")
+assert(LBIS.ItemSources[279833].SourceLocation == "Client Stormwind & Client Alcaz",
+	"compound item source locations must use both client area names")
+local zoneDropdown = dropdowns[6]
+assert(zoneDropdown.options.displayFunc("Saved Alcaz") == "Client Alcaz",
+	"zone filters must display the client name")
+zoneDropdown.options.changeFunc(zoneDropdown, "Saved Alcaz")
+assert(LBISSettings.SelectedZone == "Saved Alcaz" and LBIS:IsInZone(alcazSource)
+	and LBIS:IsInZone(LBIS.ItemSources[279833]),
+	"client display names must not change saved zone filters or matching")
+LBISSettings.SelectedZone = "Saved Scholomance"
+assert(LBIS:IsInZone({ SourceLocation = LBIS.Z["Darkmaster Gandling - Scholomance"] }),
+	"saved zone filters must still match translated source aliases")
+LBISSettings.SelectedZone = "Saved Spire"
+assert(LBIS:IsInZone({ SourceLocation = LBIS.Z["Lower Blackrock Spire"] }),
+	"saved filters must still match wing aliases when their client name differs")
+LBISSettings.SelectedZone = "Saved Alcaz"
+C_Map.GetAreaInfo = function(id) return "Area "..id end
+for _, zone in ipairs(zoneDropdown.options.items) do
+	if type(zone) == "table" then
+		for _, dungeon in ipairs(zone.items) do
+			assert(zoneDropdown.options.displayFunc(dungeon):match("^Area %d+$"),
+				"missing client area for dungeon "..dungeon)
+		end
+	elseif zone ~= "All" then
+		assert(zoneDropdown.options.displayFunc(zone):match("^Area %d+$"),
+			"missing client area for raid "..zone)
+	end
+end
+C_Map.GetAreaInfo = function(id) return clientAreas[id] end
+clientAreas[16620] = "Alcaz Prison"
+assert(LBIS:GetZoneDisplay("Saved Alcaz") == "Saved Alcaz",
+	"an English client name must not replace an existing translation")
+clientAreas[16620] = ""
+assert(LBIS:GetZoneDisplay("Saved Alcaz") == "Saved Alcaz", "empty client names must fall back")
+clientAreas[16620] = nil
+assert(LBIS:GetZoneDisplay("Saved Alcaz") == "Saved Alcaz", "missing client names must fall back")
+C_Map = nil
+assert(LBIS:GetZoneDisplay("Saved Alcaz") == "Saved Alcaz", "a missing area API must fall back")
+clientAreas[16620] = "Client Alcaz"
+C_Map = { GetAreaInfo = function(id) return clientAreas[id] end }
+GetLocale = originalLocale
 
 BATTLE_PET_SOURCE_1, BATTLE_PET_SOURCE_2 = "Client drop", "Client quest"
 assert(dropdowns[5].options.displayFunc("Drop") == "Client drop",
@@ -338,4 +411,26 @@ assert(LBIS:GetSourceTypeDisplay("Saved drop") == "Saved drop",
 BATTLE_PET_SOURCE_1 = nil
 assert(LBIS:GetSourceTypeDisplay("Saved drop") == "Saved drop", "missing client strings must fall back")
 GetLocale = previousLocale
+
+dofile("LoonBestInSlot/UI/EnchantList.lua")
+LBISSettings.SelectedSpec, LBISSettings.SelectedSlot = "Mage: Fire", "All"
+LBIS.EnchantsBySpecAndId = { FireMage = { [123] = { Id = 123, Slot = "Head" } } }
+LBIS.EnchantSources = { [123] = {
+	Name = "Enchant", DesignId = "99999", TextureId = "", Source = "Source", SourceLocation = LBIS.Z["Alcaz Prison"],
+} }
+function LBIS.BrowserWindow:UpdateItemsForSpec(update) update(0) end
+function LBIS.BrowserWindow:CreateItemRow(item, source, _, point, create)
+	create(widget(), item, source)
+	return point
+end
+for _, design in ipairs({ "99999", "2" }) do
+	LBIS.EnchantSources[123].DesignId = design
+	local start = #fontStrings
+	LBIS.EnchantList:UpdateItems()
+	local found
+	for index = start + 1, #fontStrings do
+		if fontStrings[index].text == "Client Alcaz" then found = true end
+	end
+	assert(found, "enchant locations must use client area names with and without a design item")
+end
 print("Browser layout regression checks passed")

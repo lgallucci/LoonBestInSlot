@@ -592,6 +592,7 @@ local function createDropDowns(window)
         ['title']=LBIS.UIText.ZoneLabel,
         ['items']= getZoneItems(),
         ['defaultVal']= LBISSettings.SelectedZone,
+        ['displayFunc']= function(value) return LBIS:GetZoneDisplay(value) end,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
             LBISSettings.SelectedZone = dropdown_val;
             LBIS.BrowserWindow:RefreshItems();

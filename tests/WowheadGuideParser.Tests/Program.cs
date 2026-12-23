@@ -363,6 +363,41 @@ try
     Directory.CreateDirectory(Path.Combine(localizationTestPath, "DB"));
     Directory.CreateDirectory(Path.Combine(localizationTestPath, "UI"));
     Directory.CreateDirectory(Path.Combine(localizationTestPath, "Localization"));
+    var itemSourcePath = Path.Combine(localizationTestPath, "DB", "roundtrip-items.lua");
+    var itemSources = new SortedDictionary<int, ItemSource>
+    {
+        [1] = new ItemSource
+        {
+            Name = "Item", SourceType = "LBIS.L[\"Drop\"]", Source = "LBIS.L[\"Boss\"]",
+            SourceNumber = "0", SourceLocation = "\"LBIS.L[example]\"..\"~\"..LBIS.L[\"Alcaz Prison\"]"
+        }
+    };
+    ItemSourceFileManager.WriteItemSources(itemSources, itemSourcePath);
+    var generatedSources = File.ReadAllText(itemSourcePath);
+    Assert(generatedSources.Contains("Source = LBIS.L[\"Boss\"]") &&
+        generatedSources.Contains("SourceLocation = \"LBIS.L[example]\"..\"~\"..LBIS.Z[\"Alcaz Prison\"]"),
+        "Generated item source locations must use zone lookup without altering source names or string literals.");
+    ItemSourceFileManager.WriteItemSources(ItemSourceFileManager.ReadItemSources(itemSourcePath), itemSourcePath);
+    Assert(File.ReadAllText(itemSourcePath) == generatedSources, "Item source zone lookups must survive regeneration.");
+
+    var enchantSourcePath = Path.Combine(localizationTestPath, "DB", "roundtrip-enchants.lua");
+    var enchantSources = new SortedDictionary<int, EnchantSource>
+    {
+        [2] = new EnchantSource
+        {
+            Name = "Enchant", DesignId = 10, Source = "LBIS.L[\"Vendor\"]",
+            SourceLocation = "LBIS.L[\"Stormwind City\"]..\" & \"..LBIS.L[\"Alcaz Prison\"]", TextureId = "10"
+        }
+    };
+    ItemSourceFileManager.WriteEnchantSources(enchantSources, enchantSourcePath);
+    var generatedEnchants = File.ReadAllText(enchantSourcePath);
+    Assert(generatedEnchants.Contains("SourceLocation = LBIS.Z[\"Stormwind City\"]..\" & \"..LBIS.Z[\"Alcaz Prison\"]"),
+        "Generated enchant source locations must use zone lookups.");
+    ItemSourceFileManager.WriteEnchantSources(ItemSourceFileManager.ReadEnchantSources(enchantSourcePath), enchantSourcePath);
+    Assert(File.ReadAllText(enchantSourcePath) == generatedEnchants, "Enchant zone lookups must survive regeneration.");
+    File.Delete(itemSourcePath);
+    File.Delete(enchantSourcePath);
+
     var roundTripPath = Path.Combine(localizationTestPath, "Localization", "roundtrip.lua");
     File.WriteAllText(roundTripPath, "if GetLocale() then\n" +
         LocalizationFileManager.FormatLocalizationAssignment("Eric \"The Swift\"", "Eric \"El Veloz\"") +
@@ -372,7 +407,7 @@ try
         "Existing localization assignments must preserve escaped keys and values when regenerated.");
     File.WriteAllText(Path.Combine(localizationTestPath, "DB", "ItemSources.lua"), """
         LBIS.L["Translated"] = LBIS.L["Missing"]
-        LBIS.L["Same"] = LBIS.L["Empty"]
+        LBIS.L["Same"] = LBIS.Z["Empty"]
         LBIS.L["Eric \"The Swift\""] = LBIS.L['Single']
         LBIS.L["Druid"] = LBIS.L[dynamicKey]
         -- LBIS.L["Commented"]

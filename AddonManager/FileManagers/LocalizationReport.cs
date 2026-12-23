@@ -12,7 +12,7 @@ public static class LocalizationReport
     };
 
     private static readonly Regex LuaTokens = new(
-        """--\[(?<commentEquals>=*)\[.*?\]\k<commentEquals>\]|--[^\r\n]*|(?<reference>LBIS\.L\s*\[\s*(?:"(?<key>(?:\\.|[^"\\])*)"|'(?<key>(?:\\.|[^'\\])*)')\s*\])|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\[(?<stringEquals>=*)\[.*?\]\k<stringEquals>\]""",
+        """--\[(?<commentEquals>=*)\[.*?\]\k<commentEquals>\]|--[^\r\n]*|(?<reference>LBIS\.[LZ]\s*\[\s*(?:"(?<key>(?:\\.|[^"\\])*)"|'(?<key>(?:\\.|[^'\\])*)')\s*\])|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\[(?<stringEquals>=*)\[.*?\]\k<stringEquals>\]""",
         RegexOptions.Singleline | RegexOptions.Compiled);
 
     private static readonly Regex Translation = new(
@@ -29,7 +29,7 @@ public static class LocalizationReport
         var references = ReadReferences(addonPath);
         var report = new StringBuilder();
         report.AppendLine("Legacy localization coverage");
-        report.AppendLine("Static string LBIS.L references only; dynamic keys are not included.");
+        report.AppendLine("Static string LBIS.L and LBIS.Z references only; dynamic keys are not included.");
         report.AppendLine("Class names supplied by the game client are excluded.");
         report.AppendLine("Non-empty translations count as present, even if they match English; correctness is not verified.");
         report.AppendLine();

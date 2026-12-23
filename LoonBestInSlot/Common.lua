@@ -727,17 +727,19 @@ local zoneAliases = {
 
 function LBIS:IsInZone(specItem)
     local zone, _ = gsub(gsub(specItem.SourceLocation, "%(25H%)", "(25)"), "%(10H%)", "(10)")
+    local selectedZone = LBISSettings.SelectedZone;
 
-    if LBISSettings.SelectedZone == LBIS.L["All"] then
+    if selectedZone == LBIS.L["All"] then
         return true;
-    elseif strfind(zone, LBISSettings.SelectedZone, 1, true) ~= nil then
+    elseif strfind(zone, LBIS:GetZoneDisplay(selectedZone), 1, true) ~= nil
+        or strfind(zone, selectedZone, 1, true) ~= nil then
         return true;
     end
 
-    local aliases = zoneAliases[LBISSettings.SelectedZone];
+    local aliases = zoneAliases[selectedZone];
     if aliases then
         for _, alias in ipairs(aliases) do
-            if zone == alias then
+            if zone == alias or zone == LBIS:GetZoneDisplay(alias) then
                 return true;
             end
         end

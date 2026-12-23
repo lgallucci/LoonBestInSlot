@@ -17,4 +17,5 @@
 	<Script file="localization.ruRU.lua" />
 	<Script file="localization.zhCN.lua" />
 	<Script file="localization.zhTW.lua" />
+	<Script file="localization.zones.lua" />
 </Ui>

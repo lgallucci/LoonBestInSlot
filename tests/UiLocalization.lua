@@ -53,6 +53,19 @@ for locale, engineering in pairs({
     assert(LBIS.L["Engineering (999)"] == engineering.." (999)", locale.." must handle additional numeric levels")
 end
 
+C_Map = { GetAreaInfo = function(id) return "Client area "..id end }
+for locale in pairs(legacyLocales) do
+    GetLocale = function() return locale end
+    dofile("LoonBestInSlot/Localization/localization.core.lua")
+    dofile("LoonBestInSlot/Localization/localization."..locale..".lua")
+    dofile("LoonBestInSlot/Localization/localization.zones.lua")
+    for zone, id in pairs({ ["Alcaz Prison"] = 16620, ["The Deadmines"] = 1581, ["Hyjal Summit"] = 16597 }) do
+        assert(LBIS:GetZoneDisplay(LBIS.L[zone]) == "Client area "..id,
+            locale.." must resolve the existing zone label for "..zone)
+        assert(LBIS.Z[zone] == "Client area "..id, locale.." source locations must use the client name")
+    end
+end
+
 local function loadUi(locale, trackOverrides)
     LBIS = {}
     GetLocale = function() return locale end
@@ -79,6 +92,9 @@ for _, file in ipairs(files) do
 end
 assert(assert(manifest:find('file="localization.ui.client.lua"', 1, true)) > previous,
     "Client UI terms must load after the locale catalogs")
+assert(assert(manifest:find('file="localization.zones.lua"', 1, true)) >
+    assert(manifest:find('file="localization.zhTW.lua"', 1, true)),
+    "Zone lookup must load after the legacy locale catalogs")
 
 for _, locale in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ruRU", "zhCN", "zhTW" }) do
     local translations = loadUi(locale, true)

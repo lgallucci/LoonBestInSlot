@@ -32,10 +32,14 @@ Common UI labels use the WoW client's own translations when available, falling
 back to the addon catalog if a client string is absent or only in English.
 Drop, quest, vendor, profession, and reputation source types also use client
 translations for display without changing stored filter values.
-Item and spell names already come from the client. Source names and zones cannot
-yet be looked up reliably because the source data does not contain client IDs.
+Item and spell names already come from the client. Known zones in item and enchant
+sources and the zone filter use client area names, using area IDs from the
+[WoWSims Forever database](https://github.com/wowsims/forever/blob/90ac6342980a6248278ad1833b285864d84d47f9/assets/database/db.json).
+Source locations use `LBIS.Z`; existing translations remain as fallbacks, and
+saved filter values do not change.
+Locations without a confirmed area ID retain their existing translation.
 
-In the guide importer, **Localization Report** lists missing legacy `LBIS.L` entries
+In the guide importer, **Localization Report** lists missing `LBIS.L` and `LBIS.Z` entries
 and their source files without modifying translations. It scans static string keys;
 dynamic keys are not included. Game-provided class names are excluded, and an
 existing translation is counted as present even when it needs review.

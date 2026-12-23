@@ -1,14 +1,15 @@
 ﻿﻿using AddonManager.Models;
+using System.Text.RegularExpressions;
 
 namespace AddonManager.FileManagers;
 
 public static class ItemSourceFileManager
 {
-    public static SortedDictionary<int, ItemSource> ReadItemSources()
+    public static SortedDictionary<int, ItemSource> ReadItemSources(string? path = null)
     {
         SortedDictionary<int, ItemSource> items = new SortedDictionary<int, ItemSource>();
 
-        string[] itemSources = System.IO.File.ReadAllLines(Constants.CombinePath(Constants.AddonPath, @$"\DB\ItemSources.lua"));
+        string[] itemSources = System.IO.File.ReadAllLines(path ?? Constants.CombinePath(Constants.AddonPath, @$"\DB\ItemSources.lua"));
 
         foreach (var itemSource in itemSources)
         {
@@ -181,7 +182,15 @@ public static class ItemSourceFileManager
         return tiers;
     }
 
-    public static void WriteItemSources(SortedDictionary<int, ItemSource> sources)
+    private static readonly Regex SourceLocationTokens = new(
+        """(?<reference>(?<!\w)LBIS\.L\s*\[)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'""",
+        RegexOptions.Compiled);
+
+    private static string FormatSourceLocation(string sourceLocation) =>
+        SourceLocationTokens.Replace(sourceLocation,
+            match => match.Groups["reference"].Success ? "LBIS.Z[" : match.Value);
+
+    public static void WriteItemSources(SortedDictionary<int, ItemSource> sources, string? path = null)
     {
         StringBuilder itemSourceSB = new StringBuilder();
 
@@ -194,14 +203,14 @@ public static class ItemSourceFileManager
                     $"SourceType = {source.Value.SourceType}, " +
                     $"Source = {source.Value.Source}, " +
                     $"SourceNumber = \"{source.Value.SourceNumber}\", " +
-                    $"SourceLocation = {source.Value.SourceLocation}, " +
+                    $"SourceLocation = {FormatSourceLocation(source.Value.SourceLocation)}, " +
                     $"SourceFaction = \"{source.Value.SourceFaction}\" }},");
         }
         itemSourceSB.AppendLine("}");
-        System.IO.File.WriteAllText(Constants.CombinePath(Constants.AddonPath, @$"\\DB\\ItemSources.lua"), itemSourceSB.ToString());
+        System.IO.File.WriteAllText(path ?? Constants.CombinePath(Constants.AddonPath, @$"\\DB\\ItemSources.lua"), itemSourceSB.ToString());
     }
 
-    public static void WriteEnchantSources(SortedDictionary<int, EnchantSource> sources)
+    public static void WriteEnchantSources(SortedDictionary<int, EnchantSource> sources, string? path = null)
     {
         StringBuilder itemSourceSB = new StringBuilder();
 
@@ -213,11 +222,11 @@ public static class ItemSourceFileManager
                     $"Name = \"{source.Value.Name}\", " +
                     $"DesignId = \"{source.Value.DesignId}\", " +
                     $"Source = {source.Value.Source}, " +
-                    $"SourceLocation = {source.Value.SourceLocation}, " +
+                    $"SourceLocation = {FormatSourceLocation(source.Value.SourceLocation)}, " +
                     $"TextureId = \"{source.Value.TextureId}\" }},");
         }
         itemSourceSB.AppendLine("}");
-        System.IO.File.WriteAllText(Constants.CombinePath(Constants.AddonPath, @$"\\DB\\EnchantSources.lua"), itemSourceSB.ToString());
+        System.IO.File.WriteAllText(path ?? Constants.CombinePath(Constants.AddonPath, @$"\\DB\\EnchantSources.lua"), itemSourceSB.ToString());
     }
 
     public static void WriteTierSources(SortedDictionary<int, TierSource> sources)

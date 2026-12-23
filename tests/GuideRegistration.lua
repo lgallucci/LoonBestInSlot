@@ -37,6 +37,7 @@ strsplit = function(separator, value)
 	for part in (value..separator):gmatch("(.-)"..separator) do table.insert(parts, part) end
 	return table.unpack(parts)
 end
+dofile("LoonBestInSlot/Localization/localization.zones.lua")
 dofile("LoonBestInSlot/DB/ItemSources.lua")
 local raidSources = {
 	{ 278457, "Council of Thorns", "Hyjal Summit" },
