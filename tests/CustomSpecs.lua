@@ -32,6 +32,7 @@ CreateFrame = function(_, _, parent)
 end
 
 LBIS = { L = setmetatable({}, { __index = function(_, key) return key end }) }
+dofile("LoonBestInSlot/Localization/localization.ui.lua")
 LBISSettings = { SelectedSpec = "Mage: Fire", SelectedGearSet = "All", SelectedEditGearSet = "PreRaid", SelectedRank = "All", Tooltip = { FireMage = true } }
 LBISServerSettings = { CustomSpecs = {}, CustomList = {}, CustomGuideSets = {} }
 dofile("LoonBestInSlot/Common.lua")
@@ -104,6 +105,8 @@ assert(rows.Head.MoreText.text == "+2", "all default items should be available")
 
 rows.Head.children[7].scripts.OnClick(nil, "LeftButton")
 local editor = LBIS.SearchFrame.Frame.ItemListFrame
+assert(LBIS.SearchFrame.Frame.SearchLabel.text == LBIS.UIText.SearchItemsPrompt:format("Head"),
+	"the item search label must format the selected slot")
 assert(editor.PageText.text == "1 / 2")
 assert(editor.CustomButtons[1].NumberText.text == "1: " and editor.CustomButtons[6].NumberText.text == "6: ",
 	"the first page must show the first six positions")

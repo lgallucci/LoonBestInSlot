@@ -3,25 +3,25 @@ LBIS.NewFeaturesWindow = {
 
 local function showNewFeature(window)
     local headerText = window:CreateFontString(nil, nil, "GameFontNormalLarge");
-    headerText:SetText(LBIS.L["Edit Your Guides"]);
+    headerText:SetText(LBIS.UIText.EditYourGuides);
     headerText:SetPoint("TOP", window, 0, -38);
 
     local sections = {
         {
-            LBIS.L["Edit any guide"],
-            LBIS.L["Select a spec and open the Edit tab. Choose a gear set, then click a slot's edit button to add, remove, reorder, and rank items."],
+            LBIS.UIText.EditAnyGuide,
+            LBIS.UIText.EditAnyGuideHelp,
         },
         {
-            LBIS.L["Manage gear sets"],
-            LBIS.L["Use the Gear Set menu on the Edit tab to create or delete sets. Deleting a set also removes its items."],
+            LBIS.UIText.ManageGearSets,
+            LBIS.UIText.ManageGearSetsHelp,
         },
         {
-            LBIS.L["Create custom specs"],
-            LBIS.L["Choose Create Custom Spec in the Spec menu, select a class, and name your spec and first gear set."],
+            LBIS.UIText.CreateCustomSpecs,
+            LBIS.UIText.CreateCustomSpecsHelp,
         },
         {
-            LBIS.L["Restore a default guide"],
-            LBIS.L["On the Edit tab, use Delete Custom Spec to remove your changes and restore the original guide."],
+            LBIS.UIText.RestoreGuide,
+            LBIS.UIText.RestoreGuideHelp,
         },
     };
 
@@ -65,7 +65,7 @@ function LBIS.NewFeaturesWindow:CreateAndShowWindow()
         window:RegisterForDrag("LeftButton");
 
         local header = window:CreateFontString(nil, nil, "GameFontHighlightMed2");
-        header:SetText(LBIS.L["New Features"]);
+        header:SetText(LBIS.UIText.NewFeatures);
         header:SetPoint("TOP", window, 0, -10);
 
         local topLine = window:CreateLine();

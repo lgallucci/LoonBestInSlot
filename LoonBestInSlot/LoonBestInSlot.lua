@@ -26,5 +26,5 @@ function LBIS:Startup()
 	LBIS:LoadCustomSpecs();
 	LBIS:InitializeUI();
 
-	print("|cffffff00Loon Best In Slot loaded. Type /bis for options.|r");
+	print("|cffffff00"..LBIS.UIText.Startup.."|r");
 end

@@ -39,14 +39,14 @@ function LBIS:PreCacheItems()
     LBIS.AllItemsCached = true;
     --If cache date is updated (because of cache changing) reset the cache
     if (not LBISServerSettings.LastCacheDate or LBISServerSettings.LastCacheDate < LBIS.ReCacheDate) then
-        print("LBIS: Clearing Cache");
+        print(LBIS.UIText.CacheCleared);
         LBISServerSettings.ItemCache = {};
         LBISServerSettings.LastCacheDate = time();
     end
 
     --If language is switched between logins, reset cache
     if (GetLocale() ~= LBISServerSettings.CurrentLocale) then
-        print("LBIS: Clearing Cache because of locale change");
+        print(LBIS.UIText.CacheLocaleChanged);
         LBISServerSettings.CurrentLocale = GetLocale();
         LBISServerSettings.ItemCache = {};
         LBISServerSettings.LastCacheDate = time();
@@ -105,7 +105,7 @@ function LBIS:ReCacheItem(itemId)
 
     LBIS:GetItemInfo(itemId, function(cacheItem)
         if not cacheItem or cacheItem.Name == nil then
-            LBIS:Error("Failed to cache ("..itemId.."): ", cacheItem);
+            LBIS:Error(LBIS.UIText.CacheItemFailed:format(itemId), cacheItem);
         end
     end);
 end
@@ -570,7 +570,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         local window = LBIS.BrowserWindow.Window;
 
         if item == nil or item.Id == nil or item.Link == nil or item.Type == nil then
-            LBIS:Error("Failed Load: "..specItem.Id);
+            LBIS:Error(LBIS.UIText.LoadItemFailed:format(specItem.Id));
         end
         --Create Item Button and Text
 

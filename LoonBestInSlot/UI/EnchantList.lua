@@ -132,7 +132,7 @@ function LBIS.EnchantList:UpdateItems()
             local specEnchantSource = LBIS.EnchantSources[specEnchant.Id];
 
             if specEnchantSource == nil then
-                LBIS:Error("Missing Enchant source: ", specEnchant);
+                LBIS:Error(LBIS.UIText.MissingEnchantSource, specEnchant);
             else
                 if LBIS:IsInSlot(specEnchant) then
                     point = LBIS.BrowserWindow:CreateItemRow(specEnchant, specEnchantSource, LBISSettings.SelectedSpec.."_"..specEnchantSource.Name.."_"..specEnchant.Id, point, createItemRow)

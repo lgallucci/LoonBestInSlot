@@ -1,12 +1,10 @@
 if GetLocale() == "esMX" then
 --  LBIS.L["?? Rank"] = "";
 --  LBIS.L["\"Pyromancer\" Braxton"] = "";
-  LBIS.L["# Best for:"] = "# Mejor para";
   LBIS.L["1200 Tickets - Amulet of the Darkmoon"] = "1200 vales: amuleto de la Luna Negra";
   LBIS.L["1200 Tickets - Orb of the Darkmoon"] = "1200 vales: orbe de la Luna Negra";
   LBIS.L["A Better Ingredient"] = "Un ingrediente mejor";
 --  LBIS.L["A Dusty Tome"] = "";
---  LBIS.L["A gear set with that name already exists."] = "";
 --  LBIS.L["A Lesson in Literacy"] = "";
   LBIS.L["A More Fitting Reward"] = "Una digna recompensa";
 --  LBIS.L["A Revenge Now Bitter"] = "";
@@ -147,7 +145,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Bruegal Ironknuckle"] = "Bruegal Nudoferro";
   LBIS.L["Burning Felguard"] = "Guardia vil ardiente";
   LBIS.L["Burning Steppes"] = "Las Estepas Ardientes";
-  LBIS.L["Cancel"] = "Cancelar";
   LBIS.L["Cannon Master Willey"] = "Maestro cañonero Willey";
   LBIS.L["Cap of the Scarlet Savant"] = "Almete del Sabio Escarlata";
 --  LBIS.L["Captain Dreadrise"] = "";
@@ -164,9 +161,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Chief Ukorz Sandscalp"] = "Jefe Ukorz Cabellarena";
 --  LBIS.L["Chillhowl"] = "";
   LBIS.L["Cho'Rush the Observer"] = "Cho'Rush el Observador";
---  LBIS.L["Choose a valid gear set name."] = "";
---  LBIS.L["Choose a valid spec name."] = "";
---  LBIS.L["Choose Create Custom Spec in the Spec menu, select a class, and name your spec and first gear set."] = "";
   LBIS.L["Chromatic Mantle of the Dawn"] = "Manto del Alba cromático";
 --  LBIS.L["Cinder"] = "";
 --  LBIS.L["City of Dalaran"] = "";
@@ -178,11 +172,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Cookie"] = "Cocinitas";
   LBIS.L["Corruption of Earth and Seed"] = "Corrupción de la tierra y de la semilla";
 --  LBIS.L["Council of Thorns"] = "";
-  LBIS.L["Create"] = "Crear";
---  LBIS.L["Create a gear set for %s:"] = "";
---  LBIS.L["Create a gear set:"] = "";
---  LBIS.L["Create custom specs"] = "";
---  LBIS.L["Create Gear Set"] = "";
 --  LBIS.L["Crimson Battle Mage"] = "";
 --  LBIS.L["Crimson Conjuror"] = "";
   LBIS.L["Crimson Hammersmith"] = "Forjamartillos Carmesí";
@@ -220,14 +209,8 @@ if GetLocale() == "esMX" then
 --  LBIS.L["Defias Strip Miner"] = "";
 --  LBIS.L["Defias Watchman"] = "";
 --  LBIS.L["Del'lynar Songwood"] = "";
-  LBIS.L["Delete"] = "Supr";
---  LBIS.L["Delete Custom Spec"] = "";
---  LBIS.L["Delete custom spec %s? If a default guide exists, it will be restored."] = "";
---  LBIS.L["Delete Gear Set"] = "";
---  LBIS.L["Delete gear set %s and all its items?"] = "";
   LBIS.L["Delivery to Ridgewell"] = "Entrega a Bonacresta";
   LBIS.L["Demonology"] = "Demonología";
---  LBIS.L["Deselect"] = "";
   LBIS.L["Destroy Morphaz"] = "Destruye a Morphaz";
   LBIS.L["Destruction"] = "Destrucción";
   LBIS.L["Deviate Faerie Dragon"] = "Dragón feérico descarriado";
@@ -244,16 +227,12 @@ if GetLocale() == "esMX" then
 --  LBIS.L["Druid of the Fang"] = "";
 --  LBIS.L["Duke Ragereaver"] = "";
   LBIS.L["Dungeon Token"] = "Ficha de mazmorra";
-  LBIS.L["Dungeons"] = "Mazmorras";
 --  LBIS.L["Durgen Dirgehammer"] = "";
   LBIS.L["Duskwing, Oh How I Hate Thee..."] = "Alaocaso, cómo te odio...";
   LBIS.L["Dustwallow Marsh"] = "Marjal Revolcafango";
   LBIS.L["Dustwraith"] = "Ánima de polvo";
   LBIS.L["Earthcaller Halmgar"] = "Clamatierras Halmgar";
   LBIS.L["Eastern Plaguelands"] = "Tierras de la Peste del Este";
-  LBIS.L["Edit"] = "Editar";
---  LBIS.L["Edit any guide"] = "";
---  LBIS.L["Edit Your Guides"] = "";
 --  LBIS.L["Elder Minderel"] = "";
 --  LBIS.L["Elder Shaman Bloodmane"] = "";
 --  LBIS.L["Elder Tangleclaw"] = "";
@@ -274,7 +253,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Enchanting (275)"] = "Encantamiento (275)";
   LBIS.L["Enchanting (300)"] = "Encantamiento (300)";
 --  LBIS.L["Enchanting Trainer"] = "";
-  LBIS.L["Enchants"] = "Encantamientos";
   LBIS.L["Engineering (125)"] = "Ingeniería (125)";
   LBIS.L["Engineering (130)"] = "Ingeniería (130)";
   LBIS.L["Engineering (140)"] = "Ingeniería (140)";
@@ -332,7 +310,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Frost Shock and You"] = "El choque de Escarcha y tú";
   LBIS.L["Fury"] = "Ira";
   LBIS.L["Galgann Firehammer"] = "Galgann Flamartillo";
---  LBIS.L["Gear Set:"] = "";
   LBIS.L["General Angerforge"] = "General Forjainquina";
   LBIS.L["General Drakkisath's Demise"] = "Muerte al general Drakkisath";
 --  LBIS.L["Gharalis the Abyssal"] = "";
@@ -357,7 +334,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Guard Fengus"] = "Guardia Fengus";
   LBIS.L["Guard Mol'dar"] = "Guardia Mol'dar";
   LBIS.L["Guard Slip'kik"] = "Guardia Slip'kik";
---  LBIS.L["Guide not available"] = "";
   LBIS.L["Hands"] = "Manos";
   LBIS.L["Harnessing Shadows"] = "Sombras acechadoras";
   LBIS.L["Head"] = "Cabeza";
@@ -368,7 +344,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Hero of the Stormpike"] = "Héroe Pico Tormenta";
   LBIS.L["Heroes of Old"] = "Los héroes de los antiguos";
   LBIS.L["Hidden Treasures"] = "Tesoros ocultos";
---  LBIS.L["Hide Obsolete Items"] = "";
   LBIS.L["High Chief Winterfall"] = "Gran Jefe Nevada";
   LBIS.L["High Inquisitor Fairbanks"] = "Alto inquisidor Ribalimpia";
   LBIS.L["High Inquisitor Whitemane"] = "Alta inquisidora Melenablanca";
@@ -395,7 +370,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Ironspine"] = "Dorsacerado";
   LBIS.L["Isalien"] = "Isalien";
   LBIS.L["It's Dangerous to Go Alone"] = "Ir solo es peligroso";
-  LBIS.L["Items"] = "Objetos";
   LBIS.L["Jammal'an the Prophet"] = "Jammal'an el Profeta";
   LBIS.L["Jed Runewatcher"] = "Jed Vigía de las Runas";
   LBIS.L["Jergosh the Invoker"] = "Jergosh el Convocador";
@@ -456,7 +430,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Leatherworking (320)"] = "Peletería (320)";
 --  LBIS.L["Leatherworking Trainer"] = "";
   LBIS.L["Ledger from Tanaris"] = "El libro de contabilidad de Tanaris";
-  LBIS.L["Left Click"] = "Clic Izquierdo";
   LBIS.L["Legacy"] = "Legado";
 --  LBIS.L["Legashi Rogue"] = "";
 --  LBIS.L["Legashi Summoner"] = "";
@@ -465,8 +438,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Legs"] = "Piernas";
   LBIS.L["Lethtendris's Web"] = "La membrana de Lethtendris";
   LBIS.L["Look at the Size of It!"] = "¡Mira el tamaño de esto!";
-  LBIS.L["Loon Best In Slot"] = "Loon Mejor en la Tragamonedas";
-  LBIS.L["Loon Best In Slot Browser"] = "Loon Mejor en el navegador de tragamonedas";
 --  LBIS.L["Lord Maldazzar"] = "";
   LBIS.L["Lord Vyletongue"] = "Lord Lenguavil";
 --  LBIS.L["Lorekeeper Lydros"] = "";
@@ -485,7 +456,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Maleki the Pallid"] = "Maleki el Pálido";
 --  LBIS.L["Malor the Zealous"] = "";
 --  LBIS.L["Mana Devourer"] = "";
---  LBIS.L["Manage gear sets"] = "";
 --  LBIS.L["Mapping the Way Forward"] = "";
   LBIS.L["Marduk Blackpool"] = "Marduz Pozonegro";
   LBIS.L["Marksmanship"] = "Puntería";
@@ -516,8 +486,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Neck"] = "Cuello";
   LBIS.L["Necklace Recovery, Take 3"] = "La recuperación del collar, 3ª parte";
   LBIS.L["Nekrum Gutchewer"] = "Nekrum Cometripas";
---  LBIS.L["New Features"] = "";
-  LBIS.L["Next"] = "Sig.";
   LBIS.L["None"] = "Ninguna";
 --  LBIS.L["Nythus the Dreambound"] = "";
   LBIS.L["Obsidian Sentinel"] = "Centinela obsidiana";
@@ -530,11 +498,8 @@ if GetLocale() == "esMX" then
 --  LBIS.L["Olaf"] = "";
 --  LBIS.L["Old Gloomlurker"] = "";
   LBIS.L["Old Serra'kis"] = "Viejo Serra'kis";
---  LBIS.L["On the Edit tab, use Delete Custom Spec to remove your changes and restore the original guide."] = "";
   LBIS.L["Onyxia's Lair"] = "Guarida de Onyxia";
---  LBIS.L["Open Browser Window"] = "";
 --  LBIS.L["Open Season"] = "";
---  LBIS.L["Open Settings"] = "";
   LBIS.L["Operation: Death to Angerforge"] = "Operación: muerte a Forjainquina";
   LBIS.L["Order Must Be Restored"] = "Restaurar el orden";
 --  LBIS.L["Overlord Mugg"] = "";
@@ -552,7 +517,6 @@ if GetLocale() == "esMX" then
 --  LBIS.L["Plunder"] = "";
   LBIS.L["Postmaster Malown"] = "Jefe de correos Gassol";
   LBIS.L["PreRaid"] = "Pre Banda";
-  LBIS.L["Previous"] = "Anterior";
 --  LBIS.L["Primeval Elemental"] = "";
   LBIS.L["Prince Skaldrenox"] = "Príncipe Skaldrenox";
   LBIS.L["Prince Tortheldrin"] = "Príncipe Tortheldrin";
@@ -575,7 +539,6 @@ if GetLocale() == "esMX" then
   LBIS.L["Raid"] = "Banda";
   LBIS.L["Ramstein the Gorger"] = "Ramstein el Empachador";
   LBIS.L["Ranged"] = "Rango/Relíquia";
-  LBIS.L["Rank:"] = "Rango:";
   LBIS.L["Ras Frostwhisper"] = "Ras Murmuhielo";
 --  LBIS.L["Rath'mael"] = "";
   LBIS.L["Rattlegore"] = "Traquesangre";
@@ -590,14 +553,12 @@ if GetLocale() == "esMX" then
   LBIS.L["Reputation"] = "Reputación";
   LBIS.L["Rescue OOX-17/TN!"] = "¡Rescatar a OOX-17/TN!";
   LBIS.L["Restoration"] = "Recuperación";
---  LBIS.L["Restore a default guide"] = "";
   LBIS.L["Restoring the Necklace"] = "Restaurar el collar";
   LBIS.L["Retribution"] = "Reprensión";
 --  LBIS.L["Return to Jereman"] = "";
   LBIS.L["Return to Tinkee"] = "Regresa junto a Tinkee";
   LBIS.L["Revered"] = "Venerada";
   LBIS.L["Ribbly Screwspigot"] = "Ribbly Llavenrosca";
-  LBIS.L["Right Click"] = "Clic Derecho";
   LBIS.L["Ring"] = "Anillo";
   LBIS.L["Ring of the Law"] = "Círculo de la Ley";
 --  LBIS.L["Risen Sentry"] = "";
@@ -627,12 +588,7 @@ if GetLocale() == "esMX" then
   LBIS.L["Scorn"] = "Desdén";
   LBIS.L["Searing Gorge"] = "La Garganta de Fuego";
   LBIS.L["Secret Safe"] = "Caja fuerte secreta";
-  LBIS.L["Select"] = "Seleccionar";
---  LBIS.L["Select a gear set first."] = "";
---  LBIS.L["Select a spec and open the Edit tab. Choose a gear set, then click a slot's edit button to add, remove, reorder, and rank items."] = "";
---  LBIS.L["Select a spec first."] = "";
   LBIS.L["Sergeant Bly"] = "Sargento Bly";
-  LBIS.L["Settings"] = "Configuración";
   LBIS.L["Shade of Eranikus"] = "Sombra de Eranikus";
 --  LBIS.L["Shade of Hakkar"] = "";
 --  LBIS.L["Shade of the Archmage"] = "";
@@ -645,8 +601,6 @@ if GetLocale() == "esMX" then
 --  LBIS.L["Shaw Needs To Know"] = "";
   LBIS.L["Shirt"] = "Camisa";
   LBIS.L["Shoulder"] = "Hombros";
-  LBIS.L["Show Minimap Button"] = "Botón Mostrar minimapa";
-  LBIS.L["Show Tooltip"] = "Mostrar Descripción Emergente";
 --  LBIS.L["Sigrun Ironhew"] = "";
 --  LBIS.L["Slavecrusher Grox"] = "";
   LBIS.L["Sneed's Shredder"] = "Machacador de Sneed";
@@ -735,7 +689,6 @@ if GetLocale() == "esMX" then
 --  LBIS.L["The Drowned City"] = "";
 --  LBIS.L["The Dying Ancients"] = "";
   LBIS.L["The Emerald Dream..."] = "El Sueño Esmeralda";
---  LBIS.L["The gear set no longer exists."] = "";
   LBIS.L["The God Hakkar"] = "El dios Hakkar";
   LBIS.L["The Greatest Race of Hunters"] = "La mejor raza de cazadores";
   LBIS.L["The Green Drake"] = "El draco verde";
@@ -752,7 +705,6 @@ if GetLocale() == "esMX" then
 --  LBIS.L["The Questioner"] = "";
   LBIS.L["The Rise of the Machines"] = "La revuelta de las máquinas";
   LBIS.L["The Scarlet Oracle, Demetria"] = "El Oráculo Escarlata, Demetria";
---  LBIS.L["The selected spec has changed."] = "";
 --  LBIS.L["The Seven"] = "";
   LBIS.L["The Shaper's Terrace"] = "El Bancal del Creador";
   LBIS.L["The Stockade"] = "Las Mazmorras";
@@ -804,7 +756,6 @@ if GetLocale() == "esMX" then
 --  LBIS.L["UpdatedRewards changed"] = "";
   LBIS.L["Upper Blackrock Spire"] = "Cumbre de Roca Negra Superior";
   LBIS.L["Urok Doomhowl"] = "Urok Aullasino";
---  LBIS.L["Use the Gear Set menu on the Edit tab to create or delete sets. Deleting a set also removes its items."] = "";
 --  LBIS.L["Var'Taka"] = "";
 --  LBIS.L["Various Bosses"] = "";
 --  LBIS.L["Varo'then's Ghost"] = "";
@@ -834,7 +785,6 @@ if GetLocale() == "esMX" then
 --  LBIS.L["Weapon Technician"] = "";
 --  LBIS.L["Well of Sorrow"] = "";
   LBIS.L["Western Plaguelands"] = "Tierras de la Peste del Oeste";
-  LBIS.L["Window Scale"] = "Escala de Ventana";
   LBIS.L["Winterfall Activity"] = "Actividad de los Nevada";
   LBIS.L["Winterspring"] = "Cuna del Invierno";
 --  LBIS.L["Witch Doctor Ti'ik"] = "";

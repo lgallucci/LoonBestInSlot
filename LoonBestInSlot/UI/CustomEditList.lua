@@ -132,12 +132,12 @@ function LBIS.CustomEditList:CreateGearSet(specId, name)
     name = strtrim(name);
     local sets = self:GetGearSets(specId);
     if not LBIS.ClassSpec[specId] or not LBIS:IsValidGearSetName(name) then
-        LBIS:Error(LBIS.L["Choose a valid gear set name."]);
+        LBIS:Error(LBIS.UIText.ChooseGearSetName);
         return false;
     end
     for existing in pairs(sets) do
         if existing:lower() == name:lower() then
-            LBIS:Error(LBIS.L["A gear set with that name already exists."]);
+            LBIS:Error(LBIS.UIText.DuplicateGearSet);
             return false;
         end
     end
@@ -150,7 +150,7 @@ end
 function LBIS.CustomEditList:DeleteGearSet(specId, name)
     local sets = self:GetGearSets(specId);
     if not LBIS.ClassSpec[specId] or not name or not sets[name] then
-        LBIS:Error(LBIS.L["The gear set no longer exists."]);
+        LBIS:Error(LBIS.UIText.MissingGearSet);
         return false;
     end
     sets[name] = nil;

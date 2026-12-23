@@ -110,7 +110,7 @@ function LBIS.ItemList:UpdateItems()
             local specItemSource = LBIS.ItemSources[specItem.Id];
             if specItemSource == nil then
                 if not missingSources[specItem.Id] then
-                    LBIS:Error("Missing item source: ", specItem);
+                    LBIS:Error(LBIS.UIText.MissingItemSource, specItem);
                     missingSources[specItem.Id] = true;
                 end
                 specItemSource = { Name = "Not Available", SourceType = "Not Available", Source = "Not Available", SourceLocation = "Not Available", SourceNumber = "0", SourceFaction = "B" };

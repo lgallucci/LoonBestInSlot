@@ -56,6 +56,15 @@ LBIS = {
 	},
 	SearchFrame = { CreateSearch = function() end },
 }
+dofile("LoonBestInSlot/Localization/localization.ui.lua")
+GetLocale = function() return os.getenv("LBIS_TEST_LOCALE") or "enUS" end
+dofile("LoonBestInSlot/Localization/localization.ui.deDE.lua")
+dofile("LoonBestInSlot/Localization/localization.ui.es.lua")
+dofile("LoonBestInSlot/Localization/localization.ui.frFR.lua")
+dofile("LoonBestInSlot/Localization/localization.ui.koKR.lua")
+dofile("LoonBestInSlot/Localization/localization.ui.ruRU.lua")
+dofile("LoonBestInSlot/Localization/localization.ui.zhCN.lua")
+dofile("LoonBestInSlot/Localization/localization.ui.zhTW.lua")
 function LBIS:CreateDropdown(options, width)
 	local dropdown = widget()
 	dropdown.options = options
@@ -101,6 +110,9 @@ local popup
 StaticPopup_Show = function(name, text, _, data) popup = { name = name, text = text, data = data } end
 
 dofile("LoonBestInSlot/UI/LootBrowser.lua")
+assert(StaticPopupDialogs.LBIS_CREATE_CUSTOM_SPEC.text == LBIS.UIText.CreateCustomSpecPrompt)
+assert(StaticPopupDialogs.LBIS_DELETE_GEAR_SET.text == LBIS.UIText.DeleteGearSetPrompt)
+assert(StaticPopupDialogs.LBIS_CREATE_GEAR_SET.button1 == LBIS.UIText.Create)
 local refreshes = 0
 local refreshItems = LBIS.BrowserWindow.RefreshItems
 LBIS.BrowserWindow.RefreshItems = function(self)
@@ -108,6 +120,9 @@ LBIS.BrowserWindow.RefreshItems = function(self)
 	self:RefreshGearSetDropdown()
 end
 LBIS.BrowserWindow:CreateBrowserWindow()
+assert(dropdowns[3].options.title == LBIS.UIText.GearSetLabel)
+assert(dropdowns[1].options.title == LBIS.UIText.SpecLabel)
+assert(dropdowns[1].options.actionItems[1].text == LBIS.UIText.CreateCustomSpec)
 
 local dropdownTop = dropdowns[4].points.TOPLEFT[3]
 local scrollTop = frames.ScrollFrame.points.TOPLEFT[2]
@@ -223,8 +238,8 @@ frames.LootBrowserWindowFeatureButton.scripts.OnClick()
 assert(featureWindow.showCount == 3, "the feature button must reopen the announcement")
 local foundHeading, foundInstructions = false, false
 for _, fontString in ipairs(fontStrings) do
-	if fontString.text == "Edit Your Guides" then foundHeading = true end
-	if fontString.text == "Select a spec and open the Edit tab. Choose a gear set, then click a slot's edit button to add, remove, reorder, and rank items." then
+	if fontString.text == LBIS.UIText.EditYourGuides then foundHeading = true end
+	if fontString.text == LBIS.UIText.EditAnyGuideHelp then
 		foundInstructions = true
 	end
 end

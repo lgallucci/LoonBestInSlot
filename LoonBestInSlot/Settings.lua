@@ -80,8 +80,8 @@ LBISServerSettingsDefault =
 local function CreateAdditionalOptions(lbis_options)
 	lbis_options.args["hideObsolete"] = {
 		type = "toggle",
-		name = LBIS.L["Hide Obsolete Items"],
-		desc = LBIS.L["Hide Obsolete Items"],
+		name = LBIS.UIText.HideObsoleteItems,
+		desc = LBIS.UIText.HideObsoleteItems,
 		get = function(info) return LBISSettings.HideObsolete end,
 		set = function(info, val) LBISSettings.HideObsolete = val end,
 		width = 1.1,
@@ -90,12 +90,12 @@ local function CreateAdditionalOptions(lbis_options)
 	lbis_options.args["windowScale"] = {
         type = "select",
             values = {
-                [1] = "Small",
-                [1.2] = "Medium",
-                [1.4] = "Large",
+                [1] = LBIS.UIText.ScaleSmall,
+                [1.2] = LBIS.UIText.ScaleMedium,
+                [1.4] = LBIS.UIText.ScaleLarge,
             },
-		name = LBIS.L["Window Scale"],
-		desc = LBIS.L["Window Scale"],
+		name = LBIS.UIText.WindowScale,
+		desc = LBIS.UIText.WindowScale,
 		get = function(info) return LBISSettings.WindowScale end,
 		set = function(info, val) LBISSettings.WindowScale = val end,
 		width = 1.1,
@@ -119,8 +119,8 @@ local function CreateClassOptions(lbis_options)
 	end
 	lbis_options.args["selectAll"] = {
 		type = "execute",
-		name = LBIS.L["Select"].." "..LBIS.L["All"],
-		desc = LBIS.L["Select"].." "..LBIS.L["All"],
+		name = LBIS.UIText.SelectAll,
+		desc = LBIS.UIText.SelectAll,
 		confirm = false,
 		func = function(info, val) SetAllTooltips(true); end,
 		width = 1.6,
@@ -128,8 +128,8 @@ local function CreateClassOptions(lbis_options)
 	};
 	lbis_options.args["deSelectAll"] = {
 		type = "execute",
-		name = LBIS.L["Deselect"].." "..LBIS.L["All"],
-		desc = LBIS.L["Deselect"].." "..LBIS.L["All"],
+		name = LBIS.UIText.DeselectAll,
+		desc = LBIS.UIText.DeselectAll,
 		confirm = false,
 		func = function(info, val) SetAllTooltips(false); end,
 		width = 1.6,
@@ -145,14 +145,14 @@ local function CreateOptions()
 		args = {
 			spacer0 = {
 				type = "header",
-				name = LBIS.L["Settings"],
+				name = LBIS.UIText.Settings,
 				width = "full",
 				order = 1,
 			},
 			showMinimapButton = {
 				type = "toggle",
-				name = LBIS.L["Show Minimap Button"],
-				desc = LBIS.L["Show Minimap Button"],
+				name = LBIS.UIText.ShowMinimapButton,
+				desc = LBIS.UIText.ShowMinimapButton,
 				get = function(info) return not LBISSettings.minimap.hide end,
 				set = function(info, val)
 						LBIS:ShowHideMiniMap(not val)
@@ -162,7 +162,7 @@ local function CreateOptions()
 			},
 			spacer1 = {
 				type = "header",
-				name = LBIS.L["Show Tooltip"],
+				name = LBIS.UIText.ShowTooltip,
 				width = "full",
 				order = 3,
 			},

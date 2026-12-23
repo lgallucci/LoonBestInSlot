@@ -164,7 +164,7 @@ function LBIS.BrowserWindow:UpdateItemsForSpec(rowFunc)
 
 
     if failedLoad then
-        LBIS:Error("Failed to load one or more items into browser. Type /reload to attempt to fix", "");
+        LBIS:Error(LBIS.UIText.LoadBrowserFailed, "");
     end
 
     window.Container:SetSize(window.ScrollFrame:GetWidth(), window.ScrollFrame:GetHeight());
@@ -182,7 +182,7 @@ end
 local function createTabs(window, content)
 
     local itemListTabButton = CreateFrame("Button", "ContainerTab1", window, "PanelTabButtonTemplate")
-    itemListTabButton:SetText(LBIS.L["Items"]);
+    itemListTabButton:SetText(LBIS.UIText.Items);
     PanelTemplates_TabResize(itemListTabButton);
     itemListTabButton:SetPoint("CENTER", window, "BOTTOMLEFT", 60, -13);
     itemListTabButton:SetScript("OnClick", function(self)
@@ -193,7 +193,7 @@ local function createTabs(window, content)
     end);
 
     local enchantListTabButton = CreateFrame("Button", "ContainerTab2", window, "PanelTabButtonTemplate")
-    enchantListTabButton:SetText(LBIS.L["Enchants"]);
+    enchantListTabButton:SetText(LBIS.UIText.Enchants);
     PanelTemplates_TabResize(enchantListTabButton);
     enchantListTabButton:SetScript("OnClick", function(self)
         PanelTemplates_SetTab(content, 2);
@@ -203,7 +203,7 @@ local function createTabs(window, content)
     end);
 
     local customEditTabButton = CreateFrame("Button", "ContainerTab3", window, "PanelTabButtonTemplate")
-    customEditTabButton:SetText(LBIS.L["Edit"]);
+    customEditTabButton:SetText(LBIS.UIText.Edit);
     PanelTemplates_TabResize(customEditTabButton);
     customEditTabButton:SetScript("OnClick", function(self)
         PanelTemplates_SetTab(content, 3);
@@ -218,7 +218,7 @@ local function createTabs(window, content)
 end
 
 StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC"] = {
-    text = "Create a custom spec name for %s:",
+    text = LBIS.UIText.CreateCustomSpecPrompt,
     button1 = "Create",
     button2 = "Cancel",
     hasEditBox = true,
@@ -233,7 +233,7 @@ StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC"] = {
     OnAccept = function(self, class)
         local specName = strtrim(self.EditBox:GetText());
         if specName == "" then
-            LBIS:Error(LBIS.L["Choose a valid spec name."]);
+            LBIS:Error(LBIS.UIText.ChooseSpecName);
         elseif LBIS:GetSpecId(class..": "..specName) then
             LBIS.BrowserWindow.CreateCustomSpecCallback(class, specName);
         else
@@ -245,9 +245,9 @@ StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC"] = {
 };
 
 StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC_GEAR_SET"] = {
-    text = LBIS.L["Create a gear set for %s:"],
-    button1 = LBIS.L["Create"],
-    button2 = LBIS.L["Cancel"],
+    text = LBIS.UIText.CreateSpecGearSetPrompt,
+    button1 = LBIS.UIText.Create,
+    button2 = LBIS.UIText.Cancel,
     hasEditBox = true,
     maxLetters = 40,
     timeout = 0,
@@ -263,9 +263,9 @@ StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC_GEAR_SET"] = {
 };
 
 StaticPopupDialogs["LBIS_DELETE_CUSTOM_SPEC"] = {
-    text = LBIS.L["Delete custom spec %s? If a default guide exists, it will be restored."],
-    button1 = LBIS.L["Delete"],
-    button2 = LBIS.L["Cancel"],
+    text = LBIS.UIText.DeleteCustomSpecPrompt,
+    button1 = LBIS.UIText.Delete,
+    button2 = LBIS.UIText.Cancel,
     timeout = 0,
     whileDead = true,
     hideOnEscape = true,
@@ -275,9 +275,9 @@ StaticPopupDialogs["LBIS_DELETE_CUSTOM_SPEC"] = {
 };
 
 StaticPopupDialogs["LBIS_CREATE_GEAR_SET"] = {
-    text = LBIS.L["Create a gear set:"],
-    button1 = LBIS.L["Create"],
-    button2 = LBIS.L["Cancel"],
+    text = LBIS.UIText.CreateGearSetPrompt,
+    button1 = LBIS.UIText.Create,
+    button2 = LBIS.UIText.Cancel,
     hasEditBox = true,
     maxLetters = 40,
     timeout = 0,
@@ -289,7 +289,7 @@ StaticPopupDialogs["LBIS_CREATE_GEAR_SET"] = {
     end,
     OnAccept = function(self, specId)
         if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= specId then
-            LBIS:Error(LBIS.L["The selected spec has changed."]);
+            LBIS:Error(LBIS.UIText.SelectedSpecChanged);
         elseif LBIS.CustomEditList:CreateGearSet(specId, self.EditBox:GetText()) then
             LBIS.BrowserWindow:RefreshItems();
         end
@@ -297,9 +297,9 @@ StaticPopupDialogs["LBIS_CREATE_GEAR_SET"] = {
 };
 
 StaticPopupDialogs["LBIS_DELETE_GEAR_SET"] = {
-    text = LBIS.L["Delete gear set %s and all its items?"],
-    button1 = LBIS.L["Delete"],
-    button2 = LBIS.L["Cancel"],
+    text = LBIS.UIText.DeleteGearSetPrompt,
+    button1 = LBIS.UIText.Delete,
+    button2 = LBIS.UIText.Cancel,
     timeout = 0,
     whileDead = true,
     hideOnEscape = true,
@@ -307,7 +307,7 @@ StaticPopupDialogs["LBIS_DELETE_GEAR_SET"] = {
         if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= data.specId
             or LBISSettings.SelectedEditGearSet ~= data.name
             or LBIS.CustomEditList:GetGearSets(data.specId) ~= data.sets then
-            LBIS:Error(LBIS.L["The selected spec has changed."]);
+            LBIS:Error(LBIS.UIText.SelectedSpecChanged);
         elseif LBIS.CustomEditList:DeleteGearSet(data.specId, data.name) then
             LBIS.BrowserWindow:RefreshItems();
         end
@@ -356,11 +356,11 @@ local function createDropDowns(window)
     local spec_opts = {
         ['name']='spec',
         ['parent']=window,
-        ['title']='Spec:',
+        ['title']=LBIS.UIText.SpecLabel,
         ['items']= specList,
         ['actionItems']= {
             {
-                text = "Create Custom Spec",
+                text = LBIS.UIText.CreateCustomSpec,
                 items = createSpecClasses
             }
         },
@@ -395,7 +395,7 @@ local function createDropDowns(window)
     local deleteButton = CreateFrame("Button", nil, window, "UIPanelButtonTemplate");
     deleteButton:SetSize(150, 20);
     deleteButton:SetPoint("TOPLEFT", window, 220, -45);
-    deleteButton:SetText(LBIS.L["Delete Custom Spec"]);
+    deleteButton:SetText(LBIS.UIText.DeleteCustomSpec);
     deleteButton:SetScript("OnClick", function()
         local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
         local spec = LBIS.ClassSpec[specId];
@@ -430,7 +430,7 @@ local function createDropDowns(window)
     local slot_opts = {
         ['name']='slot',
         ['parent']=window,
-        ['title']='Slot:',
+        ['title']=LBIS.UIText.SlotLabel,
         ['items']= { LBIS.L["All"], LBIS.L["Head"], LBIS.L["Shoulder"], LBIS.L["Back"], LBIS.L["Chest"], LBIS.L["Wrist"], 
             LBIS.L["Hands"], LBIS.L["Waist"], LBIS.L["Legs"], LBIS.L["Feet"], LBIS.L["Neck"], LBIS.L["Ring"], LBIS.L["Trinket"], 
             LBIS.L["Main Hand"], LBIS.L["Off Hand"], LBIS.L["Ranged"] },        
@@ -446,7 +446,7 @@ local function createDropDowns(window)
     local gearset_opts = {
         ['name']='gearset',
         ['parent']=window,
-        ['title']=LBIS.L["Gear Set:"],
+        ['title']=LBIS.UIText.GearSetLabel,
         ['items']= { LBIS.L["All"] },
         ['defaultVal']=LBISSettings.SelectedGearSet,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
@@ -463,18 +463,18 @@ local function createDropDowns(window)
 
     local gearSetActions = {
         {
-            text = LBIS.L["Create Gear Set"],
+            text = LBIS.UIText.CreateGearSet,
             func = function()
                 local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
                 if specId then
                     StaticPopup_Show("LBIS_CREATE_GEAR_SET", nil, nil, specId);
                 else
-                    LBIS:Error(LBIS.L["Select a spec first."]);
+                    LBIS:Error(LBIS.UIText.SelectSpecFirst);
                 end
             end
         },
         {
-            text = LBIS.L["Delete Gear Set"],
+            text = LBIS.UIText.DeleteGearSet,
             func = function()
                 local specId, name = LBIS:GetSpecId(LBISSettings.SelectedSpec), LBISSettings.SelectedEditGearSet;
                 if specId and name then
@@ -482,7 +482,7 @@ local function createDropDowns(window)
                         specId = specId, name = name, sets = LBIS.CustomEditList:GetGearSets(specId)
                     });
                 else
-                    LBIS:Error(LBIS.L["Select a gear set first."]);
+                    LBIS:Error(LBIS.UIText.SelectGearSetFirst);
                 end
             end
         }
@@ -517,7 +517,7 @@ local function createDropDowns(window)
     local rank_opts = {
         ['name']='rank',
         ['parent']=window,
-        ['title']='Rank:',
+        ['title']=LBIS.UIText.RankLabel,
         ['items']= { LBIS.L["All"], "BIS" },
         ['defaultVal']=LBISSettings.SelectedRank,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
@@ -531,7 +531,7 @@ local function createDropDowns(window)
     local source_opts = {
         ['name']='source',
         ['parent']=window,
-        ['title']='Source:',
+        ['title']=LBIS.UIText.SourceLabel,
         ['items']= { LBIS.L["All"], LBIS.L["Drop"], LBIS.L["Profession"], LBIS.L["Reputation"], LBIS.L["Token"], 
             LBIS.L["Vendor"], LBIS.L["Transmute"],  LBIS.L["Quest"], LBIS.L["PvP"] },
         ['defaultVal']= LBISSettings.SelectedSourceType,
@@ -581,14 +581,14 @@ local function createDropDowns(window)
             LBIS.L["Hyjal Summit"],
             LBIS.L["Barrow Deeps"],
             LBIS.L["Onyxia's Lair"],
-            { name = LBIS.L["Dungeons"], items = dungeons },
+            { name = LBIS.UIText.Dungeons, items = dungeons },
         };
     end
 
     local zone_opts = {
         ['name']='zone',
         ['parent']=window,
-        ['title']='Zone:',
+        ['title']=LBIS.UIText.ZoneLabel,
         ['items']= getZoneItems(),
         ['defaultVal']= LBISSettings.SelectedZone,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
@@ -605,7 +605,7 @@ function LBIS.BrowserWindow:CreateBrowserWindow()
     local step = 25;
     local windowName = "LootBrowserWindow";
     local window = CreateFrame("Frame", windowName, UIParent, "DefaultPanelTemplate");
-    window:SetTitle(LBIS.L["Loon Best In Slot Browser"]);
+    window:SetTitle(LBIS.UIText.BrowserTitle);
     window.Bg:SetVertexColor(0.35, 0.35, 0.35);
     window.TopTileStreaks:SetVertexColor(0.35, 0.35, 0.35);
 
@@ -690,7 +690,7 @@ function LBIS.BrowserWindow:CreateBrowserWindow()
 
     local f = CreateFrame("Frame", nil, content);				
 	f.t = f:CreateFontString(nil, nil, "GameFontNormal");
-	f.t:SetText(LBIS.L["Guide not available"]);
+	f.t:SetText(LBIS.UIText.GuideUnavailable);
 	f.t:SetPoint("CENTER");				
 	f:SetSize(scrollframe:GetWidth(), scrollframe:GetHeight());
 	f:ClearAllPoints();
@@ -699,7 +699,7 @@ function LBIS.BrowserWindow:CreateBrowserWindow()
 
     local function showUnavailable(text)
         if text == nil then
-            text = LBIS.L["Guide not available"];
+            text = LBIS.UIText.GuideUnavailable;
         end
         f.t:SetText(text);
         f:Show();

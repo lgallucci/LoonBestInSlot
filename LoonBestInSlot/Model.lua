@@ -50,7 +50,7 @@ end
 function LBIS:RegisterCustomSpec(class, spec, gearSet)
 	spec = strtrim(spec);
 	if strlen(spec) == 0 then
-		LBIS:Error(LBIS.L["Choose a valid spec name."]);
+		LBIS:Error(LBIS.UIText.ChooseSpecName);
 		return nil;
 	end
 
@@ -60,7 +60,7 @@ function LBIS:RegisterCustomSpec(class, spec, gearSet)
 	end
 
 	if not LBIS:IsValidGearSetName(gearSet) then
-		LBIS:Error(LBIS.L["Choose a valid gear set name."]);
+		LBIS:Error(LBIS.UIText.ChooseGearSetName);
 		return nil;
 	end
 	gearSet = strtrim(gearSet);
@@ -366,7 +366,7 @@ function LBIS:AddItem(bisEntry, id, slot, bis)
 	local itemSource = LBIS.ItemSources[itemId];
 
 	if itemSource == nil then
-		LBIS:Error("Couldn't find item source for: ", id);
+		LBIS:Error(LBIS.UIText.ItemSourceNotFound, id);
 		return
 	end
 
@@ -405,7 +405,7 @@ function LBIS:AddEnchant(bisEntry, id, slot)
 	local enchantSource = LBIS.EnchantSources[enchantId];
 
 	if enchantSource == nil then
-		LBIS:Error("Couldn't find enchant source for: ", id);
+		LBIS:Error(LBIS.UIText.EnchantSourceNotFound, id);
 		return
 	end
 

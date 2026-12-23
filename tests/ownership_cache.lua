@@ -6,6 +6,7 @@ tinsert = table.insert
 table.wipe = function(t) for key in pairs(t) do t[key] = nil end end
 
 LBIS = { L = setmetatable({}, { __index = function(_, key) return key end }) }
+dofile("LoonBestInSlot/Localization/localization.ui.lua")
 LBISSettings = { SelectedSpec = "Test", BankItems = {} }
 StaticPopupDialogs = {}
 NUM_BAG_SLOTS, NUM_BANKBAGSLOTS = 4, 7

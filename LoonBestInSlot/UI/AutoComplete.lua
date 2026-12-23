@@ -233,7 +233,7 @@ function LBIS.AutoComplete:Create(frame, selectFunc)
     scrollframe:SetScript("OnMouseWheel", UpdateScrollValue);
 
     local acf = scrollframe:CreateFontString(nil, nil, "GameFontDisableSmall");
-    acf:SetText("PRESS_TAB");
+    acf:SetText(LBIS.UIText.PressTab);
     acf:SetPoint("BOTTOMLEFT", 5, 5);
 
     scrollframe:SetScrollChild(content);

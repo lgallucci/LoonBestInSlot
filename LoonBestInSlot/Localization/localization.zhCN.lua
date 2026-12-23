@@ -1,12 +1,10 @@
 if GetLocale() == "zhCN" then
 --  LBIS.L["?? Rank"] = "";
 --  LBIS.L["\"Pyromancer\" Braxton"] = "";
-  LBIS.L["# Best for:"] = "# 最适合";
   LBIS.L["1200 Tickets - Amulet of the Darkmoon"] = "1200张奖券 - 暗月护符";
   LBIS.L["1200 Tickets - Orb of the Darkmoon"] = "1200张奖券 - 暗月宝珠";
   LBIS.L["A Better Ingredient"] = "更好的材料";
 --  LBIS.L["A Dusty Tome"] = "";
---  LBIS.L["A gear set with that name already exists."] = "";
 --  LBIS.L["A Lesson in Literacy"] = "";
   LBIS.L["A More Fitting Reward"] = "更合适的奖励";
 --  LBIS.L["A Revenge Now Bitter"] = "";
@@ -158,7 +156,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Bruegal Ironknuckle"] = "布鲁高·铁拳";
   LBIS.L["Burning Felguard"] = "燃烧地狱卫士";
   LBIS.L["Burning Steppes"] = "燃烧平原";
-  LBIS.L["Cancel"] = "取消";
   LBIS.L["Cannon Master Willey"] = "炮手威利";
   LBIS.L["Cap of the Scarlet Savant"] = "血色学者之帽";
 --  LBIS.L["Captain Dreadrise"] = "";
@@ -175,9 +172,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Chief Ukorz Sandscalp"] = "乌克兹·沙顶";
 --  LBIS.L["Chillhowl"] = "";
   LBIS.L["Cho'Rush the Observer"] = "观察者克鲁什";
---  LBIS.L["Choose a valid gear set name."] = "";
---  LBIS.L["Choose a valid spec name."] = "";
---  LBIS.L["Choose Create Custom Spec in the Spec menu, select a class, and name your spec and first gear set."] = "";
   LBIS.L["Chromatic Mantle of the Dawn"] = "多彩黎明衬肩";
 --  LBIS.L["Cinder"] = "";
 --  LBIS.L["City of Dalaran"] = "";
@@ -189,11 +183,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Cookie"] = "曲奇";
   LBIS.L["Corruption of Earth and Seed"] = "大地的污染";
 --  LBIS.L["Council of Thorns"] = "";
-  LBIS.L["Create"] = "制造";
---  LBIS.L["Create a gear set for %s:"] = "";
---  LBIS.L["Create a gear set:"] = "";
---  LBIS.L["Create custom specs"] = "";
---  LBIS.L["Create Gear Set"] = "";
 --  LBIS.L["Crimson Battle Mage"] = "";
 --  LBIS.L["Crimson Conjuror"] = "";
   LBIS.L["Crimson Hammersmith"] = "红衣铸锤师";
@@ -232,13 +221,8 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["Defias Strip Miner"] = "";
 --  LBIS.L["Defias Watchman"] = "";
 --  LBIS.L["Del'lynar Songwood"] = "";
---  LBIS.L["Delete Custom Spec"] = "";
---  LBIS.L["Delete custom spec %s? If a default guide exists, it will be restored."] = "";
---  LBIS.L["Delete Gear Set"] = "";
---  LBIS.L["Delete gear set %s and all its items?"] = "";
   LBIS.L["Delivery to Ridgewell"] = "瑞治维尔的箱子";
   LBIS.L["Demonology"] = "恶魔学识";
---  LBIS.L["Deselect"] = "";
   LBIS.L["Destroy Morphaz"] = "毁灭摩弗拉斯";
   LBIS.L["Destruction"] = "毁灭";
   LBIS.L["Deviate Faerie Dragon"] = "变异精灵龙";
@@ -257,16 +241,12 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["Druid of the Fang"] = "";
 --  LBIS.L["Duke Ragereaver"] = "";
 --  LBIS.L["Dungeon Token"] = "";
-  LBIS.L["Dungeons"] = "地下城";
 --  LBIS.L["Durgen Dirgehammer"] = "";
   LBIS.L["Duskwing, Oh How I Hate Thee..."] = "暗翼蝠";
   LBIS.L["Dustwallow Marsh"] = "尘泥沼泽";
   LBIS.L["Dustwraith"] = "灰尘怨灵";
   LBIS.L["Earthcaller Halmgar"] = "唤地者哈穆加";
   LBIS.L["Eastern Plaguelands"] = "东瘟疫之地";
-  LBIS.L["Edit"] = "编辑";
---  LBIS.L["Edit any guide"] = "";
---  LBIS.L["Edit Your Guides"] = "";
   LBIS.L["Edwin VanCleef"] = "艾德温·范克里夫";
 --  LBIS.L["Elder Minderel"] = "";
 --  LBIS.L["Elder Shaman Bloodmane"] = "";
@@ -288,7 +268,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Enchanting (275)"] = "附魔 (275)";
   LBIS.L["Enchanting (300)"] = "附魔 (300)";
 --  LBIS.L["Enchanting Trainer"] = "";
-  LBIS.L["Enchants"] = "附魔";
   LBIS.L["Engineering (125)"] = "工程学 (125)";
   LBIS.L["Engineering (130)"] = "工程学 (130)";
   LBIS.L["Engineering (140)"] = "工程学 (140)";
@@ -348,7 +327,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Fury"] = "怒气";
   LBIS.L["Gahz'rilla"] = "加兹瑞拉";
   LBIS.L["Galgann Firehammer"] = "加加恩·火锤";
---  LBIS.L["Gear Set:"] = "";
   LBIS.L["Gelihast"] = "格里哈斯特";
   LBIS.L["General Angerforge"] = "安格弗将军";
   LBIS.L["General Drakkisath"] = "达基萨斯将军";
@@ -381,7 +359,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Guard Fengus"] = "卫兵芬古斯";
   LBIS.L["Guard Mol'dar"] = "卫兵摩尔达";
   LBIS.L["Guard Slip'kik"] = "卫兵斯里基克";
---  LBIS.L["Guide not available"] = "";
   LBIS.L["Gyth"] = "盖斯";
   LBIS.L["Halycon"] = "哈雷肯";
   LBIS.L["Hamhock"] = "哈姆霍克";
@@ -396,7 +373,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Herod"] = "赫洛德";
   LBIS.L["Heroes of Old"] = "古代英雄";
   LBIS.L["Hidden Treasures"] = "隐藏的宝藏";
---  LBIS.L["Hide Obsolete Items"] = "";
   LBIS.L["High Chief Winterfall"] = "冬泉酋长";
   LBIS.L["High Inquisitor Fairbanks"] = "大检察官法尔班克斯";
   LBIS.L["High Inquisitor Whitemane"] = "大检察官怀特迈恩";
@@ -424,7 +400,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Ironspine"] = "铁脊死灵";
   LBIS.L["Isalien"] = "伊萨利恩";
   LBIS.L["It's Dangerous to Go Alone"] = "结伴而行";
-  LBIS.L["Items"] = "物品";
   LBIS.L["Jammal'an the Prophet"] = "预言者迦玛兰";
   LBIS.L["Jandice Barov"] = "詹迪斯·巴罗夫";
   LBIS.L["Jed Runewatcher"] = "杰德";
@@ -490,7 +465,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Leatherworking (320)"] = "制皮 (320)";
 --  LBIS.L["Leatherworking Trainer"] = "";
   LBIS.L["Ledger from Tanaris"] = "塔纳利斯的账本";
-  LBIS.L["Left Click"] = "鼠标左击";
   LBIS.L["Legacy"] = "传承";
 --  LBIS.L["Legashi Rogue"] = "";
 --  LBIS.L["Legashi Summoner"] = "";
@@ -500,8 +474,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Lethtendris"] = "蕾瑟塔蒂丝";
   LBIS.L["Lethtendris's Web"] = "蕾瑟塔蒂丝的网";
   LBIS.L["Look at the Size of It!"] = "看看它的个头！";
---  LBIS.L["Loon Best In Slot"] = "";
---  LBIS.L["Loon Best In Slot Browser"] = "";
   LBIS.L["Lord Cobrahn"] = "考布莱恩";
   LBIS.L["Lord Hel'nurath"] = "赫尔努拉斯";
   LBIS.L["Lord Incendius"] = "伊森迪奥斯";
@@ -529,7 +501,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Maleki the Pallid"] = "苍白的玛勒基";
 --  LBIS.L["Malor the Zealous"] = "";
 --  LBIS.L["Mana Devourer"] = "";
---  LBIS.L["Manage gear sets"] = "";
 --  LBIS.L["Mapping the Way Forward"] = "";
   LBIS.L["Maraudon"] = "玛拉顿";
   LBIS.L["Marduk Blackpool"] = "马杜克·布莱克波尔";
@@ -562,8 +533,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Necklace Recovery, Take 3"] = "项链任务的终结";
   LBIS.L["Nekrum Gutchewer"] = "耐克鲁姆";
   LBIS.L["Nerub'enkan"] = "奈鲁布恩坎";
---  LBIS.L["New Features"] = "";
-  LBIS.L["Next"] = "下一页";
   LBIS.L["None"] = "暂无";
   LBIS.L["Noxxion"] = "诺克赛恩";
 --  LBIS.L["Nythus the Dreambound"] = "";
@@ -577,12 +546,9 @@ if GetLocale() == "zhCN" then
   LBIS.L["Olaf"] = "奥拉夫";
 --  LBIS.L["Old Gloomlurker"] = "";
   LBIS.L["Old Serra'kis"] = "瑟拉吉斯";
---  LBIS.L["On the Edit tab, use Delete Custom Spec to remove your changes and restore the original guide."] = "";
   LBIS.L["Onyxia"] = "奥妮克希亚";
   LBIS.L["Onyxia's Lair"] = "奥妮克希亚的巢穴";
---  LBIS.L["Open Browser Window"] = "";
 --  LBIS.L["Open Season"] = "";
---  LBIS.L["Open Settings"] = "";
   LBIS.L["Operation: Death to Angerforge"] = "行动：杀死安格弗将军";
   LBIS.L["Order Must Be Restored"] = "重铸秩序";
   LBIS.L["Orgrimmar"] = "奥格瑞玛";
@@ -602,7 +568,6 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["Plunder"] = "";
   LBIS.L["Postmaster Malown"] = "邮差马龙";
 --  LBIS.L["PreRaid"] = "";
-  LBIS.L["Previous"] = "返回";
 --  LBIS.L["Primeval Elemental"] = "";
   LBIS.L["Prince Skaldrenox"] = "斯卡德诺斯克王子";
   LBIS.L["Prince Tortheldrin"] = "托塞德林王子";
@@ -626,7 +591,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Ramstein"] = "吞咽者拉姆斯登";
   LBIS.L["Ramstein the Gorger"] = "吞咽者拉姆斯登";
   LBIS.L["Ranged"] = "远程/圣物";
-  LBIS.L["Rank:"] = "级别：";
   LBIS.L["Ras Frostwhisper"] = "莱斯·霜语";
 --  LBIS.L["Rath'mael"] = "";
   LBIS.L["Rattlegore"] = "血骨傀儡";
@@ -641,7 +605,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Reputation"] = "声望";
   LBIS.L["Rescue OOX-17/TN!"] = "拯救OOX-17/TN！";
   LBIS.L["Restoration"] = "恢复";
---  LBIS.L["Restore a default guide"] = "";
   LBIS.L["Restoring the Necklace"] = "修复项链";
   LBIS.L["Rethilgore"] = "雷希戈尔";
   LBIS.L["Retribution"] = "惩戒";
@@ -651,7 +614,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Revered"] = "崇敬";
   LBIS.L["Rhahk'Zor"] = "拉克佐";
   LBIS.L["Ribbly Screwspigot"] = "雷布里·斯库比格特";
-  LBIS.L["Right Click"] = "鼠标右击";
   LBIS.L["Ring"] = "手指";
   LBIS.L["Ring of the Law"] = "秩序竞技场";
 --  LBIS.L["Risen Sentry"] = "";
@@ -683,12 +645,7 @@ if GetLocale() == "zhCN" then
   LBIS.L["Scorn"] = "蔑视";
   LBIS.L["Searing Gorge"] = "灼热峡谷";
   LBIS.L["Secret Safe"] = "秘密保险箱";
-  LBIS.L["Select"] = "选择";
---  LBIS.L["Select a gear set first."] = "";
---  LBIS.L["Select a spec and open the Edit tab. Choose a gear set, then click a slot's edit button to add, remove, reorder, and rank items."] = "";
---  LBIS.L["Select a spec first."] = "";
   LBIS.L["Sergeant Bly"] = "布莱中士";
-  LBIS.L["Settings"] = "设置";
   LBIS.L["Shade of Eranikus"] = "伊兰尼库斯的阴影";
 --  LBIS.L["Shade of Hakkar"] = "";
 --  LBIS.L["Shade of the Archmage"] = "";
@@ -701,8 +658,6 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["Shaw Needs To Know"] = "";
   LBIS.L["Shirt"] = "衬衣";
   LBIS.L["Shoulder"] = "肩部";
---  LBIS.L["Show Minimap Button"] = "";
---  LBIS.L["Show Tooltip"] = "";
 --  LBIS.L["Sigrun Ironhew"] = "";
   LBIS.L["Silithus"] = "希利苏斯";
   LBIS.L["Skul"] = "斯库尔";
@@ -795,7 +750,6 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["The Drowned City"] = "";
 --  LBIS.L["The Dying Ancients"] = "";
   LBIS.L["The Emerald Dream..."] = "翡翠梦境......";
---  LBIS.L["The gear set no longer exists."] = "";
   LBIS.L["The God Hakkar"] = "神灵哈卡";
   LBIS.L["The Greatest Race of Hunters"] = "最伟大的猎手";
   LBIS.L["The Green Drake"] = "神庙中的绿龙";
@@ -812,7 +766,6 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["The Questioner"] = "";
   LBIS.L["The Rise of the Machines"] = "机器的崛起";
   LBIS.L["The Scarlet Oracle, Demetria"] = "血色十字军圣者，德米提雅";
---  LBIS.L["The selected spec has changed."] = "";
 --  LBIS.L["The Seven"] = "";
   LBIS.L["The Shaper's Terrace"] = "塑造者之台";
   LBIS.L["The Stockade"] = "监狱";
@@ -867,7 +820,6 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["UpdatedRewards changed"] = "";
   LBIS.L["Upper Blackrock Spire"] = "黑石塔上层";
   LBIS.L["Urok Doomhowl"] = "乌洛克";
---  LBIS.L["Use the Gear Set menu on the Edit tab to create or delete sets. Deleting a set also removes its items."] = "";
 --  LBIS.L["Var'Taka"] = "";
 --  LBIS.L["Various Bosses"] = "";
 --  LBIS.L["Varo'then's Ghost"] = "";
@@ -899,7 +851,6 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["Weapon Technician"] = "";
 --  LBIS.L["Well of Sorrow"] = "";
   LBIS.L["Western Plaguelands"] = "西瘟疫之地";
-  LBIS.L["Window Scale"] = "窗口缩放";
   LBIS.L["Winterfall Activity"] = "冬泉熊怪的活动";
   LBIS.L["Winterspring"] = "冬泉谷";
 --  LBIS.L["Witch Doctor Ti'ik"] = "";

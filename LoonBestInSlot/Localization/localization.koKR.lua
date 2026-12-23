@@ -1,12 +1,10 @@
 if GetLocale() == "koKR" then
 --  LBIS.L["?? Rank"] = "";
 --  LBIS.L["\"Pyromancer\" Braxton"] = "";
-  LBIS.L["# Best for:"] = "# BIS 직업:";
   LBIS.L["1200 Tickets - Amulet of the Darkmoon"] = "상품권 1200 매 - 다크문의 아뮬렛";
   LBIS.L["1200 Tickets - Orb of the Darkmoon"] = "상품권 1200매 - 다크문의 보주";
   LBIS.L["A Better Ingredient"] = "더욱 강력한 재료";
 --  LBIS.L["A Dusty Tome"] = "";
---  LBIS.L["A gear set with that name already exists."] = "";
 --  LBIS.L["A Lesson in Literacy"] = "";
   LBIS.L["A More Fitting Reward"] = "보다 적절한 보상";
 --  LBIS.L["A Revenge Now Bitter"] = "";
@@ -158,7 +156,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Bruegal Ironknuckle"] = "무쇠주먹 브루갈";
   LBIS.L["Burning Felguard"] = "불타는 지옥수호병";
   LBIS.L["Burning Steppes"] = "불타는 평원";
-  LBIS.L["Cancel"] = "취소";
   LBIS.L["Cannon Master Willey"] = "포병대장 윌리";
   LBIS.L["Cap of the Scarlet Savant"] = "붉은 학자의 모자";
 --  LBIS.L["Captain Dreadrise"] = "";
@@ -174,9 +171,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Chief Ukorz Sandscalp"] = "족장 우코르즈 샌드스칼프";
 --  LBIS.L["Chillhowl"] = "";
   LBIS.L["Cho'Rush the Observer"] = "정찰병 초루쉬";
---  LBIS.L["Choose a valid gear set name."] = "";
---  LBIS.L["Choose a valid spec name."] = "";
---  LBIS.L["Choose Create Custom Spec in the Spec menu, select a class, and name your spec and first gear set."] = "";
   LBIS.L["Chromatic Mantle of the Dawn"] = "여명의 오색 장막";
 --  LBIS.L["Cinder"] = "";
 --  LBIS.L["City of Dalaran"] = "";
@@ -188,11 +182,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Cookie"] = "쿠키";
   LBIS.L["Corruption of Earth and Seed"] = "대지와 씨앗의 오염";
 --  LBIS.L["Council of Thorns"] = "";
-  LBIS.L["Create"] = "제작";
---  LBIS.L["Create a gear set for %s:"] = "";
---  LBIS.L["Create a gear set:"] = "";
---  LBIS.L["Create custom specs"] = "";
---  LBIS.L["Create Gear Set"] = "";
 --  LBIS.L["Crimson Battle Mage"] = "";
 --  LBIS.L["Crimson Conjuror"] = "";
   LBIS.L["Crimson Hammersmith"] = "진홍십자군 대장장이";
@@ -231,13 +220,8 @@ if GetLocale() == "koKR" then
 --  LBIS.L["Defias Strip Miner"] = "";
 --  LBIS.L["Defias Watchman"] = "";
 --  LBIS.L["Del'lynar Songwood"] = "";
---  LBIS.L["Delete Custom Spec"] = "";
---  LBIS.L["Delete custom spec %s? If a default guide exists, it will be restored."] = "";
---  LBIS.L["Delete Gear Set"] = "";
---  LBIS.L["Delete gear set %s and all its items?"] = "";
   LBIS.L["Delivery to Ridgewell"] = "리지웰에게 가져가기";
   LBIS.L["Demonology"] = "악마";
-  LBIS.L["Deselect"] = "선택 해제";
   LBIS.L["Destroy Morphaz"] = "몰파즈 처치";
   LBIS.L["Destruction"] = "true";
   LBIS.L["Deviate Faerie Dragon"] = "돌연변이 요정용";
@@ -256,16 +240,12 @@ if GetLocale() == "koKR" then
 --  LBIS.L["Druid of the Fang"] = "";
 --  LBIS.L["Duke Ragereaver"] = "";
   LBIS.L["Dungeon Token"] = "토큰";
-  LBIS.L["Dungeons"] = "던전";
 --  LBIS.L["Durgen Dirgehammer"] = "";
   LBIS.L["Duskwing, Oh How I Hate Thee..."] = "혐오스러운 그늘날개";
   LBIS.L["Dustwallow Marsh"] = "먼지진흙 습지대";
   LBIS.L["Dustwraith"] = "더스트레이스";
   LBIS.L["Earthcaller Halmgar"] = "대지술사 함가르";
   LBIS.L["Eastern Plaguelands"] = "동부 역병지대";
-  LBIS.L["Edit"] = "편집";
---  LBIS.L["Edit any guide"] = "";
---  LBIS.L["Edit Your Guides"] = "";
   LBIS.L["Edwin VanCleef"] = "에드윈 밴클리프";
 --  LBIS.L["Elder Minderel"] = "";
 --  LBIS.L["Elder Shaman Bloodmane"] = "";
@@ -287,7 +267,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Enchanting (275)"] = "마법부여 (275)";
   LBIS.L["Enchanting (300)"] = "마법부여 (300)";
 --  LBIS.L["Enchanting Trainer"] = "";
-  LBIS.L["Enchants"] = "마법 부여";
   LBIS.L["Engineering (125)"] = "기계공학 (125)";
   LBIS.L["Engineering (130)"] = "기계공학 (130)";
   LBIS.L["Engineering (140)"] = "기계공학 (140)";
@@ -347,7 +326,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Fury"] = "분노";
   LBIS.L["Gahz'rilla"] = "가즈릴라";
   LBIS.L["Galgann Firehammer"] = "갈간 파이어해머";
---  LBIS.L["Gear Set:"] = "";
   LBIS.L["Gelihast"] = "겔리하스트";
   LBIS.L["General Angerforge"] = "사령관 앵거포지";
   LBIS.L["General Drakkisath"] = "사령관 드라키사스";
@@ -380,7 +358,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Guard Fengus"] = "경비병 펜구스";
   LBIS.L["Guard Mol'dar"] = "경비병 몰다르";
   LBIS.L["Guard Slip'kik"] = "경기병 슬립킥";
---  LBIS.L["Guide not available"] = "";
   LBIS.L["Gyth"] = "기스";
   LBIS.L["Halycon"] = "할리콘";
   LBIS.L["Hamhock"] = "햄혹";
@@ -395,7 +372,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Herod"] = "헤로드";
   LBIS.L["Heroes of Old"] = "과거의 영웅";
   LBIS.L["Hidden Treasures"] = "숨겨진 보물";
---  LBIS.L["Hide Obsolete Items"] = "";
   LBIS.L["High Chief Winterfall"] = "대족장 눈사태";
   LBIS.L["High Inquisitor Fairbanks"] = "종교재판관 페어뱅크스";
   LBIS.L["High Inquisitor Whitemane"] = "종교재판관 화이트메인";
@@ -423,7 +399,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Ironspine"] = "무쇠해골";
   LBIS.L["Isalien"] = "이살리엔";
   LBIS.L["It's Dangerous to Go Alone"] = "혼자서 가기 무서운 곳";
-  LBIS.L["Items"] = "아이템";
   LBIS.L["Jammal'an the Prophet"] = "예언자 잠말란";
   LBIS.L["Jandice Barov"] = "잔다이스 바로브";
   LBIS.L["Jed Runewatcher"] = "제드 룬와처";
@@ -489,7 +464,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Leatherworking (320)"] = "가죽세공 (320)";
 --  LBIS.L["Leatherworking Trainer"] = "";
   LBIS.L["Ledger from Tanaris"] = "타나리스의 장부";
-  LBIS.L["Left Click"] = "좌클릭";
   LBIS.L["Legacy"] = "낭만";
 --  LBIS.L["Legashi Rogue"] = "";
 --  LBIS.L["Legashi Summoner"] = "";
@@ -499,8 +473,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Lethtendris"] = "레스텐드리스";
   LBIS.L["Lethtendris's Web"] = "레스텐드리스의 그물";
   LBIS.L["Look at the Size of It!"] = "엄청나게 큰 베개!";
-  LBIS.L["Loon Best In Slot"] = "BIS 아이템";
-  LBIS.L["Loon Best In Slot Browser"] = "BIS 아이템 목록";
   LBIS.L["Lord Cobrahn"] = "군주 코브란";
   LBIS.L["Lord Hel'nurath"] = "군주 헬누라스";
   LBIS.L["Lord Incendius"] = "군주 인센디우스";
@@ -528,7 +500,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Maleki the Pallid"] = "냉혈한 말레키";
 --  LBIS.L["Malor the Zealous"] = "";
 --  LBIS.L["Mana Devourer"] = "";
---  LBIS.L["Manage gear sets"] = "";
 --  LBIS.L["Mapping the Way Forward"] = "";
   LBIS.L["Maraudon"] = "마라우돈";
   LBIS.L["Marduk Blackpool"] = "마르두크 블랙풀";
@@ -561,8 +532,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Necklace Recovery, Take 3"] = "목걸이 회수 - 3차 시도";
   LBIS.L["Nekrum Gutchewer"] = "네크룸 거트츄어";
   LBIS.L["Nerub'enkan"] = "네룹엔칸";
-  LBIS.L["New Features"] = "새로운 기능";
-  LBIS.L["Next"] = "다음";
   LBIS.L["None"] = "없음";
   LBIS.L["Noxxion"] = "녹시온";
 --  LBIS.L["Nythus the Dreambound"] = "";
@@ -576,12 +545,9 @@ if GetLocale() == "koKR" then
   LBIS.L["Olaf"] = "올라프";
 --  LBIS.L["Old Gloomlurker"] = "";
   LBIS.L["Old Serra'kis"] = "늙은 세라키스";
---  LBIS.L["On the Edit tab, use Delete Custom Spec to remove your changes and restore the original guide."] = "";
   LBIS.L["Onyxia"] = "오닉시아";
   LBIS.L["Onyxia's Lair"] = "오닉시아의 둥지";
-  LBIS.L["Open Browser Window"] = "창 열기";
 --  LBIS.L["Open Season"] = "";
-  LBIS.L["Open Settings"] = "설정 창 열기";
   LBIS.L["Operation: Death to Angerforge"] = "앵거포지 척살 작전";
   LBIS.L["Order Must Be Restored"] = "질서 회복";
   LBIS.L["Orgrimmar"] = "오그리마";
@@ -601,7 +567,6 @@ if GetLocale() == "koKR" then
 --  LBIS.L["Plunder"] = "";
   LBIS.L["Postmaster Malown"] = "우체국장 말로운";
   LBIS.L["PreRaid"] = "레이드 이전";
-  LBIS.L["Previous"] = "이전";
 --  LBIS.L["Primeval Elemental"] = "";
   LBIS.L["Prince Skaldrenox"] = "왕자 스칼레녹스";
   LBIS.L["Prince Tortheldrin"] = "왕자 토르텔드린";
@@ -625,7 +590,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Ramstein"] = "람스타인";
   LBIS.L["Ramstein the Gorger"] = "먹보 람스타인";
   LBIS.L["Ranged"] = "원거리 장비/성물";
-  LBIS.L["Rank:"] = "등급:";
   LBIS.L["Ras Frostwhisper"] = "라스 프로스트위스퍼";
 --  LBIS.L["Rath'mael"] = "";
   LBIS.L["Rattlegore"] = "들창어금니";
@@ -640,7 +604,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Reputation"] = "평판";
   LBIS.L["Rescue OOX-17/TN!"] = "OOX-17/TN 구출";
   LBIS.L["Restoration"] = "회복 / 복원";
---  LBIS.L["Restore a default guide"] = "";
   LBIS.L["Restoring the Necklace"] = "목걸이 복원";
   LBIS.L["Rethilgore"] = "레실고어";
   LBIS.L["Retribution"] = "징벌";
@@ -650,7 +613,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Revered"] = "매우 우호적";
   LBIS.L["Rhahk'Zor"] = "라크조르";
   LBIS.L["Ribbly Screwspigot"] = "리블리 스크류스피곳";
-  LBIS.L["Right Click"] = "우클릭";
   LBIS.L["Ring"] = "손가락";
   LBIS.L["Ring of the Law"] = "법의 심판장";
 --  LBIS.L["Risen Sentry"] = "";
@@ -682,12 +644,7 @@ if GetLocale() == "koKR" then
   LBIS.L["Scorn"] = "냉소의 영혼";
   LBIS.L["Searing Gorge"] = "이글거리는 협곡";
   LBIS.L["Secret Safe"] = "비밀 금고";
-  LBIS.L["Select"] = "선택";
---  LBIS.L["Select a gear set first."] = "";
---  LBIS.L["Select a spec and open the Edit tab. Choose a gear set, then click a slot's edit button to add, remove, reorder, and rank items."] = "";
---  LBIS.L["Select a spec first."] = "";
   LBIS.L["Sergeant Bly"] = "하사관 블라이";
-  LBIS.L["Settings"] = "설정";
   LBIS.L["Shade of Eranikus"] = "에라니쿠스의 사령";
 --  LBIS.L["Shade of Hakkar"] = "";
 --  LBIS.L["Shade of the Archmage"] = "";
@@ -700,8 +657,6 @@ if GetLocale() == "koKR" then
 --  LBIS.L["Shaw Needs To Know"] = "";
   LBIS.L["Shirt"] = "속옷";
   LBIS.L["Shoulder"] = "어깨";
-  LBIS.L["Show Minimap Button"] = "미니맵 버튼 보이기";
-  LBIS.L["Show Tooltip"] = "직업 툴팁 표시";
 --  LBIS.L["Sigrun Ironhew"] = "";
   LBIS.L["Silithus"] = "실리더스";
   LBIS.L["Skul"] = "스컬";
@@ -794,7 +749,6 @@ if GetLocale() == "koKR" then
 --  LBIS.L["The Drowned City"] = "";
 --  LBIS.L["The Dying Ancients"] = "";
   LBIS.L["The Emerald Dream..."] = "에메랄드의 꿈...";
---  LBIS.L["The gear set no longer exists."] = "";
   LBIS.L["The God Hakkar"] = "학카르의 화신";
   LBIS.L["The Greatest Race of Hunters"] = "사냥꾼의 위대한 혈통";
   LBIS.L["The Green Drake"] = "녹색 비룡 몰파즈";
@@ -811,7 +765,6 @@ if GetLocale() == "koKR" then
 --  LBIS.L["The Questioner"] = "";
   LBIS.L["The Rise of the Machines"] = "기계들의 봉기";
   LBIS.L["The Scarlet Oracle, Demetria"] = "붉은십자군 예언자, 데메트리아";
---  LBIS.L["The selected spec has changed."] = "";
 --  LBIS.L["The Seven"] = "";
   LBIS.L["The Shaper's Terrace"] = "구체자의 정원";
   LBIS.L["The Stockade"] = "스톰윈드 지하감옥";
@@ -866,7 +819,6 @@ if GetLocale() == "koKR" then
 --  LBIS.L["UpdatedRewards changed"] = "";
   LBIS.L["Upper Blackrock Spire"] = "검은바위 첨탑 상층";
   LBIS.L["Urok Doomhowl"] = "우르크 둠하울";
---  LBIS.L["Use the Gear Set menu on the Edit tab to create or delete sets. Deleting a set also removes its items."] = "";
 --  LBIS.L["Var'Taka"] = "";
   LBIS.L["Various Bosses"] = "기타 보스들";
 --  LBIS.L["Varo'then's Ghost"] = "";
@@ -898,7 +850,6 @@ if GetLocale() == "koKR" then
 --  LBIS.L["Weapon Technician"] = "";
 --  LBIS.L["Well of Sorrow"] = "";
   LBIS.L["Western Plaguelands"] = "서부 역병지대";
-  LBIS.L["Window Scale"] = "창 크기";
   LBIS.L["Winterfall Activity"] = "눈사태일족의 동태";
   LBIS.L["Winterspring"] = "여명의 설원";
 --  LBIS.L["Witch Doctor Ti'ik"] = "";

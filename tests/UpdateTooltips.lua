@@ -30,6 +30,7 @@ LBIS = {
 		end,
 	}),
 }
+dofile("LoonBestInSlot/Localization/localization.ui.lua")
 LBISSettings = { Tooltip = { test = true } }
 RAID_CLASS_COLORS = { MAGE = { r = 1, g = 1, b = 1 } }
 CLASS_ICON_TCOORDS = { MAGE = { 0, 1, 0, 1 } }

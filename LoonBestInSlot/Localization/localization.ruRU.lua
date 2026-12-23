@@ -1,12 +1,10 @@
 if GetLocale() == "ruRU" then
 --  LBIS.L["?? Rank"] = "";
 --  LBIS.L["\"Pyromancer\" Braxton"] = "";
-  LBIS.L["# Best for:"] = "# Лучшее для";
   LBIS.L["1200 Tickets - Amulet of the Darkmoon"] = "1200 билетов – амулет Новолуния";
   LBIS.L["1200 Tickets - Orb of the Darkmoon"] = "1200 билетов – сфера Новолуния";
   LBIS.L["A Better Ingredient"] = "Лучший ингредиент";
 --  LBIS.L["A Dusty Tome"] = "";
---  LBIS.L["A gear set with that name already exists."] = "";
 --  LBIS.L["A Lesson in Literacy"] = "";
   LBIS.L["A More Fitting Reward"] = "Более достойная награда";
 --  LBIS.L["A Revenge Now Bitter"] = "";
@@ -158,7 +156,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Bruegal Ironknuckle"] = "Бругал Железный Кулак";
   LBIS.L["Burning Felguard"] = "Пылающий страж Скверны";
   LBIS.L["Burning Steppes"] = "Пылающие степи";
-  LBIS.L["Cancel"] = "Отмена";
   LBIS.L["Cannon Master Willey"] = "Мастер-канонир Вилли";
   LBIS.L["Cap of the Scarlet Savant"] = "Шапка ученого из Алого ордена";
 --  LBIS.L["Captain Dreadrise"] = "";
@@ -175,9 +172,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Chief Ukorz Sandscalp"] = "Вождь Укорз Песчаная Плешь";
 --  LBIS.L["Chillhowl"] = "";
   LBIS.L["Cho'Rush the Observer"] = "Чо'Раш Наблюдатель";
---  LBIS.L["Choose a valid gear set name."] = "";
---  LBIS.L["Choose a valid spec name."] = "";
---  LBIS.L["Choose Create Custom Spec in the Spec menu, select a class, and name your spec and first gear set."] = "";
   LBIS.L["Chromatic Mantle of the Dawn"] = "Многоцветная драгоценность Рассвета";
 --  LBIS.L["Cinder"] = "";
 --  LBIS.L["City of Dalaran"] = "";
@@ -189,11 +183,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Cookie"] = "Пирожок";
   LBIS.L["Corruption of Earth and Seed"] = "Яблочко от яблоньки...";
 --  LBIS.L["Council of Thorns"] = "";
-  LBIS.L["Create"] = "Создать";
---  LBIS.L["Create a gear set for %s:"] = "";
---  LBIS.L["Create a gear set:"] = "";
---  LBIS.L["Create custom specs"] = "";
---  LBIS.L["Create Gear Set"] = "";
 --  LBIS.L["Crimson Battle Mage"] = "";
 --  LBIS.L["Crimson Conjuror"] = "";
   LBIS.L["Crimson Hammersmith"] = "Молотобоец из Багрового Легиона";
@@ -232,13 +221,8 @@ if GetLocale() == "ruRU" then
 --  LBIS.L["Defias Strip Miner"] = "";
 --  LBIS.L["Defias Watchman"] = "";
 --  LBIS.L["Del'lynar Songwood"] = "";
---  LBIS.L["Delete Custom Spec"] = "";
---  LBIS.L["Delete custom spec %s? If a default guide exists, it will be restored."] = "";
---  LBIS.L["Delete Gear Set"] = "";
---  LBIS.L["Delete gear set %s and all its items?"] = "";
   LBIS.L["Delivery to Ridgewell"] = "Доставить Риджвеллу";
   LBIS.L["Demonology"] = "Демонология";
---  LBIS.L["Deselect"] = "";
   LBIS.L["Destroy Morphaz"] = "Уничтожить Морфаза";
   LBIS.L["Destruction"] = "Разрушение";
   LBIS.L["Deviate Faerie Dragon"] = "Загадочный волшебный дракон";
@@ -257,16 +241,12 @@ if GetLocale() == "ruRU" then
 --  LBIS.L["Druid of the Fang"] = "";
 --  LBIS.L["Duke Ragereaver"] = "";
 --  LBIS.L["Dungeon Token"] = "";
-  LBIS.L["Dungeons"] = "Подземелья";
 --  LBIS.L["Durgen Dirgehammer"] = "";
   LBIS.L["Duskwing, Oh How I Hate Thee..."] = "Проклятый Тенекрыл";
   LBIS.L["Dustwallow Marsh"] = "Пылевые топи";
   LBIS.L["Dustwraith"] = "Пыльный Призрак";
   LBIS.L["Earthcaller Halmgar"] = "Заклинательница земли Халмгар";
   LBIS.L["Eastern Plaguelands"] = "Восточные Чумные земли";
-  LBIS.L["Edit"] = "Отредактировать";
---  LBIS.L["Edit any guide"] = "";
---  LBIS.L["Edit Your Guides"] = "";
   LBIS.L["Edwin VanCleef"] = "Эдвин ван Клиф";
 --  LBIS.L["Elder Minderel"] = "";
 --  LBIS.L["Elder Shaman Bloodmane"] = "";
@@ -288,7 +268,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Enchanting (275)"] = "Наложение чар (275)";
   LBIS.L["Enchanting (300)"] = "Наложение чар (300)";
 --  LBIS.L["Enchanting Trainer"] = "";
-  LBIS.L["Enchants"] = "Чары на оружии";
   LBIS.L["Engineering (125)"] = "Инженерное дело (125)";
   LBIS.L["Engineering (130)"] = "Инженерное дело (130)";
   LBIS.L["Engineering (140)"] = "Инженерное дело (140)";
@@ -348,7 +327,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Fury"] = "Ярость";
   LBIS.L["Gahz'rilla"] = "Газ'рилла";
   LBIS.L["Galgann Firehammer"] = "Галганн Огнемолот";
---  LBIS.L["Gear Set:"] = "";
   LBIS.L["Gelihast"] = "Гелихаст";
   LBIS.L["General Angerforge"] = "Генерал Кузня Гнева";
   LBIS.L["General Drakkisath"] = "Генерал Драккисат";
@@ -381,7 +359,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Guard Fengus"] = "Стражник Фенгус";
   LBIS.L["Guard Mol'dar"] = "Стражник Мол'дар";
   LBIS.L["Guard Slip'kik"] = "Стражник Слип'кик";
---  LBIS.L["Guide not available"] = "";
   LBIS.L["Gyth"] = "Гит";
   LBIS.L["Halycon"] = "Халикон";
   LBIS.L["Hamhock"] = "Хрупконог";
@@ -396,7 +373,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Herod"] = "Ирод";
   LBIS.L["Heroes of Old"] = "Герои древних времен";
   LBIS.L["Hidden Treasures"] = "Спрятанные сокровища";
---  LBIS.L["Hide Obsolete Items"] = "";
   LBIS.L["High Chief Winterfall"] = "Верховный вождь племени Зимней Спячки";
   LBIS.L["High Inquisitor Fairbanks"] = "Верховный инквизитор Фэйрбанкс";
   LBIS.L["High Inquisitor Whitemane"] = "Верховный инквизитор Вайтмейн";
@@ -424,7 +400,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Ironspine"] = "Железноспин";
   LBIS.L["Isalien"] = "Изалиен";
   LBIS.L["It's Dangerous to Go Alone"] = "Один в поле не воин";
-  LBIS.L["Items"] = "Предметы";
   LBIS.L["Jammal'an the Prophet"] = "Джаммал'ан Пророк";
   LBIS.L["Jandice Barov"] = "Джандис Барова";
   LBIS.L["Jed Runewatcher"] = "Джед Руновед";
@@ -489,7 +464,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Leatherworking (320)"] = "Кожевничество (320)";
 --  LBIS.L["Leatherworking Trainer"] = "";
   LBIS.L["Ledger from Tanaris"] = "Учетная книга из Танариса";
-  LBIS.L["Left Click"] = "ЛКМ";
   LBIS.L["Legacy"] = "Классические";
 --  LBIS.L["Legashi Rogue"] = "";
 --  LBIS.L["Legashi Summoner"] = "";
@@ -499,8 +473,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Lethtendris"] = "Лефтендрис";
   LBIS.L["Lethtendris's Web"] = "Сеть Лефтендрис";
   LBIS.L["Look at the Size of It!"] = "Размер имеет значение";
---  LBIS.L["Loon Best In Slot"] = "";
---  LBIS.L["Loon Best In Slot Browser"] = "";
   LBIS.L["Lord Cobrahn"] = "Лорд Кобран";
   LBIS.L["Lord Hel'nurath"] = "Лорд Хел'нурат";
   LBIS.L["Lord Incendius"] = "Лорд Опалитель";
@@ -528,7 +500,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Maleki the Pallid"] = "Малекай Бледный";
 --  LBIS.L["Malor the Zealous"] = "";
 --  LBIS.L["Mana Devourer"] = "";
---  LBIS.L["Manage gear sets"] = "";
 --  LBIS.L["Mapping the Way Forward"] = "";
   LBIS.L["Maraudon"] = "Мародон";
   LBIS.L["Marduk Blackpool"] = "Мардук Блэкпул";
@@ -561,8 +532,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Necklace Recovery, Take 3"] = "Пропавшее ожерелье, этап 3";
   LBIS.L["Nekrum Gutchewer"] = "Некрум Кишкожуй";
   LBIS.L["Nerub'enkan"] = "Неруб'энкан";
---  LBIS.L["New Features"] = "";
-  LBIS.L["Next"] = "Далее";
   LBIS.L["None"] = "Нет";
   LBIS.L["Noxxion"] = "Ноксион";
 --  LBIS.L["Nythus the Dreambound"] = "";
@@ -576,12 +545,9 @@ if GetLocale() == "ruRU" then
   LBIS.L["Olaf"] = "Олаф";
 --  LBIS.L["Old Gloomlurker"] = "";
   LBIS.L["Old Serra'kis"] = "Старина Серракис";
---  LBIS.L["On the Edit tab, use Delete Custom Spec to remove your changes and restore the original guide."] = "";
   LBIS.L["Onyxia"] = "Ониксия";
   LBIS.L["Onyxia's Lair"] = "Логово Ониксии";
---  LBIS.L["Open Browser Window"] = "";
 --  LBIS.L["Open Season"] = "";
---  LBIS.L["Open Settings"] = "";
   LBIS.L["Operation: Death to Angerforge"] = "Операция:смерть Кузне Гнева";
   LBIS.L["Order Must Be Restored"] = "Порядок должен быть восстановлен";
   LBIS.L["Orgrimmar"] = "Оргриммар";
@@ -601,7 +567,6 @@ if GetLocale() == "ruRU" then
 --  LBIS.L["Plunder"] = "";
   LBIS.L["Postmaster Malown"] = "Почтальон Мэлоун";
 --  LBIS.L["PreRaid"] = "";
-  LBIS.L["Previous"] = "Назад";
 --  LBIS.L["Primeval Elemental"] = "";
   LBIS.L["Prince Skaldrenox"] = "Принц Скальдренокс";
   LBIS.L["Prince Tortheldrin"] = "Принц Тортелдрин";
@@ -625,7 +590,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Ramstein"] = "Рамштайн";
   LBIS.L["Ramstein the Gorger"] = "Рамштайн Ненасытный";
   LBIS.L["Ranged"] = "Для оружия дальнего боя/Реликвия";
-  LBIS.L["Rank:"] = "Звание:";
   LBIS.L["Ras Frostwhisper"] = "Рас Ледяной Шепот";
 --  LBIS.L["Rath'mael"] = "";
   LBIS.L["Rattlegore"] = "Громоклин";
@@ -640,7 +604,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Reputation"] = "Репутация";
   LBIS.L["Rescue OOX-17/TN!"] = "Спасти КПХ-17/TN!";
   LBIS.L["Restoration"] = "Восстановление ";
---  LBIS.L["Restore a default guide"] = "";
   LBIS.L["Restoring the Necklace"] = "Восстановление ожерелье";
   LBIS.L["Rethilgore"] = "Ретилгор";
   LBIS.L["Retribution"] = "Возмездие";
@@ -650,7 +613,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Revered"] = "Почтение";
   LBIS.L["Rhahk'Zor"] = "Рак'Зор";
   LBIS.L["Ribbly Screwspigot"] = "Риббли Крутипроб";
-  LBIS.L["Right Click"] = "ПКМ";
   LBIS.L["Ring"] = "Палец";
   LBIS.L["Ring of the Law"] = "Зал Правосудия";
 --  LBIS.L["Risen Sentry"] = "";
@@ -682,12 +644,7 @@ if GetLocale() == "ruRU" then
   LBIS.L["Scorn"] = "Насмешник";
   LBIS.L["Searing Gorge"] = "Тлеющее ущелье";
   LBIS.L["Secret Safe"] = "Потайной сейф";
-  LBIS.L["Select"] = "Выбрать";
---  LBIS.L["Select a gear set first."] = "";
---  LBIS.L["Select a spec and open the Edit tab. Choose a gear set, then click a slot's edit button to add, remove, reorder, and rank items."] = "";
---  LBIS.L["Select a spec first."] = "";
   LBIS.L["Sergeant Bly"] = "Сержант Блай";
-  LBIS.L["Settings"] = "Параметры";
   LBIS.L["Shade of Eranikus"] = "Тень Эраникуса";
 --  LBIS.L["Shade of Hakkar"] = "";
 --  LBIS.L["Shade of the Archmage"] = "";
@@ -700,8 +657,6 @@ if GetLocale() == "ruRU" then
 --  LBIS.L["Shaw Needs To Know"] = "";
   LBIS.L["Shirt"] = "Рубашка";
   LBIS.L["Shoulder"] = "Плечо";
---  LBIS.L["Show Minimap Button"] = "";
---  LBIS.L["Show Tooltip"] = "";
 --  LBIS.L["Sigrun Ironhew"] = "";
   LBIS.L["Silithus"] = "Силитус";
   LBIS.L["Skul"] = "Череп";
@@ -794,7 +749,6 @@ if GetLocale() == "ruRU" then
 --  LBIS.L["The Drowned City"] = "";
 --  LBIS.L["The Dying Ancients"] = "";
   LBIS.L["The Emerald Dream..."] = "Изумрудный Сон";
---  LBIS.L["The gear set no longer exists."] = "";
   LBIS.L["The God Hakkar"] = "Бог Хаккар";
   LBIS.L["The Greatest Race of Hunters"] = "Величайшая гонка охотников";
   LBIS.L["The Green Drake"] = "Зеленый дракон";
@@ -811,7 +765,6 @@ if GetLocale() == "ruRU" then
 --  LBIS.L["The Questioner"] = "";
   LBIS.L["The Rise of the Machines"] = "Восстание машин";
   LBIS.L["The Scarlet Oracle, Demetria"] = "Алый Оракул Деметрия";
---  LBIS.L["The selected spec has changed."] = "";
 --  LBIS.L["The Seven"] = "";
   LBIS.L["The Shaper's Terrace"] = "Терраса Создателя";
   LBIS.L["The Stockade"] = "Тюрьма";
@@ -866,7 +819,6 @@ if GetLocale() == "ruRU" then
 --  LBIS.L["UpdatedRewards changed"] = "";
   LBIS.L["Upper Blackrock Spire"] = "Верхняя часть пика Черной горы";
   LBIS.L["Urok Doomhowl"] = "Аррок Смертный Вопль";
---  LBIS.L["Use the Gear Set menu on the Edit tab to create or delete sets. Deleting a set also removes its items."] = "";
 --  LBIS.L["Var'Taka"] = "";
 --  LBIS.L["Various Bosses"] = "";
 --  LBIS.L["Varo'then's Ghost"] = "";
@@ -898,7 +850,6 @@ if GetLocale() == "ruRU" then
 --  LBIS.L["Weapon Technician"] = "";
 --  LBIS.L["Well of Sorrow"] = "";
   LBIS.L["Western Plaguelands"] = "Западные Чумные земли";
-  LBIS.L["Window Scale"] = "Масштаб окна";
   LBIS.L["Winterfall Activity"] = "Боевые действия в деревне Зимней Спячки";
   LBIS.L["Winterspring"] = "Зимние Ключи";
 --  LBIS.L["Witch Doctor Ti'ik"] = "";

@@ -51,7 +51,7 @@ local function showCustomList()
     local totalPages = math.max(1, math.ceil(totalItems / pageSize));
     page = math.min(page, totalPages);
     local f = LBIS.SearchFrame.Frame.ItemListFrame;
-    LBIS.SearchFrame.Frame.SearchLabel:SetText("Search for items to add to "..LBIS.SearchFrame.Slot.." list:");
+    LBIS.SearchFrame.Frame.SearchLabel:SetText(LBIS.UIText.SearchItemsPrompt:format(LBIS.SearchFrame.Slot));
     f.PageText:SetText(page.." / "..totalPages);
     if page > 1 then f.PreviousPage:Enable() else f.PreviousPage:Disable() end
     if page < totalPages then f.NextPage:Enable() else f.NextPage:Disable() end
@@ -141,7 +141,7 @@ local function createCustomList(f)
         it:Hide();
 
         local tl = itemf:CreateFontString(nil, nil, "GameFontNormalSmall");
-        tl:SetText(LBIS.L["Rank:"]);
+        tl:SetText(LBIS.UIText.RankLabel);
         tl:SetPoint("TOPLEFT", b, "BOTTOMLEFT", 0, -5);
         tl:Hide();
 
@@ -199,12 +199,12 @@ local function createCustomList(f)
     itemf.PreviousPage = CreateFrame("Button", nil, itemf, "UIPanelButtonTemplate");
     itemf.PreviousPage:SetSize(80, 20);
     itemf.PreviousPage:SetPoint("RIGHT", itemf.PageText, "LEFT", -10, 0);
-    itemf.PreviousPage:SetText(LBIS.L["Previous"]);
+    itemf.PreviousPage:SetText(LBIS.UIText.Previous);
     itemf.PreviousPage:SetScript("OnClick", function() page = page - 1; showCustomList() end);
     itemf.NextPage = CreateFrame("Button", nil, itemf, "UIPanelButtonTemplate");
     itemf.NextPage:SetSize(80, 20);
     itemf.NextPage:SetPoint("LEFT", itemf.PageText, "RIGHT", 10, 0);
-    itemf.NextPage:SetText(LBIS.L["Next"]);
+    itemf.NextPage:SetText(LBIS.UIText.Next);
     itemf.NextPage:SetScript("OnClick", function() page = page + 1; showCustomList() end);
     return itemf;
 end

@@ -49,7 +49,7 @@ local function buildTooltip(tooltip, combinedTooltip)
 	if #combinedTooltip > 0 then
 		local r,g,b = .9,.8,.5
 		tooltip:AddLine(" ",r,g,b,true)
-		tooltip:AddLine(LBIS.L["# Best for:"],r,g,b,true)
+		tooltip:AddLine(LBIS.UIText.BestFor,r,g,b,true)
 	end
 
 	for k, v in pairs(combinedTooltip) do
