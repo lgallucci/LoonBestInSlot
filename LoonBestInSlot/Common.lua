@@ -1,6 +1,6 @@
 LBIS.ReCacheDate = time({year=2025, month=11, day=20, hour=00})
 LBIS.SpellCache = {};
-LBIS.CurrentPhase = 4;
+LBIS.CurrentPhase = 5;
 
 function LBIS:LoadGuides()
     LBIS:LoadDruidBalance()

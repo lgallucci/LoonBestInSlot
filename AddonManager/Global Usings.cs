@@ -8,7 +8,7 @@ using System.IO;
 
 public static class Constants
 {
-    public static int CurrentPhase = 1;
+    public static int CurrentPhase = 5;
 
     public static string AddonPath 
     {
