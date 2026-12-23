@@ -470,16 +470,10 @@ function LBIS:DeepCopy(src, dst)
 end
 
 
-local function printItemSource(itemId, specItemSource, dl, printNumber, printLocation)
+local function printItemSource(specItemSource, dl, printNumber, hiddenLocations)
 
     local text = "";
 
-    if printNumber == nil then
-        printNumber = true;
-    end
-    if printLocation == nil then
-        printLocation = true;
-    end
     local sourceText = specItemSource.Source;
     local sourceNumberText = specItemSource.SourceNumber;
     local sourceLocationText = specItemSource.SourceLocation;
@@ -488,8 +482,8 @@ local function printItemSource(itemId, specItemSource, dl, printNumber, printLoc
     local sourceNumberText1, sourceNumberText2, sourceNumberText3 = strsplit("~", sourceNumberText);
     local sourceLocationText1, sourceLocationText2, sourceLocationText3 = strsplit("~", sourceLocationText);
 
-    local function printSourceText(sourceText, sourceNumberText, sourceLocationText, firstRow)
-        if not firstRow then
+    local function printSourceText(sourceText, sourceNumberText, sourceLocationText, row)
+        if row > 1 then
             text = text.."\n"
         end
 
@@ -512,21 +506,21 @@ local function printItemSource(itemId, specItemSource, dl, printNumber, printLoc
 			end
         end
 
-        if sourceLocationText ~= nil and sourceLocationText ~= "" and printLocation then
+        if sourceLocationText ~= nil and sourceLocationText ~= "" and not hiddenLocations[row] then
             text = text.." - "..sourceLocationText;
         end
     end
 
     if sourceText1 ~= nil and sourceText1 ~= "" then
-        printSourceText(sourceText1, sourceNumberText1, sourceLocationText1, true);
+        printSourceText(sourceText1, sourceNumberText1, sourceLocationText1, 1);
     end
 
     if sourceText2 ~= nil and sourceText2 ~= "" then
-        printSourceText(sourceText2, sourceNumberText2, sourceLocationText2, false);       	
+        printSourceText(sourceText2, sourceNumberText2, sourceLocationText2, 2);
     end
 
     if sourceText3 ~= nil and sourceText3 ~= "" then
-		printSourceText(sourceText3, sourceNumberText3, sourceLocationText3, false);
+		printSourceText(sourceText3, sourceNumberText3, sourceLocationText3, 3);
     end
 
     dl:SetText(text);
@@ -576,6 +570,7 @@ local ownershipTextures = {
     bag = "Interface/AddOns/LoonBestInSlot/Icons/bag.tga",
     bank = "Interface/AddOns/LoonBestInSlot/Icons/bank.tga",
 };
+local professionNames = { "Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring" };
 
 function LBIS:UpdateItemOwnership(f)
     local texture = ownershipTextures[LBIS.UserItems[f.SpecItem.Id]];
@@ -638,42 +633,68 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
 
         local dl = f:CreateFontString(nil, nil, "GameFontNormalSmall");
 
-        local function showSourceButton(item, item2, text, isSpell)
-			
-			local itemSize = 28;
-			if item2 ~= nil then
-				itemSize = 22;
-			end
-		
-            local tb = CreateFrame("Button", nil, f);
-            tb:SetSize(itemSize, itemSize);
-            local bt = tb:CreateTexture();
-            bt:SetAllPoints();
-            bt:SetTexture(item.Texture);
-            tb:SetPoint("TOPRIGHT", -40, -16);
-            LBIS:SetTooltipOnButton(tb, item, isSpell);
-
-            if item2 ~= nil then                
-                local ft = f:CreateFontString(nil, nil, "GameFontNormalSmall")
-                ft:SetText("+");
-                ft:SetPoint("RIGHT", tb, "LEFT", -1, 0);
-
-                local tb2 = CreateFrame("Button", nil, f);
-                tb2:SetSize(itemSize, itemSize);
-                local bt2 = tb2:CreateTexture();
-                bt2:SetAllPoints();
-                bt2:SetTexture(item2.Texture);
-                tb2:SetPoint("RIGHT", ft, "LEFT", -1, 0);
-                LBIS:SetTooltipOnButton(tb2, item2, isSpell);
-
-                local ft2 = f:CreateFontString(nil, nil, "GameFontNormalSmall")
-                ft2:SetText(text);
-                ft2:SetPoint("BOTTOMLEFT", tb2, "TOPLEFT", 0, 3);
-            else
-                local ft = f:CreateFontString(nil, nil, "GameFontNormalSmall")
-                ft:SetText(text);
-                ft:SetPoint("BOTTOMLEFT", tb, "TOPLEFT", 0, 3);
+        local function showSourceButtons(items, text, isSpell)
+            local itemSize = #items > 1 and 22 or 28;
+            local previous;
+            for _, sourceItem in ipairs(items) do
+                local button = CreateFrame("Button", nil, f);
+                button:SetSize(itemSize, itemSize);
+                local texture = button:CreateTexture();
+                texture:SetAllPoints();
+                texture:SetTexture(sourceItem.Texture);
+                if previous then
+                    local plus = f:CreateFontString(nil, nil, "GameFontNormalSmall");
+                    plus:SetText("+");
+                    plus:SetPoint("RIGHT", previous, "LEFT", -1, 0);
+                    button:SetPoint("RIGHT", plus, "LEFT", -1, 0);
+                else
+                    button:SetPoint("TOPRIGHT", -40, -16);
+                end
+                LBIS:SetTooltipOnButton(button, sourceItem, isSpell);
+                previous = button;
             end
+            local label = f:CreateFontString(nil, nil, "GameFontNormalSmall");
+            label:SetText(text);
+            label:SetPoint("BOTTOMLEFT", previous, "TOPLEFT", 0, 3);
+        end
+
+        local sourceTypes = { strsplit("~", specItemSource.SourceType) };
+        local sourceNames = { strsplit("~", specItemSource.Source) };
+        local locations = { strsplit("~", specItemSource.SourceLocation) };
+        local professionSpells, hiddenLocations, seenSpells = {}, {}, {};
+        local hasProfession = false;
+        for _, sourceType in ipairs(sourceTypes) do
+            if sourceType == LBIS.L["Profession"] then hasProfession = true end
+        end
+        for index, location in ipairs(locations) do
+            local sourceType = #sourceTypes == 1 and sourceTypes[1] or
+                (#sourceTypes == #locations and sourceTypes[index]);
+            if not sourceType and hasProfession and sourceNames[index] then
+                -- SourceType lists distinct types, so repeated sources need their profession label.
+                local level = sourceNames[index]:match(" %((%d+)%)$");
+                if level then
+                    for _, profession in ipairs(professionNames) do
+                        if sourceNames[index] == LBIS.L[profession.." ("..level..")"] then
+                            sourceType = LBIS.L["Profession"];
+                            break;
+                        end
+                    end
+                end
+            end
+            local spellId = tonumber(location);
+            if sourceType == LBIS.L["Profession"] and spellId and spellId > 0 then
+                hiddenLocations[index] = true;
+                if not seenSpells[spellId] then
+                    seenSpells[spellId] = true;
+                    table.insert(professionSpells, spellId);
+                end
+            end
+        end
+        local printNumber = specItemSource.SourceType ~= LBIS.L["Tier Token"] and
+            specItemSource.SourceType ~= LBIS.L["Transmute"] and
+            not (specItemSource.SourceType == LBIS.L["Profession"] and #professionSpells > 0);
+        local function renderSource()
+            printItemSource(specItemSource, dl, printNumber, hiddenLocations);
         end
 
         if specItemSource.SourceType == LBIS.L["Tier Token"] then
@@ -681,35 +702,35 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
             LBIS:GetItemInfo(tonumber(tokenNumber), function(tierToken)
                 if tokenNumber2 ~= nil and tokenNumber2 ~= tokenNumber then
                     LBIS:GetItemInfo(tonumber(tokenNumber2), function(tierToken2)
-                        showSourceButton(tierToken, tierToken2, LBIS.L["Token"]..":", false);
+                        showSourceButtons({ tierToken, tierToken2 }, LBIS.L["Token"]..":", false);
                     end);
                 else 
-                    showSourceButton(tierToken, nil, LBIS.L["Token"]..":", false);
+                    showSourceButtons({ tierToken }, LBIS.L["Token"]..":", false);
                 end
             end);
-            printItemSource(specItem.Id, specItemSource, dl, false, true)
-            dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
         elseif specItemSource.SourceType == LBIS.L["Transmute"] then
             LBIS:GetItemInfo(tonumber(specItemSource.SourceNumber), function(dungeonToken)
-                showSourceButton(dungeonToken, nil, LBIS.UIText.SourceLabel, false);
+                showSourceButtons({ dungeonToken }, LBIS.UIText.SourceLabel, false);
             end);
-            printItemSource(specItem.Id, specItemSource, dl, false, true)
-            dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
-        elseif specItemSource.SourceType == LBIS.L["Profession"] and tonumber(specItemSource.SourceLocation) ~= nil then
-            LBIS:GetSpellInfo(tonumber(specItemSource.SourceLocation), function(professionSpell)
-                local skillName = type(SKILL) == "string" and SKILL ~= "" and SKILL or "Skill";
-                showSourceButton(professionSpell, nil, skillName..":", true);
-            end);
-            printItemSource(specItem.Id, specItemSource, dl, false, false)
-            dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
-        else
-            printItemSource(specItem.Id, specItemSource, dl)
-            dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
+        elseif #professionSpells > 0 then
+            local spells, remaining = {}, #professionSpells;
+            for index, spellId in ipairs(professionSpells) do
+                LBIS:GetSpellInfo(spellId, function(professionSpell)
+                    spells[index] = professionSpell;
+                    remaining = remaining - 1;
+                    if remaining == 0 then
+                        local skillName = type(SKILL) == "string" and SKILL ~= "" and SKILL or "Skill";
+                        showSourceButtons(spells, skillName..":", true);
+                    end
+                end);
+            end
         end
+        renderSource();
+        dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
         f.WatchQuestSource = function()
             LBIS:WatchQuestSource(specItemSource, f, function()
                 if f.SpecItem.Id == specItem.Id then
-                    printItemSource(specItem.Id, specItemSource, dl);
+                    renderSource();
                 end
             end);
         end;

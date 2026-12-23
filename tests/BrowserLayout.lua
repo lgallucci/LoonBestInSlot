@@ -312,6 +312,60 @@ assertSourceCaption("Profession", "0", "2", "Localized skill:")
 SKILL = nil
 assertSourceCaption("Profession", "0", "2", "Skill:")
 
+local function assertProfessionSources(source, expectedText, expectedIds)
+	local start = #fontStrings
+	local oldGetSpellInfo, oldTooltip = LBIS.GetSpellInfo, LBIS.SetTooltipOnButton
+	local requested, callbacks, shown = {}, {}, {}
+	function LBIS:GetSpellInfo(id, callback)
+		table.insert(requested, id)
+		callbacks[id] = callback
+	end
+	function LBIS:SetTooltipOnButton(_, item, isSpell)
+		if isSpell then table.insert(shown, item.Id) end
+	end
+	LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" }, source)
+	assert(#requested == #expectedIds, "each distinct profession skill must be requested once")
+	for index, id in ipairs(expectedIds) do
+		assert(requested[index] == id, "profession skill requests must follow source order")
+	end
+	for index = #expectedIds, 1, -1 do
+		local id = expectedIds[index]
+		callbacks[id]({ Id = id, Texture = "skill" })
+	end
+	for index, id in ipairs(expectedIds) do
+		assert(shown[index] == id, "profession skill buttons must follow source order")
+	end
+	local foundText, foundSkill = false, false
+	for index = start + 1, #fontStrings do
+		if fontStrings[index].text == expectedText then foundText = true end
+		if fontStrings[index].text == "Skill:" then foundSkill = true end
+	end
+	assert(foundText and foundSkill, "mixed sources must display skills without exposing spell IDs")
+	LBIS.GetSpellInfo, LBIS.SetTooltipOnButton = oldGetSpellInfo, oldTooltip
+end
+assertProfessionSources({
+	SourceType = "Profession~Vendor", Source = "Enchanting (300)~Currency",
+	SourceNumber = "0~15", SourceLocation = "1249152~Booty Bay",
+}, "Enchanting (300)\nCurrency (15) - Booty Bay", { 1249152 })
+assertProfessionSources({
+	SourceType = "Vendor~Profession", Source = "Currency~Enchanting (300)",
+	SourceNumber = "3~0", SourceLocation = "42~1249154",
+}, "Currency (3) - 42\nEnchanting (300)", { 1249154 })
+assertProfessionSources({
+	SourceType = "Profession", Source = "Enchanting~Alchemy~Tailoring",
+	SourceNumber = "0~0~0", SourceLocation = "10~20~10",
+}, "Enchanting\nAlchemy\nTailoring", { 10, 20 })
+assertProfessionSources({
+	SourceType = "Quest~Profession", Source = "A quest~Enchanting (300)~Alchemy (225)",
+	SourceNumber = "0~0~0", SourceLocation = "65~42~43",
+}, "A quest - 65\nEnchanting (300)\nAlchemy (225)", { 42, 43 })
+LBIS.L["Enchanting (300)"] = "Localized enchanting (300)"
+assertProfessionSources({
+	SourceType = "Profession~Vendor", Source = "Localized enchanting (300)~Enchanting (300)~Currency",
+	SourceNumber = "0~0~2", SourceLocation = "10~20~Town",
+}, "Localized enchanting (300)\nEnchanting (300) - 20\nCurrency (2) - Town", { 10 })
+LBIS.L["Enchanting (300)"] = nil
+
 local createFrame = CreateFrame
 local questEventFrame
 CreateFrame = function(frameType, name, ...)
@@ -352,6 +406,23 @@ for index = questStart + 1, #fontStrings do
 	if fontStrings[index].text == "Boss (2) - Dungeon\nClient quest & Other quest - Zone" then updatedRows = updatedRows + 1 end
 end
 assert(updatedRows == 1, "an asynchronous update must not overwrite a reused row")
+LBIS.QuestNames[1003] = "Quest fallback"
+local professionQuest = {
+	SourceType = "Quest~Profession", SourceNumber = "0~0", SourceLocation = "Quest Zone~1249152",
+	Source = LBIS.Q[1003].."~Enchanting (300)",
+}
+LBIS:PrepareQuestSources({ professionQuest })
+local professionQuestStart = #fontStrings
+LBIS.CreateItemRow(widget(), { Id = 900003, Slot = "Head", Bis = "BIS" }, professionQuest)
+titles[1003] = "Loaded quest"
+questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1003, true)
+local foundProfessionQuest = false
+for index = professionQuestStart + 1, #fontStrings do
+	if fontStrings[index].text == "Loaded quest - Quest Zone\nEnchanting (300)" then
+		foundProfessionQuest = true
+	end
+end
+assert(foundProfessionQuest, "quest refreshes must continue hiding profession spell IDs")
 C_QuestLog = nil
 CreateFrame = createFrame
 
@@ -366,6 +437,10 @@ assert(LBIS:GetZoneDisplay("Badlands - Scholomance") == "Client Badlands - Clien
 assertSourceCaption("Drop", "0", LBIS.Z["Alcaz Prison"], "Source - Client Alcaz")
 LBIS.L["Final Passage"] = "Legacy translation"
 dofile("LoonBestInSlot/DB/ItemSources.lua")
+assertProfessionSources(LBIS.ItemSources[228175],
+	"Enchanting (300)\nTarnished Undermine Real (15) - "..LBIS.Z["Booty Bay"], { 1249152 })
+assertProfessionSources(LBIS.ItemSources[228176],
+	"Enchanting (300)\nTarnished Undermine Real (15) - "..LBIS.Z["Booty Bay"], { 1249154 })
 local generatedQuest = LBIS.ItemSources[6806]
 assert(generatedQuest.Source == "Final Passage", "uncached quest titles must use English, not legacy translations")
 C_QuestLog = {
