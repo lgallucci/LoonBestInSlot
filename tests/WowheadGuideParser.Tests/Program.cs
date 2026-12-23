@@ -346,3 +346,57 @@ finally
 {
     File.Delete(guidePath);
 }
+
+var localizationTestPath = Path.Combine(Path.GetTempPath(), $"lbis-localization-{Guid.NewGuid():N}");
+try
+{
+    Directory.CreateDirectory(Path.Combine(localizationTestPath, "DB"));
+    Directory.CreateDirectory(Path.Combine(localizationTestPath, "UI"));
+    Directory.CreateDirectory(Path.Combine(localizationTestPath, "Localization"));
+    File.WriteAllText(Path.Combine(localizationTestPath, "DB", "ItemSources.lua"), """
+        LBIS.L["Translated"] = LBIS.L["Missing"]
+        LBIS.L["Same"] = LBIS.L["Empty"]
+        LBIS.L["Eric \"The Swift\""] = LBIS.L['Single']
+        LBIS.L["Druid"] = LBIS.L[dynamicKey]
+        -- LBIS.L["Commented"]
+        --[=[ LBIS.L["BlockComment"] ]=]
+        local text = "LBIS.L[\"StringLiteral\"]"
+        local longText = [=[ LBIS.L["LongString"] ]=]
+        """);
+    File.WriteAllText(Path.Combine(localizationTestPath, "UI", "Test.lua"), """local x = LBIS.L["Missing"]""");
+    var locale = """
+        if GetLocale() then
+          LBIS.L["Translated"] = "Translation";
+          LBIS.L["Same"] = "Same";
+          LBIS.L["Eric \"The Swift\""] = "Eric";
+          LBIS.L["Empty"] = "";
+        -- LBIS.L["Missing"] = "Commented translation";
+          LBIS.L["Broken\"] = "invalid";
+        end
+        """;
+    foreach (var language in new[] { "deDE", "esES", "esMX", "frFR", "koKR", "ruRU", "zhCN", "zhTW" })
+        File.WriteAllText(Path.Combine(localizationTestPath, "Localization", $"localization.{language}.lua"), locale);
+
+    var before = File.ReadAllText(Path.Combine(localizationTestPath, "Localization", "localization.deDE.lua"));
+    var localizationReport = LocalizationReport.Generate(localizationTestPath);
+    Assert(localizationReport.Contains("deDE: 3/6 present; 3 missing") &&
+        localizationReport.Contains("  Missing [DB/ItemSources.lua, UI/Test.lua]") &&
+        localizationReport.Contains("  Empty [DB/ItemSources.lua]") &&
+        localizationReport.Contains("  Single [DB/ItemSources.lua]") &&
+        localizationReport.Contains("localization.deDE.lua at lines 7") &&
+        !localizationReport.Contains("  Commented [") &&
+        !localizationReport.Contains("  BlockComment [") &&
+        !localizationReport.Contains("  StringLiteral [") &&
+        !localizationReport.Contains("  LongString [") &&
+        !localizationReport.Contains("  Druid [") &&
+        before == File.ReadAllText(Path.Combine(localizationTestPath, "Localization", "localization.deDE.lua")),
+        "Localization reports must count static keys, flag invalid assignments, and leave locale files unchanged.");
+    Console.WriteLine("Localization report tests passed.");
+}
+finally
+{
+    Directory.Delete(localizationTestPath, true);
+}
+
+if (args.Contains("--localization-report"))
+    Console.WriteLine(LocalizationReport.Generate(Path.GetFullPath("LoonBestInSlot")));

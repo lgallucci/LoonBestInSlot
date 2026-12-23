@@ -128,6 +128,18 @@ public partial class GuideImporterView : UserControl
         ConsoleOut.Text = "Localize Complete!";
     }
 
+    private void LocalizationReportClick(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            ConsoleOut.Text = LocalizationReport.Generate(Constants.AddonPath);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException)
+        {
+            ConsoleOut.Text = $"ERROR! Could not generate localization report: {ex.Message}";
+        }
+    }
+
     private void VerifyClick(object sender, RoutedEventArgs e)
     {
         ConsoleOut.Text = string.Empty;

@@ -32,6 +32,7 @@
             <Button x:Name="btnRefreshAll" Content="Refresh All" Margin="0,0,8,0" Click="RefreshAllClick"/>
             <Button x:Name="btnRefreshItems" Content="RefreshItems" Margin="0,0,8,0" Click="RefreshClick"/>
             <Button x:Name="btnLocalize" Content="Localize" Margin="0,0,8,0" Click="LocalizeClick"/>
+            <Button x:Name="btnLocalizationReport" Content="Localization Report" Margin="0,0,8,0" Click="LocalizationReportClick"/>
         </WrapPanel>
         <ScrollViewer Grid.Row="2" BorderBrush="Gray" BorderThickness="1">
             <TextBox x:Name="ConsoleOut" TextWrapping="Wrap" />
