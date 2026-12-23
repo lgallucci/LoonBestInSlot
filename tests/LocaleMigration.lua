@@ -7,7 +7,7 @@ strsplit = function(separator, value)
 	for part in (value..separator):gmatch("(.-)"..separator) do table.insert(result, part) end
 	return table.unpack(result)
 end
-LBIS = { L = setmetatable({ Mage = "Magier" }, { __index = function(_, key) return key end }) }
+LBIS = { L = setmetatable({ Mage = "Magier" }, { __index = function(_, key) return key end }), ProfessionLabels = {} }
 GetLocale = function() return "deDE" end
 dofile("LoonBestInSlot/Localization/localization.deDE.lua")
 dofile("LoonBestInSlot/Localization/localization.ui.lua")
@@ -93,6 +93,7 @@ assert(LBISSettings.SelectedGearSet == LBIS.L.Raid and LBISSettings.SelectedEdit
 for _, locale in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ruRU", "zhCN", "zhTW" }) do
 	GetLocale = function() return locale end
 	LBIS.L = setmetatable({ Mage = "Class" }, { __index = function(_, key) return key end })
+	LBIS.ProfessionLabels = {}
 	dofile("LoonBestInSlot/Localization/localization."..locale..".lua")
 	dofile("LoonBestInSlot/Settings.lua")
 	LBISSettings = { SelectedSpec = "Class: Fire", SelectedSlot = "Head", Tooltip = { FireClass = false } }

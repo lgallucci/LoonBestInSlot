@@ -1,9 +1,15 @@
 LBIS = {}
 LBIS.L = {};
+LBIS.ProfessionLabels = {};
 local L = LBIS.L;
 LBIS.ENGLISH_CLASS = {};
 
 local function defaultFunc(L, key)
+ if type(key) == "string" then
+  local profession, level = key:match("^(%a+) %((%d+)%)$");
+  local label = profession and LBIS.ProfessionLabels[profession];
+  if label and label ~= "" then return label.." ("..level..")" end
+ end
  -- If this function was called, we have no localization for this key.
  -- We could complain loudly to allow localizers to see the error of their ways, 
  -- but, for now, just return the key as its own localization. This allows you to 

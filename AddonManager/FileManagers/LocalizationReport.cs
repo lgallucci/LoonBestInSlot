@@ -18,6 +18,11 @@ public static class LocalizationReport
     private static readonly Regex Translation = new(
         """^\s*LBIS\.L\s*\[\s*"(?<key>(?:\\.|[^"\\])*)"\s*\]\s*=\s*"(?<value>(?:\\.|[^"\\])*)"\s*;?\s*(?:--.*)?$""",
         RegexOptions.Compiled);
+    private static readonly Regex ProfessionLabel = new(
+        """^\s*LBIS\.ProfessionLabels\s*\[\s*"(?<key>(?:\\.|[^"\\])*)"\s*\]\s*=\s*"(?<value>(?:\\.|[^"\\])*)"\s*;?\s*(?:--.*)?$""",
+        RegexOptions.Compiled);
+    private static readonly Regex ProfessionKey = new(
+        """^(?<profession>[A-Za-z]+) \((?<level>[0-9]+)\)$""", RegexOptions.Compiled);
 
     public static string Generate(string addonPath)
     {
@@ -31,8 +36,9 @@ public static class LocalizationReport
 
         foreach (var language in Languages)
         {
-            var (translations, invalidLines) = ReadTranslations(Path.Combine(addonPath, "Localization", $"localization.{language}.lua"));
-            var missing = references.Keys.Where(key => !translations.TryGetValue(key, out var value) || value.Length == 0)
+            var (translations, professions, invalidLines) = ReadTranslations(Path.Combine(addonPath, "Localization", $"localization.{language}.lua"));
+            var missing = references.Keys.Where(key =>
+                translations.TryGetValue(key, out var value) ? value.Length == 0 : !TryGetProfessionTranslation(key, professions, out _))
                 .OrderBy(key => key, StringComparer.Ordinal).ToList();
             report.AppendLine($"{language}: {references.Count - missing.Count}/{references.Count} present; {missing.Count} missing");
             if (invalidLines.Count > 0)
@@ -75,9 +81,10 @@ public static class LocalizationReport
         return references;
     }
 
-    internal static (Dictionary<string, string> Translations, List<int> InvalidLines) ReadTranslations(string path)
+    internal static (Dictionary<string, string> Translations, Dictionary<string, string> Professions, List<int> InvalidLines) ReadTranslations(string path)
     {
         var translations = new Dictionary<string, string>(StringComparer.Ordinal);
+        var professions = new Dictionary<string, string>(StringComparer.Ordinal);
         var invalidLines = new List<int>();
         var lineNumber = 0;
         foreach (var line in File.ReadLines(path))
@@ -86,10 +93,29 @@ public static class LocalizationReport
             var match = Translation.Match(line);
             if (match.Success)
                 translations[DecodeLuaString(match.Groups["key"].Value)] = DecodeLuaString(match.Groups["value"].Value);
-            else if (!match.Success && line.TrimStart().StartsWith("LBIS.L[", StringComparison.Ordinal))
-                invalidLines.Add(lineNumber);
+            else
+            {
+                match = ProfessionLabel.Match(line);
+                if (match.Success)
+                    professions[DecodeLuaString(match.Groups["key"].Value)] = DecodeLuaString(match.Groups["value"].Value);
+                else if (line.TrimStart().StartsWith("LBIS.L[", StringComparison.Ordinal) ||
+                    line.TrimStart().StartsWith("LBIS.ProfessionLabels[", StringComparison.Ordinal))
+                    invalidLines.Add(lineNumber);
+            }
         }
-        return (translations, invalidLines);
+        return (translations, professions, invalidLines);
+    }
+
+    internal static bool TryGetProfessionTranslation(string key, IReadOnlyDictionary<string, string> professions, out string value)
+    {
+        var match = ProfessionKey.Match(key);
+        if (match.Success && professions.TryGetValue(match.Groups["profession"].Value, out var profession) && profession.Length > 0)
+        {
+            value = $"{profession} ({match.Groups["level"].Value})";
+            return true;
+        }
+        value = string.Empty;
+        return false;
     }
 
     private static string DecodeLuaString(string text)

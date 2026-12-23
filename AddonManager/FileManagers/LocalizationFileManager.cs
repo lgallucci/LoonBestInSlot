@@ -62,90 +62,89 @@ public static class LocalizationFileManager
 
         var localizedLanguages = new[] { "esES", "esMX", "deDE", "frFR", "ruRU", "zhCN", "koKR", "zhTW" };
         var existingTranslations = localizedLanguages.ToDictionary(language => language,
-            language => ReadExistingTranslations(Constants.CombinePath(Constants.AddonPath, $@"\Localization\localization.{language}.lua")));
+            language => ReadExistingCatalog(Constants.CombinePath(Constants.AddonPath, $@"\Localization\localization.{language}.lua")));
 
         foreach (var language in localizedLanguages)
         {
             var foundLocalization = FindLocalizations(language, localizationDb);
-            var translatedLocalizations = existingTranslations[language];
-            var fileText = $"if GetLocale() == \"{language}\" then\n";
-
-            foreach (var localizeTerm in localList)
-            {
-                if (translatedLocalizations.ContainsKey(localizeTerm))
-                {                    
-                    fileText += FormatLocalizationAssignment(localizeTerm, translatedLocalizations[localizeTerm]);
-                }
-                else
-                {
-                    var lineText = string.Empty;
-                    var slashSplit = false;
-                    var ampersandSplit = false;
-
-                    slashSplit = localizeTerm.Contains("~");
-                    ampersandSplit = localizeTerm.Contains("&");
-
-                    string[] localizeSplit;
-                    if (slashSplit)
-                        localizeSplit = localizeTerm.Split('~');
-                    else
-                        localizeSplit = localizeTerm.Split('&');
-
-                    var localizedString = string.Empty;
-                    bool skipFirst = false, foundAll = true;
-                    foreach (var localizeSlash in localizeSplit)
-                    {
-                        if (skipFirst && slashSplit)
-                            localizedString += "~";
-                        else if (skipFirst)
-                            localizedString += " & ";
-
-                        var parenSplit = localizeSlash.Split("(");
-                        var mainTerm = parenSplit[0].Trim();
-                        if (Int32.TryParse(mainTerm, out int mainResult))
-                            localizedString += $" ({mainTerm})";
-                        else
-                        {
-                            if (foundLocalization.ContainsKey(mainTerm))
-                                localizedString += foundLocalization[mainTerm];
-                            else
-                                foundAll = false;
-                        }
-
-                        if (parenSplit.Length > 1)
-                        {
-                            var parenTerm = parenSplit[1].Replace(")", "");
-
-                            if (Int32.TryParse(parenTerm, out int parenResult))
-                                localizedString += $" ({parenTerm})";
-                            else
-                            {
-                                if (foundLocalization.ContainsKey(parenTerm))
-                                    localizedString += $" ({foundLocalization[parenTerm]})";
-                                else
-                                    foundAll = false;
-                            }
-                        }
-                        skipFirst = true;
-                    }
-
-                    if (localizeTerm != localizedString)
-                        lineText = FormatLocalizationAssignment(localizeTerm, localizedString);
-
-                    if (!foundAll)
-                        lineText = "--" + lineText;
-                    fileText += lineText;
-                }
-            }
-
-            fileText += "end";
+            var (translatedLocalizations, professions) = existingTranslations[language];
+            var fileText = GenerateLocalizationFile(language, localList, translatedLocalizations, professions, foundLocalization);
 
             localizationDb.AddLanguage(language, translatedLocalizations);
-
             System.IO.File.WriteAllText(Constants.CombinePath(Constants.AddonPath, $@"\Localization\localization.{language}.lua"), fileText);
         }
 
         localizationDb.SaveFile();
+    }
+
+    public static string GenerateLocalizationFile(string language, IEnumerable<string> localList,
+        IReadOnlyDictionary<string, string> translatedLocalizations, IReadOnlyDictionary<string, string> professions,
+        IReadOnlyDictionary<string, string> foundLocalization)
+    {
+        var fileText = new StringBuilder($"if GetLocale() == \"{EscapeLuaString(language)}\" then\n");
+        foreach (var profession in professions.OrderBy(entry => entry.Key, StringComparer.Ordinal))
+            fileText.Append($"  LBIS.ProfessionLabels[\"{EscapeLuaString(profession.Key)}\"] = \"{EscapeLuaString(profession.Value)}\";\n");
+
+        foreach (var localizeTerm in localList)
+        {
+            if (translatedLocalizations.TryGetValue(localizeTerm, out var existing))
+            {
+                fileText.Append(FormatLocalizationAssignment(localizeTerm, existing));
+            }
+            else if (!LocalizationReport.TryGetProfessionTranslation(localizeTerm, professions, out _))
+            {
+                var slashSplit = localizeTerm.Contains("~");
+
+                string[] localizeSplit;
+                if (slashSplit)
+                    localizeSplit = localizeTerm.Split('~');
+                else
+                    localizeSplit = localizeTerm.Split('&');
+
+                var localizedString = string.Empty;
+                bool skipFirst = false, foundAll = true;
+                foreach (var localizeSlash in localizeSplit)
+                {
+                    if (skipFirst && slashSplit)
+                        localizedString += "~";
+                    else if (skipFirst)
+                        localizedString += " & ";
+
+                    var parenSplit = localizeSlash.Split("(");
+                    var mainTerm = parenSplit[0].Trim();
+                    if (Int32.TryParse(mainTerm, out int mainResult))
+                        localizedString += $" ({mainTerm})";
+                    else
+                    {
+                        if (foundLocalization.ContainsKey(mainTerm))
+                            localizedString += foundLocalization[mainTerm];
+                        else
+                            foundAll = false;
+                    }
+
+                    if (parenSplit.Length > 1)
+                    {
+                        var parenTerm = parenSplit[1].Replace(")", "");
+
+                        if (Int32.TryParse(parenTerm, out int parenResult))
+                            localizedString += $" ({parenTerm})";
+                        else
+                        {
+                            if (foundLocalization.ContainsKey(parenTerm))
+                                localizedString += $" ({foundLocalization[parenTerm]})";
+                            else
+                                foundAll = false;
+                        }
+                    }
+                    skipFirst = true;
+                }
+
+                if (foundAll && localizeTerm != localizedString)
+                    fileText.Append(FormatLocalizationAssignment(localizeTerm, localizedString));
+            }
+        }
+
+        return fileText.Append("end").ToString();
     }
 
     private static Dictionary<string, string> FindLocalizations(string language, LocalizationDb localizationDb)
@@ -519,35 +518,41 @@ public static class LocalizationFileManager
 
     public static Dictionary<string, string> ReadExistingTranslations(string path)
     {
-        var (translations, invalidLines) = LocalizationReport.ReadTranslations(path);
+        return ReadExistingCatalog(path).Translations;
+    }
+
+    public static (Dictionary<string, string> Translations, Dictionary<string, string> Professions) ReadExistingCatalog(string path)
+    {
+        var (translations, professions, invalidLines) = LocalizationReport.ReadTranslations(path);
         if (invalidLines.Count > 0)
             throw new InvalidDataException($"Unrecognized localization assignments in {path} at lines {string.Join(", ", invalidLines)}.");
-        return translations;
+        return (translations, professions);
     }
 
     public static string FormatLocalizationAssignment(string key, string value)
     {
-        static string Escape(string text)
+        return $"  LBIS.L[\"{EscapeLuaString(key)}\"] = \"{EscapeLuaString(value)}\";\n";
+    }
+
+    private static string EscapeLuaString(string text)
+    {
+        var result = new StringBuilder();
+        foreach (var character in text)
         {
-            var result = new StringBuilder();
-            foreach (var character in text)
+            switch (character)
             {
-                switch (character)
-                {
-                    case '\\': result.Append(@"\\"); break;
-                    case '"': result.Append("\\\""); break;
-                    case '\n': result.Append(@"\n"); break;
-                    case '\r': result.Append(@"\r"); break;
-                    case '\t': result.Append(@"\t"); break;
-                    default:
-                        if (char.IsControl(character))
-                            throw new FormatException($"Unsupported control character U+{(int)character:X4} in localization data.");
-                        result.Append(character);
-                        break;
-                }
+                case '\\': result.Append(@"\\"); break;
+                case '"': result.Append("\\\""); break;
+                case '\n': result.Append(@"\n"); break;
+                case '\r': result.Append(@"\r"); break;
+                case '\t': result.Append(@"\t"); break;
+                default:
+                    if (char.IsControl(character))
+                        throw new FormatException($"Unsupported control character U+{(int)character:X4} in localization data.");
+                    result.Append(character);
+                    break;
             }
-            return result.ToString();
         }
-        return $"  LBIS.L[\"{Escape(key)}\"] = \"{Escape(value)}\";\n";
+        return result.ToString();
     }
 }

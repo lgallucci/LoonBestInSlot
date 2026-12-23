@@ -40,6 +40,11 @@ and their source files without modifying translations. It scans static string ke
 dynamic keys are not included. Game-provided class names are excluded, and an
 existing translation is counted as present even when it needs review.
 
+Legacy catalogs store profession names once in `LBIS.ProfessionLabels`; numeric
+levels are formatted automatically, while explicit `LBIS.L` entries take
+precedence. Missing entries fall back to English and are not written as comments
+by the generator.
+
 Restored legacy translations migrate saved filters and slots. When an English
 custom spec name could also be a formerly untranslated default spec, the custom
 spec is preserved separately rather than overwritten.

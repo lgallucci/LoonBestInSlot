@@ -412,6 +412,45 @@ try
         !localizationReport.Contains("  Druid [") &&
         before == File.ReadAllText(Path.Combine(localizationTestPath, "Localization", "localization.deDE.lua")),
         "Localization reports must count static keys, flag invalid assignments, and leave locale files unchanged.");
+
+    var professionKeys = new[] { "Engineering (125)", "Engineering (130)", "Engineering (140)", "Missing" };
+    var professionLabels = new Dictionary<string, string> { ["Engineering"] = "Ingenieurskunst" };
+    var exceptions = new Dictionary<string, string> { ["Engineering (130)"] = "Special translation" };
+    var generatedLocale = LocalizationFileManager.GenerateLocalizationFile("deDE", professionKeys, exceptions,
+        professionLabels, new Dictionary<string, string>());
+    Assert(generatedLocale.Contains("LBIS.ProfessionLabels[\"Engineering\"] = \"Ingenieurskunst\";") &&
+        generatedLocale.Contains("LBIS.L[\"Engineering (130)\"] = \"Special translation\";") &&
+        !generatedLocale.Contains("LBIS.L[\"Engineering (125)\"]") &&
+        !generatedLocale.Contains("LBIS.L[\"Engineering (140)\"]") &&
+        !generatedLocale.Contains("LBIS.L[\"Missing\"]") && !generatedLocale.Contains("--"),
+        "Generated catalogs must retain compact profession labels and explicit exceptions without missing-entry comments.");
+    File.WriteAllText(roundTripPath, generatedLocale);
+    var (roundTripTranslations, roundTripProfessions) = LocalizationFileManager.ReadExistingCatalog(roundTripPath);
+    Assert(LocalizationFileManager.GenerateLocalizationFile("deDE", professionKeys, roundTripTranslations,
+        roundTripProfessions, new Dictionary<string, string>()) == generatedLocale,
+        "Regenerating a compact catalog must preserve profession labels and exceptions.");
+    File.WriteAllText(Path.Combine(localizationTestPath, "DB", "ItemSources.lua"), """
+        LBIS.L["Engineering (125)"]
+        LBIS.L["Engineering (130)"]
+        LBIS.L["Engineering (140)"]
+        LBIS.L["Missing"]
+        """);
+    File.WriteAllText(Path.Combine(localizationTestPath, "UI", "Test.lua"), "");
+    foreach (var language in new[] { "deDE", "esES", "esMX", "frFR", "koKR", "ruRU", "zhCN", "zhTW" })
+        File.WriteAllText(Path.Combine(localizationTestPath, "Localization", $"localization.{language}.lua"), generatedLocale);
+    var compactReport = LocalizationReport.Generate(localizationTestPath);
+    Assert(compactReport.Contains("deDE: 3/4 present; 1 missing") &&
+        compactReport.Contains("  Missing [DB/ItemSources.lua]") &&
+        !compactReport.Contains("  Engineering (125) [") && !compactReport.Contains("WARNING"),
+        "The localization report must recognize compact profession translations and still report missing keys.");
+    exceptions["Engineering (140)"] = "";
+    File.WriteAllText(Path.Combine(localizationTestPath, "Localization", "localization.deDE.lua"),
+        LocalizationFileManager.GenerateLocalizationFile("deDE", professionKeys, exceptions,
+            professionLabels, new Dictionary<string, string>()));
+    compactReport = LocalizationReport.Generate(localizationTestPath);
+    Assert(compactReport.Contains("deDE: 2/4 present; 2 missing") &&
+        compactReport.Contains("  Engineering (140) [DB/ItemSources.lua]"),
+        "An explicit empty translation must take precedence over a profession label in the report.");
     Console.WriteLine("Localization report tests passed.");
 }
 finally

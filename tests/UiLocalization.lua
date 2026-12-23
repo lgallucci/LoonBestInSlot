@@ -15,7 +15,7 @@ local legacyLocales = {
     zhCN = "埃瑞克", zhTW = "『迅捷』艾利克",
 }
 for locale, expected in pairs(legacyLocales) do
-    LBIS = { L = {} }
+    LBIS = { L = {}, ProfessionLabels = {} }
     GetLocale = function() return locale end
     for otherLocale in pairs(legacyLocales) do
         local path = "LoonBestInSlot/Localization/localization."..otherLocale..".lua"
@@ -25,6 +25,32 @@ for locale, expected in pairs(legacyLocales) do
     if locale == "ruRU" then
         assert(LBIS.L["Compendium of the Fallen"] == '"Компендиум павших"')
     end
+end
+
+local classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "DEATHKNIGHT", "SHAMAN", "MAGE", "WARLOCK", "MONK", "DRUID" }
+C_CreatureInfo = {
+    GetClassInfo = function(id)
+        local class = classes[id]
+        return class and { classFile = class, className = class }
+    end,
+}
+dofile("LoonBestInSlot/Localization/localization.core.lua")
+LBIS.ProfessionLabels.Engineering = "Ingenieurskunst"
+assert(LBIS.L["Engineering (125)"] == "Ingenieurskunst (125)")
+assert(LBIS.L["Engineering (0125)"] == "Ingenieurskunst (0125)")
+assert(LBIS.L["Engineering (abc)"] == "Engineering (abc)" and LBIS.L["Unknown (125)"] == "Unknown (125)")
+LBIS.L["Engineering (125)"] = "Special translation"
+assert(LBIS.L["Engineering (125)"] == "Special translation", "explicit translations must take precedence")
+
+for locale, engineering in pairs({
+    deDE = "Ingenieurskunst", esES = "Ingeniería", esMX = "Ingeniería", frFR = "Ingénierie",
+    koKR = "기계공학", ruRU = "Инженерное дело", zhCN = "工程学", zhTW = "工程學",
+}) do
+    GetLocale = function() return locale end
+    dofile("LoonBestInSlot/Localization/localization.core.lua")
+    dofile("LoonBestInSlot/Localization/localization."..locale..".lua")
+    assert(LBIS.L["Engineering (125)"] == engineering.." (125)", locale.." must format profession levels")
+    assert(LBIS.L["Engineering (999)"] == engineering.." (999)", locale.." must handle additional numeric levels")
 end
 
 local function loadUi(locale, trackOverrides)
