@@ -33,6 +33,8 @@ for _, file in ipairs(files) do
     assert(position > previous, "UI catalogs must load after the English defaults and in order")
     previous = position
 end
+assert(assert(manifest:find('file="localization.ui.client.lua"', 1, true)) > previous,
+    "Client UI terms must load after the locale catalogs")
 
 for _, locale in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ruRU", "zhCN", "zhTW" }) do
     local translations = loadUi(locale, true)
@@ -51,4 +53,28 @@ for _, locale in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ruRU", "zhCN"
         assert(english[key] ~= nil, "Unknown "..locale.." UI text key: "..key)
     end
 end
+
+local clientTerms = {
+    CANCEL = "client cancel", CALENDAR_CREATE = "client create", DELETE = "client delete",
+    DUNGEONS = "client dungeons", EDIT = "client edit", ITEMS = "client items",
+    NEXT = "client next", PREVIOUS = "client previous", SETTINGS = "client settings",
+}
+for key, value in pairs(clientTerms) do _G[key] = value end
+local clientUi = loadUi("deDE")
+LBIS.L = { Token = "existing token" }
+dofile("LoonBestInSlot/Localization/localization.ui.client.lua")
+for key, globalName in pairs({
+    Cancel = "CANCEL", Create = "CALENDAR_CREATE", Delete = "DELETE", Dungeons = "DUNGEONS",
+    Edit = "EDIT", Items = "ITEMS", Next = "NEXT", Previous = "PREVIOUS", Settings = "SETTINGS",
+}) do
+    assert(clientUi[key] == clientTerms[globalName], "Client term not used: "..key)
+end
+assert(LBIS.L.Token == "existing token", "Client UI terms must not change legacy identifiers")
+
+EDIT, CANCEL, ITEMS = "Edit", "", nil
+local fallbackUi = loadUi("zhTW")
+local edit, cancel, items = fallbackUi.Edit, fallbackUi.Cancel, fallbackUi.Items
+dofile("LoonBestInSlot/Localization/localization.ui.client.lua")
+assert(fallbackUi.Edit == edit and fallbackUi.Cancel == cancel and fallbackUi.Items == items,
+    "Missing, empty, or untranslated client strings must retain the addon translation")
 print("UI localization checks passed")

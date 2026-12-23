@@ -8,6 +8,7 @@
 	<Script file="localization.ui.ruRU.lua" />
 	<Script file="localization.ui.zhCN.lua" />
 	<Script file="localization.ui.zhTW.lua" />
+	<Script file="localization.ui.client.lua" />
 	<Script file="localization.deDE.lua" />
 	<Script file="localization.esES.lua" />
 	<Script file="localization.esMX.lua" />

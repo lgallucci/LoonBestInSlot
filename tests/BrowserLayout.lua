@@ -28,6 +28,7 @@ local function widget()
 		table.insert(fontStrings, fontString)
 		return fontString
 	end
+	function frame:CreateTexture() return widget() end
 	function frame:CreateLine()
 		local line = widget()
 		function line:SetStartPoint(...) self.start = { ... } end
@@ -65,6 +66,9 @@ dofile("LoonBestInSlot/Localization/localization.ui.koKR.lua")
 dofile("LoonBestInSlot/Localization/localization.ui.ruRU.lua")
 dofile("LoonBestInSlot/Localization/localization.ui.zhCN.lua")
 dofile("LoonBestInSlot/Localization/localization.ui.zhTW.lua")
+CALENDAR_CREATE = "Client Create"
+CANCEL = "Client Cancel"
+dofile("LoonBestInSlot/Localization/localization.ui.client.lua")
 function LBIS:CreateDropdown(options, width)
 	local dropdown = widget()
 	dropdown.options = options
@@ -113,6 +117,8 @@ dofile("LoonBestInSlot/UI/LootBrowser.lua")
 assert(StaticPopupDialogs.LBIS_CREATE_CUSTOM_SPEC.text == LBIS.UIText.CreateCustomSpecPrompt)
 assert(StaticPopupDialogs.LBIS_DELETE_GEAR_SET.text == LBIS.UIText.DeleteGearSetPrompt)
 assert(StaticPopupDialogs.LBIS_CREATE_GEAR_SET.button1 == LBIS.UIText.Create)
+assert(StaticPopupDialogs.LBIS_CREATE_GEAR_SET.button1 == "Client Create"
+	and StaticPopupDialogs.LBIS_CREATE_GEAR_SET.button2 == "Client Cancel")
 local refreshes = 0
 local refreshItems = LBIS.BrowserWindow.RefreshItems
 LBIS.BrowserWindow.RefreshItems = function(self)
@@ -244,4 +250,48 @@ for _, fontString in ipairs(fontStrings) do
 	end
 end
 assert(foundHeading and foundInstructions, "the announcement must describe editing guides")
+
+strsplit = function(separator, text)
+	local result = {}
+	local start = 1
+	while true do
+		local position = text:find(separator, start, true)
+		if not position then
+			table.insert(result, text:sub(start))
+			return table.unpack(result)
+		end
+		table.insert(result, text:sub(start, position - 1))
+		start = position + #separator
+	end
+end
+gsub, strfind = string.gsub, string.find
+dofile("LoonBestInSlot/Common.lua")
+LBIS.UserItems = {}
+LBIS.BrowserWindow.Window.ScrollFrame = widget()
+LBIS.BrowserWindow.Window.ScrollFrame:SetWidth(500)
+function LBIS:GetItemInfo(id, callback)
+	callback({ Id = id, Link = "[Item]", Name = "Item", Type = "Armor", Texture = "icon" })
+end
+function LBIS:GetSpellInfo(id, callback)
+	callback({ Id = id, Name = "Spell", Texture = "icon" })
+end
+function LBIS:SetTooltipOnButton() end
+local function assertSourceCaption(sourceType, number, location, expected)
+	local start = #fontStrings
+	LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" },
+		{ SourceType = sourceType, Source = "Source", SourceNumber = number, SourceLocation = location })
+	for index = start + 1, #fontStrings do
+		if fontStrings[index].text == expected then return end
+	end
+	error("Missing source caption: "..expected)
+end
+LBIS.L.Token = "Localized token"
+LBIS.UIText.SourceLabel = "Localized source:"
+SKILL = "Localized skill"
+assertSourceCaption("Tier Token", "2", "", "Localized token:")
+assertSourceCaption("Tier Token", "2~3", "", "Localized token:")
+assertSourceCaption("Transmute", "2", "", "Localized source:")
+assertSourceCaption("Profession", "0", "2", "Localized skill:")
+SKILL = nil
+assertSourceCaption("Profession", "0", "2", "Skill:")
 print("Browser layout regression checks passed")
