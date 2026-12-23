@@ -8,6 +8,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using AddonManager.Models;
 using AddonManager.MythicSim;
+using AddonManager.SixtySim;
 using System.Linq;
 using DynamicData;
 
@@ -20,12 +21,12 @@ public class GuideImporterViewModel : PageViewModelBase
 {
     public GuideImporterViewModel()
     {
-        UseSource(true);
+        UseSource(true, false);
         PhaseComboBoxSelectedIndex = 0;
     }
     private static readonly string[] WowheadPhases = { "PreRaid", "Phase 1", "Phase 2", "Phase 3", "Phase 4", "Phase 5" };
 
-    public void UseSource(bool mythicSim)
+    public void UseSource(bool mythicSim, bool sixtySim)
     {
         SpecComboBoxItems.Clear();
         PhaseComboBoxItems.Clear();
@@ -33,6 +34,11 @@ public class GuideImporterViewModel : PageViewModelBase
         {
             SpecComboBoxItems.AddRange(MythicSimImporter.SpecNames);
             PhaseComboBoxItems.AddRange(MythicSimImporter.GearSets);
+        }
+        else if (sixtySim)
+        {
+            SpecComboBoxItems.AddRange(SixtySimImporter.SpecNames);
+            PhaseComboBoxItems.AddRange(SixtySimImporter.GearSets);
         }
         else
         {

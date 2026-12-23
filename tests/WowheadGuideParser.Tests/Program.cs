@@ -2,6 +2,7 @@ using AddonManager;
 using AddonManager.FileManagers;
 using AddonManager.MythicSim;
 using AddonManager.Models;
+using AddonManager.SixtySim;
 using AngleSharp.Html.Parser;
 
 var parser = new WowheadGuideParser();
@@ -256,6 +257,56 @@ Assert(marksmanshipEnchants.Count == 1 && marksmanshipEnchants[23804].Slot == "O
 Assert(mythicSimLogs.Any(log => log.Contains("Superior Agility") && log.Contains("Main Hand") && log.Contains("not found")),
     "Superior Agility must not be assigned to a weapon without a matching weapon enchant.");
 Console.WriteLine("MythicSim guide parser tests passed.");
+
+var sixtySimGuide = new ClassGuideMapping(
+    "https://sixtysim.com/guides/warrior/fury/gear/?fight=bench3&gear=phase1", "Fury", "Warrior");
+var sixtySimLogs = new List<string>();
+const string sixtySimHtml = """
+    <ol class="gd-gear">
+      <li>
+        <div class="gd-gear-main">
+          <div class="ds-item">
+            <span class="ds-item-slot">Head</span>
+            <span class="ds-item-text">
+              <span class="ds-item-line"><a class="ds-item-name" href="https://www.wowhead.com/forever/item=601">Lionheart Helm</a></span>
+            </span>
+          </div>
+        </div>
+        <ul class="gd-gear-alts">
+          <li><a class="ds-item-name" href="https://www.wowhead.com/forever/item=602">Alternative Helm</a></li>
+        </ul>
+      </li>
+      <li>
+        <div class="gd-gear-main">
+          <div class="ds-item">
+            <span class="ds-item-slot">Finger 1</span>
+            <span class="ds-item-text">
+              <span class="ds-item-line"><a class="ds-item-name" href="https://www.wowhead.com/forever/item=603">Ring of Power</a></span>
+              <span class="ds-item-sub"><span class="ds-item-enchant">Enchant Ring - Strength</span></span>
+            </span>
+          </div>
+        </div>
+      </li>
+    </ol>
+    """;
+var parsedSixtySim = SixtySimGuideParser.Parse(sixtySimGuide,
+    new HtmlParser().ParseDocument(sixtySimHtml), sixtySimLogs.Add,
+    new[]
+    {
+        new EnchantSource { EnchantId = 604, Name = "Enchant Ring - Strength", TextureId = "texture604" }
+    });
+Assert(parsedSixtySim.Item2.Count == 3 &&
+    parsedSixtySim.Item2[601].Slot == "Head" &&
+    parsedSixtySim.Item2[601].BisStatus == "BIS" &&
+    parsedSixtySim.Item2[602].BisStatus == "Alt" &&
+    parsedSixtySim.Item2[603].Slot == "Ring" &&
+    parsedSixtySim.Item1[604].Slot == "Ring",
+    "SixtySim gear pages should import BIS items, alternatives, normalized slots, and enchants.");
+var sixtySimMappings = SixtySimImporter.GetMappings("Phase 1");
+Assert(sixtySimMappings.Any(mapping => mapping.ClassName == "Warrior" && mapping.SpecName == "Fury" &&
+    mapping.WebAddress == "https://sixtysim.com/guides/warrior/fury/gear/?fight=bench3&gear=phase1"),
+    "SixtySim mappings should use the selected fight and Phase 1 gear page.");
+Console.WriteLine("SixtySim guide parser tests passed.");
 
 var guidePath = Path.GetTempFileName();
 try

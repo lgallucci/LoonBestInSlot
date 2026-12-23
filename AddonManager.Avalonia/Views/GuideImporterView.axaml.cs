@@ -11,6 +11,7 @@ using AddonManager.Avalonia.ViewModels;
 using AddonManager.FileManagers;
 using AddonManager.Models;
 using AddonManager.MythicSim;
+using AddonManager.SixtySim;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using DynamicData;
@@ -19,10 +20,12 @@ namespace AddonManager.Avalonia.Views;
 
 public partial class GuideImporterView : UserControl
 {
-    private GuideImporter importer => IsMythicSim ? mythicSimImporter : wowheadImporter;
+    private GuideImporter importer => IsMythicSim ? mythicSimImporter : IsSixtySim ? sixtySimImporter : wowheadImporter;
     private readonly GuideImporter wowheadImporter = new WowheadImporter();
     private readonly GuideImporter mythicSimImporter = new MythicSimImporter();
+    private readonly GuideImporter sixtySimImporter = new SixtySimImporter();
     private bool IsMythicSim => (cmbSource?.SelectedItem as ComboBoxItem)?.Content?.ToString() == "MythicSim";
+    private bool IsSixtySim => (cmbSource?.SelectedItem as ComboBoxItem)?.Content?.ToString() == "SixtySim";
 
     public GuideImporterView()
     {
@@ -34,7 +37,7 @@ public partial class GuideImporterView : UserControl
         if (DataContext is not GuideImporterViewModel vm)
             return;
 
-        vm.UseSource(IsMythicSim);
+        vm.UseSource(IsMythicSim, IsSixtySim);
         cmbSpec.SelectedIndex = 0;
         cmbPhase.SelectedIndex = 0;
     }
@@ -76,6 +79,8 @@ public partial class GuideImporterView : UserControl
     {
         if (IsMythicSim)
             return MythicSimImporter.GetMappings(selectedGearSet ?? "Raid");
+        if (IsSixtySim)
+            return SixtySimImporter.GetMappings(selectedGearSet ?? "Phase 1");
 
         return new ClassSpecGuideMappings().GuideMappings.Where(cm => cm.GearSet == selectedGearSet);
     }
