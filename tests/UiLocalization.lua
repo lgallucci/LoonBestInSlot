@@ -9,6 +9,24 @@ local files = {
     "localization.ui.zhTW.lua",
 }
 
+local legacyLocales = {
+    deDE = 'Eric "Der Flinke"', esES = 'Eric "El Veloz"', esMX = 'Eric "el Veloz"',
+    frFR = "Eric « l'Agile »", koKR = "날쌘돌이 에릭", ruRU = 'Эрик "Быстрый"',
+    zhCN = "埃瑞克", zhTW = "『迅捷』艾利克",
+}
+for locale, expected in pairs(legacyLocales) do
+    LBIS = { L = {} }
+    GetLocale = function() return locale end
+    for otherLocale in pairs(legacyLocales) do
+        local path = "LoonBestInSlot/Localization/localization."..otherLocale..".lua"
+        assert(loadfile(path))()
+    end
+    assert(LBIS.L['Eric "The Swift"'] == expected, locale.." must load the quoted name")
+    if locale == "ruRU" then
+        assert(LBIS.L["Compendium of the Fallen"] == '"Компендиум павших"')
+    end
+end
+
 local function loadUi(locale, trackOverrides)
     LBIS = {}
     GetLocale = function() return locale end

@@ -40,6 +40,10 @@ and their source files without modifying translations. It scans static string ke
 dynamic keys are not included. Game-provided class names are excluded, and an
 existing translation is counted as present even when it needs review.
 
+Restored legacy translations migrate saved filters and slots. When an English
+custom spec name could also be a formerly untranslated default spec, the custom
+spec is preserved separately rather than overwritten.
+
 ## Maintaining the Wowhead guide parser
 
 Guide HTML selectors, table columns, item links, and heading/slot discovery are in

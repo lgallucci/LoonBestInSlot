@@ -280,7 +280,7 @@ if GetLocale() == "deDE" then
   LBIS.L["Engineering (300)"] = "Ingenieurskunst (300)";
 --  LBIS.L["Engineering Trainer"] = "";
   LBIS.L["Enhancement"] = "Verstärkung";
-  LBIS.L["Eric \"The Swift\"] = "Eric \"Der Flinke\";
+  LBIS.L["Eric \"The Swift\""] = "Eric \"Der Flinke\"";
   LBIS.L["Everlook (Honored)"] = "Ewige Warte (Wohlwollend)";
   LBIS.L["Eviscerator"] = "Ausweider";
   LBIS.L["Exalted"] = "Ehrfürchtig";
@@ -507,8 +507,6 @@ if GetLocale() == "deDE" then
   LBIS.L["Overlord Wyrmthalak"] = "Oberanführer Wyrmthalak";
 --  LBIS.L["Overseer Wrex"] = "";
   LBIS.L["Panzor the Invincible"] = "Panzor der Unbesiegbare";
---  LBIS.L["pec.Class"] = "";
---  LBIS.L["pec.Spec"] = "";
 --  LBIS.L["Phase Lasher"] = "";
 --  LBIS.L["Plaguelands"] = "";
   LBIS.L["Plaguemaw the Rotting"] = "Plaguemaw der Faulende";

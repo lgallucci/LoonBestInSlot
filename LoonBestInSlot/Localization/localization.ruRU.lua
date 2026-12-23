@@ -178,7 +178,7 @@ if GetLocale() == "ruRU" then
   LBIS.L["Codex of Defense"] = "Кодекс Обороны";
   LBIS.L["Combat"] = "Бой";
   LBIS.L["Commander Springvale"] = "Командир Ручьедол";
-  LBIS.L["Compendium of the Fallen"] = "\"Компендиум павших\";
+  LBIS.L["Compendium of the Fallen"] = "\"Компендиум павших\"";
   LBIS.L["Confront Yeh'kinya"] = "Сопротивление Йекинье";
   LBIS.L["Cookie"] = "Пирожок";
   LBIS.L["Corruption of Earth and Seed"] = "Яблочко от яблоньки...";
@@ -294,7 +294,7 @@ if GetLocale() == "ruRU" then
   LBIS.L["Engineering (300)"] = "Инженерное дело (300)";
 --  LBIS.L["Engineering Trainer"] = "";
   LBIS.L["Enhancement"] = "Зачарование ";
-  LBIS.L["Eric \"The Swift\"] = "Эрик \"Быстрый\";
+  LBIS.L["Eric \"The Swift\""] = "Эрик \"Быстрый\"";
   LBIS.L["Everlook (Honored)"] = "Круговзор (Уважение)";
   LBIS.L["Eviscerator"] = "Потрошитель";
   LBIS.L["Exalted"] = "Превознесение";
@@ -556,8 +556,6 @@ if GetLocale() == "ruRU" then
   LBIS.L["Overlord Wyrmthalak"] = "Властитель Змейталак";
 --  LBIS.L["Overseer Wrex"] = "";
   LBIS.L["Panzor the Invincible"] = "Панцер Непобедимый";
---  LBIS.L["pec.Class"] = "";
---  LBIS.L["pec.Spec"] = "";
   LBIS.L["Phalanx"] = "Фаланкс";
 --  LBIS.L["Phase Lasher"] = "";
   LBIS.L["Pimgib"] = "Пимгиб";

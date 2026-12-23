@@ -294,7 +294,7 @@ if GetLocale() == "zhCN" then
   LBIS.L["Engineering (300)"] = "工程学 (300)";
 --  LBIS.L["Engineering Trainer"] = "";
   LBIS.L["Enhancement"] = "增强";
-  LBIS.L["Eric \"The Swift\"] = "埃瑞克";
+  LBIS.L["Eric \"The Swift\""] = "埃瑞克";
   LBIS.L["Everlook (Honored)"] = "永望镇 (尊敬)";
   LBIS.L["Eviscerator"] = "剜眼者";
   LBIS.L["Exalted"] = "崇拜";
@@ -557,8 +557,6 @@ if GetLocale() == "zhCN" then
   LBIS.L["Overlord Wyrmthalak"] = "维姆萨拉克";
 --  LBIS.L["Overseer Wrex"] = "";
   LBIS.L["Panzor the Invincible"] = "无敌的潘佐尔";
---  LBIS.L["pec.Class"] = "";
---  LBIS.L["pec.Spec"] = "";
   LBIS.L["Phalanx"] = "方阵";
 --  LBIS.L["Phase Lasher"] = "";
   LBIS.L["Pimgib"] = "匹姆吉布";

@@ -348,11 +348,23 @@ finally
 }
 
 var localizationTestPath = Path.Combine(Path.GetTempPath(), $"lbis-localization-{Guid.NewGuid():N}");
+Assert(LocalizationFileManager.FormatLocalizationAssignment("Eric \"The Swift\"", "Eric \"El Veloz\"") ==
+    "  LBIS.L[\"Eric \\\"The Swift\\\"\"] = \"Eric \\\"El Veloz\\\"\";\n" &&
+    LocalizationFileManager.FormatLocalizationAssignment("Path\\Name", "one\ntwo") ==
+    "  LBIS.L[\"Path\\\\Name\"] = \"one\\ntwo\";\n",
+    "Generated localization keys and values must escape quotes, backslashes, and newlines.");
 try
 {
     Directory.CreateDirectory(Path.Combine(localizationTestPath, "DB"));
     Directory.CreateDirectory(Path.Combine(localizationTestPath, "UI"));
     Directory.CreateDirectory(Path.Combine(localizationTestPath, "Localization"));
+    var roundTripPath = Path.Combine(localizationTestPath, "Localization", "roundtrip.lua");
+    File.WriteAllText(roundTripPath, "if GetLocale() then\n" +
+        LocalizationFileManager.FormatLocalizationAssignment("Eric \"The Swift\"", "Eric \"El Veloz\"") +
+        LocalizationFileManager.FormatLocalizationAssignment("Path\\Name", "one\ntwo") + "end");
+    var roundTrip = LocalizationFileManager.ReadExistingTranslations(roundTripPath);
+    Assert(roundTrip["Eric \"The Swift\""] == "Eric \"El Veloz\"" && roundTrip["Path\\Name"] == "one\ntwo",
+        "Existing localization assignments must preserve escaped keys and values when regenerated.");
     File.WriteAllText(Path.Combine(localizationTestPath, "DB", "ItemSources.lua"), """
         LBIS.L["Translated"] = LBIS.L["Missing"]
         LBIS.L["Same"] = LBIS.L["Empty"]
@@ -376,6 +388,15 @@ try
         """;
     foreach (var language in new[] { "deDE", "esES", "esMX", "frFR", "koKR", "ruRU", "zhCN", "zhTW" })
         File.WriteAllText(Path.Combine(localizationTestPath, "Localization", $"localization.{language}.lua"), locale);
+
+    try
+    {
+        LocalizationFileManager.ReadExistingTranslations(Path.Combine(localizationTestPath, "Localization", "localization.deDE.lua"));
+        throw new Exception("Invalid localization assignments must be reported before regeneration.");
+    }
+    catch (InvalidDataException)
+    {
+    }
 
     var before = File.ReadAllText(Path.Combine(localizationTestPath, "Localization", "localization.deDE.lua"));
     var localizationReport = LocalizationReport.Generate(localizationTestPath);

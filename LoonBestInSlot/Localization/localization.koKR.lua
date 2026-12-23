@@ -293,7 +293,7 @@ if GetLocale() == "koKR" then
   LBIS.L["Engineering (300)"] = "기계공학 (300)";
 --  LBIS.L["Engineering Trainer"] = "";
   LBIS.L["Enhancement"] = "고양";
-  LBIS.L["Eric \"The Swift\"] = "날쌘돌이 에릭";
+  LBIS.L["Eric \"The Swift\""] = "날쌘돌이 에릭";
   LBIS.L["Everlook (Honored)"] = "눈망루 마을 (우호적)";
   LBIS.L["Eviscerator"] = "적출자";
   LBIS.L["Exalted"] = "확고한 동맹";
@@ -556,8 +556,6 @@ if GetLocale() == "koKR" then
   LBIS.L["Overlord Wyrmthalak"] = "대군주 윔타라크";
 --  LBIS.L["Overseer Wrex"] = "";
   LBIS.L["Panzor the Invincible"] = "무적의 판저";
---  LBIS.L["pec.Class"] = "";
---  LBIS.L["pec.Spec"] = "";
   LBIS.L["Phalanx"] = "팔란스";
 --  LBIS.L["Phase Lasher"] = "";
   LBIS.L["Pimgib"] = "핌기브";

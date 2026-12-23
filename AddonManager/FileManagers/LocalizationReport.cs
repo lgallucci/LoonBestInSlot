@@ -32,7 +32,7 @@ public static class LocalizationReport
         foreach (var language in Languages)
         {
             var (translations, invalidLines) = ReadTranslations(Path.Combine(addonPath, "Localization", $"localization.{language}.lua"));
-            var missing = references.Keys.Where(key => !translations.Contains(key))
+            var missing = references.Keys.Where(key => !translations.TryGetValue(key, out var value) || value.Length == 0)
                 .OrderBy(key => key, StringComparer.Ordinal).ToList();
             report.AppendLine($"{language}: {references.Count - missing.Count}/{references.Count} present; {missing.Count} missing");
             if (invalidLines.Count > 0)
@@ -45,7 +45,7 @@ public static class LocalizationReport
         return report.ToString();
     }
 
-    private static SortedDictionary<string, SortedSet<string>> ReadReferences(string addonPath)
+    internal static SortedDictionary<string, SortedSet<string>> ReadReferences(string addonPath)
     {
         var references = new SortedDictionary<string, SortedSet<string>>(StringComparer.Ordinal);
         foreach (var path in Directory.EnumerateFiles(addonPath, "*.lua", SearchOption.AllDirectories))
@@ -75,17 +75,17 @@ public static class LocalizationReport
         return references;
     }
 
-    private static (HashSet<string> Translations, List<int> InvalidLines) ReadTranslations(string path)
+    internal static (Dictionary<string, string> Translations, List<int> InvalidLines) ReadTranslations(string path)
     {
-        var translations = new HashSet<string>(StringComparer.Ordinal);
+        var translations = new Dictionary<string, string>(StringComparer.Ordinal);
         var invalidLines = new List<int>();
         var lineNumber = 0;
         foreach (var line in File.ReadLines(path))
         {
             lineNumber++;
             var match = Translation.Match(line);
-            if (match.Success && DecodeLuaString(match.Groups["value"].Value).Length > 0)
-                translations.Add(DecodeLuaString(match.Groups["key"].Value));
+            if (match.Success)
+                translations[DecodeLuaString(match.Groups["key"].Value)] = DecodeLuaString(match.Groups["value"].Value);
             else if (!match.Success && line.TrimStart().StartsWith("LBIS.L[", StringComparison.Ordinal))
                 invalidLines.Add(lineNumber);
         }

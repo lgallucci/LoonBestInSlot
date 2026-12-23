@@ -280,7 +280,7 @@ if GetLocale() == "esES" then
   LBIS.L["Engineering (300)"] = "Ingeniería (300)";
 --  LBIS.L["Engineering Trainer"] = "";
   LBIS.L["Enhancement"] = "Mejora";
-  LBIS.L["Eric \"The Swift\"] = "Eric \"El Veloz\";
+  LBIS.L["Eric \"The Swift\""] = "Eric \"El Veloz\"";
   LBIS.L["Everlook (Honored)"] = "Vista Eterna (Honorable)";
   LBIS.L["Eviscerator"] = "Eviscerador";
   LBIS.L["Exalted"] = "Exaltada";
@@ -505,8 +505,6 @@ if GetLocale() == "esES" then
   LBIS.L["Overlord Wyrmthalak"] = "Señor Supremo Vermiothalak";
 --  LBIS.L["Overseer Wrex"] = "";
   LBIS.L["Panzor the Invincible"] = "Panzor el Invencible";
---  LBIS.L["pec.Class"] = "";
---  LBIS.L["pec.Spec"] = "";
   LBIS.L["Phalanx"] = "Falange";
 --  LBIS.L["Phase Lasher"] = "";
 --  LBIS.L["Plaguelands"] = "";

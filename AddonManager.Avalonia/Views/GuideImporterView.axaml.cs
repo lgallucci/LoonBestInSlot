@@ -124,8 +124,15 @@ public partial class GuideImporterView : UserControl
     private void LocalizeClick(object sender, RoutedEventArgs e)
     {
         ConsoleOut.Text = "Localizing Addon...";
-        LocalizationFileManager.WriteLocalizationFiles();
-        ConsoleOut.Text = "Localize Complete!";
+        try
+        {
+            LocalizationFileManager.WriteLocalizationFiles();
+            ConsoleOut.Text = "Localize Complete!";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException)
+        {
+            ConsoleOut.Text = $"ERROR! Could not localize addon: {ex.Message}";
+        }
     }
 
     private void LocalizationReportClick(object sender, RoutedEventArgs e)
