@@ -22,10 +22,20 @@ for locale, expected in pairs(legacyLocales) do
         assert(loadfile(path))()
     end
     assert(LBIS.L['Eric "The Swift"'] == expected, locale.." must load the quoted name")
-    if locale == "ruRU" then
-        assert(LBIS.L["Compendium of the Fallen"] == '"Компендиум павших"')
-    end
 end
+
+LBIS = { L = { ["Compendium of the Fallen"] = "Obsolete legacy translation" } }
+dofile("LoonBestInSlot/Localization/localization.questnames.lua")
+dofile("LoonBestInSlot/Localization/localization.quests.lua")
+local questSource = { Source = LBIS.Q[1049] }
+LBIS:PrepareQuestSources({ questSource })
+C_QuestLog = nil
+assert(questSource.Source == "Compendium of the Fallen", "uncached quests must use their English names")
+C_QuestLog = { GetTitleForQuestID = function(id)
+    if id == 1049 then return '"Компендиум павших"' end
+end }
+assert(questSource.Source == '"Компендиум павших"', "quest titles must use the client translation")
+C_QuestLog = nil
 
 local classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "DEATHKNIGHT", "SHAMAN", "MAGE", "WARLOCK", "MONK", "DRUID" }
 C_CreatureInfo = {
