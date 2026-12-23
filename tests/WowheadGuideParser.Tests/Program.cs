@@ -31,6 +31,59 @@ void ExpectFormatError(string html)
     throw new Exception("Expected a format error.");
 }
 
+var questDocument = new HtmlParser().ParseDocument("""
+    <div id="tab-reward-from-q"><div class="listview-mode-default">
+      <div class="listview-row"><span></span><span><a href="/forever/quest=123/first">First quest</a></span></div>
+      <div class="listview-row"><span></span><span><a href="/quest=456">Second quest</a></span></div>
+      <div class="listview-row"><span></span><span><a href="/quest=123/first">First quest</a></span></div>
+      <div class="listview-row"><span></span><span><a href="/quest=789">First quest</a></span></div>
+    </div></div>
+    """);
+var questLogs = new List<string>();
+var rewardQuests = QuestSourceCatalog.ReadRewardQuests(questDocument, 77, questLogs.Add)
+    ?? throw new Exception("Valid quest reward rows must be parsed.");
+Assert(rewardQuests.SequenceEqual(new[] {
+        new QuestSource(123, "First quest"), new QuestSource(456, "Second quest"), new QuestSource(789, "First quest")
+    }), "Quest reward parsing must collect distinct IDs, including quests with the same name.");
+var malformedQuestDocument = new HtmlParser().ParseDocument("""
+    <div id="tab-reward-from-q"><div class="listview-mode-default">
+      <div class="listview-row"><span></span><span><a href="/quest=123">First quest</a></span></div>
+      <div class="listview-row"><span></span><span><a href="/item=999">Missing quest link</a></span></div>
+    </div></div>
+    """);
+Assert(QuestSourceCatalog.ReadRewardQuests(malformedQuestDocument, 78, questLogs.Add) == null &&
+    questLogs.Any(message => message.Contains("Item 78") && message.Contains("Missing quest link")),
+    "Incomplete quest pages must be reported and left eligible for retry.");
+var questCatalog = new SortedDictionary<int, List<QuestSource>>();
+Assert(QuestSourceCatalog.Merge(questCatalog, 77, rewardQuests) &&
+    !QuestSourceCatalog.Merge(questCatalog, 77, rewardQuests) &&
+    !QuestSourceCatalog.Merge(questCatalog, 88, Array.Empty<QuestSource>()),
+    "Quest catalog updates must preserve all IDs without duplicates or empty entries.");
+var questItems = new SortedDictionary<int, ItemSource>
+{
+    [77] = new ItemSource { SourceType = "LBIS.L[\"Quest\"]" },
+    [78] = new ItemSource { SourceType = "LBIS.L[\"Quest\"]" },
+    [79] = new ItemSource { SourceType = "LBIS.L[\"Drop\"]" },
+    [80] = new ItemSource { SourceType = "LBIS.L[\"Drop\"]..\"~\"..LBIS.L[\"Quest\"]" },
+    [81] = new ItemSource { SourceType = "LBIS.L[\"Quest\"]" },
+};
+questCatalog[81] = new List<QuestSource>();
+Assert(QuestSourceCatalog.FindPendingItems(questItems, questCatalog).SequenceEqual(new[] { 78, 80, 81 }),
+    "Backfills must skip completed items but retry missing, mixed-source, and empty entries.");
+var questCatalogPath = Path.GetTempFileName();
+try
+{
+    QuestSourceCatalog.Write(questCatalog, questCatalogPath);
+    var restored = QuestSourceCatalog.Read(questCatalogPath);
+    Assert(restored[77].SequenceEqual(rewardQuests) &&
+        QuestSourceCatalog.FindPendingItems(questItems, restored).SequenceEqual(new[] { 78, 80, 81 }),
+        "Saved progress must survive regeneration and select only incomplete items on rerun.");
+}
+finally
+{
+    File.Delete(questCatalogPath);
+}
+
 const string html = """
     <h2>Head Best in Slot</h2>
     <div class="markup-table-wrapper">

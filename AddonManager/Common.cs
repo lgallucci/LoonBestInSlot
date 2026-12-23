@@ -6,7 +6,7 @@ using PuppeteerSharp;
 namespace AddonManager;
 public static class Common
 {
-    public static async Task LoadFromWebPages(IEnumerable<string> pageAddresses, Action<string, IHtmlDocument> func, Action<string> writeToLog, CancellationToken? cancelToken = null, bool blockRedirects = false)
+    public static async Task LoadFromWebPages(IEnumerable<string> pageAddresses, Action<string, IHtmlDocument> func, Action<string> writeToLog, CancellationToken? cancelToken = null, bool blockRedirects = false, bool loadQuestRewards = false)
     {
         IHtmlDocument? content;
 
@@ -21,7 +21,7 @@ public static class Common
             int count = 0;
             foreach (var pageAddress in pageAddresses)
             {
-                content = await RetryPageLoad(browser, pageAddress, writeToLog, cancelToken, ++count, total, blockRedirects);
+                content = await RetryPageLoad(browser, pageAddress, writeToLog, cancelToken, ++count, total, blockRedirects, loadQuestRewards);
 
                 if (content != null)
                     func(pageAddress, content);      
@@ -65,7 +65,7 @@ public static class Common
         }
     }
 
-    private static async Task<IHtmlDocument?> RetryPageLoad(IBrowser browser, string pageAddress, Action<string> writeToLog, CancellationToken? cancelToken, int count, int total, bool blockRedirects)
+    private static async Task<IHtmlDocument?> RetryPageLoad(IBrowser browser, string pageAddress, Action<string> writeToLog, CancellationToken? cancelToken, int count, int total, bool blockRedirects, bool loadQuestRewards = false)
     {
         for (var i = 0; i < 3; i++)
         {
@@ -104,6 +104,16 @@ public static class Common
                         : pageAddress.Contains("sixtysim.com") ? "ol.gd-gear"
                         : "#main-contents";
                     await page.WaitForSelectorAsync(selector);
+
+                    if (loadQuestRewards)
+                    {
+                        var questTab = await page.QuerySelectorAsync("button[data-attr='db-tab-reward-from-q']");
+                        if (questTab != null)
+                        {
+                            await questTab.ClickAsync();
+                            await page.WaitForSelectorAsync("#tab-reward-from-q .listview-mode-default");
+                        }
+                    }
 
                     var content = await page.GetContentAsync();
 

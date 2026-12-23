@@ -605,6 +605,8 @@ public class WowheadImporter : GuideImporter
     public override async Task UpdateItemsFromWowhead(CancellationToken cancelToken, Action<string> writeToLog)
     {
         var itemSources = ItemSourceFileManager.ReadItemSources();
+        var questSources = QuestSourceCatalog.Read();
+        var questSourcesChanged = false;
 
         var sources = new Dictionary<int, List<(string, string)>>();
 
@@ -658,6 +660,9 @@ public class WowheadImporter : GuideImporter
                     rowElements = doc.QuerySelectorAll("#tab-reward-from-q .listview-mode-default .listview-row");
                     if (rowElements != null && rowElements.Length > 0)
                     {
+                        var quests = QuestSourceCatalog.ReadRewardQuests(doc, itemId, writeToLog);
+                        if (quests != null)
+                            questSourcesChanged |= QuestSourceCatalog.Merge(questSources, itemId, quests);
                         var source = string.Empty;
                         var faction = string.Empty;
                         var sourceLocation = string.Empty;
@@ -692,14 +697,61 @@ public class WowheadImporter : GuideImporter
                         itemSources[itemId].SourceFaction = faction;
                     }
                 }
-            }, writeToLog, cancelToken);
+            }, writeToLog, cancelToken, loadQuestRewards: true);
 
         }
-        catch
+        catch (Exception ex)
         {
-            writeToLog("Error !");
+            writeToLog($"Error updating items from Wowhead: {ex.Message}");
         }
         ItemSourceFileManager.WriteItemSources(itemSources);
+        if (questSourcesChanged)
+            QuestSourceCatalog.Write(questSources);
+    }
+
+    public static async Task<bool> BackfillQuestIds(CancellationToken cancelToken, Action<string> writeToLog)
+    {
+        var itemSources = ItemSourceFileManager.ReadItemSources();
+        var questSources = QuestSourceCatalog.Read();
+        var addresses = QuestSourceCatalog.FindPendingItems(itemSources, questSources)
+            .Select(itemId => $"https://www.wowhead.com/forever/item={itemId}/")
+            .ToList();
+        if (addresses.Count == 0)
+        {
+            writeToLog("No quest items need backfilling.");
+            return true;
+        }
+
+        var updated = 0;
+        var loaded = 0;
+        var missing = 0;
+        var incomplete = 0;
+        await Common.LoadFromWebPages(addresses, (uri, doc) =>
+        {
+            loaded++;
+            var itemId = int.Parse(uri.Replace("https://www.wowhead.com/forever/item=", "").TrimEnd('/'));
+            var quests = QuestSourceCatalog.ReadRewardQuests(doc, itemId, writeToLog);
+            if (quests == null)
+            {
+                incomplete++;
+                return;
+            }
+            if (quests.Count == 0)
+            {
+                missing++;
+                writeToLog($"Item {itemId}: no quest IDs found.");
+                return;
+            }
+            if (QuestSourceCatalog.Merge(questSources, itemId, quests))
+            {
+                QuestSourceCatalog.Write(questSources);
+                updated++;
+            }
+        }, writeToLog, cancelToken, loadQuestRewards: true);
+        writeToLog($"Quest ID backfill {(cancelToken.IsCancellationRequested ? "cancelled" : "finished")}: " +
+            $"{updated} item entries updated; {missing} loaded pages had no quest IDs; " +
+            $"{incomplete} pages had invalid quest rows; {addresses.Count - loaded} pages were not loaded.");
+        return !cancelToken.IsCancellationRequested && loaded == addresses.Count && missing == 0 && incomplete == 0;
     }
 
     public override async Task UpdateEnchantsFromWowhead(CancellationToken cancelToken, Action<string> writeToLog)
