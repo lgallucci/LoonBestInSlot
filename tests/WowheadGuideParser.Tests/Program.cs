@@ -306,6 +306,11 @@ var sixtySimMappings = SixtySimImporter.GetMappings("Phase 1");
 Assert(sixtySimMappings.Any(mapping => mapping.ClassName == "Warrior" && mapping.SpecName == "Fury" &&
     mapping.WebAddress == "https://sixtysim.com/guides/warrior/fury/gear/?fight=bench3&gear=phase1"),
     "SixtySim mappings should use the selected fight and Phase 1 gear page.");
+Assert(SixtySimImporter.SpecNames.Contains("PriestDiscipline") &&
+    sixtySimMappings.Any(mapping => mapping.ClassName == "Priest" && mapping.SpecName == "Discipline" &&
+        mapping.GearSet == "Raid" &&
+        mapping.WebAddress == "https://sixtysim.com/guides/priest/discipline/gear/?fight=bench3&gear=phase1"),
+    "SixtySim should offer Discipline Priest and its Phase 1 gear page.");
 Console.WriteLine("SixtySim guide parser tests passed.");
 
 if (args.Contains("--sixtysim-live"))

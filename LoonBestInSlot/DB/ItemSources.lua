@@ -3892,6 +3892,7 @@ LBIS.ItemSources =
     [280909] = { Name = "Pauldrons of Glory", SourceType = LBIS.L["Tier Token"], Source = LBIS.L["Kathris the Haunted"], SourceNumber = "279030", SourceLocation = LBIS.L["Hyjal Summit"], SourceFaction = "B" },
     [280912] = { Name = "Robes of Conviction", SourceType = LBIS.L["Tier Token"], Source = LBIS.L["The Wild King"], SourceNumber = "279025", SourceLocation = LBIS.L["Hyjal Summit"], SourceFaction = "B" },
     [280913] = { Name = "Handguards of Conviction", SourceType = LBIS.L["Tier Token"], Source = LBIS.L["Ravus and Darlissa"], SourceNumber = "279035", SourceLocation = LBIS.L["Barrow Deeps"], SourceFaction = "B" },
+    [280914] = { Name = "Boots of Conviction", SourceType = LBIS.L["Tier Token"], Source = LBIS.L["Tracker Stillwind"], SourceNumber = "279041", SourceLocation = LBIS.L["Hyjal Summit"], SourceFaction = "B" },
     [280915] = { Name = "Leggings of Conviction", SourceType = LBIS.L["Tier Token"], Source = LBIS.L["Sonya Darkhallow"], SourceNumber = "279038", SourceLocation = LBIS.L["Barrow Deeps"], SourceFaction = "B" },
     [280917] = { Name = "Pauldrons of Conviction", SourceType = LBIS.L["Tier Token"], Source = LBIS.L["Kathris the Haunted"], SourceNumber = "279029", SourceLocation = LBIS.L["Hyjal Summit"], SourceFaction = "B" },
     [280918] = { Name = "Halo of Conviction", SourceType = LBIS.L["Tier Token"], Source = LBIS.L["Onyxia"], SourceNumber = "279032", SourceLocation = LBIS.L["Onyxia's Lair"], SourceFaction = "B" },
