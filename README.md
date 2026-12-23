@@ -72,13 +72,18 @@ Its output is also appended to `AddonManager/ItemDatabase/GuideImport.log`.
 ## Quest source IDs
 
 The item refresh records quest reward IDs and names by item in
-`AddonManager/LocalizationCreator/questIds.json`. This catalog is for a future
-client-localization step; it does not yet change the addon display.
+`AddonManager/LocalizationCreator/questIds.json`. Confirmed, unambiguous matches
+use `LBIS.Q[questId]` and client quest titles in item sources. English names are
+generated into `Localization/localization.questnames.lua`. Titles are loaded when displayed; until
+then, or if the client cannot provide one, the English quest name is used.
+Unmatched or ambiguous names retain their existing translation.
 
 To backfill existing quest sources, run `dotnet run --project tools/QuestIdBackfill`.
 Progress is saved after each successful item. Rerunning skips items with saved
 quest IDs and retries missing or incomplete items. Failed pages and quest rows
 without IDs are logged; incomplete runs exit with a nonzero status.
+Run `dotnet run --project tools/QuestIdBackfill -- --apply` to regenerate item
+sources from the current catalog without fetching pages.
 
 ## Raid source data
 

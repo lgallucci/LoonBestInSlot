@@ -18,4 +18,6 @@
 	<Script file="localization.zhCN.lua" />
 	<Script file="localization.zhTW.lua" />
 	<Script file="localization.zones.lua" />
+	<Script file="localization.questnames.lua" />
+	<Script file="localization.quests.lua" />
 </Ui>

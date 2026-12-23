@@ -706,6 +706,14 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
             printItemSource(specItem.Id, specItemSource, dl)
             dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
         end
+        f.WatchQuestSource = function()
+            LBIS:WatchQuestSource(specItemSource, f, function()
+                if f.SpecItem.Id == specItem.Id then
+                    printItemSource(specItem.Id, specItemSource, dl);
+                end
+            end);
+        end;
+        f.WatchQuestSource();
         dl:SetJustifyH("LEFT");
     end);
 

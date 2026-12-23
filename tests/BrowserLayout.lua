@@ -280,6 +280,8 @@ strsplit = function(separator, text)
 	end
 end
 gsub, strfind = string.gsub, string.find
+dofile("LoonBestInSlot/Localization/localization.questnames.lua")
+dofile("LoonBestInSlot/Localization/localization.quests.lua")
 dofile("LoonBestInSlot/Common.lua")
 LBIS.UserItems = {}
 LBIS.BrowserWindow.Window.ScrollFrame = widget()
@@ -310,6 +312,49 @@ assertSourceCaption("Profession", "0", "2", "Localized skill:")
 SKILL = nil
 assertSourceCaption("Profession", "0", "2", "Skill:")
 
+local createFrame = CreateFrame
+local questEventFrame
+CreateFrame = function(frameType, name, ...)
+	local frame = createFrame(frameType, name, ...)
+	if frameType == "Frame" and not name then questEventFrame = frame end
+	return frame
+end
+local titles, requests = {}, {}
+C_QuestLog = {
+	GetTitleForQuestID = function(id) return titles[id] end,
+	RequestLoadQuestByID = function(id) requests[id] = (requests[id] or 0) + 1 end,
+}
+LBIS.QuestNames[1001] = "Fallback"
+LBIS.QuestNames[1002] = "Other"
+local questSource = {
+	SourceType = "Drop~Quest", SourceNumber = "2~0", SourceLocation = "Dungeon~Zone",
+	Source = "Boss~"..LBIS.Q[1001].." & "..LBIS.Q[1002],
+}
+LBIS:PrepareQuestSources({ questSource })
+local questStart = #fontStrings
+local questRow = widget()
+LBIS.CreateItemRow(questRow, { Id = 900001, Slot = "Head", Bis = "BIS" }, questSource)
+local questRow2 = widget()
+LBIS.CreateItemRow(questRow2, { Id = 900001, Slot = "Head", Bis = "BIS" }, questSource)
+assert(requests[1001] == 1 and requests[1002] == 1, "quest requests must be shared between rows")
+titles[1001] = "Client quest"
+questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1001, true)
+local updatedRows = 0
+for index = questStart + 1, #fontStrings do
+	if fontStrings[index].text == "Boss (2) - Dungeon\nClient quest & Other - Zone" then updatedRows = updatedRows + 1 end
+end
+assert(updatedRows == 2, "all existing rows must update while preserving mixed source formatting")
+titles[1002] = "Other quest"
+questRow2.SpecItem = { Id = 900002 }
+questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1002, true)
+updatedRows = 0
+for index = questStart + 1, #fontStrings do
+	if fontStrings[index].text == "Boss (2) - Dungeon\nClient quest & Other quest - Zone" then updatedRows = updatedRows + 1 end
+end
+assert(updatedRows == 1, "an asynchronous update must not overwrite a reused row")
+C_QuestLog = nil
+CreateFrame = createFrame
+
 local originalLocale = GetLocale
 GetLocale = function() return "deDE" end
 assert(LBIS:GetZoneDisplay("Alcaz Prison & Stormwind City~Unknown") ==
@@ -319,7 +364,17 @@ assert(LBIS:GetZoneDisplay("Badlands, Eastern Kingdoms") == "Client Badlands, Ea
 assert(LBIS:GetZoneDisplay("Badlands - Scholomance") == "Client Badlands - Client Scholomance",
 	"compound locations must translate both zone names")
 assertSourceCaption("Drop", "0", LBIS.Z["Alcaz Prison"], "Source - Client Alcaz")
+LBIS.L["Final Passage"] = "Legacy translation"
 dofile("LoonBestInSlot/DB/ItemSources.lua")
+local generatedQuest = LBIS.ItemSources[6806]
+assert(generatedQuest.Source == "Final Passage", "uncached quest titles must use English, not legacy translations")
+C_QuestLog = {
+	GetTitleForQuestID = function(id) if id == 1394 then return "Client Final Passage" end end,
+	RequestLoadQuestByID = function() error("cached quest should not be requested") end,
+}
+LBIS:WatchQuestSource(generatedQuest, {}, function() end)
+assert(generatedQuest.Source == "Client Final Passage", "generated item sources must use their client quest ID")
+C_QuestLog = nil
 local alcazSource = LBIS.ItemSources[276732]
 local start = #fontStrings
 LBIS.CreateItemRow(widget(), { Id = 276732, Slot = "Head", Bis = "BIS" }, alcazSource)

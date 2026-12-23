@@ -134,7 +134,7 @@ public static class LocalizationReport
         return false;
     }
 
-    private static string DecodeLuaString(string text)
+    internal static string DecodeLuaString(string text)
     {
         var result = new StringBuilder();
         for (var index = 0; index < text.Length; index++)

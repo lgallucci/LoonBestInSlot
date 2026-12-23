@@ -14,6 +14,7 @@ public static class ItemSourceFileManager
         foreach (var itemSource in itemSources)
         {
             if (itemSource == "LBIS.ItemSources =" ||
+                itemSource == "LBIS:PrepareQuestSources(LBIS.ItemSources);" ||
                 itemSource == "{" ||
                 itemSource == "}" ||
                 itemSource == String.Empty ||
@@ -50,7 +51,7 @@ public static class ItemSourceFileManager
 
         var name = itemSource.Substring(nameIndex, sourceTypeIndex - nameIndex).Split("=")[1].Trim().Trim(',').Trim('"');
         var sourceType = itemSource.Substring(sourceTypeIndex, sourceIndex - sourceTypeIndex).Split("=")[1].Trim().Trim(',').Trim('"'); ;
-        var source = itemSource.Substring(sourceIndex, sourceNumberIndex - sourceIndex).Split("=")[1].Trim().Trim(',');
+        var source = itemSource.Substring(sourceIndex + "Source =".Length, sourceNumberIndex - sourceIndex - "Source =".Length).Trim().Trim(',');
         source = TrimLiteral(source);
         var sourceNumber = itemSource.Substring(sourceNumberIndex, sourceLocationIndex - sourceNumberIndex).Split("=")[1].Trim().Trim(',').Trim('"');
         var sourceLocation = itemSource.Substring(sourceLocationIndex, sourceFactionIndex - sourceLocationIndex).Split("=")[1].Trim().Trim(',');
@@ -190,8 +191,79 @@ public static class ItemSourceFileManager
         SourceLocationTokens.Replace(sourceLocation,
             match => match.Groups["reference"].Success ? "LBIS.Z[" : match.Value);
 
-    public static void WriteItemSources(SortedDictionary<int, ItemSource> sources, string? path = null)
+    private static readonly Regex QuestSourceWrapper = new(
+        """^LBIS:QuestSource\(\d+, function\(\) return (?<source>.*) end\)$""", RegexOptions.Compiled);
+    private static readonly Regex LegacyQuestNameCall = new(
+        """LBIS:QuestName\((?<id>\d+), (?:LBIS\.L\[)?(?<name>"(?:\\.|[^"\\])*")(?:\])?\)""", RegexOptions.Compiled);
+    private static readonly Regex SourceTokens = new(
+        """(?<quest>LBIS\.Q\[(?<id>\d+)\])|(?<reference>LBIS\.L\["(?<key>(?:\\.|[^"\\])*)"\])|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'""",
+        RegexOptions.Compiled);
+
+    private static string FormatQuestSource(int itemId, ItemSource item, IReadOnlyDictionary<int, List<QuestSource>> catalog,
+        IReadOnlyDictionary<int, string> questNames)
     {
+        var wrapper = QuestSourceWrapper.Match(item.Source);
+        var existingSource = wrapper.Success ? wrapper.Groups["source"].Value : item.Source;
+        existingSource = LegacyQuestNameCall.Replace(existingSource, match => $"LBIS.Q[{match.Groups["id"].Value}]");
+        if (!catalog.TryGetValue(itemId, out var quests) || quests.Count == 0)
+            return existingSource;
+
+        var sourceTypes = item.SourceType.Split("..\"~\"..");
+        var parts = existingSource.Split("..\"~\"..");
+        if (sourceTypes.Length != 1 && sourceTypes.Length != parts.Length)
+            return existingSource;
+
+        var byName = quests.GroupBy(quest => quest.Name, StringComparer.Ordinal)
+            .Where(group => group.Select(quest => quest.Id).Distinct().Count() == 1)
+            .ToDictionary(group => group.Key, group => group.First().Id, StringComparer.Ordinal);
+        for (var index = 0; index < parts.Length; index++)
+        {
+            if (sourceTypes[sourceTypes.Length == 1 ? 0 : index] != "LBIS.L[\"Quest\"]")
+                continue;
+            parts[index] = SourceTokens.Replace(parts[index], match =>
+            {
+                string name;
+                if (match.Groups["quest"].Success)
+                {
+                    var id = int.Parse(match.Groups["id"].Value);
+                    if (!questNames.TryGetValue(id, out var questName))
+                        throw new System.IO.InvalidDataException($"No English name for quest {id}.");
+                    name = questName;
+                }
+                else if (match.Groups["reference"].Success)
+                    name = LocalizationReport.DecodeLuaString(match.Groups["key"].Value);
+                else
+                    return match.Value;
+                if (byName.TryGetValue(name, out var questId))
+                    return $"LBIS.Q[{questId}]";
+                return match.Groups["quest"].Success
+                    ? $"LBIS.L[\"{LocalizationFileManager.EscapeLuaString(name)}\"]"
+                    : match.Value;
+            });
+        }
+        return string.Join("..\"~\"..", parts);
+    }
+
+    public static void WriteItemSources(SortedDictionary<int, ItemSource> sources, string? path = null,
+        IReadOnlyDictionary<int, List<QuestSource>>? questSources = null, string? questNamesPath = null)
+    {
+        questSources ??= QuestSourceCatalog.Read();
+        var questNames = new SortedDictionary<int, string>();
+        foreach (var quest in questSources.Values.SelectMany(quests => quests))
+        {
+            if (questNames.TryGetValue(quest.Id, out var name) && name != quest.Name)
+                throw new System.IO.InvalidDataException($"Conflicting English names for quest {quest.Id}.");
+            questNames[quest.Id] = quest.Name;
+        }
+        foreach (var source in sources.Values)
+        {
+            foreach (Match match in LegacyQuestNameCall.Matches(source.Source))
+            {
+                var id = int.Parse(match.Groups["id"].Value);
+                if (!questNames.ContainsKey(id))
+                    questNames[id] = LocalizationReport.DecodeLuaString(match.Groups["name"].Value[1..^1]);
+            }
+        }
         StringBuilder itemSourceSB = new StringBuilder();
 
         itemSourceSB.AppendLine("LBIS.ItemSources =");
@@ -201,12 +273,26 @@ public static class ItemSourceFileManager
             itemSourceSB.AppendLine($"    [{source.Key}] = {{ " +
                     $"Name = \"{source.Value.Name}\", " +
                     $"SourceType = {source.Value.SourceType}, " +
-                    $"Source = {source.Value.Source}, " +
+                    $"Source = {FormatQuestSource(source.Key, source.Value, questSources, questNames)}, " +
                     $"SourceNumber = \"{source.Value.SourceNumber}\", " +
                     $"SourceLocation = {FormatSourceLocation(source.Value.SourceLocation)}, " +
                     $"SourceFaction = \"{source.Value.SourceFaction}\" }},");
         }
         itemSourceSB.AppendLine("}");
+        itemSourceSB.AppendLine("LBIS:PrepareQuestSources(LBIS.ItemSources);");
+        foreach (Match match in SourceTokens.Matches(itemSourceSB.ToString()))
+        {
+            if (match.Groups["quest"].Success && !questNames.ContainsKey(int.Parse(match.Groups["id"].Value)))
+                throw new System.IO.InvalidDataException($"No English name for quest {match.Groups["id"].Value}.");
+        }
+        if (path == null || questNamesPath != null)
+        {
+            var names = new StringBuilder("LBIS.QuestNames = {\n");
+            foreach (var quest in questNames)
+                names.AppendLine($"    [{quest.Key}] = \"{LocalizationFileManager.EscapeLuaString(quest.Value)}\",");
+            names.AppendLine("};");
+            System.IO.File.WriteAllText(questNamesPath ?? Constants.CombinePath(Constants.AddonPath, @"\Localization\localization.questnames.lua"), names.ToString());
+        }
         System.IO.File.WriteAllText(path ?? Constants.CombinePath(Constants.AddonPath, @$"\\DB\\ItemSources.lua"), itemSourceSB.ToString());
     }
 

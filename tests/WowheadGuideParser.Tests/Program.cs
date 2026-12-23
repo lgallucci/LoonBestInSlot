@@ -439,6 +439,63 @@ try
     ItemSourceFileManager.WriteItemSources(ItemSourceFileManager.ReadItemSources(itemSourcePath), itemSourcePath);
     Assert(File.ReadAllText(itemSourcePath) == generatedSources, "Item source zone lookups must survive regeneration.");
 
+    var localizedQuestSources = new SortedDictionary<int, ItemSource>
+    {
+        [77] = new ItemSource
+        {
+            Name = "Quest item", SourceType = "LBIS.L[\"Quest\"]",
+            Source = "LBIS.L[\"First quest\"]..\" & \"..LBIS.L[\"Second quest\"]",
+            SourceNumber = "0", SourceLocation = "\"\""
+        },
+        [78] = new ItemSource
+        {
+            Name = "Mixed item", SourceType = "LBIS.L[\"Drop\"]..\"~\"..LBIS.L[\"Quest\"]",
+            Source = "LBIS.L[\"Same\"]..\"~\"..LBIS.L[\"Same\"]..\" & \"..LBIS.L[\"A=B\"]",
+            SourceNumber = "0~0", SourceLocation = "\"\""
+        },
+        [79] = new ItemSource
+        {
+            Name = "Quoted quest", SourceType = "LBIS.L[\"Quest\"]",
+            Source = "LBIS.L[\"Eric \\\"The Swift\\\"\"]", SourceNumber = "0", SourceLocation = "\"\""
+        }
+    };
+    var localizedQuestCatalog = new SortedDictionary<int, List<QuestSource>>
+    {
+        [77] = rewardQuests,
+        [78] = new() { new QuestSource(100, "Same"), new QuestSource(101, "A=B") },
+        [79] = new() { new QuestSource(103, "Eric \"The Swift\"") }
+    };
+    var questNamesPath = Path.Combine(localizationTestPath, "Localization", "questnames.lua");
+    ItemSourceFileManager.WriteItemSources(localizedQuestSources, itemSourcePath, localizedQuestCatalog, questNamesPath);
+    generatedSources = File.ReadAllText(itemSourcePath);
+    Assert(generatedSources.Contains("LBIS.L[\"First quest\"]..\" & \"..LBIS.Q[456]") &&
+        generatedSources.Contains("LBIS.L[\"Same\"]..\"~\"..LBIS.Q[100]..\" & \"..LBIS.Q[101]") &&
+        generatedSources.Contains("Source = LBIS.Q[103]") &&
+        File.ReadAllText(questNamesPath).Contains("[103] = \"Eric \\\"The Swift\\\"\""),
+        "Only unambiguous matching quest segments may use client quest titles.");
+    ItemSourceFileManager.WriteItemSources(ItemSourceFileManager.ReadItemSources(itemSourcePath), itemSourcePath, localizedQuestCatalog);
+    Assert(File.ReadAllText(itemSourcePath) == generatedSources,
+        "Quest source expressions, including equals signs, must survive regeneration.");
+    localizedQuestCatalog[78].Add(new QuestSource(102, "Same"));
+    ItemSourceFileManager.WriteItemSources(ItemSourceFileManager.ReadItemSources(itemSourcePath), itemSourcePath, localizedQuestCatalog);
+    Assert(!File.ReadAllText(itemSourcePath).Contains("LBIS.Q[100]"),
+        "Regeneration must stop using a quest ID if its name becomes ambiguous.");
+    localizedQuestSources[77].Source = "LBIS:QuestSource(77, function() return LBIS:QuestName(456, LBIS.L[\"Second quest\"]) end)";
+    ItemSourceFileManager.WriteItemSources(new SortedDictionary<int, ItemSource> { [77] = localizedQuestSources[77] },
+        itemSourcePath, new SortedDictionary<int, List<QuestSource>>(), questNamesPath);
+    Assert(File.ReadAllText(itemSourcePath).Contains("LBIS.Q[456]") &&
+        File.ReadAllText(questNamesPath).Contains("[456] = \"Second quest\""),
+        "Legacy quest fallbacks must migrate even when their catalog entry is unavailable.");
+    try
+    {
+        ItemSourceFileManager.WriteItemSources(ItemSourceFileManager.ReadItemSources(itemSourcePath), itemSourcePath,
+            new SortedDictionary<int, List<QuestSource>>(), questNamesPath);
+        throw new Exception("Missing English quest names must prevent generation.");
+    }
+    catch (InvalidDataException)
+    {
+    }
+
     var enchantSourcePath = Path.Combine(localizationTestPath, "DB", "roundtrip-enchants.lua");
     var enchantSources = new SortedDictionary<int, EnchantSource>
     {
@@ -455,6 +512,7 @@ try
     ItemSourceFileManager.WriteEnchantSources(ItemSourceFileManager.ReadEnchantSources(enchantSourcePath), enchantSourcePath);
     Assert(File.ReadAllText(enchantSourcePath) == generatedEnchants, "Enchant zone lookups must survive regeneration.");
     File.Delete(itemSourcePath);
+    File.Delete(questNamesPath);
     File.Delete(enchantSourcePath);
 
     var roundTripPath = Path.Combine(localizationTestPath, "Localization", "roundtrip.lua");
@@ -469,6 +527,7 @@ try
         LBIS.L["Same"] = LBIS.Z["Empty"]
         LBIS.L["Eric \"The Swift\""] = LBIS.L['Single']
         LBIS.L["Druid"] = LBIS.L[dynamicKey]
+        LBIS:QuestName(123, "Client Quest")
         -- LBIS.L["Commented"]
         --[=[ LBIS.L["BlockComment"] ]=]
         local text = "LBIS.L[\"StringLiteral\"]"
@@ -508,6 +567,7 @@ try
         !localizationReport.Contains("  BlockComment [") &&
         !localizationReport.Contains("  StringLiteral [") &&
         !localizationReport.Contains("  LongString [") &&
+        !localizationReport.Contains("  Client Quest [") &&
         !localizationReport.Contains("  Druid [") &&
         before == File.ReadAllText(Path.Combine(localizationTestPath, "Localization", "localization.deDE.lua")),
         "Localization reports must count static keys, flag invalid assignments, and leave locale files unchanged.");

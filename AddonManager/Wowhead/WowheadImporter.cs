@@ -704,15 +704,16 @@ public class WowheadImporter : GuideImporter
         {
             writeToLog($"Error updating items from Wowhead: {ex.Message}");
         }
-        ItemSourceFileManager.WriteItemSources(itemSources);
         if (questSourcesChanged)
             QuestSourceCatalog.Write(questSources);
+        ItemSourceFileManager.WriteItemSources(itemSources, questSources: questSources);
     }
 
     public static async Task<bool> BackfillQuestIds(CancellationToken cancelToken, Action<string> writeToLog)
     {
         var itemSources = ItemSourceFileManager.ReadItemSources();
         var questSources = QuestSourceCatalog.Read();
+        ItemSourceFileManager.WriteItemSources(itemSources, questSources: questSources);
         var addresses = QuestSourceCatalog.FindPendingItems(itemSources, questSources)
             .Select(itemId => $"https://www.wowhead.com/forever/item={itemId}/")
             .ToList();
@@ -726,28 +727,36 @@ public class WowheadImporter : GuideImporter
         var loaded = 0;
         var missing = 0;
         var incomplete = 0;
-        await Common.LoadFromWebPages(addresses, (uri, doc) =>
+        try
         {
-            loaded++;
-            var itemId = int.Parse(uri.Replace("https://www.wowhead.com/forever/item=", "").TrimEnd('/'));
-            var quests = QuestSourceCatalog.ReadRewardQuests(doc, itemId, writeToLog);
-            if (quests == null)
+            await Common.LoadFromWebPages(addresses, (uri, doc) =>
             {
-                incomplete++;
-                return;
-            }
-            if (quests.Count == 0)
-            {
-                missing++;
-                writeToLog($"Item {itemId}: no quest IDs found.");
-                return;
-            }
-            if (QuestSourceCatalog.Merge(questSources, itemId, quests))
-            {
-                QuestSourceCatalog.Write(questSources);
-                updated++;
-            }
-        }, writeToLog, cancelToken, loadQuestRewards: true);
+                loaded++;
+                var itemId = int.Parse(uri.Replace("https://www.wowhead.com/forever/item=", "").TrimEnd('/'));
+                var quests = QuestSourceCatalog.ReadRewardQuests(doc, itemId, writeToLog);
+                if (quests == null)
+                {
+                    incomplete++;
+                    return;
+                }
+                if (quests.Count == 0)
+                {
+                    missing++;
+                    writeToLog($"Item {itemId}: no quest IDs found.");
+                    return;
+                }
+                if (QuestSourceCatalog.Merge(questSources, itemId, quests))
+                {
+                    QuestSourceCatalog.Write(questSources);
+                    updated++;
+                }
+            }, writeToLog, cancelToken, loadQuestRewards: true);
+        }
+        finally
+        {
+            if (updated > 0)
+                ItemSourceFileManager.WriteItemSources(itemSources, questSources: questSources);
+        }
         writeToLog($"Quest ID backfill {(cancelToken.IsCancellationRequested ? "cancelled" : "finished")}: " +
             $"{updated} item entries updated; {missing} loaded pages had no quest IDs; " +
             $"{incomplete} pages had invalid quest rows; {addresses.Count - loaded} pages were not loaded.");

@@ -534,7 +534,7 @@ public static class LocalizationFileManager
         return $"  LBIS.L[\"{EscapeLuaString(key)}\"] = \"{EscapeLuaString(value)}\";\n";
     }
 
-    private static string EscapeLuaString(string text)
+    internal static string EscapeLuaString(string text)
     {
         var result = new StringBuilder();
         foreach (var character in text)
