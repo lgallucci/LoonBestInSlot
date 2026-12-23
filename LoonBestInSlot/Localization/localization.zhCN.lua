@@ -231,6 +231,7 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["Defias Miner"] = "";
 --  LBIS.L["Defias Strip Miner"] = "";
 --  LBIS.L["Defias Watchman"] = "";
+--  LBIS.L["Del'lynar Songwood"] = "";
 --  LBIS.L["Delete Custom Spec"] = "";
 --  LBIS.L["Delete custom spec %s? If a default guide exists, it will be restored."] = "";
 --  LBIS.L["Delete Gear Set"] = "";
@@ -856,11 +857,11 @@ if GetLocale() == "zhCN" then
 --  LBIS.L["Twilight Outrider"] = "";
   LBIS.L["Uldaman"] = "奥达曼";
 --  LBIS.L["Umbra"] = "";
+--  LBIS.L["Umbrinoth"] = "";
   LBIS.L["Un'Goro Crater"] = "安戈洛环形山";
 --  LBIS.L["Unbound Spirit"] = "";
   LBIS.L["Undercity"] = "幽暗城";
   LBIS.L["Unfinished Gordok Business"] = "戈多克食人魔的事务";
---  LBIS.L["unknown"] = "";
 --  LBIS.L["Unsealing Blackthorne Pact"] = "";
 --  LBIS.L["Unstable Sentinel"] = "";
 --  LBIS.L["UpdatedRewards changed"] = "";

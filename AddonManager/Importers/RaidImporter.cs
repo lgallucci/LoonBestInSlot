@@ -51,7 +51,8 @@ public class RaidImporter : LootImporter
     private Dictionary<string, string> wowheadContainsUriList = new Dictionary<string, string>
     {
         {@"https://www.wowhead.com/forever/object=673725/dreambound-cache#contains", "Nythus the Dreambound, Hyjal Summit"},
-        {@"https://www.wowhead.com/forever/object=651023/cache-of-the-warden#contains", "Sonya Darkhallow, Barrow Deeps"}
+        {@"https://www.wowhead.com/forever/object=651023/cache-of-the-warden#contains", "Sonya Darkhallow, Barrow Deeps"},
+        {@"https://www.wowhead.com/forever/object=665113/dellynars-effects#contains", "Del'lynar Songwood, Barrow Deeps"}
     };
 
     private Dictionary<int, DatabaseItem> trashDrops = new Dictionary<int, DatabaseItem>()

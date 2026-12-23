@@ -219,6 +219,7 @@ if GetLocale() == "esES" then
 --  LBIS.L["Defias Miner"] = "";
 --  LBIS.L["Defias Strip Miner"] = "";
 --  LBIS.L["Defias Watchman"] = "";
+--  LBIS.L["Del'lynar Songwood"] = "";
   LBIS.L["Delete"] = "Supr";
 --  LBIS.L["Delete Custom Spec"] = "";
 --  LBIS.L["Delete custom spec %s? If a default guide exists, it will be restored."] = "";
@@ -790,11 +791,11 @@ if GetLocale() == "esES" then
   LBIS.L["Twilight Lord Kelris"] = "Señor Crepuscular Kelris";
 --  LBIS.L["Twilight Outrider"] = "";
 --  LBIS.L["Umbra"] = "";
+--  LBIS.L["Umbrinoth"] = "";
   LBIS.L["Un'Goro Crater"] = "Cráter de Un'Goro";
 --  LBIS.L["Unbound Spirit"] = "";
   LBIS.L["Undercity"] = "Entrañas";
   LBIS.L["Unfinished Gordok Business"] = "Asunto Gordok sin finiquitar";
---  LBIS.L["unknown"] = "";
 --  LBIS.L["Unsealing Blackthorne Pact"] = "";
 --  LBIS.L["Unstable Sentinel"] = "";
 --  LBIS.L["UpdatedRewards changed"] = "";

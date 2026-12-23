@@ -1904,6 +1904,14 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278665": {
+      "Name": "Riftbite",
+      "Source": "Del'lynar Songwood",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278666": {
       "Name": "Crystalstring Hornbow",
       "Source": "Chillhowl",
@@ -1939,6 +1947,14 @@
     "278670": {
       "Name": "Edge of Obsession",
       "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278671": {
+      "Name": "Parallax",
+      "Source": "Del'lynar Songwood",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -2136,6 +2152,14 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278937": {
+      "Name": "Flickerstep Treads",
+      "Source": "Del'lynar Songwood",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278938": {
       "Name": "Venomclasp Gauntlets",
       "Source": "Khalith the Dreadspinner",
@@ -2152,6 +2176,22 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278940": {
+      "Name": "Circlet of Preserved Moments",
+      "Source": "Del'lynar Songwood",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278941": {
+      "Name": "Songwood Grasps",
+      "Source": "Del'lynar Songwood",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278942": {
       "Name": "Gravesilk Mantle",
       "Source": "Khalith the Dreadspinner",
@@ -2160,9 +2200,25 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278943": {
+      "Name": "Bracers of Elsewhere",
+      "Source": "Del'lynar Songwood",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278944": {
       "Name": "Waistguard of the Inexorable",
       "Source": "Sonya Darkhallow",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278945": {
+      "Name": "The Uncertain Circle",
+      "Source": "Del'lynar Songwood",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -2296,9 +2352,25 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278971": {
+      "Name": "Gloves of Distant Self",
+      "Source": "Del'lynar Songwood",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278973": {
       "Name": "Warhide Vest",
       "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278975": {
+      "Name": "Inverted Stopwatch",
+      "Source": "Del'lynar Songwood",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
@@ -2651,6 +2723,14 @@
     "279498": {
       "Name": "Locket of Forbidden Love",
       "Source": "Ravus and Darlissa",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "279499": {
+      "Name": "Paradox Band",
+      "Source": "Del'lynar Songwood",
       "SourceType": "Drop",
       "SourceNumber": "0",
       "SourceLocation": "Barrow Deeps",
