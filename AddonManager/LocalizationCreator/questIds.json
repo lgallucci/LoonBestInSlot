@@ -57,6 +57,12 @@
       "Name": "Necklace Recovery, Take 3"
     }
   ],
+  "9533": [
+    {
+      "Id": 2768,
+      "Name": "Divino-matic Rod"
+    }
+  ],
   "9534": [
     {
       "Id": 2768,
@@ -177,6 +183,12 @@
     {
       "Id": 4024,
       "Name": "A Taste of Flame"
+    }
+  ],
+  "12109": [
+    {
+      "Id": 4063,
+      "Name": "The Rise of the Machines"
     }
   ],
   "12110": [
@@ -1237,6 +1249,12 @@
     {
       "Id": 96322,
       "Name": "A Revenge Now Bitter"
+    }
+  ],
+  "276337": [
+    {
+      "Id": 97010,
+      "Name": "Blind Vengeance"
     }
   ],
   "276754": [

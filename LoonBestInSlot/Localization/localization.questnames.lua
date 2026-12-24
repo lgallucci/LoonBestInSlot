@@ -150,6 +150,7 @@ LBIS.QuestNames = {
     [96322] = "A Revenge Now Bitter",
     [96558] = "Soldier's Solace",
     [96676] = "Unsealing Blackthorne Pact",
+    [97010] = "Blind Vengeance",
     [97169] = "The Darkreaver Menace",
     [97404] = "Too Bad to Bear",
     [97987] = "Stormwind's High Order",
