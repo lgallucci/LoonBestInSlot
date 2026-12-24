@@ -3,13 +3,17 @@ time = function() return 1 end
 LBIS = {
 	L = setmetatable({}, { __index = function(_, key) return key end }),
 	Z = setmetatable({}, { __index = function(_, key) return key end }),
+	UIText = {},
 }
+StaticPopupDialogs = {}
 
 local modules = {
 	["Common.lua"] = true,
 	["ItemData.lua"] = true,
 	["UI/BrowserFilters.lua"] = true,
 	["UI/ItemRow.lua"] = true,
+	["UI/LootBrowser.lua"] = true,
+	["UI/BrowserControls.lua"] = true,
 }
 local manifest = assert(io.open("LoonBestInSlot/LoonBestInSlot.toc"))
 local loaded = {}
@@ -25,6 +29,8 @@ manifest:close()
 for path in pairs(modules) do
 	assert(loaded[path], path.." must be registered in the addon manifest")
 end
+assert(type(LBIS.BrowserWindow.CreateControls) == "function",
+	"browser controls must be registered after the browser window")
 
 for _, name in ipairs({
 	"LoadGuides", "ConvertCustomList", "PreCacheItems", "CacheItem", "ReCacheItem",

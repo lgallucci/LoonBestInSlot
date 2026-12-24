@@ -24,6 +24,7 @@ local function widget()
 	function frame:SetSize(width, height) self.width, self.height = width, height end
 	function frame:SetWidth(width) self.width = width end
 	function frame:Show() self.showCount = (self.showCount or 0) + 1 end
+	function frame:GetName() return self.name end
 	function frame:GetWidth() return self.width or 775 end
 	function frame:GetHeight() return self.height or 500 end
 	function frame:GetFrameLevel() return 1 end
@@ -44,6 +45,7 @@ local function widget()
 end
 CreateFrame = function(_, name)
 	local frame = widget()
+	frame.name = name
 	frame.Bg, frame.TopTileStreaks, frame.TitleContainer = widget(), widget(), widget()
 	if name then frames[name] = frame end
 	return frame
@@ -132,6 +134,7 @@ local popup
 StaticPopup_Show = function(name, text, _, data) popup = { name = name, text = text, data = data } end
 
 dofile("LoonBestInSlot/UI/LootBrowser.lua")
+dofile("LoonBestInSlot/UI/BrowserControls.lua")
 assert(StaticPopupDialogs.LBIS_CREATE_CUSTOM_SPEC.text == LBIS.UIText.CreateCustomSpecPrompt)
 assert(StaticPopupDialogs.LBIS_DELETE_GEAR_SET.text == LBIS.UIText.DeleteGearSetPrompt)
 assert(StaticPopupDialogs.LBIS_CREATE_GEAR_SET.button1 == LBIS.UIText.Create)
@@ -198,6 +201,12 @@ assert(registrations == 1 and LBIS.ClassSpec.PersonalMage.InitialSet == " Dungeo
 	"the named gear set must be passed to the new spec and selected for editing")
 assert(LBISSettings.SelectedGearSet == "All" and dropdowns[3].selected == "All",
 	"creating and selecting a spec must reset the gear set filter")
+local rowsCreated = 0
+local function createRow() rowsCreated = rowsCreated + 1; return 20 end
+LBIS.BrowserWindow:CreateItemRow({}, {}, "CustomSpecRow", 0, createRow)
+LBIS.BrowserWindow.CreateCustomSpecCallback("Mage", "Personal")
+LBIS.BrowserWindow:CreateItemRow({}, {}, "CustomSpecRow", 0, createRow)
+assert(rowsCreated == 1, "reselecting a custom spec must preserve its cached rows")
 createSpec.func()
 LBISSettings.SelectedGearSet = "PreRaid"
 StaticPopupDialogs[popup.name].OnAccept({ EditBox = { GetText = function() return "Fire" end } }, popup.data)
