@@ -17,6 +17,7 @@ local function widget()
 	function frame:SetPoint(point, ...) self.points[point] = { ... } end
 	function frame:SetScript(name, callback) self.scripts[name] = callback end
 	function frame:SetText(text) self.text = text end
+	function frame:GetStringWidth() return (utf8.len(self.text or "") or 0) * 7 end
 	function frame:SetDefaultText(text) self.defaultText = text end
 	function frame:SetSelectionTranslator(translator) self.translator = translator end
 	function frame:SetupMenu(callback) self.setupMenu = callback end
@@ -50,7 +51,7 @@ end
 
 LBISSettings = {
 	SelectedSpec = "Mage: Fire", SelectedSlot = "All", SelectedGearSet = "All",
-	SelectedRank = "All", SelectedSourceType = "All", SelectedZone = "All",
+	SelectedRank = "All", SelectedSourceType = "All", SelectedZone = "All", OpenTab = "ItemList",
 }
 LBIS = {
 	L = setmetatable({}, { __index = function(_, key) return key end }),
@@ -88,6 +89,8 @@ function LBIS:CreateDropdown(options, width)
 	local dropdown = widget()
 	dropdown.options = options
 	dropdown:SetWidth(width)
+	dropdown.Label = widget()
+	dropdown.Label:SetText(options.title)
 	function dropdown:SetSelectedValue(value) self.selected = value end
 	table.insert(dropdowns, dropdown)
 	return dropdown
@@ -145,19 +148,24 @@ assert(dropdowns[3].options.title == LBIS.UIText.GearSetLabel)
 assert(dropdowns[1].options.title == LBIS.UIText.SpecLabel)
 assert(dropdowns[1].options.actionItems[1].text == LBIS.UIText.CreateCustomSpec)
 
-local dropdownTop = dropdowns[4].points.TOPLEFT[3]
 local scrollTop = frames.ScrollFrame.points.TOPLEFT[2]
-for index, dropdown in ipairs(dropdowns) do
-	assert(dropdown.points.TOPLEFT[3] == dropdownTop, "all filters must share one row")
-	if index < #dropdowns then
-		assert(dropdown.points.TOPLEFT[2] + dropdown:GetWidth() <= dropdowns[index + 1].points.TOPLEFT[2],
-			"filter dropdowns must not overlap")
-	else
-		assert(dropdown.points.TOPLEFT[2] + dropdown:GetWidth() <= 800, "filters must fit in the browser")
+for _, row in ipairs({ { 1, 2, 3 }, { 4, 5, 6 } }) do
+	local previousRight = 0
+	for _, index in ipairs(row) do
+		local dropdown = dropdowns[index]
+		local x = dropdown.points.TOPLEFT[2]
+		assert(x - dropdown.Label:GetStringWidth() - 5 >= previousRight, "filter labels must not overlap")
+		previousRight = x + dropdown:GetWidth()
+		assert(previousRight <= 775, "filters must fit in the browser")
 	end
 end
-assert(scrollTop <= dropdownTop - 24 and scrollTop >= dropdownTop - 35,
-	"scroll viewer must begin just below the rank filter")
+assert(dropdowns[1]:GetWidth() > 165, "the spec filter must be wider than before")
+assert(dropdowns[1].points.TOPLEFT[3] == dropdowns[3].points.TOPLEFT[3]
+	and dropdowns[4].points.TOPLEFT[3] == dropdowns[6].points.TOPLEFT[3]
+	and dropdowns[4].points.TOPLEFT[3] < dropdowns[1].points.TOPLEFT[3],
+	"item filters must occupy two rows")
+assert(scrollTop <= dropdowns[4].points.TOPLEFT[3] - 24,
+	"scroll viewer must begin below the second filter row")
 assert(lines[1].start[3] == scrollTop + 1 and lines[1].finish[3] == scrollTop + 1,
 	"the separator must follow the scroll viewer")
 LBISSettings.OpenTab = "ItemList"
@@ -204,7 +212,12 @@ assert(LBISSettings.SelectedSpec == "Mage: Fire" and LBISSettings.SelectedGearSe
 local gearDropdown = dropdowns[3]
 LBISSettings.OpenTab = "CustomEditList"
 LBIS.BrowserWindow:RefreshGearSetDropdown()
-assert(gearDropdown.selected == "PreRaid" and gearDropdown.points.TOPLEFT[2] == 390,
+LBIS.BrowserWindow:LayoutFilters()
+local deleteButton = LBIS.BrowserWindow.Window.DeleteCustomSpecButton
+assert(gearDropdown.selected == "PreRaid"
+	and gearDropdown.points.TOPLEFT[2] - gearDropdown.Label:GetStringWidth() - 5
+		>= deleteButton.points.TOPLEFT[2] + deleteButton:GetWidth()
+	and gearDropdown.points.TOPLEFT[2] + gearDropdown:GetWidth() <= 775,
 	"the edit gear set menu must select a set without overlapping the spec button")
 assert(#gearDropdown.options.actionItems == 2, "the edit menu must offer set creation and deletion")
 gearDropdown.options.actionItems[1].func()
@@ -238,8 +251,9 @@ LBIS.CustomEditList.UpdateItems = function() end
 for _, tab in ipairs({ "EnchantList", "CustomEditList", "ItemList" }) do
 	LBISSettings.OpenTab = tab
 	refreshItems(LBIS.BrowserWindow)
-	assert(frames.ScrollFrame.points.TOPLEFT[2] == -76 and lines[1].start[3] == -75,
-		"the scroll area must stay below the single filter row on every tab")
+	local lineTop = tab == "ItemList" and -92 or -75
+	assert(frames.ScrollFrame.points.TOPLEFT[2] == lineTop - 1 and lines[1].start[3] == lineTop,
+		"the scroll area must stay below the visible filter rows on every tab")
 end
 
 dofile("LoonBestInSlot/UI/NewFeaturesWindow.lua")
@@ -541,6 +555,8 @@ local dropdown = LBIS:CreateDropdown({
 	displayFunc = function(value) return LBIS:GetSourceTypeDisplay(value) end,
 	changeFunc = function(_, value) selectedSource = value end,
 }, 100)
+assert(dropdown.Label.points.RIGHT[1] == dropdown and dropdown.Label.points.RIGHT[2] == "LEFT",
+	"filter labels must be positioned to the left of their dropdowns")
 local radios = {}
 local menu = {
 	CreateRadio = function(_, text, isSelected, onSelect, value)

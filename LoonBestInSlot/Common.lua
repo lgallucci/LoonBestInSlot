@@ -309,7 +309,8 @@ function LBIS:CreateDropdown(opts, width)
 
     local dd_title = dropdown:CreateFontString(nil, 'OVERLAY', 'GameFontNormalSmall')
     dd_title:SetText(opts.title)
-    dd_title:SetPoint("BOTTOMLEFT", dropdown, "TOPLEFT", 0, 3)
+    dd_title:SetPoint("RIGHT", dropdown, "LEFT", -5, 0)
+    dropdown.Label = dd_title
 
     return dropdown
 end

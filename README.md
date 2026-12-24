@@ -18,6 +18,12 @@ Loon Best in Slot addon for WOW TBC Classic
 
 /bis - Opens the loot browser window
 
+## Lua tests
+
+Run all Lua tests with `./tests/run-lua-tests.sh` (requires Lua). The runner
+executes each `tests/*.lua` file separately, reports all failures, and exits
+with a nonzero status if any test fails.
+
 ## UI translations
 
 Addon UI messages use stable keys in

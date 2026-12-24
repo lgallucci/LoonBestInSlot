@@ -38,21 +38,30 @@ strsplit = function(separator, value)
 	return table.unpack(parts)
 end
 dofile("LoonBestInSlot/Localization/localization.zones.lua")
+dofile("LoonBestInSlot/Localization/localization.questnames.lua")
+dofile("LoonBestInSlot/Localization/localization.quests.lua")
 dofile("LoonBestInSlot/DB/ItemSources.lua")
+assert(LBIS.ItemSources[6806].Source == LBIS.QuestNames[1394],
+	"quest sources must resolve to their fallback titles when the client API is unavailable")
 local raidSources = {
 	{ 278457, "Council of Thorns", "Hyjal Summit" },
 	{ 278615, "Chillhowl", "Barrow Deeps" },
 	{ 278552, "Onyxia", "Onyxia's Lair" },
+	{ 278224, "Tracker Stillwind", "Hyjal Summit" },
+	{ 278259, "Time-Lost Battalion", "Hyjal Summit" },
+	{ 278269, "Time-Lost Battalion", "Hyjal Summit" },
 }
 for _, expected in ipairs(raidSources) do
 	local source = assert(LBIS.ItemSources[expected[1]])
 	assert(source.SourceType == "Drop" and source.Source == expected[2] and source.SourceLocation == expected[3],
 		"incorrect raid source for item "..expected[1])
 end
-for _, itemId in ipairs({ 280452, 280455, 280999, 278224, 278259, 278269 }) do
-	local source = assert(LBIS.ItemSources[itemId])
-	assert(source.SourceType == "unknown" and source.Source == "unknown" and source.SourceLocation == "unknown",
-		"unconfirmed raid source must be unknown for item "..itemId)
+for _, entry in ipairs({ { 280452, 279040 }, { 280455, 279031 }, { 280999, 279028 } }) do
+	local source = assert(LBIS.ItemSources[entry[1]])
+	local token = assert(LBIS.ItemSources[entry[2]])
+	assert(source.SourceType == "Tier Token" and source.SourceNumber == tostring(entry[2])
+		and source.Source == token.Source and source.SourceLocation == token.SourceLocation,
+		"tier item source must match its token for item "..entry[1])
 end
 local craftedBoots = assert(LBIS.ItemSources[273907])
 assert(craftedBoots.SourceType == "Profession" and craftedBoots.Source == "Tailoring (300)",

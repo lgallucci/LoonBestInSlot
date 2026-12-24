@@ -33,6 +33,7 @@ function LBIS.BrowserWindow:ToggleWindow()
 end
 
 function LBIS.BrowserWindow:RefreshItems()    
+    self:LayoutFilters();
     self:RefreshGearSetDropdown();
     self:RefreshCustomSpecButton();
     if LBISSettings.OpenTab == "ItemList" then
@@ -314,7 +315,7 @@ StaticPopupDialogs["LBIS_DELETE_GEAR_SET"] = {
     end,
 };
 
-local function createDropDowns(window)
+local function createDropDowns(window, scrollframe, topLine)
     local function selectSpec(name)
         if LBISSettings.SelectedSpec ~= name then
             LBISSettings.SelectedGearSet = LBIS.L["All"];
@@ -370,8 +371,7 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.SpecDropDown = LBIS:CreateDropdown(spec_opts, 165);
-    window.SpecDropDown:SetPoint("TOPLEFT", window, 20, -45);
+    window.SpecDropDown = LBIS:CreateDropdown(spec_opts, 230);
 
     LBIS.BrowserWindow.CreateCustomSpecCallback = function(class, specName, gearSetName)
         local existing = LBIS:GetSpecId(class..": "..specName);
@@ -394,7 +394,6 @@ local function createDropDowns(window)
 
     local deleteButton = CreateFrame("Button", nil, window, "UIPanelButtonTemplate");
     deleteButton:SetSize(150, 20);
-    deleteButton:SetPoint("TOPLEFT", window, 220, -45);
     deleteButton:SetText(LBIS.UIText.DeleteCustomSpec);
     deleteButton:SetScript("OnClick", function()
         local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
@@ -440,8 +439,7 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems()
         end
     }
-    window.SlotDropDown = LBIS:CreateDropdown(slot_opts, 90);
-    window.SlotDropDown:SetPoint("TOPLEFT", window, 190, -45);
+    window.SlotDropDown = LBIS:CreateDropdown(slot_opts, 115);
 
     local gearset_opts = {
         ['name']='gearset',
@@ -458,8 +456,7 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.GearSetDropDown = LBIS:CreateDropdown(gearset_opts, 85);
-    window.GearSetDropDown:SetPoint("TOPLEFT", window, 285, -45);
+    window.GearSetDropDown = LBIS:CreateDropdown(gearset_opts, 140);
 
     local gearSetActions = {
         {
@@ -509,9 +506,6 @@ local function createDropDowns(window)
             LBISSettings.SelectedGearSet = selected;
         end
         window.GearSetDropDown:SetSelectedValue(selected or "");
-        window.GearSetDropDown:ClearAllPoints();
-        window.GearSetDropDown:SetPoint("TOPLEFT", window, editing and 390 or 285, -45);
-        window.GearSetDropDown:SetWidth(editing and 150 or 85);
     end
 
     local rank_opts = {
@@ -525,8 +519,7 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.RankDropDown = LBIS:CreateDropdown(rank_opts, 70);
-    window.RankDropDown:SetPoint("TOPLEFT", window, 375, -45);
+    window.RankDropDown = LBIS:CreateDropdown(rank_opts, 90);
 
     local source_opts = {
         ['name']='source',
@@ -541,8 +534,7 @@ local function createDropDowns(window)
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.SourceDropDown = LBIS:CreateDropdown(source_opts, 105);
-    window.SourceDropDown:SetPoint("TOPLEFT", window, 450, -45);
+    window.SourceDropDown = LBIS:CreateDropdown(source_opts, 145);
 
     local function getZoneItems()
         -- Ordered by dungeon level, highest first.
@@ -598,8 +590,42 @@ local function createDropDowns(window)
         end
     }
     window.RaidDropDown = LBIS:CreateDropdown(zone_opts, 220);
-    window.RaidDropDown:SetPoint("TOPLEFT", window, 560, -45);
 
+    function LBIS.BrowserWindow:LayoutFilters()
+        local itemTab = LBISSettings.OpenTab == "ItemList";
+        local editing = LBISSettings.OpenTab == "CustomEditList";
+        local firstRow = itemTab and -34 or -40;
+
+        local function place(dropdown, left, top)
+            local x = left + dropdown.Label:GetStringWidth() + 5;
+            dropdown:ClearAllPoints();
+            dropdown:SetPoint("TOPLEFT", window, x, top);
+            return x + dropdown:GetWidth() + 12;
+        end
+
+        local nextX = place(window.SpecDropDown, 15, firstRow);
+        deleteButton:ClearAllPoints();
+        deleteButton:SetPoint("TOPLEFT", window, nextX, firstRow);
+
+        if editing then
+            place(window.GearSetDropDown, nextX + deleteButton:GetWidth() + 12, firstRow);
+        else
+            nextX = place(window.SlotDropDown, nextX, firstRow);
+            place(window.GearSetDropDown, nextX, firstRow);
+        end
+
+        nextX = place(window.RankDropDown, 15, -62);
+        nextX = place(window.SourceDropDown, nextX, -62);
+        place(window.RaidDropDown, nextX, -62);
+
+        local lineTop = itemTab and -92 or -75;
+        topLine:SetStartPoint("TOPLEFT", 10, lineTop);
+        topLine:SetEndPoint("TOPRIGHT", -25, lineTop);
+        scrollframe:ClearAllPoints();
+        scrollframe:SetPoint("TOPLEFT", 10, lineTop - 1);
+        scrollframe:SetPoint("BOTTOMRIGHT", -25, 10);
+    end
+    LBIS.BrowserWindow:LayoutFilters();
 end
 
 function LBIS.BrowserWindow:CreateBrowserWindow()
@@ -686,7 +712,7 @@ function LBIS.BrowserWindow:CreateBrowserWindow()
     window:SetScript("OnDragStart", function(self) self:StartMoving() end);
     window:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end);
 
-    createDropDowns(window);
+    createDropDowns(window, scrollframe, topLine);
     createTabs(window, content);
 
     local f = CreateFrame("Frame", nil, content);				
