@@ -60,6 +60,8 @@ end
 
 dofile("LoonBestInSlot/Localization/localization.zones.lua")
 dofile("LoonBestInSlot/Common.lua")
+dofile("LoonBestInSlot/UI/BrowserFilters.lua")
+dofile("LoonBestInSlot/UI/ItemRow.lua")
 dofile("LoonBestInSlot/UserItemCache.lua")
 dofile("LoonBestInSlot/UI/LootBrowser.lua")
 

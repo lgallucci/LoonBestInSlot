@@ -297,6 +297,8 @@ gsub, strfind = string.gsub, string.find
 dofile("LoonBestInSlot/Localization/localization.questnames.lua")
 dofile("LoonBestInSlot/Localization/localization.quests.lua")
 dofile("LoonBestInSlot/Common.lua")
+dofile("LoonBestInSlot/UI/BrowserFilters.lua")
+dofile("LoonBestInSlot/UI/ItemRow.lua")
 LBIS.UserItems = {}
 LBIS.BrowserWindow.Window.ScrollFrame = widget()
 LBIS.BrowserWindow.Window.ScrollFrame:SetWidth(500)

@@ -1,0 +1,71 @@
+-- Run from the repository root with: lua tests/ModuleLoading.lua
+time = function() return 1 end
+LBIS = {
+	L = setmetatable({}, { __index = function(_, key) return key end }),
+	Z = setmetatable({}, { __index = function(_, key) return key end }),
+}
+
+local modules = {
+	["Common.lua"] = true,
+	["ItemData.lua"] = true,
+	["UI/BrowserFilters.lua"] = true,
+	["UI/ItemRow.lua"] = true,
+}
+local manifest = assert(io.open("LoonBestInSlot/LoonBestInSlot.toc"))
+local loaded = {}
+for line in manifest:lines() do
+	local path = line:gsub("\\", "/"):gsub("\r$", "")
+	if modules[path] then
+		assert(not loaded[path], path.." must only be loaded once")
+		dofile("LoonBestInSlot/"..path)
+		loaded[path] = true
+	end
+end
+manifest:close()
+for path in pairs(modules) do
+	assert(loaded[path], path.." must be registered in the addon manifest")
+end
+
+for _, name in ipairs({
+	"LoadGuides", "ConvertCustomList", "PreCacheItems", "CacheItem", "ReCacheItem",
+	"GetItemInfo", "GetSpellInfo", "GetSourceTypeDisplay", "CreateItemRow",
+	"UpdateItemOwnership", "IsInZone", "IsInSlot", "IsInSource",
+}) do
+	assert(type(LBIS[name]) == "function", name.." must remain available after loading the modules")
+end
+
+local cachedItem = { Id = 42, Name = "Cached" }
+LBISServerSettings = { ItemCache = { [42] = cachedItem } }
+LBIS.ItemSources = { [43] = {} }
+local loadedItem
+LBIS:GetItemInfo(42, function(item) loadedItem = item end)
+assert(loadedItem == cachedItem, "item cache must remain available after extraction")
+
+local itemCallback
+Item = {
+	CreateFromItemID = function(_, id)
+		assert(id == 43)
+		return {
+			ContinueOnItemLoad = function(_, callback) itemCallback = callback end,
+			GetItemName = function() return "Loaded" end,
+			GetItemLink = function() return "[Loaded]" end,
+			GetItemQuality = function() return 3 end,
+			GetItemIcon = function() return "icon" end,
+		}
+	end,
+}
+C_Item = { GetItemInfoInstant = function() return 43, "Armor", "Cloth", "INVTYPE_HEAD", nil, 4 end }
+loadedItem = nil
+LBIS:GetItemInfo(43, function(item) loadedItem = item end)
+assert(not loadedItem and itemCallback, "uncached items must wait for the client")
+itemCallback()
+assert(loadedItem and loadedItem.Name == "Loaded" and loadedItem.Slot == "Head"
+	and LBISServerSettings.ItemCache[43] == loadedItem, "loaded items must be mapped and cached")
+
+local cachedSpell = { Id = 44, Name = "Cached Spell" }
+LBIS.SpellCache[44] = cachedSpell
+local loadedSpell
+LBIS:GetSpellInfo(44, function(spell) loadedSpell = spell end)
+assert(loadedSpell == cachedSpell, "spell cache must remain available after extraction")
+
+print("Addon module loading checks passed")

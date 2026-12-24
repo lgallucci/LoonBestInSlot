@@ -25,6 +25,9 @@ LoonBestInSlot.lua
 Events.lua
 Model.lua
 Common.lua
+ItemData.lua
+UI\BrowserFilters.lua
+UI\ItemRow.lua
 Guides\Guides.xml
 UpdateTooltips.lua
 UserItemCache.lua
