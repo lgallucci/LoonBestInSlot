@@ -29,6 +29,10 @@ if locale == "esES" or locale == "esMX" then
     UI.OwnershipBank = "En tu banco (última consulta)";
     UI.ProfessionSourceHelp = "Habilidad de profesión usada para crear este objeto.";
     UI.ItemSourceHelp = "Objeto usado para obtener este objeto.";
+    UI.MoreItem = "%s objeto más";
+    UI.MoreItems = "%s objetos más";
+    UI.EditSlotItems = "Editar objetos de %s";
+    UI.NoItems = "Sin objetos";
     UI.SearchItemsPrompt = "Busca objetos para añadir a la lista de %s:";
     UI.PressTab = "Pulsa Tab para cambiar la selección";
     UI.Previous = "Anterior";

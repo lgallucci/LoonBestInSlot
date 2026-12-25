@@ -28,6 +28,10 @@ if GetLocale() == "koKR" then
     UI.OwnershipBank = "은행에 있음 (마지막 확인 기준)";
     UI.ProfessionSourceHelp = "이 아이템을 만드는 데 사용되는 전문 기술입니다.";
     UI.ItemSourceHelp = "이 아이템을 얻는 데 사용되는 아이템입니다.";
+    UI.MoreItem = "아이템 %s개 더 있음";
+    UI.MoreItems = "아이템 %s개 더 있음";
+    UI.EditSlotItems = "%s 아이템 편집";
+    UI.NoItems = "아이템 없음";
     UI.SearchItemsPrompt = "%s 목록에 추가할 아이템 검색:";
     UI.PressTab = "Tab을 눌러 선택 변경";
     UI.Previous = "이전";

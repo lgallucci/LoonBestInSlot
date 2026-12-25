@@ -28,6 +28,10 @@ if GetLocale() == "zhCN" then
     UI.OwnershipBank = "在银行中（上次扫描）";
     UI.ProfessionSourceHelp = "用于制作此物品的专业技能。";
     UI.ItemSourceHelp = "用于获取此物品的物品。";
+    UI.MoreItem = "还有 %s 件物品";
+    UI.MoreItems = "还有 %s 件物品";
+    UI.EditSlotItems = "编辑%s物品";
+    UI.NoItems = "没有物品";
     UI.SearchItemsPrompt = "搜索要添加到%s列表的物品：";
     UI.PressTab = "按 Tab 更改选择";
     UI.Previous = "上一页";

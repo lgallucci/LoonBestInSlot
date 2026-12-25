@@ -28,6 +28,10 @@ if GetLocale() == "zhTW" then
     UI.OwnershipBank = "在銀行中（上次掃描）";
     UI.ProfessionSourceHelp = "用於製作此物品的專業技能。";
     UI.ItemSourceHelp = "用於取得此物品的物品。";
+    UI.MoreItem = "還有 %s 件物品";
+    UI.MoreItems = "還有 %s 件物品";
+    UI.EditSlotItems = "編輯%s物品";
+    UI.NoItems = "沒有物品";
     UI.SearchItemsPrompt = "搜尋要加入%s清單的物品：";
     UI.PressTab = "按 Tab 變更選取項目";
     UI.Previous = "上一頁";

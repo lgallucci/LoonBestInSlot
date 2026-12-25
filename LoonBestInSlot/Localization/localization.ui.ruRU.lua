@@ -28,6 +28,10 @@ if GetLocale() == "ruRU" then
     UI.OwnershipBank = "В вашем банке (по последней проверке)";
     UI.ProfessionSourceHelp = "Профессиональный навык для создания этого предмета.";
     UI.ItemSourceHelp = "Предмет, необходимый для получения этого предмета.";
+    UI.MoreItem = "Дополнительные предметы: %s";
+    UI.MoreItems = "Дополнительные предметы: %s";
+    UI.EditSlotItems = "Изменить предметы: %s";
+    UI.NoItems = "Нет предметов";
     UI.SearchItemsPrompt = "Поиск предметов для списка %s:";
     UI.PressTab = "Нажмите Tab, чтобы изменить выбор";
     UI.Previous = "Назад";

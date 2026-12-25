@@ -28,6 +28,10 @@ if GetLocale() == "deDE" then
     UI.OwnershipBank = "Auf deiner Bank (zuletzt erfasst)";
     UI.ProfessionSourceHelp = "Berufsfertigkeit zur Herstellung dieses Gegenstands.";
     UI.ItemSourceHelp = "Gegenstand zum Erhalt dieses Gegenstands.";
+    UI.MoreItem = "%s weiterer Gegenstand";
+    UI.MoreItems = "%s weitere Gegenstände";
+    UI.EditSlotItems = "Gegenstände für %s bearbeiten";
+    UI.NoItems = "Keine Gegenstände";
     UI.SearchItemsPrompt = "Suche nach Gegenständen für die Liste: %s";
     UI.PressTab = "Tab drücken, um die Auswahl zu ändern";
     UI.Previous = "Zurück";

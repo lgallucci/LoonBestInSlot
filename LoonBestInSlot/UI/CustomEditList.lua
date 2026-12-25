@@ -5,6 +5,10 @@ LBIS.CustomEditList = {
     DeleteGearSet = LBIS.GearSets.DeleteGearSet,
 };
 
+function LBIS.CustomEditList:GetItemColumnX(index)
+    return 50 + index * 85;
+end
+
 local function itemSortFunction(table, k1, k2)
 
     local item1Score = 0;
@@ -18,6 +22,11 @@ local function itemSortFunction(table, k1, k2)
     end
 
     return item1Score > item2Score
+end
+
+local function moreItemsText(count)
+    local text = count == 1 and LBIS.UIText.MoreItem or LBIS.UIText.MoreItems;
+    return text:format(count);
 end
 
 local function assignItemsToFrame(f, itemList)
@@ -39,7 +48,17 @@ local function assignItemsToFrame(f, itemList)
             buttons:HideButtons();
         end
     end
-    f.MoreText:SetText(#itemList > 6 and ("+"..(#itemList - 6)) or "");
+    local remaining = #itemList - 6;
+    local tooltipOpen = GameTooltip:IsShown() and GameTooltip:IsOwned(f.MoreButton);
+    f.MoreText:SetText(remaining > 0 and ("+"..remaining) or "");
+    if #itemList == 0 then f.EmptyText:Show() else f.EmptyText:Hide() end
+    if remaining > 0 then
+        f.MoreButton:Show();
+        if tooltipOpen then GameTooltip:SetText(moreItemsText(remaining)) end
+    else
+        f.MoreButton:Hide();
+        if tooltipOpen then GameTooltip:Hide() end
+    end
 end
 
 local function createCustomRow(f, slot, itemList, onChange)
@@ -48,6 +67,11 @@ local function createCustomRow(f, slot, itemList, onChange)
     local t = f:CreateFontString(nil, nil, "GameFontNormal");
     t:SetText(slot..":");
     t:SetPoint("LEFT", f, "LEFT", 10, 0);
+
+    f.EmptyText = f:CreateFontString(nil, nil, "GameFontHighlightSmall");
+    f.EmptyText:SetText(LBIS.UIText.NoItems);
+    f.EmptyText:SetTextColor(.8, .8, .8);
+    f.EmptyText:SetPoint("LEFT", f, "LEFT", LBIS.CustomEditList:GetItemColumnX(1), 0);
         
     f.CustomButtons = {};
 
@@ -55,13 +79,8 @@ local function createCustomRow(f, slot, itemList, onChange)
 
         local b = CreateFrame("Button", nil, f);
         b:SetSize(32, 32);
-        b:SetPoint("TOPLEFT", f, 50 + (i * 85), -2);
+        b:SetPoint("TOPLEFT", f, LBIS.CustomEditList:GetItemColumnX(i), -2);
         b:Hide();
-        
-        local t2 = f:CreateFontString(nil, nil, "GameFontNormal");
-        t2:SetText(i..": ");
-        t2:SetPoint("RIGHT", b, "LEFT", -5, 0);
-        t2:Hide();
 
         local t3 = f:CreateFontString(nil, nil, "GameFontHighlightSmall")
         t3:SetText("");
@@ -69,25 +88,46 @@ local function createCustomRow(f, slot, itemList, onChange)
         t3:Hide();
 
         f.CustomButtons[i] = { 
-            ItemButton = b, 
+            ItemButton = b,
             RankText = t3,
             ShowButtons = function() 
-                b:Show();t2:Show();t3:Show();
+                b:Show();t3:Show();
             end,
             HideButtons = function()
-                b:Hide();t2:Hide();t3:Hide();
+                b:Hide();t3:Hide();
             end
         }
     end
 
-    f.MoreText = f:CreateFontString(nil, nil, "GameFontNormalSmall");
-    f.MoreText:SetPoint("RIGHT", f, "RIGHT", -48, 0);
+    f.MoreButton = CreateFrame("Frame", nil, f);
+    f.MoreButton:SetSize(35, 32);
+    f.MoreButton:SetPoint("LEFT", f.CustomButtons[6].ItemButton, "RIGHT", 6, 0);
+    f.MoreButton:EnableMouse(true);
+    f.MoreText = f.MoreButton:CreateFontString(nil, nil, "GameFontNormalSmall");
+    f.MoreText:SetPoint("LEFT", f.MoreButton, "LEFT", 0, 0);
+    f.MoreButton:SetScript("OnEnter", function(self)
+        local remaining = #f.ItemList - 6;
+        if remaining > 0 then
+            GameTooltip:SetOwner(self, "ANCHOR_LEFT");
+            GameTooltip:SetText(moreItemsText(remaining));
+            GameTooltip:Show();
+        end
+    end);
+    f.MoreButton:SetScript("OnLeave", function() GameTooltip:Hide() end);
+    LBIS.BrowserWindow:BindRowHover(f, f.MoreButton);
 
     local eb = CreateFrame("Button", nil, f);
+    f.EditButton = eb;
     eb:SetPoint("RIGHT", f, "RIGHT", -10, 0)
     eb:SetSize(32, 32);
     eb:SetNormalTexture("Interface\\AddOns\\LoonBestInSlot\\Icons\\edit.tga");
     eb:SetPushedTexture("Interface\\AddOns\\LoonBestInSlot\\Icons\\edit_down.tga")
+    eb:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT");
+        GameTooltip:SetText(LBIS.UIText.EditSlotItems:format(f.Slot));
+        GameTooltip:Show();
+    end);
+    eb:SetScript("OnLeave", function() GameTooltip:Hide() end);
     eb:SetScript("OnClick", 
         function(self, button)
             if button == "LeftButton" then                

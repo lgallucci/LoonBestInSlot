@@ -73,6 +73,7 @@ function LBIS.GearSets:DeleteGearSet(_, name)
 end
 StaticPopup_Show = function(name, text, _, data) state.popup = { name = name, text = text, data = data } end
 
+dofile("LoonBestInSlot/UI/CustomEditList.lua")
 dofile("LoonBestInSlot/UI/LootBrowser.lua")
 dofile("LoonBestInSlot/UI/BrowserControls.lua")
 local refreshItems = LBIS.BrowserWindow.RefreshItems

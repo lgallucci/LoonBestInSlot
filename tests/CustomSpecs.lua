@@ -12,9 +12,11 @@ getn = function(value) return #value end
 time = function() return 0 end
 
 local function widget()
-	local frame = { children = {}, scripts = {} }
+	local frame = { children = {}, scripts = {}, points = {} }
 	function frame:SetScript(name, callback) self.scripts[name] = callback end
+	function frame:SetPoint(point, ...) self.points[point] = { ... } end
 	function frame:SetText(text) self.text = text end
+	function frame:SetTextColor(...) self.textColor = { ... } end
 	function frame:GetText() return self.text end
 	function frame:Show() self.shown = true end
 	function frame:Hide() self.shown = false end
@@ -34,6 +36,14 @@ end
 LBIS = { L = setmetatable({}, { __index = function(_, key) return key end }) }
 dofile("LoonBestInSlot/Localization/localization.ui.lua")
 dofile("LoonBestInSlot/Localization/localization.zones.lua")
+GameTooltip = {
+	SetOwner = function(self, owner) self.owner = owner end,
+	SetText = function(self, text) self.text = text end,
+	Show = function(self) self.shown = true end,
+	Hide = function(self) self.shown = false end,
+	IsShown = function(self) return self.shown end,
+	IsOwned = function(self, owner) return self.owner == owner end,
+}
 LBISSettings = { SelectedSpec = "Mage: Fire", SelectedGearSet = "All", SelectedEditGearSet = "PreRaid", SelectedRank = "All", Tooltip = { FireMage = true } }
 LBISServerSettings = { CustomSpecs = {}, CustomList = {}, CustomGuideSets = {} }
 dofile("LoonBestInSlot/Core/Common.lua")
@@ -112,8 +122,68 @@ LBIS.SearchFrame:CreateSearch()
 LBIS.CustomEditList:UpdateItems()
 assert(not default.Custom and #LBISServerSettings.CustomSpecs == 0, "viewing must not create an override")
 assert(rows.Head.MoreText.text == "+2", "all default items should be available")
+for index, buttons in ipairs(rows.Head.CustomButtons) do
+	assert(not buttons.PositionText
+		and buttons.ItemButton.points.TOPLEFT[2] == LBIS.CustomEditList:GetItemColumnX(index),
+		"item icons must align with the shared numbered columns without repeated row numbers")
+end
+assert(not rows.Head.EmptyText.shown and rows.Head.EmptyText.text == LBIS.UIText.NoItems,
+	"the empty message must be localized and hidden for populated slots")
+assert(rows.Head.MoreButton.points.LEFT[1] == rows.Head.CustomButtons[6].ItemButton
+	and rows.Head.MoreButton.points.LEFT[2] == "RIGHT"
+	and rows.Head.MoreButton.points.LEFT[3] == 6,
+	"overflow must sit immediately after the sixth item")
+local headItems = rows.Head.ItemList
+headItems[1].Rank, headItems[2].Rank = "BIS", "BIS"
+LBIS.CustomEditList:UpdateItems()
+assert(rows.Head.CustomButtons[1].RankText.text == "BIS"
+	and rows.Head.CustomButtons[2].RankText.text == "BIS",
+	"multiple items must retain their independent BIS labels")
+headItems[1].Rank, headItems[2].Rank = "Alt", "Alt"
+LBIS.CustomEditList:UpdateItems()
 
-rows.Head.children[7].scripts.OnClick(nil, "LeftButton")
+local moreButton = rows.Head.MoreButton
+moreButton.scripts.OnEnter(moreButton)
+assert(moreButton.shown and GameTooltip.shown and GameTooltip.owner == moreButton
+	and GameTooltip.text == LBIS.UIText.MoreItems:format(2), "overflow must explain the remaining item count")
+moreButton.scripts.OnLeave(moreButton)
+assert(not GameTooltip.shown, "overflow tooltip must close on mouse leave")
+moreButton.scripts.OnEnter(moreButton)
+local eighth = table.remove(headItems)
+LBIS.CustomEditList:UpdateItems()
+assert(rows.Head.MoreText.text == "+1" and GameTooltip.shown and GameTooltip.text == LBIS.UIText.MoreItem:format(1),
+	"one remaining item must use the singular tooltip")
+local seventh = table.remove(headItems)
+LBIS.CustomEditList:UpdateItems()
+assert(not moreButton.shown and not GameTooltip.shown and rows.Head.MoreText.text == "",
+	"overflow and its tooltip must be hidden when all items fit")
+table.insert(headItems, seventh)
+table.insert(headItems, eighth)
+LBIS.CustomEditList:UpdateItems()
+local originalHeadItems = {}
+for index, item in ipairs(headItems) do originalHeadItems[index] = item end
+for index = #headItems, 1, -1 do table.remove(headItems, index) end
+LBIS.CustomEditList:UpdateItems()
+assert(rows.Head.EmptyText.shown and not moreButton.shown,
+	"an empty slot must show its message and hide overflow")
+for _, item in ipairs(originalHeadItems) do table.insert(headItems, item) end
+LBIS.CustomEditList:UpdateItems()
+assert(not rows.Head.EmptyText.shown and moreButton.shown,
+	"reusing a populated row must hide the empty message and restore overflow")
+
+local editButton = rows.Head.EditButton
+editButton.scripts.OnEnter(editButton)
+assert(GameTooltip.shown and GameTooltip.owner == editButton
+	and GameTooltip.text == LBIS.UIText.EditSlotItems:format("Head"), "edit tooltip must identify the slot")
+editButton.scripts.OnLeave(editButton)
+assert(not GameTooltip.shown, "edit tooltip must close on mouse leave")
+local handEdit = rows["Main Hand"].EditButton
+handEdit.scripts.OnEnter(handEdit)
+assert(GameTooltip.text == LBIS.UIText.EditSlotItems:format("Main Hand"),
+	"each edit tooltip must use its own slot")
+handEdit.scripts.OnLeave(handEdit)
+
+rows.Head.EditButton.scripts.OnClick(nil, "LeftButton")
 local editor = LBIS.SearchFrame.Frame.ItemListFrame
 assert(LBIS.SearchFrame.Frame.SearchLabel.text == LBIS.UIText.SearchItemsPrompt:format("Head"),
 	"the item search label must format the selected slot")
@@ -199,7 +269,7 @@ assert(foundRestored, "the deleted default item must return")
 LBIS.CustomEditList:ClearDraft(default.Id)
 LBIS.BrowserWindow.CreateItemRow = createEditRow
 LBIS.CustomEditList:UpdateItems()
-rows.Head.children[7].scripts.OnClick(nil, "LeftButton")
+rows.Head.EditButton.scripts.OnClick(nil, "LeftButton")
 editor.NextPage.scripts.OnClick()
 assert(editor.CustomButtons[2].ItemId == 8, "reused editor rows must point to the restored guide")
 assert(not default.Custom, "viewing the restored guide must not recreate its override")
@@ -291,7 +361,12 @@ sets.Raid.Head = {
 LBIS:SaveCustomOverride(default.Id, sets)
 LBIS.CustomEditList:UpdateItems()
 assert(rows.Head.ItemList == sets.Raid.Head, "the editor must use the selected set's items")
-rows.Head.children[7].scripts.OnClick(nil, "LeftButton")
+assert(rows.Head.EditButton == editButton, "cached gear rows must retain their edit button")
+editButton.scripts.OnEnter(editButton)
+assert(GameTooltip.text == LBIS.UIText.EditSlotItems:format(rows.Head.Slot),
+	"the cached row's edit tooltip must use its current slot")
+editButton.scripts.OnLeave(editButton)
+rows.Head.EditButton.scripts.OnClick(nil, "LeftButton")
 editor.CustomButtons[3].DeleteButton.scripts.OnClick(nil, "LeftButton")
 assert(#sets.Raid.Head == 2 and #sets.PreRaid.Head == 8, "editing one set must not change another")
 local otherId = LBIS:RegisterCustomSpec("Mage", "Other", "Starter")
@@ -366,7 +441,7 @@ LBISSettings.SelectedSpec = "Mage: Named"
 LBISSettings.SelectedEditGearSet = "Dungeon"
 LBIS.BrowserWindow.CreateItemRow = createEditRow
 LBIS.CustomEditList:UpdateItems()
-rows.Head.children[7].scripts.OnClick(nil, "LeftButton")
+rows.Head.EditButton.scripts.OnClick(nil, "LeftButton")
 addItem(1)
 local added = LBIS:GetGuideGearSets(namedId).Dungeon.Head[1]
 assert(added.Id == 1 and added.Rank == "#1" and LBIS:GetEntriesForId(1)[namedId].Bis == "Dungeon #1",

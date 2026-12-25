@@ -28,6 +28,10 @@ if GetLocale() == "frFR" then
     UI.OwnershipBank = "Dans votre banque (dernière vérification)";
     UI.ProfessionSourceHelp = "Compétence de métier utilisée pour créer cet objet.";
     UI.ItemSourceHelp = "Objet utilisé pour obtenir cet objet.";
+    UI.MoreItem = "%s objet supplémentaire";
+    UI.MoreItems = "%s objets supplémentaires";
+    UI.EditSlotItems = "Modifier les objets : %s";
+    UI.NoItems = "Aucun objet";
     UI.SearchItemsPrompt = "Rechercher des objets à ajouter à la liste %s :";
     UI.PressTab = "Appuyez sur Tab pour changer la sélection";
     UI.Previous = "Précédent";

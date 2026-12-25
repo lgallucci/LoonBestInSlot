@@ -104,6 +104,11 @@ LBIS.BrowserWindow:CreateItemRow({}, {}, "EnchantColorRow", 0, createRow)
 local enchantDivider = lines[#lines]
 assert(enchantDivider.color[4] < itemDivider.color[4] and enchantDivider.color[4] > 0,
 	"enchant row dividers must remain visible but quieter than item dividers")
+LBISSettings.OpenTab = "CustomEditList"
+LBIS.BrowserWindow:CreateItemRow({}, {}, "EditColorRow", 0, createRow)
+local editDivider = lines[#lines]
+assert(editDivider.color[4] > 0 and editDivider.color[4] < itemDivider.color[4],
+	"edit row dividers must remain visible but quieter than item dividers")
 LBISSettings.OpenTab = "ItemList"
 createSpec.func()
 LBISSettings.SelectedGearSet = "PreRaid"
@@ -159,11 +164,22 @@ for _, tab in ipairs({ "EnchantList", "CustomEditList", "ItemList" }) do
 	LBISSettings.OpenTab = tab
 	refreshItems(LBIS.BrowserWindow)
 	local lineTop = tab == "ItemList" and -92 or -75
-	assert(frames.ScrollFrame.points.TOPLEFT[2] == lineTop - (tab == "CustomEditList" and 1 or 16)
+	assert(frames.ScrollFrame.points.TOPLEFT[2] == lineTop - 16
 		and lines[1].start[3] == lineTop,
 		"the scroll area must stay below the visible filter rows on every tab")
-	assert(headers.visible == (tab ~= "CustomEditList"), "headings must be hidden in the editor")
-	if tab ~= "CustomEditList" then
+	assert(headers.visible, "headings must remain fixed above the scroll area")
+	for index, position in ipairs(headers.EditPositions) do
+		assert(position.visible == (tab == "CustomEditList"), "numbered headings must appear only in the editor")
+		assert(position.text == tostring(index) and position.points.TOP[1] == headers
+			and position.points.TOP[2] == "TOPLEFT"
+			and position.points.TOP[3] == LBIS.CustomEditList:GetItemColumnX(index) + 16,
+			"numbered headings must align with the item icon centers")
+	end
+	if tab == "CustomEditList" then
+		assert(headers.Slot.visible and not headers.Item.visible and not headers.Source.visible
+			and not headers.Status.visible, "the editor must show only its slot and numbered headings")
+	else
+		assert(headers.Item.visible and headers.Source.visible, "list headings must be restored after editing")
 		assert(headers.Item.text == (tab == "ItemList" and LBIS.UIText.Items or LBIS.UIText.Enchants)
 			and headers.Status.visible == (tab == "ItemList"),
 			"headings must match the selected list")

@@ -202,8 +202,13 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
     headers:SetPoint("TOPLEFT", window, 10, lineTop - 1);
     headers:SetPoint("TOPRIGHT", window, -25, lineTop - 1);
     if editing then
-        headers:Hide();
+        headers.Slot:Show();
+        headers.Item:Hide();
+        headers.Source:Hide();
+        headers.Status:Hide();
     else
+        headers.Item:Show();
+        headers.Source:Show();
         headers.Item:SetText(itemTab and LBIS.UIText.Items or LBIS.UIText.Enchants);
         headers.Item:ClearAllPoints();
         headers.Source:ClearAllPoints();
@@ -218,10 +223,13 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
             headers.Source:SetPoint("TOPLEFT", headers, scrollframe:GetWidth() * .6, -1);
             headers.Status:Hide();
         end
-        headers:Show();
     end
+    for _, position in ipairs(headers.EditPositions) do
+        if editing then position:Show() else position:Hide() end
+    end
+    headers:Show();
     scrollframe:ClearAllPoints();
-    scrollframe:SetPoint("TOPLEFT", 10, lineTop - (editing and 1 or 16));
+    scrollframe:SetPoint("TOPLEFT", 10, lineTop - 16);
     scrollframe:SetPoint("BOTTOMRIGHT", -25, 10);
 end
 
@@ -237,6 +245,14 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
     headers.Status = headers:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
     headers.Status:SetPoint("TOPRIGHT", -2, -1);
     headers.Status:SetText(LBIS.UIText.StatusHeader);
+    headers.EditPositions = {};
+    for index = 1, 6 do
+        local position = headers:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall");
+        position:SetText(tostring(index));
+        position:SetPoint("TOP", headers, "TOPLEFT", LBIS.CustomEditList:GetItemColumnX(index) + 16, -1);
+        position:Hide();
+        headers.EditPositions[index] = position;
+    end
     window.ColumnHeaders = headers;
 
     local function selectSpec(name)
