@@ -50,6 +50,7 @@ assert(sourceTooltips[1].id == 2 and sourceTooltips[1].isSpell
 local tooltip = { lines = {} }
 function tooltip:SetOwner(owner) self.owner = owner end
 function tooltip:SetSpellByID(id) self.spellId = id end
+function tooltip:SetText(text, _, _, _, _, wrap) self.text, self.wrap = text, wrap end
 function tooltip:AddLine(text) table.insert(self.lines, text) end
 function tooltip:Show() self.shown = true end
 function tooltip:Hide() self.shown = false end
@@ -65,6 +66,82 @@ assert(tooltip.owner == spellButton and tooltip.spellId == 2 and tooltip.shown
 	"the profession explanation must be added to the existing spell tooltip")
 spellButton.scripts.OnLeave(spellButton)
 assert(not tooltip.shown, "the source tooltip must close on mouse leave")
+
+local originalTooltipBinding = LBIS.SetTooltipOnButton
+local boundItems = {}
+function LBIS:SetTooltipOnButton(button, item)
+	table.insert(boundItems, { button = button, item = item })
+end
+local scrollFrame = LBIS.BrowserWindow.Window.ScrollFrame
+scrollFrame:SetWidth(765)
+local layoutStart = #fontStrings
+local layoutRow = widget()
+LBIS.CreateItemRow(layoutRow, { Id = 1, Slot = "Main Hand~Off Hand", Bis = "A very long rank label" },
+	{ SourceType = "Profession", Source = "Tailoring~Enchanting", SourceNumber = "0~0",
+		SourceLocation = "2~3" })
+local itemText, slotText, layoutSource, layoutDetails
+for index = layoutStart + 1, #fontStrings do
+	local region = fontStrings[index]
+	if region.text == "Item" then itemText = region end
+	if region.text == "Main Hand/Off Hand\n|cffccccccArmor|r" then slotText = region end
+	if region.text == "|cFF33ADFFProfession" then layoutSource = region end
+	if region.text == "Tailoring\nEnchanting" then layoutDetails = region end
+end
+local sourceX = 765 * .5
+assert(itemText and slotText and layoutSource and layoutDetails
+	and slotText.points.TOPLEFT[3] == 6 and slotText.points.TOPLEFT[4] == -7
+	and slotText.justifyV == "TOP" and slotText.width == 86
+	and itemText.points.TOPLEFT[1].points.TOPLEFT[2] == 100
+	and itemText.points.TOPLEFT[1].points.TOPLEFT[3] + itemText.points.TOPLEFT[4] == -7
+	and 138 + itemText.width <= sourceX - 8
+	and layoutRow.BisText.width == itemText.width
+	and layoutSource.points.TOPLEFT[1] == sourceX and layoutSource.points.TOPLEFT[2] == -7
+	and layoutRow.BisText.points.TOPLEFT[4] == layoutDetails.points.TOPLEFT[4]
+	and layoutSource.width == layoutDetails.width
+	and sourceX + layoutDetails.width <= 765 - (46 + 2 * 22 + 12),
+	"slot, item, source and two source icons must occupy separate aligned columns")
+assert(boundItems[2].button.allPoints == itemText and boundItems[2].item.Id == 1,
+	"the item name must retain the item tooltip and click behavior")
+layoutRow.SlotTextButton.scripts.OnEnter(layoutRow.SlotTextButton)
+assert(tooltip.text == "Main Hand/Off Hand\nArmor" and tooltip.wrap,
+	"the full slot and item type must remain available on hover")
+layoutRow.SpecItem = { Id = 1, Bis = "Updated cached rank" }
+layoutRow.BisTextButton.scripts.OnEnter(layoutRow.BisTextButton)
+assert(tooltip.text == "Updated cached rank", "rank hover must follow cached-row updates")
+layoutDetails:SetText("A refreshed and very long source detail")
+layoutRow.SourceTextButton.scripts.OnEnter(layoutRow.SourceTextButton)
+assert(tooltip.text == "A refreshed and very long source detail" and tooltip.wrap,
+	"source hover must show the current, untruncated source text")
+layoutRow.SourceTypeButton.scripts.OnEnter(layoutRow.SourceTypeButton)
+assert(tooltip.text == layoutSource.text, "long source type labels must remain available on hover")
+local singleStart, boundStart = #fontStrings, #boundItems
+local singleHeight = LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" },
+	{ SourceType = "Profession", Source = "Tailoring", SourceNumber = "0", SourceLocation = "2" })
+local singleIcon = boundItems[boundStart + 3].button
+local skillLabel
+for index = singleStart + 1, #fontStrings do
+	if fontStrings[index].text == "Skill:" then skillLabel = fontStrings[index] end
+end
+assert(singleIcon.width == 24 and singleIcon.height == 24
+	and singleIcon.points.TOPRIGHT[2] == -15
+	and singleHeight - (15 + singleIcon.height) >= 5
+	and skillLabel and skillLabel.points.BOTTOMLEFT[1] == singleIcon
+	and skillLabel.points.BOTTOMLEFT[4] == 2,
+	"source icons and their labels must fit with padding above the row divider")
+local threeIconStart = #fontStrings
+LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" },
+	{ SourceType = "Profession", Source = "Tailoring~Enchanting~Alchemy",
+		SourceNumber = "0~0~0", SourceLocation = "2~3~4" })
+local threeIconDetails
+for index = threeIconStart + 1, #fontStrings do
+	if fontStrings[index].text == "Tailoring\nEnchanting\nAlchemy" then
+		threeIconDetails = fontStrings[index]
+	end
+end
+assert(threeIconDetails and sourceX + threeIconDetails.width <= 765 - (46 + 3 * 22 + 2 * 12),
+	"source text must leave room for three source icons")
+scrollFrame:SetWidth(500)
+LBIS.SetTooltipOnButton = originalTooltipBinding
 
 local function assertProfessionSources(source, expectedText, expectedIds)
 	local start = #fontStrings
@@ -155,6 +232,9 @@ for index = questStart + 1, #fontStrings do
 	if fontStrings[index].text == "Boss (2) - Dungeon\nClient quest & Other - Zone" then updatedRows = updatedRows + 1 end
 end
 assert(updatedRows == 2, "all existing rows must update while preserving mixed source formatting")
+questRow.SourceTextButton.scripts.OnEnter(questRow.SourceTextButton)
+assert(tooltip.text == "Boss (2) - Dungeon\nClient quest & Other - Zone",
+	"source hover must use the asynchronously refreshed quest title")
 titles[1002] = "Other quest"
 questRow2.SpecItem = { Id = 900002 }
 questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1002, true)

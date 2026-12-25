@@ -114,7 +114,8 @@ function LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, frameName, p
         local rowHeight = rowFunc(f, specItem, specItemSource);
         
         local l = f:CreateLine();
-        if LBISSettings.OpenTab == "EnchantList" or LBISSettings.OpenTab == "CustomEditList" then
+        if LBISSettings.OpenTab == "EnchantList" or LBISSettings.OpenTab == "CustomEditList"
+            or LBISSettings.OpenTab == "ItemList" then
             l:SetColorTexture(1, .9, .75, .25);
         else
             l:SetColorTexture(1,1,1,0.5);

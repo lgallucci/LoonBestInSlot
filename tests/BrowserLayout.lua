@@ -17,13 +17,15 @@ local scrollTop = frames.ScrollFrame.points.TOPLEFT[2]
 local headers = LBIS.BrowserWindow.Window.ColumnHeaders
 assert(headers.visible and headers.height == 15 and headers.Item.text == LBIS.UIText.Items
 	and headers.Source.text == LBIS.UIText.SourceLabel and headers.Status.text == LBIS.UIText.StatusHeader
-	and not headers.Slot.visible,
+	and headers.Slot.visible,
 	"the item list must have a compact, localized heading strip")
-assert(headers.Item.points.TOPLEFT[1] == 36 and headers.Source.points.TOPLEFT[1] == headers
-	and headers.Source.points.TOPLEFT[2] == "TOP" and headers.Status.points.TOPRIGHT[1] == -2,
-	"headings must align with the item, source and ownership columns")
-assert(headers.Item:GetStringWidth() < 775 / 2 - 36
-	and headers.Source:GetStringWidth() + headers.Status:GetStringWidth() < 775 / 2 - 4,
+assert(headers.Item.points.TOPLEFT[1] == 100 and headers.Source.points.TOPLEFT[1] == headers
+	and headers.Source.points.TOPLEFT[2] == frames.ScrollFrame:GetWidth() * .5
+	and headers.Status.points.TOPRIGHT[1] == -2,
+	"headings must align with the slot, item, source and ownership columns")
+assert(headers.Slot:GetStringWidth() <= 94
+	and headers.Item:GetStringWidth() < 775 * .5 - 100
+	and headers.Source:GetStringWidth() + headers.Status:GetStringWidth() < 775 * .5 - 4,
 	"translated headings must fit without overlapping")
 for _, row in ipairs({ { 1, 2, 3 }, { 4, 5, 6 } }) do
 	local previousRight = 0
@@ -102,13 +104,14 @@ local itemDivider = lines[#lines]
 LBISSettings.OpenTab = "EnchantList"
 LBIS.BrowserWindow:CreateItemRow({}, {}, "EnchantColorRow", 0, createRow)
 local enchantDivider = lines[#lines]
-assert(enchantDivider.color[4] < itemDivider.color[4] and enchantDivider.color[4] > 0,
-	"enchant row dividers must remain visible but quieter than item dividers")
+assert(enchantDivider.color[4] == itemDivider.color[4] and enchantDivider.color[4] > 0
+	and enchantDivider.color[4] <= .3,
+	"item and enchant row dividers must share a subtle appearance")
 LBISSettings.OpenTab = "CustomEditList"
 LBIS.BrowserWindow:CreateItemRow({}, {}, "EditColorRow", 0, createRow)
 local editDivider = lines[#lines]
-assert(editDivider.color[4] > 0 and editDivider.color[4] < itemDivider.color[4],
-	"edit row dividers must remain visible but quieter than item dividers")
+assert(editDivider.color[4] == itemDivider.color[4],
+	"edit row dividers must match the other browser rows")
 LBISSettings.OpenTab = "ItemList"
 createSpec.func()
 LBISSettings.SelectedGearSet = "PreRaid"
@@ -193,9 +196,9 @@ for _, tab in ipairs({ "EnchantList", "CustomEditList", "ItemList" }) do
 				and headers.Source:GetStringWidth() < frames.ScrollFrame:GetWidth() * .4,
 				"enchant headings must align with the separate slot, enchant and source columns")
 		else
-			assert(not headers.Slot.visible and headers.Item.points.TOPLEFT[1] == 36
-				and headers.Source.points.TOPLEFT[2] == "TOP",
-				"switching back must restore the item headings")
+			assert(headers.Slot.visible and headers.Item.points.TOPLEFT[1] == 100
+				and headers.Source.points.TOPLEFT[2] == frames.ScrollFrame:GetWidth() * .5,
+				"switching back must restore the aligned item headings")
 		end
 	end
 end

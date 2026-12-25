@@ -127,6 +127,24 @@ local ownershipText = {
 };
 local professionNames = { "Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring" };
 
+local function sourceIconSize(count)
+    return count > 1 and 22 or 24;
+end
+
+local function bindTextTooltip(row, textRegion, getText)
+    local button = CreateFrame("Frame", nil, row);
+    button:SetAllPoints(textRegion);
+    button:EnableMouse(true);
+    button:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT");
+        GameTooltip:SetText(getText(), 1, 1, 1, 1, true);
+        GameTooltip:Show();
+    end);
+    button:SetScript("OnLeave", function() GameTooltip:Hide() end);
+    LBIS.BrowserWindow:BindRowHover(row, button);
+    return button;
+end
+
 function LBIS:UpdateItemOwnership(f)
     local ownership = LBIS.UserItems[f.SpecItem.Id];
     local texture = ownershipTextures[ownership];
@@ -166,6 +184,9 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
 
     LBIS:GetItemInfo(specItem.Id, function(item)
         local window = LBIS.BrowserWindow.Window;
+        local rowWidth = window.ScrollFrame:GetWidth();
+        local sourceX = rowWidth * .5;
+        local itemTextWidth = sourceX - 146;
 
         if item == nil or item.Id == nil or item.Link == nil or item.Type == nil then
             LBIS:Error(LBIS.UIText.LoadItemFailed:format(specItem.Id));
@@ -177,41 +198,63 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         local bt = b:CreateTexture();
         bt:SetAllPoints();
         bt:SetTexture(item.Texture);
-        b:SetPoint("TOPLEFT", f, 2, -5);
+        b:SetPoint("TOPLEFT", f, 100, -5);
 
         LBIS:SetTooltipOnButton(b, item);
         LBIS.BrowserWindow:BindRowHover(f, b);
 
         local t = f:CreateFontString(nil, nil, "GameFontNormal");
         t:SetText((item.Link or item.Name):gsub("[%[%]]", ""));
-        t:SetPoint("TOPLEFT", b, "TOPRIGHT", 2, -2);
+        t:SetPoint("TOPLEFT", b, "TOPRIGHT", 6, -2);
+        t:SetWidth(itemTextWidth);
+        t:SetJustifyH("LEFT");
+        t:SetWordWrap(false);
+        t:SetNonSpaceWrap(false);
+        local nameButton = CreateFrame("Button", nil, f);
+        nameButton:SetAllPoints(t);
+        LBIS:SetTooltipOnButton(nameButton, item);
+        LBIS.BrowserWindow:BindRowHover(f, nameButton);
 
         local itemType = item.Type;
         if item.Subtype and item.Type ~= item.Subtype then
             itemType = item.Type .. ", " .. item.Subtype;
         end
-        itemType = itemType.. ", "..specItem.Slot;
         local st = f:CreateFontString(nil, nil,"GameFontNormalSmall");
-        st:SetTextColor(.6, .6, .6);
-        st:SetText(itemType:gsub("~", "/"));
-        st:SetPoint("BOTTOMLEFT", b, "BOTTOMRIGHT", 2, 2);
+        st:SetTextColor(1, .73, .4);
+        local slotText = specItem.Slot:gsub("~", "/");
+        st:SetText(slotText.."\n|cffcccccc"..itemType.."|r");
+        st:SetWidth(86);
+        st:SetHeight(38);
+        st:SetJustifyH("LEFT");
+        st:SetJustifyV("TOP");
+        st:SetWordWrap(true);
+        st:SetNonSpaceWrap(true);
+        st:SetPoint("TOPLEFT", f, "TOPLEFT", 6, -7);
+        f.SlotTextButton = bindTextTooltip(f, st, function() return slotText.."\n"..itemType end);
 
-        local pt = f:CreateFontString(nil, nil, "GameFontNormal");
+        local pt = f:CreateFontString(nil, nil, "GameFontNormalSmall");
         pt:SetText("("..f.SpecItem.Bis..")");
-        pt:SetPoint("TOPLEFT", t, "TOPRIGHT", 4, 0);
+        pt:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -4);
+        pt:SetWidth(itemTextWidth);
+        pt:SetJustifyH("LEFT");
+        pt:SetWordWrap(false);
+        pt:SetNonSpaceWrap(false);
         f.BisText = pt;
+        f.BisTextButton = bindTextTooltip(f, pt, function() return f.SpecItem.Bis end);
 
 		local d = f:CreateFontString(nil, nil, "GameFontNormal");
 		d:SetText(createSourceTypeText(specItemSource));
 		d:SetJustifyH("LEFT");
-		d:SetWidth(window.ScrollFrame:GetWidth() / 2);
-		d:SetPoint("TOPLEFT", (window.ScrollFrame:GetWidth() / 2), -5);
+        d:SetWordWrap(false);
+        d:SetNonSpaceWrap(false);
+		d:SetPoint("TOPLEFT", sourceX, -7);
+        f.SourceTypeButton = bindTextTooltip(f, d, function() return d:GetText() end);
 
         local dl = f:CreateFontString(nil, nil, "GameFontNormalSmall");
         dl:SetTextColor(.9, .9, .9);
 
         local function showSourceButtons(items, text, isSpell)
-            local itemSize = #items > 1 and 22 or 28;
+            local itemSize = sourceIconSize(#items);
             local previous;
             for _, sourceItem in ipairs(items) do
                 local button = CreateFrame("Button", nil, f);
@@ -226,7 +269,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
                     plus:SetPoint("RIGHT", previous, "LEFT", -1, 0);
                     button:SetPoint("RIGHT", plus, "LEFT", -1, 0);
                 else
-                    button:SetPoint("TOPRIGHT", -40, -16);
+                    button:SetPoint("TOPRIGHT", -40, -15);
                 end
                 LBIS:SetTooltipOnButton(button, sourceItem, isSpell,
                     isSpell and LBIS.UIText.ProfessionSourceHelp or LBIS.UIText.ItemSourceHelp);
@@ -235,7 +278,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
             end
             local label = f:CreateFontString(nil, nil, "GameFontNormalSmall");
             label:SetText(text);
-            label:SetPoint("BOTTOMLEFT", previous, "TOPLEFT", 0, 3);
+            label:SetPoint("BOTTOMLEFT", previous, "TOPLEFT", 0, 2);
         end
 
         local sourceTypes = { strsplit("~", specItemSource.SourceType) };
@@ -273,6 +316,20 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         local printNumber = specItemSource.SourceType ~= LBIS.L["Tier Token"] and
             specItemSource.SourceType ~= LBIS.L["Transmute"] and
             not (specItemSource.SourceType == LBIS.L["Profession"] and #professionSpells > 0);
+        local iconCount = #professionSpells;
+        if specItemSource.SourceType == LBIS.L["Tier Token"] then
+            local first, second = strsplit("~", specItemSource.SourceNumber);
+            iconCount = second and second ~= first and 2 or 1;
+        elseif specItemSource.SourceType == LBIS.L["Transmute"] then
+            iconCount = 1;
+        end
+        local iconSize = sourceIconSize(iconCount);
+        local rightInset = iconCount > 0 and (46 + iconCount * iconSize + (iconCount - 1) * 12) or 32;
+        local sourceWidth = math.max(1, rowWidth - sourceX - rightInset);
+        d:SetWidth(sourceWidth);
+        dl:SetWidth(sourceWidth);
+        dl:SetWordWrap(false);
+        dl:SetNonSpaceWrap(false);
         local function renderSource()
             printItemSource(specItemSource, dl, printNumber, hiddenLocations);
         end
@@ -306,7 +363,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
             end
         end
         renderSource();
-        dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
+        dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -4);
         f.WatchQuestSource = function()
             LBIS:WatchQuestSource(specItemSource, f, function()
                 if f.SpecItem.Id == specItem.Id then
@@ -316,6 +373,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         end;
         f.WatchQuestSource();
         dl:SetJustifyH("LEFT");
+        f.SourceTextButton = bindTextTooltip(f, dl, function() return dl:GetText() end);
     end);
 
     -- even if we are reusing, it may not be in the same order

@@ -12,9 +12,11 @@ return function()
 			end
 		end
 		function frame:SetText(text) self.text = text end
+		function frame:GetText() return self.text end
 		function frame:SetTextColor(...) self.textColor = { ... } end
 		function frame:SetWordWrap(value) self.wordWrap = value end
 		function frame:SetNonSpaceWrap(value) self.nonSpaceWrap = value end
+		function frame:SetJustifyV(value) self.justifyV = value end
 		function frame:SetColorTexture(...) self.color = { ... } end
 		function frame:GetStringWidth() return (utf8.len(self.text or "") or 0) * 7 end
 		function frame:SetDefaultText(text) self.defaultText = text end
@@ -23,6 +25,7 @@ return function()
 		function frame:SetSize(width, height) self.width, self.height = width, height end
 		function frame:SetWidth(width) self.width = width end
 		function frame:SetHeight(height) self.height = height end
+		function frame:SetAllPoints(region) self.allPoints = region end
 		function frame:Show() self.visible = true; self.showCount = (self.showCount or 0) + 1 end
 		function frame:Hide() self.visible = false end
 		function frame:GetName() return self.name end

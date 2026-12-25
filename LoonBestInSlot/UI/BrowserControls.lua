@@ -213,9 +213,9 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
         headers.Item:ClearAllPoints();
         headers.Source:ClearAllPoints();
         if itemTab then
-            headers.Item:SetPoint("TOPLEFT", 36, -1);
-            headers.Source:SetPoint("TOPLEFT", headers, "TOP", 0, -1);
-            headers.Slot:Hide();
+            headers.Slot:Show();
+            headers.Item:SetPoint("TOPLEFT", 100, -1);
+            headers.Source:SetPoint("TOPLEFT", headers, scrollframe:GetWidth() * .5, -1);
             headers.Status:Show();
         else
             headers.Slot:Show();
