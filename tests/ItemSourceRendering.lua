@@ -1,0 +1,190 @@
+-- Run from the repository root with: lua tests/ItemSourceRendering.lua
+local state = dofile("tests/support/ItemSourceFixture.lua")()
+local widget, fontStrings = state.widget, state.fontStrings
+local assertSourceCaption = state.assertSourceCaption
+
+LBIS.L.Token = "Localized token"
+LBIS.UIText.SourceLabel = "Localized source:"
+SKILL = "Localized skill"
+assertSourceCaption("Tier Token", "2", "", "Localized token:")
+assertSourceCaption("Tier Token", "2~3", "", "Localized token:")
+assertSourceCaption("Transmute", "2", "", "Localized source:")
+assertSourceCaption("Profession", "0", "2", "Localized skill:")
+SKILL = nil
+assertSourceCaption("Profession", "0", "2", "Skill:")
+
+local function assertProfessionSources(source, expectedText, expectedIds)
+	local start = #fontStrings
+	local oldGetSpellInfo, oldTooltip = LBIS.GetSpellInfo, LBIS.SetTooltipOnButton
+	local requested, callbacks, shown = {}, {}, {}
+	function LBIS:GetSpellInfo(id, callback)
+		table.insert(requested, id)
+		callbacks[id] = callback
+	end
+	function LBIS:SetTooltipOnButton(_, item, isSpell)
+		if isSpell then table.insert(shown, item.Id) end
+	end
+	LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" }, source)
+	assert(#requested == #expectedIds, "each distinct profession skill must be requested once")
+	for index, id in ipairs(expectedIds) do
+		assert(requested[index] == id, "profession skill requests must follow source order")
+	end
+	for index = #expectedIds, 1, -1 do
+		local id = expectedIds[index]
+		callbacks[id]({ Id = id, Texture = "skill" })
+	end
+	for index, id in ipairs(expectedIds) do
+		assert(shown[index] == id, "profession skill buttons must follow source order")
+	end
+	local foundText, foundSkill = false, false
+	for index = start + 1, #fontStrings do
+		if fontStrings[index].text == expectedText then foundText = true end
+		if fontStrings[index].text == "Skill:" then foundSkill = true end
+	end
+	assert(foundText and foundSkill, "mixed sources must display skills without exposing spell IDs")
+	LBIS.GetSpellInfo, LBIS.SetTooltipOnButton = oldGetSpellInfo, oldTooltip
+end
+assertProfessionSources({
+	SourceType = "Profession~Vendor", Source = "Enchanting (300)~Currency",
+	SourceNumber = "0~15", SourceLocation = "1249152~Booty Bay",
+}, "Enchanting (300)\nCurrency (15) - Booty Bay", { 1249152 })
+assertProfessionSources({
+	SourceType = "Vendor~Profession", Source = "Currency~Enchanting (300)",
+	SourceNumber = "3~0", SourceLocation = "42~1249154",
+}, "Currency (3) - 42\nEnchanting (300)", { 1249154 })
+assertProfessionSources({
+	SourceType = "Profession", Source = "Enchanting~Alchemy~Tailoring",
+	SourceNumber = "0~0~0", SourceLocation = "10~20~10",
+}, "Enchanting\nAlchemy\nTailoring", { 10, 20 })
+assertProfessionSources({
+	SourceType = "Quest~Profession", Source = "A quest~Enchanting (300)~Alchemy (225)",
+	SourceNumber = "0~0~0", SourceLocation = "65~42~43",
+}, "A quest - 65\nEnchanting (300)\nAlchemy (225)", { 42, 43 })
+LBIS.L["Enchanting (300)"] = "Localized enchanting (300)"
+assertProfessionSources({
+	SourceType = "Profession~Vendor", Source = "Localized enchanting (300)~Enchanting (300)~Currency",
+	SourceNumber = "0~0~2", SourceLocation = "10~20~Town",
+}, "Localized enchanting (300)\nEnchanting (300) - 20\nCurrency (2) - Town", { 10 })
+LBIS.L["Enchanting (300)"] = nil
+
+local createFrame = CreateFrame
+local questEventFrame
+CreateFrame = function(frameType, name, ...)
+	local frame = createFrame(frameType, name, ...)
+	if frameType == "Frame" and not name then questEventFrame = frame end
+	return frame
+end
+local titles, requests = {}, {}
+C_QuestLog = {
+	GetTitleForQuestID = function(id) return titles[id] end,
+	RequestLoadQuestByID = function(id) requests[id] = (requests[id] or 0) + 1 end,
+}
+LBIS.QuestNames[1001] = "Fallback"
+LBIS.QuestNames[1002] = "Other"
+local questSource = {
+	SourceType = "Drop~Quest", SourceNumber = "2~0", SourceLocation = "Dungeon~Zone",
+	Source = "Boss~"..LBIS.Q[1001].." & "..LBIS.Q[1002],
+}
+LBIS:PrepareQuestSources({ questSource })
+local questStart = #fontStrings
+local questRow = widget()
+LBIS.CreateItemRow(questRow, { Id = 900001, Slot = "Head", Bis = "BIS" }, questSource)
+local questRow2 = widget()
+LBIS.CreateItemRow(questRow2, { Id = 900001, Slot = "Head", Bis = "BIS" }, questSource)
+assert(requests[1001] == 1 and requests[1002] == 1, "quest requests must be shared between rows")
+titles[1001] = "Client quest"
+questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1001, true)
+local updatedRows = 0
+for index = questStart + 1, #fontStrings do
+	if fontStrings[index].text == "Boss (2) - Dungeon\nClient quest & Other - Zone" then updatedRows = updatedRows + 1 end
+end
+assert(updatedRows == 2, "all existing rows must update while preserving mixed source formatting")
+titles[1002] = "Other quest"
+questRow2.SpecItem = { Id = 900002 }
+questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1002, true)
+updatedRows = 0
+for index = questStart + 1, #fontStrings do
+	if fontStrings[index].text == "Boss (2) - Dungeon\nClient quest & Other quest - Zone" then updatedRows = updatedRows + 1 end
+end
+assert(updatedRows == 1, "an asynchronous update must not overwrite a reused row")
+LBIS.QuestNames[1003] = "Quest fallback"
+local professionQuest = {
+	SourceType = "Quest~Profession", SourceNumber = "0~0", SourceLocation = "Quest Zone~1249152",
+	Source = LBIS.Q[1003].."~Enchanting (300)",
+}
+LBIS:PrepareQuestSources({ professionQuest })
+local professionQuestStart = #fontStrings
+LBIS.CreateItemRow(widget(), { Id = 900003, Slot = "Head", Bis = "BIS" }, professionQuest)
+titles[1003] = "Loaded quest"
+questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1003, true)
+local foundProfessionQuest = false
+for index = professionQuestStart + 1, #fontStrings do
+	if fontStrings[index].text == "Loaded quest - Quest Zone\nEnchanting (300)" then
+		foundProfessionQuest = true
+	end
+end
+assert(foundProfessionQuest, "quest refreshes must continue hiding profession spell IDs")
+C_QuestLog = nil
+CreateFrame = createFrame
+
+local originalLocale = GetLocale
+GetLocale = function() return "deDE" end
+LBIS.L["Final Passage"] = "Legacy translation"
+dofile("LoonBestInSlot/DB/ItemSources.lua")
+assertProfessionSources(LBIS.ItemSources[228175],
+	"Enchanting (300)\nTarnished Undermine Real (15) - "..LBIS.Z["Booty Bay"], { 1249152 })
+assertProfessionSources(LBIS.ItemSources[228176],
+	"Enchanting (300)\nTarnished Undermine Real (15) - "..LBIS.Z["Booty Bay"], { 1249154 })
+local generatedQuest = LBIS.ItemSources[6806]
+assert(generatedQuest.Source == "Final Passage", "uncached quest titles must use English, not legacy translations")
+C_QuestLog = {
+	GetTitleForQuestID = function(id) if id == 1394 then return "Client Final Passage" end end,
+	RequestLoadQuestByID = function() error("cached quest should not be requested") end,
+}
+LBIS:WatchQuestSource(generatedQuest, {}, function() end)
+assert(generatedQuest.Source == "Client Final Passage", "generated item sources must use their client quest ID")
+C_QuestLog = nil
+GetLocale = originalLocale
+
+BATTLE_PET_SOURCE_1, BATTLE_PET_SOURCE_2 = "Client drop", "Client quest"
+LBIS.L.Drop = "Saved drop"
+BATTLE_PET_SOURCE_3, BATTLE_PET_SOURCE_4, REPUTATION = "Client vendor", "Client profession", "Client reputation"
+for key, expected in pairs({
+	["Saved drop"] = "Client drop", Quest = "Client quest", Vendor = "Client vendor",
+	Profession = "Client profession", Reputation = "Client reputation",
+}) do
+	assert(LBIS:GetSourceTypeDisplay(key) == expected, "source type must use the client translation")
+end
+assertSourceCaption("Saved drop~Quest", "0", "", "|cFF7727FFClient drop|cFFFFD100/|cFFFFEF27Client quest")
+local selectedSource
+local dropdown = LBIS:CreateDropdown({
+	parent = {}, title = "", items = { "Saved drop", "Quest" }, defaultVal = "Saved drop",
+	displayFunc = function(value) return LBIS:GetSourceTypeDisplay(value) end,
+	changeFunc = function(_, value) selectedSource = value end,
+}, 100)
+assert(dropdown.Label.points.RIGHT[1] == dropdown and dropdown.Label.points.RIGHT[2] == "LEFT",
+	"filter labels must be positioned to the left of their dropdowns")
+local radios = {}
+local menu = {
+	CreateRadio = function(_, text, isSelected, onSelect, value)
+		table.insert(radios, { text = text, isSelected = isSelected, onSelect = onSelect, value = value })
+	end,
+}
+dropdown.setupMenu(nil, menu)
+assert(dropdown.defaultText == "Client drop" and radios[1].text == "Client drop"
+	and radios[1].value == "Saved drop" and radios[1].isSelected("Saved drop"))
+radios[2].onSelect(radios[2].value)
+assert(selectedSource == "Quest" and dropdown.translator({ data = "Quest" }) == "Client quest",
+	"display translations must not change stored filter values")
+dropdown:SetSelectedValue("Saved drop")
+assert(dropdown.defaultText == "Client drop")
+local previousLocale = GetLocale
+GetLocale = function() return "deDE" end
+BATTLE_PET_SOURCE_1 = "Drop"
+assert(LBIS:GetSourceTypeDisplay("Saved drop") == "Saved drop",
+	"an untranslated client string must not replace an existing translation")
+BATTLE_PET_SOURCE_1 = nil
+assert(LBIS:GetSourceTypeDisplay("Saved drop") == "Saved drop", "missing client strings must fall back")
+GetLocale = previousLocale
+
+print("Item source rendering regression checks passed")

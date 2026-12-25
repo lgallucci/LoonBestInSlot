@@ -1,0 +1,87 @@
+local now = os.time({ year = 2026, month = 12, day = 18, hour = 12 })
+time = function(value) return value and os.time(value) or now end
+strlen = string.len
+strtrim = function(value) return value:match("^%s*(.-)%s*$") end
+tinsert = table.insert
+UIParent = {}
+UISpecialFrames = {}
+StaticPopupDialogs = {}
+PanelTemplates_TabResize = function() end
+PanelTemplates_SetNumTabs = function() end
+PanelTemplates_SetTab = function() end
+
+local state = { registrations = 0, errors = 0, refreshes = 0 }
+local mock = dofile("tests/support/WowFrames.lua")()
+local widget, frames, lines, fontStrings = mock.widget, mock.frames, mock.lines, mock.fontStrings
+local dropdowns = {}
+CreateFrame = mock.CreateFrame
+
+LBISSettings = {
+	SelectedSpec = "Mage: Fire", SelectedSlot = "All", SelectedGearSet = "All",
+	SelectedRank = "All", SelectedSourceType = "All", SelectedZone = "All", OpenTab = "ItemList",
+}
+LBIS = {
+	L = setmetatable({}, { __index = function(_, key) return key end }),
+	ClassSpec = {
+		FireMage = { Class = "Mage", Spec = "Fire", Name = "Mage: Fire" },
+		FrostMage = { Class = "Mage", Spec = "Frost", Name = "Mage: Frost" },
+	},
+	SearchFrame = { CreateSearch = function() end },
+}
+local clientAreas = dofile("tests/support/LocalizationFixture.lua")
+function LBIS:CreateDropdown(options, width)
+	local dropdown = widget()
+	dropdown.options = options
+	dropdown:SetWidth(width)
+	dropdown.Label = widget()
+	dropdown.Label:SetText(options.title)
+	function dropdown:SetSelectedValue(value) self.selected = value end
+	table.insert(dropdowns, dropdown)
+	return dropdown
+end
+function LBIS:RegisterTooltip() end
+function LBIS:GetSpecId(name)
+	for id, spec in pairs(self.ClassSpec) do
+		if spec.Name == name then return id end
+	end
+end
+function LBIS:RegisterCustomSpec(class, spec, gearSet)
+	local name = class..": "..spec
+	local existing = self:GetSpecId(name)
+	if existing then return existing end
+	state.registrations = state.registrations + 1
+	self.ClassSpec[spec..class] = { Class = class, Spec = spec, Name = name, InitialSet = gearSet }
+	return spec..class
+end
+function LBIS:DeleteCustomSpec(specId) self.ClassSpec[specId] = nil end
+function LBIS:Error() state.errors = state.errors + 1 end
+local sets = { PreRaid = {} }
+function LBIS:GetGuideGearSets() return sets end
+LBIS.CustomEditList = {}
+LBIS.GearSets = {}
+function LBIS.GearSets:ClearDraft() end
+function LBIS.GearSets:GetGearSets() return sets end
+function LBIS.GearSets:CreateGearSet(_, name)
+	sets[name] = {}
+	LBISSettings.SelectedEditGearSet = name
+	return true
+end
+function LBIS.GearSets:DeleteGearSet(_, name)
+	sets[name] = nil
+	LBISSettings.SelectedEditGearSet = nil
+	return true
+end
+StaticPopup_Show = function(name, text, _, data) state.popup = { name = name, text = text, data = data } end
+
+dofile("LoonBestInSlot/UI/LootBrowser.lua")
+dofile("LoonBestInSlot/UI/BrowserControls.lua")
+local refreshItems = LBIS.BrowserWindow.RefreshItems
+LBIS.BrowserWindow.RefreshItems = function(self)
+	state.refreshes = state.refreshes + 1
+	self:RefreshGearSetDropdown()
+end
+LBIS.BrowserWindow:CreateBrowserWindow()
+state.now, state.widget, state.frames, state.lines = now, widget, frames, lines
+state.dropdowns, state.fontStrings, state.clientAreas = dropdowns, fontStrings, clientAreas
+state.sets, state.refreshItems = sets, refreshItems
+return state

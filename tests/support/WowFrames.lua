@@ -1,0 +1,45 @@
+return function()
+	local frames, lines, fontStrings = {}, {}, {}
+	local function widget()
+		local frame = { points = {}, scripts = {}, showCount = 0 }
+		function frame:SetPoint(point, ...) self.points[point] = { ... } end
+		function frame:SetScript(name, callback) self.scripts[name] = callback end
+		function frame:SetText(text) self.text = text end
+		function frame:GetStringWidth() return (utf8.len(self.text or "") or 0) * 7 end
+		function frame:SetDefaultText(text) self.defaultText = text end
+		function frame:SetSelectionTranslator(translator) self.translator = translator end
+		function frame:SetupMenu(callback) self.setupMenu = callback end
+		function frame:SetSize(width, height) self.width, self.height = width, height end
+		function frame:SetWidth(width) self.width = width end
+		function frame:Show() self.showCount = (self.showCount or 0) + 1 end
+		function frame:GetName() return self.name end
+		function frame:GetWidth() return self.width or 775 end
+		function frame:GetHeight() return self.height or 500 end
+		function frame:GetFrameLevel() return 1 end
+		function frame:CreateFontString()
+			local fontString = widget()
+			table.insert(fontStrings, fontString)
+			return fontString
+		end
+		function frame:CreateTexture() return widget() end
+		function frame:CreateLine()
+			local line = widget()
+			function line:SetStartPoint(...) self.start = { ... } end
+			function line:SetEndPoint(...) self.finish = { ... } end
+			table.insert(lines, line)
+			return line
+		end
+		return setmetatable(frame, { __index = function() return function() end end })
+	end
+	local function createFrame(_, name)
+		local frame = widget()
+		frame.name = name
+		frame.Bg, frame.TopTileStreaks, frame.TitleContainer = widget(), widget(), widget()
+		if name then frames[name] = frame end
+		return frame
+	end
+	return {
+		widget = widget, CreateFrame = createFrame,
+		frames = frames, lines = lines, fontStrings = fontStrings,
+	}
+end
