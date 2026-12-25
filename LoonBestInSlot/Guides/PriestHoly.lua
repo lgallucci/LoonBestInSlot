@@ -142,10 +142,10 @@ function LBIS:LoadPriestHoly()
     LBIS:AddItem(specRaid, "279511", LBIS.L["Wrist"], "Alt") --Rootsilk Cuffs
     LBIS:AddItem(specRaid, "226950", LBIS.L["Hands"], "BIS") --Virtuous Mitts
     LBIS:AddItem(specRaid, "226958", LBIS.L["Hands"], "Alt") --Virtuous Hands
-    LBIS:AddItem(specRaid, "278923", LBIS.L["Hands"], "Alt") --Grips of Tortured Worlds
     LBIS:AddItem(specRaid, "278508", LBIS.L["Hands"], "Alt") --Last Seer's Handwraps
     LBIS:AddItem(specRaid, "280913", LBIS.L["Hands"], "Alt") --Handguards of Conviction
     LBIS:AddItem(specRaid, "278971", LBIS.L["Hands"], "Alt") --Gloves of Distant Self
+    LBIS:AddItem(specRaid, "12554", LBIS.L["Hands"], "Alt") --Hands of the Exalted Herald
     LBIS:AddItem(specRaid, "278272", LBIS.L["Waist"], "BIS") --Belt of Restorative Gales
     LBIS:AddItem(specRaid, "278986", LBIS.L["Waist"], "Alt") --Defiance Waistcord
     LBIS:AddItem(specRaid, "279491", LBIS.L["Waist"], "Alt") --Stagspeaker Sash

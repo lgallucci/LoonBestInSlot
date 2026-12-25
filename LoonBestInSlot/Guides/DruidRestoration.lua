@@ -136,10 +136,10 @@ function LBIS:LoadDruidRestoration()
     LBIS:AddItem(specRaid, "19595", LBIS.L["Wrist"], "Alt") --Dryad's Wrist Bindings
     LBIS:AddItem(specRaid, "280965", LBIS.L["Hands"], "BIS") --Grovekeeper Handguards
     LBIS:AddItem(specRaid, "278947", LBIS.L["Hands"], "Alt") --Hands of the Ancestors
-    LBIS:AddItem(specRaid, "278923", LBIS.L["Hands"], "Alt") --Grips of Tortured Worlds
     LBIS:AddItem(specRaid, "278508", LBIS.L["Hands"], "Alt") --Last Seer's Handwraps
     LBIS:AddItem(specRaid, "271945", LBIS.L["Hands"], "Alt") --Theramore Handwraps
     LBIS:AddItem(specRaid, "12554", LBIS.L["Hands"], "Alt") --Hands of the Exalted Herald
+    LBIS:AddItem(specRaid, "278971", LBIS.L["Hands"], "Alt") --Gloves of Distant Self
     LBIS:AddItem(specRaid, "278272", LBIS.L["Waist"], "BIS") --Belt of Restorative Gales
     LBIS:AddItem(specRaid, "278986", LBIS.L["Waist"], "Alt") --Defiance Waistcord
     LBIS:AddItem(specRaid, "279491", LBIS.L["Waist"], "Alt") --Stagspeaker Sash
@@ -150,8 +150,8 @@ function LBIS:LoadDruidRestoration()
     LBIS:AddItem(specRaid, "278970", LBIS.L["Legs"], "Alt") --Legwraps of Gathering Flame
     LBIS:AddItem(specRaid, "278408", LBIS.L["Legs"], "Alt") --Chaps of Faded Reverie
     LBIS:AddItem(specRaid, "278448", LBIS.L["Legs"], "Alt") --Lucid Slumber Leggings
+    LBIS:AddItem(specRaid, "18386", LBIS.L["Legs"], "Alt") --Padre's Trousers
     LBIS:AddItem(specRaid, "226787", LBIS.L["Legs"], "Alt") --Feralheart Pants
-    LBIS:AddItem(specRaid, "252486", LBIS.L["Legs"], "Alt") --Ironfeather Leggings
     LBIS:AddItem(specRaid, "280967", LBIS.L["Feet"], "BIS") --Grovekeeper Boots
     LBIS:AddItem(specRaid, "278556", LBIS.L["Feet"], "Alt") --Sayaadstep Sandals
     LBIS:AddItem(specRaid, "278522", LBIS.L["Feet"], "Alt") --Footpads of the Sisterhood

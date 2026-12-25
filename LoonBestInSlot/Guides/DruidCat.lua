@@ -116,11 +116,11 @@ function LBIS:LoadDruidCat()
     LBIS:AddItem(specPreRaid, "249396", LBIS.L["Ranged"], "Alt") --Mystic Mushroom
 
     LBIS:AddItem(specRaid, "278488", LBIS.L["Head"], "BIS") --Thaloruun, Crown of the Wild King
+    LBIS:AddItem(specRaid, "278972", LBIS.L["Head"], "Alt") --Hood of Fractured Halls
     LBIS:AddItem(specRaid, "278237", LBIS.L["Head"], "Alt") --Mask of Festering Madness
     LBIS:AddItem(specRaid, "280992", LBIS.L["Head"], "Alt") --Grovekeeper Antlers
     LBIS:AddItem(specRaid, "12587", LBIS.L["Head"], "Alt") --Eye of Rend
     LBIS:AddItem(specRaid, "278936", LBIS.L["Head"], "Alt") --Mask of the Dreadmother
-    LBIS:AddItem(specRaid, "252482", LBIS.L["Head"], "Alt") --Blue Suede Hat
     LBIS:AddItem(specRaid, "271955", LBIS.L["Shoulder"], "BIS") --Theramore Pauldrons
     LBIS:AddItem(specRaid, "272105", LBIS.L["Shoulder"], "Alt") --Darkspear Pauldrons
     LBIS:AddItem(specRaid, "278660", LBIS.L["Shoulder"], "Alt") --Twin Fang Mantle
@@ -140,11 +140,11 @@ function LBIS:LoadDruidCat()
     LBIS:AddItem(specRaid, "278935", LBIS.L["Chest"], "Alt") --Scarletfang Vest
     LBIS:AddItem(specRaid, "278429", LBIS.L["Chest"], "Alt") --Dreambound Husk
     LBIS:AddItem(specRaid, "19587", LBIS.L["Wrist"], "BIS") --Forest Stalker's Bracers
+    LBIS:AddItem(specRaid, "278948", LBIS.L["Wrist"], "Alt") --Destructive Bindings
     LBIS:AddItem(specRaid, "278435", LBIS.L["Wrist"], "Alt") --Bands of the Abyss
     LBIS:AddItem(specRaid, "278977", LBIS.L["Wrist"], "Alt") --Nightwarden Bindings
     LBIS:AddItem(specRaid, "18375", LBIS.L["Wrist"], "Alt") --Bracers of the Eclipse
     LBIS:AddItem(specRaid, "13120", LBIS.L["Wrist"], "Alt") --Deepfury Bracers
-    LBIS:AddItem(specRaid, "22204", LBIS.L["Wrist"], "Alt") --Wristguards of Renown
     LBIS:AddItem(specRaid, "279503", LBIS.L["Hands"], "BIS") --Talons of the Iron Raven
     LBIS:AddItem(specRaid, "280209", LBIS.L["Hands"], "Alt") --Gloves of Stolen Divinity
     LBIS:AddItem(specRaid, "278390", LBIS.L["Hands"], "Alt") --Godhunter Grips

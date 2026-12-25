@@ -57,11 +57,11 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specPreRaid, "16681", LBIS.L["Wrist"], "Alt") --Beaststalker's Bindings
     LBIS:AddItem(specPreRaid, "16710", LBIS.L["Wrist"], "Alt") --Shadowcraft Bracers
     LBIS:AddItem(specPreRaid, "22343", LBIS.L["Hands"], "BIS") --Handguards of Savagery
+    LBIS:AddItem(specPreRaid, "18387", LBIS.L["Hands"], "Alt") --Brightspark Gloves
     LBIS:AddItem(specPreRaid, "8305", LBIS.L["Hands"], "Alt") --Hero's Gauntlets
     LBIS:AddItem(specPreRaid, "20369", LBIS.L["Hands"], "Alt") --Azurite Fists
     LBIS:AddItem(specPreRaid, "14615", LBIS.L["Hands"], "Alt") --Bloodmail Gauntlets
     LBIS:AddItem(specPreRaid, "16676", LBIS.L["Hands"], "Alt") --Beaststalker's Gloves
-    LBIS:AddItem(specPreRaid, "226883", LBIS.L["Hands"], "Alt") --Beastmaster's Gauntlets
     LBIS:AddItem(specPreRaid, "272397", LBIS.L["Waist"], "BIS") --Ranger's Belt
     LBIS:AddItem(specPreRaid, "18393", LBIS.L["Waist"], "Alt") --Warpwood Binding
     LBIS:AddItem(specPreRaid, "22232", LBIS.L["Waist"], "Alt") --Marksman's Girdle
@@ -97,12 +97,7 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specPreRaid, "18701", LBIS.L["Ring"], "Alt") --Innervating Band
     LBIS:AddItem(specPreRaid, "275831", LBIS.L["Ring"], "Alt") --Highfeather Bangle
     LBIS:AddItem(specPreRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
-    LBIS:AddItem(specPreRaid, "13965", LBIS.L["Trinket"], "BIS") --Blackhand's Breadth
-    LBIS:AddItem(specPreRaid, "18371", LBIS.L["Trinket"], "Alt") --Mindtap Talisman
-    LBIS:AddItem(specPreRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
-    LBIS:AddItem(specPreRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
-    LBIS:AddItem(specPreRaid, "11832", LBIS.L["Trinket"], "Alt") --Burst of Knowledge
-    LBIS:AddItem(specPreRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
+    LBIS:AddItem(specPreRaid, "18371", LBIS.L["Trinket"], "BIS") --Mindtap Talisman
     LBIS:AddItem(specPreRaid, "12784", LBIS.L["Main Hand"], "BIS") --Arcanite Reaper
     LBIS:AddItem(specPreRaid, "13348", LBIS.L["Main Hand"], "Alt") --Demonshear
     LBIS:AddItem(specPreRaid, "11931", LBIS.L["Main Hand"], "Alt") --Dreadforge Retaliator
@@ -142,10 +137,10 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specRaid, "226886", LBIS.L["Chest"], "Alt") --Beastmaster's Tunic
     LBIS:AddItem(specRaid, "278499", LBIS.L["Wrist"], "BIS") --Kindred Bands
     LBIS:AddItem(specRaid, "278977", LBIS.L["Wrist"], "Alt") --Nightwarden Bindings
+    LBIS:AddItem(specRaid, "278948", LBIS.L["Wrist"], "Alt") --Destructive Bindings
     LBIS:AddItem(specRaid, "278502", LBIS.L["Wrist"], "Alt") --Stillwind's Bindings
     LBIS:AddItem(specRaid, "278435", LBIS.L["Wrist"], "Alt") --Bands of the Abyss
     LBIS:AddItem(specRaid, "19587", LBIS.L["Wrist"], "Alt") --Forest Stalker's Bracers
-    LBIS:AddItem(specRaid, "278473", LBIS.L["Wrist"], "Alt") --Sky-Shorn Bracers
     LBIS:AddItem(specRaid, "280893", LBIS.L["Hands"], "BIS") --Wildstalker's Gauntlets
     LBIS:AddItem(specRaid, "278205", LBIS.L["Hands"], "Alt") --Longwatch Handguards
     LBIS:AddItem(specRaid, "280209", LBIS.L["Hands"], "Alt") --Gloves of Stolen Divinity

@@ -33,9 +33,9 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specPreRaid, "272105", LBIS.L["Shoulder"], "Alt") --Darkspear Pauldrons
     LBIS:AddItem(specPreRaid, "20059", LBIS.L["Shoulder"], "Alt") --Highlander's Leather Shoulders
     LBIS:AddItem(specPreRaid, "18742", LBIS.L["Shoulder"], "Alt") --Stratholme Militia Shoulderguard
+    LBIS:AddItem(specPreRaid, "13116", LBIS.L["Shoulder"], "Alt") --Spaulders of the Unseen
     LBIS:AddItem(specPreRaid, "18686", LBIS.L["Shoulder"], "Alt") --Bone Golem Shoulders
     LBIS:AddItem(specPreRaid, "13358", LBIS.L["Shoulder"], "Alt") --Wyrmtongue Shoulders
-    LBIS:AddItem(specPreRaid, "13116", LBIS.L["Shoulder"], "Alt") --Spaulders of the Unseen
     LBIS:AddItem(specPreRaid, "20194", LBIS.L["Shoulder"], "Alt") --Defiler's Leather Shoulders
     LBIS:AddItem(specPreRaid, "13340", LBIS.L["Back"], "BIS") --Cape of the Black Baron
     LBIS:AddItem(specPreRaid, "20073", LBIS.L["Back"], "Alt") --Cloak of the Honor Guard
@@ -48,14 +48,14 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specPreRaid, "12757", LBIS.L["Chest"], "Alt") --Breastplate of Bloodthirst
     LBIS:AddItem(specPreRaid, "226886", LBIS.L["Chest"], "Alt") --Beastmaster's Tunic
     LBIS:AddItem(specPreRaid, "16674", LBIS.L["Chest"], "Alt") --Beaststalker's Tunic
-    LBIS:AddItem(specPreRaid, "18530", LBIS.L["Chest"], "Alt") --Ogre Forged Hauberk
     LBIS:AddItem(specPreRaid, "16721", LBIS.L["Chest"], "Alt") --Shadowcraft Tunic
+    LBIS:AddItem(specPreRaid, "18530", LBIS.L["Chest"], "Alt") --Ogre Forged Hauberk
     LBIS:AddItem(specPreRaid, "16681", LBIS.L["Wrist"], "BIS") --Beaststalker's Bindings
     LBIS:AddItem(specPreRaid, "13120", LBIS.L["Wrist"], "Alt") --Deepfury Bracers
     LBIS:AddItem(specPreRaid, "16710", LBIS.L["Wrist"], "Alt") --Shadowcraft Bracers
     LBIS:AddItem(specPreRaid, "287030", LBIS.L["Wrist"], "Alt") --Blackmaw Bindings
-    LBIS:AddItem(specPreRaid, "18296", LBIS.L["Wrist"], "Alt") --Marksman Bands
     LBIS:AddItem(specPreRaid, "18709", LBIS.L["Wrist"], "Alt") --Arena Wristguards
+    LBIS:AddItem(specPreRaid, "18296", LBIS.L["Wrist"], "Alt") --Marksman Bands
     LBIS:AddItem(specPreRaid, "22343", LBIS.L["Hands"], "BIS") --Handguards of Savagery
     LBIS:AddItem(specPreRaid, "18387", LBIS.L["Hands"], "Alt") --Brightspark Gloves
     LBIS:AddItem(specPreRaid, "13395", LBIS.L["Hands"], "Alt") --Skul's Fingerbone Claws
@@ -83,9 +83,9 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specPreRaid, "22340", LBIS.L["Neck"], "BIS") --Pendant of Celerity
     LBIS:AddItem(specPreRaid, "15411", LBIS.L["Neck"], "Alt") --Mark of Fordring
     LBIS:AddItem(specPreRaid, "19491", LBIS.L["Neck"], "Alt") --Amulet of the Darkmoon
-    LBIS:AddItem(specPreRaid, "18317", LBIS.L["Neck"], "Alt") --Tempest Talisman
     LBIS:AddItem(specPreRaid, "18381", LBIS.L["Neck"], "Alt") --Evil Eye Pendant
     LBIS:AddItem(specPreRaid, "19538", LBIS.L["Neck"], "Alt") --Sentinel's Medallion
+    LBIS:AddItem(specPreRaid, "18317", LBIS.L["Neck"], "Alt") --Tempest Talisman
     LBIS:AddItem(specPreRaid, "19534", LBIS.L["Neck"], "Alt") --Scout's Medallion
     LBIS:AddItem(specPreRaid, "18500", LBIS.L["Ring"], "BIS") --Tarnished Elven Ring
     LBIS:AddItem(specPreRaid, "272408", LBIS.L["Ring"], "BIS") --Cutthroat's Signet
@@ -96,23 +96,16 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specPreRaid, "9533", LBIS.L["Ring"], "Alt") --Masons Fraternity Ring
     LBIS:AddItem(specPreRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specPreRaid, "13965", LBIS.L["Trinket"], "BIS") --Blackhand's Breadth
-    LBIS:AddItem(specPreRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
-    LBIS:AddItem(specPreRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
-    LBIS:AddItem(specPreRaid, "18473", LBIS.L["Trinket"], "Alt") --Royal Seal of Eldre'Thalas
-    LBIS:AddItem(specPreRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
-    LBIS:AddItem(specPreRaid, "270275", LBIS.L["Trinket"], "Alt") --Cleansed Vilebranch Medallion
-    LBIS:AddItem(specPreRaid, "19120", LBIS.L["Trinket"], "Alt") --Rune of the Guard Captain
-    LBIS:AddItem(specPreRaid, "19992", LBIS.L["Trinket"], "Alt") --Devilsaur Tooth
     LBIS:AddItem(specPreRaid, "280068", LBIS.L["Main Hand"], "BIS") --Bloody Claws of Attack
     LBIS:AddItem(specPreRaid, "811", LBIS.L["Main Hand"], "Alt") --Axe of the Deep Woods
     LBIS:AddItem(specPreRaid, "19554", LBIS.L["Main Hand"], "Alt") --Protector's Sword
     LBIS:AddItem(specPreRaid, "14576", LBIS.L["Main Hand"], "Alt") --Ebon Hilt of Marduk
     LBIS:AddItem(specPreRaid, "9478", LBIS.L["Main Hand"], "Alt") --Ripsaw
-    LBIS:AddItem(specPreRaid, "13361", LBIS.L["Main Hand"], "Alt") --Skullforge Reaver
+    LBIS:AddItem(specPreRaid, "11817", LBIS.L["Main Hand"], "Alt") --Lord General's Sword
     LBIS:AddItem(specPreRaid, "19103", LBIS.L["Main Hand"], "Alt") --Frostbite
     LBIS:AddItem(specPreRaid, "19550", LBIS.L["Main Hand"], "Alt") --Legionnaire's Sword
-    LBIS:AddItem(specPreRaid, "12590", LBIS.L["Off Hand"], "BIS") --Felstriker
-    LBIS:AddItem(specPreRaid, "18347", LBIS.L["Off Hand"], "Alt") --Well Balanced Axe
+    LBIS:AddItem(specPreRaid, "18347", LBIS.L["Off Hand"], "BIS") --Well Balanced Axe
+    LBIS:AddItem(specPreRaid, "280021", LBIS.L["Off Hand"], "Alt") --Tooth of the Matriarch
     LBIS:AddItem(specPreRaid, "19100", LBIS.L["Off Hand"], "Alt") --Electrified Dagger
     LBIS:AddItem(specPreRaid, "19546", LBIS.L["Off Hand"], "Alt") --Sentinel's Blade
     LBIS:AddItem(specPreRaid, "18737", LBIS.L["Off Hand"], "Alt") --Bone Slicing Hatchet
@@ -124,7 +117,7 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specPreRaid, "280020", LBIS.L["Ranged"], "Alt") --Deep Jungle Rifle
     LBIS:AddItem(specPreRaid, "280083", LBIS.L["Ranged"], "Alt") --Truesight Rifle
     LBIS:AddItem(specPreRaid, "13040", LBIS.L["Ranged"], "Alt") --Heartseeking Crossbow
-    LBIS:AddItem(specPreRaid, "18738", LBIS.L["Ranged"], "Alt") --Carapace Spine Crossbow
+    LBIS:AddItem(specPreRaid, "2099", LBIS.L["Ranged"], "Alt") --Dwarven Hand Cannon
 
     LBIS:AddItem(specRaid, "252605", LBIS.L["Head"], "BIS") --Black Dragonscale Helm
     LBIS:AddItem(specRaid, "280898", LBIS.L["Head"], "Alt") --Wildstalker's Helm
@@ -152,10 +145,10 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specRaid, "226886", LBIS.L["Chest"], "Alt") --Beastmaster's Tunic
     LBIS:AddItem(specRaid, "278499", LBIS.L["Wrist"], "BIS") --Kindred Bands
     LBIS:AddItem(specRaid, "278977", LBIS.L["Wrist"], "Alt") --Nightwarden Bindings
+    LBIS:AddItem(specRaid, "278948", LBIS.L["Wrist"], "Alt") --Destructive Bindings
     LBIS:AddItem(specRaid, "278435", LBIS.L["Wrist"], "Alt") --Bands of the Abyss
     LBIS:AddItem(specRaid, "278473", LBIS.L["Wrist"], "Alt") --Sky-Shorn Bracers
     LBIS:AddItem(specRaid, "278502", LBIS.L["Wrist"], "Alt") --Stillwind's Bindings
-    LBIS:AddItem(specRaid, "278321", LBIS.L["Wrist"], "Alt") --Snowdrift Bindings
     LBIS:AddItem(specRaid, "278205", LBIS.L["Hands"], "BIS") --Longwatch Handguards
     LBIS:AddItem(specRaid, "280893", LBIS.L["Hands"], "Alt") --Wildstalker's Gauntlets
     LBIS:AddItem(specRaid, "280209", LBIS.L["Hands"], "Alt") --Gloves of Stolen Divinity
@@ -205,17 +198,17 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
     LBIS:AddItem(specRaid, "19120", LBIS.L["Trinket"], "Alt") --Rune of the Guard Captain
     LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "BIS") --Deathbringer
+    LBIS:AddItem(specRaid, "278218", LBIS.L["Main Hand"], "Alt") --Rumination
     LBIS:AddItem(specRaid, "278224", LBIS.L["Main Hand"], "Alt") --Yjn'raathma, Sword of the Still Wind
     LBIS:AddItem(specRaid, "278227", LBIS.L["Main Hand"], "Alt") --Dreadmire Hatchet
     LBIS:AddItem(specRaid, "17075", LBIS.L["Main Hand"], "Alt") --Vis'kag the Bloodletter
-    LBIS:AddItem(specRaid, "278218", LBIS.L["Main Hand"], "Alt") --Rumination
     LBIS:AddItem(specRaid, "19103", LBIS.L["Main Hand"], "Alt") --Frostbite
     LBIS:AddItem(specRaid, "278670", LBIS.L["Off Hand"], "BIS") --Edge of Obsession
     LBIS:AddItem(specRaid, "18347", LBIS.L["Off Hand"], "Alt") --Well Balanced Axe
-    LBIS:AddItem(specRaid, "12590", LBIS.L["Off Hand"], "Alt") --Felstriker
     LBIS:AddItem(specRaid, "19099", LBIS.L["Off Hand"], "Alt") --Glacial Blade
     LBIS:AddItem(specRaid, "19100", LBIS.L["Off Hand"], "Alt") --Electrified Dagger
     LBIS:AddItem(specRaid, "19542", LBIS.L["Off Hand"], "Alt") --Scout's Blade
+    LBIS:AddItem(specRaid, "18202", LBIS.L["Off Hand"], "Alt") --Eskhandar's Left Claw
     LBIS:AddItem(specRaid, "278219", LBIS.L["Ranged"], "BIS") --Featherstorm Longbow
     LBIS:AddItem(specRaid, "278666", LBIS.L["Ranged"], "Alt") --Crystalstring Hornbow
     LBIS:AddItem(specRaid, "18680", LBIS.L["Ranged"], "Alt") --Ancient Bone Bow

@@ -125,7 +125,7 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "278613", LBIS.L["Shoulder"], "Alt") --Pit Lord Pauldrons
     LBIS:AddItem(specRaid, "278968", LBIS.L["Shoulder"], "Alt") --Mantle of Desire
     LBIS:AddItem(specRaid, "226969", LBIS.L["Shoulder"], "Alt") --Soulforge Spaulders
-    LBIS:AddItem(specRaid, "280929", LBIS.L["Shoulder"], "Alt") --Justice Spaulders
+    LBIS:AddItem(specRaid, "278915", LBIS.L["Shoulder"], "Alt") --Pauldrons of Shattered Summits
     LBIS:AddItem(specRaid, "278539", LBIS.L["Back"], "BIS") --Astral Veil
     LBIS:AddItem(specRaid, "278270", LBIS.L["Back"], "Alt") --Decayer's Drape
     LBIS:AddItem(specRaid, "272411", LBIS.L["Back"], "Alt") --Arcanoweave Cloak
@@ -164,10 +164,10 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "280927", LBIS.L["Legs"], "Alt") --Justice Leggings
     LBIS:AddItem(specRaid, "278459", LBIS.L["Feet"], "BIS") --Direclaw Greaves
     LBIS:AddItem(specRaid, "280926", LBIS.L["Feet"], "Alt") --Justice Greaves
+    LBIS:AddItem(specRaid, "278974", LBIS.L["Feet"], "Alt") --Dreadbound Sabatons
     LBIS:AddItem(specRaid, "278961", LBIS.L["Feet"], "Alt") --Earthshaker Sabatons
     LBIS:AddItem(specRaid, "280939", LBIS.L["Feet"], "Alt") --Justice Sabatons
     LBIS:AddItem(specRaid, "279496", LBIS.L["Feet"], "Alt") --Broodweaver's Sabatons
-    LBIS:AddItem(specRaid, "250565", LBIS.L["Feet"], "Alt") --Justicar's Sabatons
     LBIS:AddItem(specRaid, "279498", LBIS.L["Neck"], "BIS") --Locket of Forbidden Love
     LBIS:AddItem(specRaid, "278475", LBIS.L["Neck"], "Alt") --Gorget of Remorse
     LBIS:AddItem(specRaid, "278495", LBIS.L["Neck"], "Alt") --King's Covenant
@@ -207,9 +207,9 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "9643", LBIS.L["Off Hand"], "Alt") --Optomatic Deflector
     LBIS:AddItem(specRaid, "13205", LBIS.L["Off Hand"], "Alt") --Rhombeard Protector
     LBIS:AddItem(specRaid, "272434", LBIS.L["Ranged"], "BIS") --Sentinel's Libram
-    LBIS:AddItem(specRaid, "249442", LBIS.L["Ranged"], "Alt") --Libram of Invocation
     LBIS:AddItem(specRaid, "22400", LBIS.L["Ranged"], "Alt") --Libram of Truth
     LBIS:AddItem(specRaid, "23201", LBIS.L["Ranged"], "Alt") --Libram of Divinity
     LBIS:AddItem(specRaid, "249397", LBIS.L["Ranged"], "Alt") --Tenets of the Silver Hand
+    LBIS:AddItem(specRaid, "272436", LBIS.L["Ranged"], "Alt") --Libram of Economy
     LBIS:AddItem(specRaid, "278278", LBIS.L["Ranged"], "Alt") --Libram of the Wild Sky
 end

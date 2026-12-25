@@ -115,9 +115,9 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddItem(specRaid, "278481", LBIS.L["Shoulder"], "BIS") --Final Bloom Spaulders
     LBIS:AddItem(specRaid, "278263", LBIS.L["Shoulder"], "Alt") --Spritewing Mantle
     LBIS:AddItem(specRaid, "278922", LBIS.L["Shoulder"], "Alt") --Legion Commander Mantle
+    LBIS:AddItem(specRaid, "278442", LBIS.L["Shoulder"], "Alt") --Sunken Spaulders
     LBIS:AddItem(specRaid, "279487", LBIS.L["Shoulder"], "Alt") --Shoulders of the First Priestess
     LBIS:AddItem(specRaid, "279482", LBIS.L["Shoulder"], "Alt") --Mantle of Malignant Ascension
-    LBIS:AddItem(specRaid, "280944", LBIS.L["Shoulder"], "Alt") --Spiritcaller Epaulets
     LBIS:AddItem(specRaid, "278317", LBIS.L["Back"], "BIS") --Shroud of Vitality
     LBIS:AddItem(specRaid, "280205", LBIS.L["Back"], "Alt") --Cloak of Wild Majesty
     LBIS:AddItem(specRaid, "18510", LBIS.L["Back"], "Alt") --Hide of the Wild
@@ -153,13 +153,13 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddItem(specRaid, "278967", LBIS.L["Legs"], "Alt") --Kilt of Eternal Devotion
     LBIS:AddItem(specRaid, "278448", LBIS.L["Legs"], "Alt") --Lucid Slumber Leggings
     LBIS:AddItem(specRaid, "280947", LBIS.L["Legs"], "Alt") --Spiritcaller Pants
-    LBIS:AddItem(specRaid, "12945", LBIS.L["Legs"], "Alt") --Legplates of the Chromatic Defier
+    LBIS:AddItem(specRaid, "18386", LBIS.L["Legs"], "Alt") --Padre's Trousers
     LBIS:AddItem(specRaid, "278556", LBIS.L["Feet"], "BIS") --Sayaadstep Sandals
     LBIS:AddItem(specRaid, "278522", LBIS.L["Feet"], "Alt") --Footpads of the Sisterhood
     LBIS:AddItem(specRaid, "279492", LBIS.L["Feet"], "Alt") --Boots of Gentle Rain
     LBIS:AddItem(specRaid, "278455", LBIS.L["Feet"], "Alt") --Footwraps of Serenity
     LBIS:AddItem(specRaid, "280945", LBIS.L["Feet"], "Alt") --Spiritcaller Greaves
-    LBIS:AddItem(specRaid, "278238", LBIS.L["Feet"], "Alt") --Thornrot Treads
+    LBIS:AddItem(specRaid, "278306", LBIS.L["Feet"], "Alt") --Moonstep Slippers
     LBIS:AddItem(specRaid, "278913", LBIS.L["Neck"], "BIS") --Umbrinoth's Heart
     LBIS:AddItem(specRaid, "1443", LBIS.L["Neck"], "Alt") --Jeweled Amulet of Cainwyn
     LBIS:AddItem(specRaid, "14558", LBIS.L["Neck"], "Alt") --Lady Maye's Pendant
