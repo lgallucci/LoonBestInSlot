@@ -23,7 +23,12 @@ local function widget()
 	function frame:Enable() self.enabled = true end
 	function frame:Disable() self.enabled = false end
 	function frame:IsEnabled() return self.enabled end
-	function frame:CreateFontString() return widget() end
+	function frame:CreateFontString(_, _, font)
+		local text = widget()
+		text.font = font
+		table.insert(self.children, text)
+		return text
+	end
 	function frame:GetWidth() return 800 end
 	function frame:GetHeight() return 500 end
 	return setmetatable(frame, { __index = function() return function() end end })
@@ -123,6 +128,10 @@ LBIS.SearchFrame:CreateSearch()
 LBIS.CustomEditList:UpdateItems()
 assert(not default.Custom and #LBISServerSettings.CustomSpecs == 0, "viewing must not create an override")
 assert(rows.Head.MoreText.text == "+2", "all default items should be available")
+local slotLabel = rows.Head.children[1]
+assert(slotLabel.text == "Head" and slotLabel.font == "GameFontNormalSmall"
+	and slotLabel.textColor[1] == 1 and slotLabel.textColor[2] == .73 and slotLabel.textColor[3] == .4,
+	"edit overview slot labels must match the item and enchant rows")
 for index, buttons in ipairs(rows.Head.CustomButtons) do
 	assert(not buttons.PositionText
 		and buttons.ItemButton.points.TOPLEFT[2] == LBIS.CustomEditList:GetItemColumnX(index),
@@ -463,21 +472,21 @@ LBIS.CustomEditList:UpdateItems()
 rows.Head.EditButton.scripts.OnClick(nil, "LeftButton")
 addItem(1)
 local added = LBIS:GetGuideGearSets(namedId).Dungeon.Head[1]
-assert(added.Id == 1 and added.Rank == "#1" and LBIS:GetEntriesForId(1)[namedId].Bis == "Dungeon #1",
+assert(added.Id == 1 and added.Rank == "BIS" and LBIS:GetEntriesForId(1)[namedId].Bis == "Dungeon BIS",
 	"new items must store a rank and display it with their gear set")
 rankBox = editor.CustomButtons[1].RankText
-rankBox:SetText("BIS")
+rankBox:SetText("Alt")
 rankBox.scripts.OnTextChanged(rankBox, true)
-assert(added.Rank == "BIS" and LBIS:GetEntriesForId(1)[namedId].Rank == "BIS"
-	and LBIS:GetEntriesForId(1)[namedId].Bis == "Dungeon BIS", "edited ranks must use the shared guide model")
+assert(added.Rank == "Alt" and LBIS:GetEntriesForId(1)[namedId].Rank == "Alt"
+	and LBIS:GetEntriesForId(1)[namedId].Bis == "Dungeon Alt", "edited ranks must use the shared guide model")
 shown = {}
 function LBIS.BrowserWindow:CreateItemRow(item) table.insert(shown, item); return 0 end
 LBIS.ItemList:UpdateItems()
-assert(#shown == 1 and shown[1].Bis == "Dungeon BIS", "the item browser must show the gear set and edited rank")
+assert(#shown == 1 and shown[1].Bis == "Dungeon Alt", "the item browser must show the gear set and edited rank")
 dofile("LoonBestInSlot/Data/Model.lua")
 loadDefault()
 LBIS:LoadCustomSpecs()
-assert(LBIS:GetEntriesForId(1)[namedId].Rank == "BIS" and LBIS:GetEntriesForId(1)[namedId].Bis == "Dungeon BIS",
+assert(LBIS:GetEntriesForId(1)[namedId].Rank == "Alt" and LBIS:GetEntriesForId(1)[namedId].Bis == "Dungeon Alt",
 	"edited ranks must survive reload")
 rankBox:SetText("")
 rankBox.scripts.OnTextChanged(rankBox, true)

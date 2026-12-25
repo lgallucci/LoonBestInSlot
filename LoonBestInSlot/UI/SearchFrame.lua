@@ -237,7 +237,7 @@ local function addNewItem(itemId)
     
     local listSize = getn(LBIS.SearchFrame.ItemList);
     listSize = listSize+1;
-    table.insert(LBIS.SearchFrame.ItemList, { Id = itemId, Rank = "#"..listSize })
+    table.insert(LBIS.SearchFrame.ItemList, { Id = itemId, Rank = listSize == 1 and "BIS" or "Alt" })
     onChangeFunc();
     page = math.ceil(listSize / pageSize);
     showCustomList();

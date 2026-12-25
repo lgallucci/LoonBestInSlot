@@ -33,6 +33,7 @@ function LBIS:CreateDropdown(options, width)
 	local dropdown = widget()
 	dropdown.options = options
 	dropdown:SetWidth(width)
+	dropdown.Background, dropdown.Arrow, dropdown.Text = widget(), widget(), widget()
 	dropdown.Label = widget()
 	dropdown.Label:SetText(options.title)
 	function dropdown:SetSelectedValue(value) self.selected = value end

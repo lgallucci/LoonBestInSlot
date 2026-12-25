@@ -76,7 +76,7 @@ local scrollFrame = LBIS.BrowserWindow.Window.ScrollFrame
 scrollFrame:SetWidth(765)
 local layoutStart = #fontStrings
 local layoutRow = widget()
-LBIS.CreateItemRow(layoutRow, { Id = 1, Slot = "Main Hand~Off Hand", Bis = "A very long rank label" },
+local layoutHeight = LBIS.CreateItemRow(layoutRow, { Id = 1, Slot = "Main Hand~Off Hand", Bis = "A very long rank label" },
 	{ SourceType = "Profession", Source = "Tailoring~Enchanting", SourceNumber = "0~0",
 		SourceLocation = "2~3" })
 local itemText, slotText, layoutSource, layoutDetails
@@ -85,7 +85,7 @@ for index = layoutStart + 1, #fontStrings do
 	if region.text == "Item" then itemText = region end
 	if region.text == "Main Hand/Off Hand\n|cffccccccArmor|r" then slotText = region end
 	if region.text == "|cFF33ADFFProfession" then layoutSource = region end
-	if region.text == "Tailoring\nEnchanting" then layoutDetails = region end
+	if region.text == "Tailoring" then layoutDetails = region end
 end
 local sourceX = 765 * .5
 assert(itemText and slotText and layoutSource and layoutDetails
@@ -100,6 +100,11 @@ assert(itemText and slotText and layoutSource and layoutDetails
 	and layoutSource.width == layoutDetails.width
 	and sourceX + layoutDetails.width <= 765 - (46 + 2 * 22 + 12),
 	"slot, item, source and two source icons must occupy separate aligned columns")
+assert(#layoutRow.SourceLines == 2 and layoutRow.SourceLines[1].text == "Tailoring"
+	and layoutRow.SourceLines[2].text == "Enchanting" and layoutRow.SourceLines[2].visible
+	and layoutRow.SourceLines[2].points.TOPLEFT[4] == layoutDetails.points.TOPLEFT[4] - 11
+	and layoutHeight == 46,
+	"two sources must appear on separate lines within a compact row")
 assert(boundItems[2].button.allPoints == itemText and boundItems[2].item.Id == 1,
 	"the item name must retain the item tooltip and click behavior")
 layoutRow.SlotTextButton.scripts.OnEnter(layoutRow.SlotTextButton)
@@ -108,10 +113,9 @@ assert(tooltip.text == "Main Hand/Off Hand\nArmor" and tooltip.wrap,
 layoutRow.SpecItem = { Id = 1, Bis = "Updated cached rank" }
 layoutRow.BisTextButton.scripts.OnEnter(layoutRow.BisTextButton)
 assert(tooltip.text == "Updated cached rank", "rank hover must follow cached-row updates")
-layoutDetails:SetText("A refreshed and very long source detail")
 layoutRow.SourceTextButton.scripts.OnEnter(layoutRow.SourceTextButton)
-assert(tooltip.text == "A refreshed and very long source detail" and tooltip.wrap,
-	"source hover must show the current, untruncated source text")
+assert(tooltip.text == "Tailoring\nEnchanting" and tooltip.wrap,
+	"source hover must show all untruncated source lines")
 layoutRow.SourceTypeButton.scripts.OnEnter(layoutRow.SourceTypeButton)
 assert(tooltip.text == layoutSource.text, "long source type labels must remain available on hover")
 local singleStart, boundStart = #fontStrings, #boundItems
@@ -128,18 +132,22 @@ assert(singleIcon.width == 24 and singleIcon.height == 24
 	and skillLabel and skillLabel.points.BOTTOMLEFT[1] == singleIcon
 	and skillLabel.points.BOTTOMLEFT[4] == 2,
 	"source icons and their labels must fit with padding above the row divider")
-local threeIconStart = #fontStrings
-LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" },
+local threeIconRow = widget()
+local threeIconHeight = LBIS.CreateItemRow(threeIconRow, { Id = 1, Slot = "Head", Bis = "BIS" },
 	{ SourceType = "Profession", Source = "Tailoring~Enchanting~Alchemy",
 		SourceNumber = "0~0~0", SourceLocation = "2~3~4" })
-local threeIconDetails
-for index = threeIconStart + 1, #fontStrings do
-	if fontStrings[index].text == "Tailoring\nEnchanting\nAlchemy" then
-		threeIconDetails = fontStrings[index]
-	end
-end
-assert(threeIconDetails and sourceX + threeIconDetails.width <= 765 - (46 + 3 * 22 + 2 * 12),
+local threeIconDetails = threeIconRow.SourceLines[1]
+assert(threeIconRow.SourceLines[3].text == "Alchemy" and threeIconHeight == 57
+	and sourceX + threeIconDetails.width <= 765 - (46 + 3 * 22 + 2 * 12),
 	"source text must leave room for three source icons")
+local fourSourceRow = widget()
+local fourSourceHeight = LBIS.CreateItemRow(fourSourceRow, { Id = 1, Slot = "Head", Bis = "BIS" },
+	{ SourceType = "Drop~Vendor~Quest~Reputation", Source = "One~Two~Three~Four", SourceNumber = "0~0~0~0",
+		SourceLocation = "A~B~C~D" })
+assert(#fourSourceRow.SourceLines == 4 and fourSourceRow.SourceLines[4].text == "Four - D"
+	and fourSourceHeight == 68, "all sources must be visible and rows must grow beyond three sources")
+fourSourceRow.SourceTypeButton.scripts.OnEnter(fourSourceRow.SourceTypeButton)
+assert(tooltip.text:find("Reputation", 1, true), "source type hover must include every source type")
 scrollFrame:SetWidth(500)
 LBIS.SetTooltipOnButton = originalTooltipBinding
 
@@ -157,7 +165,8 @@ local function assertProfessionSources(source, expectedText, expectedIds)
 			table.insert(shown, item.Id)
 		end
 	end
-	LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" }, source)
+	local row = widget()
+	LBIS.CreateItemRow(row, { Id = 1, Slot = "Head", Bis = "BIS" }, source)
 	assert(#requested == #expectedIds, "each distinct profession skill must be requested once")
 	for index, id in ipairs(expectedIds) do
 		assert(requested[index] == id, "profession skill requests must follow source order")
@@ -169,12 +178,15 @@ local function assertProfessionSources(source, expectedText, expectedIds)
 	for index, id in ipairs(expectedIds) do
 		assert(shown[index] == id, "profession skill buttons must follow source order")
 	end
-	local foundText, foundSkill = false, false
+	local sourceLines, foundSkill = {}, false
+	for _, line in ipairs(row.SourceLines) do
+		if line.visible then table.insert(sourceLines, line.text) end
+	end
 	for index = start + 1, #fontStrings do
-		if fontStrings[index].text == expectedText then foundText = true end
 		if fontStrings[index].text == "Skill:" then foundSkill = true end
 	end
-	assert(foundText and foundSkill, "mixed sources must display skills without exposing spell IDs")
+	assert(table.concat(sourceLines, "\n") == expectedText and foundSkill,
+		"mixed sources must display skills without exposing spell IDs")
 	LBIS.GetSpellInfo, LBIS.SetTooltipOnButton = oldGetSpellInfo, oldTooltip
 end
 assertProfessionSources({
@@ -219,7 +231,6 @@ local questSource = {
 	Source = "Boss~"..LBIS.Q[1001].." & "..LBIS.Q[1002],
 }
 LBIS:PrepareQuestSources({ questSource })
-local questStart = #fontStrings
 local questRow = widget()
 LBIS.CreateItemRow(questRow, { Id = 900001, Slot = "Head", Bis = "BIS" }, questSource)
 local questRow2 = widget()
@@ -227,39 +238,32 @@ LBIS.CreateItemRow(questRow2, { Id = 900001, Slot = "Head", Bis = "BIS" }, quest
 assert(requests[1001] == 1 and requests[1002] == 1, "quest requests must be shared between rows")
 titles[1001] = "Client quest"
 questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1001, true)
-local updatedRows = 0
-for index = questStart + 1, #fontStrings do
-	if fontStrings[index].text == "Boss (2) - Dungeon\nClient quest & Other - Zone" then updatedRows = updatedRows + 1 end
-end
-assert(updatedRows == 2, "all existing rows must update while preserving mixed source formatting")
+assert(questRow.SourceLines[1].text == "Boss (2) - Dungeon"
+	and questRow.SourceLines[2].text == "Client quest & Other - Zone"
+	and questRow2.SourceLines[2].text == "Client quest & Other - Zone",
+	"all existing rows must update while preserving mixed source formatting")
 questRow.SourceTextButton.scripts.OnEnter(questRow.SourceTextButton)
 assert(tooltip.text == "Boss (2) - Dungeon\nClient quest & Other - Zone",
 	"source hover must use the asynchronously refreshed quest title")
 titles[1002] = "Other quest"
 questRow2.SpecItem = { Id = 900002 }
 questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1002, true)
-updatedRows = 0
-for index = questStart + 1, #fontStrings do
-	if fontStrings[index].text == "Boss (2) - Dungeon\nClient quest & Other quest - Zone" then updatedRows = updatedRows + 1 end
-end
-assert(updatedRows == 1, "an asynchronous update must not overwrite a reused row")
+assert(questRow.SourceLines[2].text == "Client quest & Other quest - Zone"
+	and questRow2.SourceLines[2].text == "Client quest & Other - Zone",
+	"an asynchronous update must not overwrite a reused row")
 LBIS.QuestNames[1003] = "Quest fallback"
 local professionQuest = {
 	SourceType = "Quest~Profession", SourceNumber = "0~0", SourceLocation = "Quest Zone~1249152",
 	Source = LBIS.Q[1003].."~Enchanting (300)",
 }
 LBIS:PrepareQuestSources({ professionQuest })
-local professionQuestStart = #fontStrings
-LBIS.CreateItemRow(widget(), { Id = 900003, Slot = "Head", Bis = "BIS" }, professionQuest)
+local professionQuestRow = widget()
+LBIS.CreateItemRow(professionQuestRow, { Id = 900003, Slot = "Head", Bis = "BIS" }, professionQuest)
 titles[1003] = "Loaded quest"
 questEventFrame.scripts.OnEvent(questEventFrame, "QUEST_DATA_LOAD_RESULT", 1003, true)
-local foundProfessionQuest = false
-for index = professionQuestStart + 1, #fontStrings do
-	if fontStrings[index].text == "Loaded quest - Quest Zone\nEnchanting (300)" then
-		foundProfessionQuest = true
-	end
-end
-assert(foundProfessionQuest, "quest refreshes must continue hiding profession spell IDs")
+assert(professionQuestRow.SourceLines[1].text == "Loaded quest - Quest Zone"
+	and professionQuestRow.SourceLines[2].text == "Enchanting (300)",
+	"quest refreshes must continue hiding profession spell IDs")
 C_QuestLog = nil
 CreateFrame = createFrame
 

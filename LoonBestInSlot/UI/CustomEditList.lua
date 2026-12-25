@@ -64,9 +64,10 @@ end
 local function createCustomRow(f, slot, itemList, onChange)
     f.Slot, f.ItemList, f.OnChange = slot, itemList, onChange;
             
-    local t = f:CreateFontString(nil, nil, "GameFontNormal");
-    t:SetText(slot..":");
-    t:SetPoint("LEFT", f, "LEFT", 10, 0);
+    local t = f:CreateFontString(nil, nil, "GameFontNormalSmall");
+    t:SetTextColor(1, .73, .4);
+    t:SetText(slot);
+    t:SetPoint("LEFT", f, "LEFT", 6, 0);
 
     f.EmptyText = f:CreateFontString(nil, nil, "GameFontHighlightSmall");
     f.EmptyText:SetText(LBIS.UIText.NoItems);

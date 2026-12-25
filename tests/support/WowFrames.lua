@@ -3,6 +3,7 @@ return function()
 	local function widget()
 		local frame = { points = {}, scripts = {}, showCount = 0, visible = true, RowHighlight = false }
 		function frame:SetPoint(point, ...) self.points[point] = { ... } end
+		function frame:ClearAllPoints() self.points = {} end
 		function frame:SetScript(name, callback) self.scripts[name] = callback end
 		function frame:HookScript(name, callback)
 			local previous = self.scripts[name]
@@ -27,6 +28,7 @@ return function()
 		function frame:SetWordWrap(value) self.wordWrap = value end
 		function frame:SetNonSpaceWrap(value) self.nonSpaceWrap = value end
 		function frame:SetJustifyV(value) self.justifyV = value end
+		function frame:SetJustifyH(value) self.justifyH = value end
 		function frame:SetColorTexture(...) self.color = { ... } end
 		function frame:GetStringWidth() return (utf8.len(self.text or "") or 0) * 7 end
 		function frame:SetDefaultText(text) self.defaultText = text end
@@ -47,7 +49,13 @@ return function()
 			table.insert(fontStrings, fontString)
 			return fontString
 		end
-		function frame:CreateTexture() return widget() end
+		function frame:CreateTexture()
+			local texture = widget()
+			local textures = rawget(self, "textures") or {}
+			self.textures = textures
+			table.insert(textures, texture)
+			return texture
+		end
 		function frame:CreateLine()
 			local line = widget()
 			function line:SetStartPoint(...) self.start = { ... } end

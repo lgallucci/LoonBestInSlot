@@ -167,6 +167,16 @@ local function getZoneItems()
     };
 end
 
+local filterColors = {
+    normal = { background = { .13, .12, .10, .95 }, border = { .43, .37, .28, 1 } },
+    hover = { background = { .22, .19, .15, .95 }, border = { .65, .53, .38, 1 } },
+    selected = { background = { .30, .23, .14, .95 }, border = { .75, .58, .34, 1 } },
+};
+
+local function styleHeaderLabel(label)
+    label:SetTextColor(.85, .78, .67);
+end
+
 local function createFilterButton(parent)
     local button = CreateFrame("Button", nil, parent, "BackdropTemplate");
     button:SetBackdrop({
@@ -179,16 +189,10 @@ local function createFilterButton(parent)
     button:SetFontString(text);
     button.Hovered = false;
     local function updateAppearance(self)
-        if self.Selected then
-            self:SetBackdropColor(.30, .23, .14, .95);
-            self:SetBackdropBorderColor(.75, .58, .34, 1);
-        elseif self.Hovered then
-            self:SetBackdropColor(.22, .19, .15, .95);
-            self:SetBackdropBorderColor(.65, .53, .38, 1);
-        else
-            self:SetBackdropColor(.13, .12, .10, .95);
-            self:SetBackdropBorderColor(.43, .37, .28, 1);
-        end
+        local colors = self.Selected and filterColors.selected or self.Hovered and filterColors.hover or filterColors.normal;
+        local bg, edge = colors.background, colors.border;
+        self:SetBackdropColor(bg[1], bg[2], bg[3], bg[4]);
+        self:SetBackdropBorderColor(edge[1], edge[2], edge[3], edge[4]);
     end
     function button:SetSelected(selected)
         self.Selected = selected;
@@ -198,6 +202,44 @@ local function createFilterButton(parent)
     button:SetScript("OnLeave", function(self) self.Hovered = false; updateAppearance(self) end);
     button:SetSelected(false);
     return button;
+end
+
+local function styleFilterDropdown(dropdown)
+    styleHeaderLabel(dropdown.Label);
+    local function hideNativeArt(self)
+        self.Background:Hide();
+        self.Arrow:Hide();
+    end
+    hideNativeArt(dropdown);
+    dropdown:HookScript("OnShow", hideNativeArt);
+    dropdown:HookScript("OnSizeChanged", hideNativeArt);
+
+    local border = dropdown:CreateTexture(nil, "BACKGROUND", nil, 0);
+    border:SetPoint("TOPLEFT", dropdown, "TOPLEFT", 0, -2);
+    border:SetPoint("BOTTOMRIGHT", dropdown, "BOTTOMRIGHT", 0, 2);
+    local background = dropdown:CreateTexture(nil, "BACKGROUND", nil, 1);
+    background:SetPoint("TOPLEFT", border, "TOPLEFT", 1, -1);
+    background:SetPoint("BOTTOMRIGHT", border, "BOTTOMRIGHT", -1, 1);
+    local function setAppearance(colors)
+        local bg, edge = colors.background, colors.border;
+        background:SetColorTexture(bg[1], bg[2], bg[3], bg[4]);
+        border:SetColorTexture(edge[1], edge[2], edge[3], edge[4]);
+    end
+    setAppearance(filterColors.normal);
+    dropdown:HookScript("OnEnter", function() setAppearance(filterColors.hover) end);
+    dropdown:HookScript("OnLeave", function() setAppearance(filterColors.normal) end);
+
+    dropdown.Text:ClearAllPoints();
+    dropdown.Text:SetPoint("LEFT", dropdown, "LEFT", 8, 0);
+    dropdown.Text:SetPoint("RIGHT", dropdown, "RIGHT", -20, 0);
+    dropdown.Text:SetJustifyH("LEFT");
+    for _, segment in ipairs({ { -14, 2, -10, -2 }, { -10, -2, -6, 2 } }) do
+        local line = dropdown:CreateLine(nil, "OVERLAY");
+        line:SetColorTexture(.85, .78, .67, 1);
+        line:SetThickness(1);
+        line:SetStartPoint("RIGHT", segment[1], segment[2]);
+        line:SetEndPoint("RIGHT", segment[3], segment[4]);
+    end
 end
 
 local function bindSelectionTooltip(dropdown, getSelection)
@@ -218,7 +260,7 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
     local itemTab = LBISSettings.OpenTab == "ItemList";
     local editing = LBISSettings.OpenTab == "CustomEditList";
     local expanded = itemTab and window.AdvancedFiltersExpanded;
-    local firstRow = expanded and -34 or -40;
+    local firstRow = expanded and -34 or -36;
 
     local all = LBIS.L["All"];
     local active = LBISSettings.SelectedRank == "BIS" and 1 or 0;
@@ -227,11 +269,15 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
     local count = active > 0 and (" ("..active..")") or "";
     window.FiltersButton:SetText(LBIS.UIText.Filters..count..(expanded and " -" or " +"));
     window.FiltersButton:SetSelected(expanded);
+    local specLabelWidth = window.SpecDropDown.Label:GetStringWidth();
+    local rankLabelWidth = window.RankFilter.Label:GetStringWidth();
+    local alignFirstInputs = math.abs(specLabelWidth - rankLabelWidth) <= 24;
+    local firstColumnLabelWidth = alignFirstInputs and math.max(specLabelWidth, rankLabelWidth) or specLabelWidth;
     if itemTab then
         window.FiltersButton:Show();
         window.GearSetDropDown:SetWidth(100);
         window.SlotDropDown:SetWidth(90);
-        local labels = window.SpecDropDown.Label:GetStringWidth() + window.GearSetDropDown.Label:GetStringWidth()
+        local labels = firstColumnLabelWidth + window.GearSetDropDown.Label:GetStringWidth()
             + window.SlotDropDown.Label:GetStringWidth();
         local available = scrollframe:GetWidth() - 15 - labels - 15 - 18
             - window.GearSetDropDown:GetWidth() - window.SlotDropDown:GetWidth()
@@ -251,30 +297,33 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
         return x + dropdown:GetWidth() + (gap or 12);
     end
 
-    local nextX = place(window.SpecDropDown, 15, firstRow, itemTab and 6 or 12);
-    deleteButton:ClearAllPoints();
-    deleteButton:SetPoint("TOPLEFT", window, nextX, firstRow);
+    local specLeft = 15 + (itemTab and firstColumnLabelWidth - specLabelWidth or 0);
+    local nextX = place(window.SpecDropDown, specLeft, firstRow, itemTab and 6 or 12);
 
     if editing then
-        place(window.GearSetDropDown, nextX + deleteButton:GetWidth() + 12, firstRow);
+        nextX = place(window.GearSetDropDown, nextX, firstRow);
+        deleteButton:ClearAllPoints();
+        deleteButton:SetPoint("TOPLEFT", window, nextX, firstRow - 2);
     elseif itemTab then
         nextX = place(window.GearSetDropDown, nextX, firstRow, 6);
         nextX = place(window.SlotDropDown, nextX, firstRow, 6);
         window.FiltersButton:ClearAllPoints();
-        window.FiltersButton:SetPoint("TOPLEFT", window, nextX, firstRow);
+        window.FiltersButton:SetPoint("TOPLEFT", window, scrollframe:GetWidth() - 5 - window.FiltersButton:GetWidth(),
+            firstRow - 2);
     else
         nextX = place(window.SlotDropDown, nextX, firstRow);
         place(window.GearSetDropDown, nextX, firstRow);
     end
 
-    nextX = place(window.RankFilter, 15, -62);
-    nextX = place(window.SourceDropDown, nextX, -62);
-    local zoneWidth = scrollframe:GetWidth() - nextX - window.RaidDropDown.Label:GetStringWidth()
-        - window.ClearFiltersButton:GetWidth() - 22;
+    local rankLeft = 15 + (alignFirstInputs and firstColumnLabelWidth - rankLabelWidth or 0);
+    nextX = place(window.RankFilter, rankLeft, -64, 6);
+    nextX = place(window.SourceDropDown, nextX, -62, 6);
+    local clearX = scrollframe:GetWidth() - 5 - window.ClearFiltersButton:GetWidth();
+    local zoneWidth = clearX - nextX - window.RaidDropDown.Label:GetStringWidth() - 17;
     window.RaidDropDown:SetWidth(math.max(80, math.min(220, zoneWidth)));
-    nextX = place(window.RaidDropDown, nextX, -62);
+    place(window.RaidDropDown, nextX, -62);
     window.ClearFiltersButton:ClearAllPoints();
-    window.ClearFiltersButton:SetPoint("TOPLEFT", window, nextX, -62);
+    window.ClearFiltersButton:SetPoint("TOPLEFT", window, clearX, -64);
     for _, control in ipairs({ window.RankFilter, window.SourceDropDown, window.RaidDropDown, window.ClearFiltersButton }) do
         if expanded then control:Show() else control:Hide() end
     end
@@ -332,9 +381,13 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
     headers.Status = headers:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
     headers.Status:SetPoint("TOPRIGHT", -2, -1);
     headers.Status:SetText(LBIS.UIText.StatusHeader);
+    for _, label in ipairs({ headers.Slot, headers.Item, headers.Source, headers.Status }) do
+        styleHeaderLabel(label);
+    end
     headers.EditPositions = {};
     for index = 1, 6 do
         local position = headers:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall");
+        styleHeaderLabel(position);
         position:SetText(tostring(index));
         position:SetPoint("TOP", headers, "TOPLEFT", LBIS.CustomEditList:GetItemColumnX(index) + 16, -1);
         position:Hide();
@@ -379,6 +432,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         end
     }
     window.SpecDropDown = LBIS:CreateDropdown(spec_opts, 230);
+    styleFilterDropdown(window.SpecDropDown);
     bindSelectionTooltip(window.SpecDropDown, function() return LBISSettings.SelectedSpec end);
 
     LBIS.BrowserWindow.CreateCustomSpecCallback = function(class, specName, gearSetName)
@@ -446,6 +500,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         end
     }
     window.SlotDropDown = LBIS:CreateDropdown(slot_opts, 95);
+    styleFilterDropdown(window.SlotDropDown);
     bindSelectionTooltip(window.SlotDropDown, function() return LBISSettings.SelectedSlot end);
 
     local gearset_opts = {
@@ -464,6 +519,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         end
     }
     window.GearSetDropDown = LBIS:CreateDropdown(gearset_opts, 105);
+    styleFilterDropdown(window.GearSetDropDown);
     bindSelectionTooltip(window.GearSetDropDown, function()
         local selected = LBISSettings.SelectedGearSet;
         if LBISSettings.OpenTab == "CustomEditList" then selected = LBISSettings.SelectedEditGearSet end
@@ -523,6 +579,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
     local rankFilter = CreateFrame("Frame", nil, window);
     rankFilter:SetHeight(20);
     rankFilter.Label = rankFilter:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
+    styleHeaderLabel(rankFilter.Label);
     rankFilter.Label:SetText(LBIS.UIText.RankLabel);
     rankFilter.Label:SetPoint("RIGHT", rankFilter, "LEFT", -5, 0);
     rankFilter.Buttons = {};
@@ -565,6 +622,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         end
     }
     window.SourceDropDown = LBIS:CreateDropdown(source_opts, 130);
+    styleFilterDropdown(window.SourceDropDown);
     bindSelectionTooltip(window.SourceDropDown, function()
         return LBIS:GetSourceTypeDisplay(LBISSettings.SelectedSourceType);
     end);
@@ -581,6 +639,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         end
     }
     window.RaidDropDown = LBIS:CreateDropdown(zone_opts, 220);
+    styleFilterDropdown(window.RaidDropDown);
     bindSelectionTooltip(window.RaidDropDown, function() return LBISSettings.SelectedZone end);
 
     local clearFilters = createFilterButton(window);

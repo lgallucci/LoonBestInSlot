@@ -127,7 +127,7 @@ results.buttons[2].scripts.OnClick(results.buttons[2], "LeftButton")
 assert(#items == 0 and saves == 0 and results.buttons[2].highlighted,
 	"selecting a result must not add it")
 results.AddButton.scripts.OnClick()
-assert(#items == 1 and items[1].Id == 1 and items[1].Rank == "#1" and saves == 1
+assert(#items == 1 and items[1].Id == 1 and items[1].Rank == "BIS" and saves == 1
 	and not editor.ItemListFrame.EmptyText.shown and editor.SearchBox.text == ""
 	and results.Status.text == LBIS.UIText.SearchHint and not results.AddButton.enabled,
 	"the explicit Add action must append and save the selected item, then reset search")
@@ -144,7 +144,7 @@ finishSearch()
 assert(results.buttonCount == 1 and results.buttons[1].ItemId == 1,
 	"search text containing Lua pattern characters must be matched literally")
 editor.SearchBox.scripts.OnKeyDown(editor.SearchBox, "ENTER")
-assert(#items == 2 and items[2].Id == 1 and saves == 2,
+assert(#items == 2 and items[2].Id == 1 and items[2].Rank == "Alt" and saves == 2,
 	"Enter must add the selected result without changing duplicate-item behavior")
 LBISServerSettings.ItemCache[20] = {
 	Id = 20, Name = "自然守护者", Link = "[自然守护者]", Slot = "Head", Type = "Armor",
@@ -184,6 +184,17 @@ LBIS.SearchFrame:HideSearchFrame()
 assert(closes == 1, "closing an already closed editor must not repeat its callback")
 window.ScrollBar:Disable()
 LBIS.SearchFrame:ShowSearchFrame("Head", items, function() closes = closes + 1 end, function() saves = saves + 1 end)
+local rankBox = editor.ItemListFrame.CustomButtons[1].RankText
+rankBox:SetText("Custom")
+rankBox.scripts.OnTextChanged(rankBox, true)
+assert(items[1].Rank == "Custom" and saves == 3, "default ranks must remain editable and save changes")
+editor.ItemListFrame.CustomButtons[1].DeleteButton.scripts.OnClick(nil, "LeftButton")
+assert(items[1].Rank == "Alt", "removing an item must not relabel remaining items")
+editor.ItemListFrame.CustomButtons[1].DeleteButton.scripts.OnClick(nil, "LeftButton")
+typeSearch("helm")
+finishSearch()
+results.AddButton.scripts.OnClick()
+assert(#items == 1 and items[1].Rank == "BIS", "adding to an emptied slot must default to BIS")
 LBIS.SearchFrame:HideSearchFrame()
 assert(not window.ScrollBar.enabled and closes == 2, "returning must preserve a previously disabled scrollbar")
 

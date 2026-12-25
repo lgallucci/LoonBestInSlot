@@ -28,8 +28,27 @@ end
 assert(filtersButton.points.TOPLEFT[2] >= primaryEnd
 	and filtersButton.points.TOPLEFT[2] + filtersButton:GetWidth() <= 775,
 	"the filters button must fit after the primary filters")
+assert(dropdowns[1].points.TOPLEFT[3] == -36
+	and filtersButton.points.TOPLEFT[3] == dropdowns[1].points.TOPLEFT[3] - 2
+	and lines[1].start[3] == -75,
+	"the single filter row must have balanced spacing above the column headings")
 assert(filtersButton.backdrop and filtersButton.backdrop.bgFile == "Interface\\Buttons\\WHITE8X8"
 	and not filtersButton.Selected, "filter buttons must use the subdued custom skin")
+for _, dropdown in ipairs(dropdowns) do
+	local border, background = dropdown.textures[1], dropdown.textures[2]
+	assert(not dropdown.Background.visible and not dropdown.Arrow.visible
+		and dropdown.Text.justifyH == "LEFT" and dropdown.Text.points.LEFT[3] == 8
+		and dropdown.Text.points.RIGHT[3] == -20 and background.color[1] == filtersButton.backdropColor[1]
+		and border.color[1] == filtersButton.backdropBorderColor[1],
+		"dropdowns must use the same subdued palette and a bounded text area")
+	assert(dropdown.Label.textColor[1] == .85 and dropdown.Label.textColor[2] == .78
+		and dropdown.Label.textColor[3] == .67, "filter labels must use the muted accent color")
+	dropdown.Background:Show()
+	dropdown.Arrow:Show()
+	dropdown.scripts.OnSizeChanged(dropdown)
+	assert(not dropdown.Background.visible and not dropdown.Arrow.visible,
+		"resizing must not restore the native dropdown artwork")
+end
 local normalColor = filtersButton.backdropColor[1]
 local initialTooltip, originalSourceDisplay = GameTooltip, LBIS.GetSourceTypeDisplay
 GameTooltip = {
@@ -42,6 +61,13 @@ GameTooltip = {
 	IsOwned = function(self, owner) return self.owner == owner end,
 }
 LBIS.GetSourceTypeDisplay = function(_, value) return value end
+local specDropdown = dropdowns[1]
+specDropdown.scripts.OnEnter(specDropdown)
+assert(specDropdown.textures[2].color[1] > normalColor and GameTooltip.text == LBISSettings.SelectedSpec,
+	"dropdown hover must highlight the control and preserve the selection tooltip")
+specDropdown.scripts.OnLeave(specDropdown)
+assert(specDropdown.textures[2].color[1] == normalColor and not GameTooltip.shown,
+	"dropdown hover styling and tooltip must clear together")
 filtersButton.scripts.OnEnter(filtersButton)
 assert(filtersButton.backdropColor[1] > normalColor and #GameTooltip.lines == 3 and GameTooltip.shown,
 	"the custom button must highlight and summarize the advanced filters on hover")
@@ -55,6 +81,11 @@ assert(window.AdvancedFiltersExpanded and filtersButton.Selected and filtersButt
 	"the filters button must expand the advanced controls")
 local scrollTop = frames.ScrollFrame.points.TOPLEFT[2]
 local headers = LBIS.BrowserWindow.Window.ColumnHeaders
+for _, label in ipairs({ rankFilter.Label, headers.Slot, headers.Item, headers.Source, headers.Status,
+	table.unpack(headers.EditPositions) }) do
+	assert(label.textColor[1] == .85 and label.textColor[2] == .78 and label.textColor[3] == .67,
+		"filter and column headings must share the muted accent color")
+end
 assert(headers.visible and headers.height == 15 and headers.Item.text == LBIS.UIText.Items
 	and headers.Source.text == LBIS.UIText.SourceLabel and headers.Status.text == LBIS.UIText.StatusHeader
 	and headers.Slot.visible,
@@ -79,8 +110,9 @@ for _, row in ipairs({ { dropdowns[1], dropdowns[3], dropdowns[2] },
 end
 assert(clearFilters.visible and clearFilters.points.TOPLEFT[2] >=
 	dropdowns[5].points.TOPLEFT[2] + dropdowns[5]:GetWidth()
-	and clearFilters.points.TOPLEFT[2] + clearFilters:GetWidth() <= 775,
-	"clear filters must fit after the zone filter")
+	and clearFilters.points.TOPLEFT[2] + clearFilters:GetWidth()
+		== filtersButton.points.TOPLEFT[2] + filtersButton:GetWidth(),
+	"clear filters must fit after the zone filter and align with the filters button")
 assert(dropdowns[5]:GetWidth() >= 180 and dropdowns[5]:GetWidth() <= 220,
 	"the zone filter must use available space for long names")
 local originalRankWidth, originalZoneWidth = rankFilter:GetWidth(), dropdowns[5]:GetWidth()
@@ -94,12 +126,16 @@ LBIS.BrowserWindow:LayoutFilters()
 assert(dropdowns[1]:GetWidth() > 165, "the spec filter must be wider than before")
 assert(dropdowns[3]:GetWidth() < 140 and rankFilter:GetWidth() < 90,
 	"gear set and rank controls must remain compact")
+local specLabelLeft = dropdowns[1].points.TOPLEFT[2] - dropdowns[1].Label:GetStringWidth() - 5
+local rankLabelLeft = rankFilter.points.TOPLEFT[2] - rankFilter.Label:GetStringWidth() - 5
 assert(dropdowns[1].points.TOPLEFT[3] == dropdowns[3].points.TOPLEFT[3]
 	and dropdowns[1].points.TOPLEFT[3] == dropdowns[2].points.TOPLEFT[3]
-	and rankFilter.points.TOPLEFT[3] == dropdowns[5].points.TOPLEFT[3]
+	and (rankFilter.points.TOPLEFT[2] == dropdowns[1].points.TOPLEFT[2]
+		or rankLabelLeft == specLabelLeft)
+	and rankFilter.points.TOPLEFT[3] == dropdowns[5].points.TOPLEFT[3] - 2
 	and rankFilter.points.TOPLEFT[3] == clearFilters.points.TOPLEFT[3]
 	and rankFilter.points.TOPLEFT[3] < dropdowns[1].points.TOPLEFT[3],
-	"item filters must occupy two rows")
+	"rank must align beneath spec, and buttons must be vertically centered with dropdowns")
 assert(scrollTop <= rankFilter.points.TOPLEFT[3] - 24,
 	"scroll viewer must begin below the second filter row")
 assert(lines[1].start[3] == scrollTop + 16 and lines[1].finish[3] == scrollTop + 16,
@@ -191,9 +227,11 @@ LBIS.BrowserWindow:LayoutFilters()
 local deleteButton = LBIS.BrowserWindow.Window.DeleteCustomSpecButton
 assert(gearDropdown.selected == "PreRaid"
 	and gearDropdown.points.TOPLEFT[2] - gearDropdown.Label:GetStringWidth() - 5
-		>= deleteButton.points.TOPLEFT[2] + deleteButton:GetWidth()
-	and gearDropdown.points.TOPLEFT[2] + gearDropdown:GetWidth() <= 775,
-	"the edit gear set menu must select a set without overlapping the spec button")
+		>= dropdowns[1].points.TOPLEFT[2] + dropdowns[1]:GetWidth()
+	and deleteButton.points.TOPLEFT[2] >= gearDropdown.points.TOPLEFT[2] + gearDropdown:GetWidth()
+	and deleteButton.points.TOPLEFT[2] + deleteButton:GetWidth() <= 775
+	and deleteButton.points.TOPLEFT[3] == gearDropdown.points.TOPLEFT[3] - 2,
+	"the edit controls must fit in spec, gear set, delete order with aligned backgrounds")
 assert(#gearDropdown.options.actionItems == 2, "the edit menu must offer set creation and deletion")
 gearDropdown.options.actionItems[1].func()
 assert(state.popup.name == "LBIS_CREATE_GEAR_SET" and state.popup.data == "FireMage")

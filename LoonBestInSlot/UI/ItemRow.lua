@@ -20,60 +20,35 @@ function LBIS:GetSourceTypeDisplay(sourceType)
     return sourceType;
 end
 
-local function printItemSource(specItemSource, dl, printNumber, hiddenLocations)
+local function formatItemSources(specItemSource, printNumber, hiddenLocations)
+    local sources = { strsplit("~", specItemSource.Source) };
+    local numbers = { strsplit("~", specItemSource.SourceNumber) };
+    local locations = { strsplit("~", specItemSource.SourceLocation) };
+    local lines = {};
 
-    local text = "";
-
-    local sourceText = specItemSource.Source;
-    local sourceNumberText = specItemSource.SourceNumber;
-    local sourceLocationText = specItemSource.SourceLocation;
-
-    local sourceText1, sourceText2, sourceText3 = strsplit("~", sourceText);
-    local sourceNumberText1, sourceNumberText2, sourceNumberText3 = strsplit("~", sourceNumberText);
-    local sourceLocationText1, sourceLocationText2, sourceLocationText3 = strsplit("~", sourceLocationText);
-
-    local function printSourceText(sourceText, sourceNumberText, sourceLocationText, row)
-        if row > 1 then
-            text = text.."\n"
-        end
-
-        local sourceSplit = { strsplit("&", sourceText) };
-        local sourceNumberSplit = { strsplit("&", sourceNumberText) };
-
-		local first = false;
-        for index, source in pairs(sourceSplit) do		
-			if first then
-				text = text.." & ";
-			else
-				first = true;
-			end
-            text = text..strtrim(source);
-			if sourceNumberSplit[index] ~= nil and printNumber then
-				local trimNumber = strtrim(sourceNumberSplit[index]);
-				if trimNumber ~= "" and trimNumber ~= "0" and trimNumber ~= "1" then
-					text = text.." ("..trimNumber..")";
-				end
-			end
-        end
-
-        if sourceLocationText ~= nil and sourceLocationText ~= "" and not hiddenLocations[row] then
-            text = text.." - "..sourceLocationText;
+    for row, sourceText in ipairs(sources) do
+        if sourceText ~= "" then
+            local parts = { strsplit("&", sourceText) };
+            local sourceNumbers = { strsplit("&", numbers[row] or "") };
+            local names = {};
+            for index, source in ipairs(parts) do
+                local name = strtrim(source);
+                if sourceNumbers[index] and printNumber then
+                    local number = strtrim(sourceNumbers[index]);
+                    if number ~= "" and number ~= "0" and number ~= "1" then
+                        name = name.." ("..number..")";
+                    end
+                end
+                table.insert(names, name);
+            end
+            local text = table.concat(names, " & ");
+            if locations[row] and locations[row] ~= "" and not hiddenLocations[row] then
+                text = text.." - "..locations[row];
+            end
+            table.insert(lines, text);
         end
     end
-
-    if sourceText1 ~= nil and sourceText1 ~= "" then
-        printSourceText(sourceText1, sourceNumberText1, sourceLocationText1, 1);
-    end
-
-    if sourceText2 ~= nil and sourceText2 ~= "" then
-        printSourceText(sourceText2, sourceNumberText2, sourceLocationText2, 2);
-    end
-
-    if sourceText3 ~= nil and sourceText3 ~= "" then
-		printSourceText(sourceText3, sourceNumberText3, sourceLocationText3, 3);
-    end
-
-    dl:SetText(text);
+    return lines;
 end
 
 local function createSourceTypeText(specItemSource)
@@ -102,17 +77,11 @@ local function createSourceTypeText(specItemSource)
         end
     end
 
-    local sourceType1, sourceType2 = strsplit("~", specItemSource.SourceType)    
-
-    --Create Drop Text
-    local dtColor = getSourceColor(sourceType1);
-    local text = dtColor..LBIS:GetSourceTypeDisplay(sourceType1);
-
-    if sourceType2 ~= nil then
-        dtColor = getSourceColor(sourceType2);
-        text = text.."|cFFCCCCCC/"..dtColor..LBIS:GetSourceTypeDisplay(sourceType2);
+    local parts = {};
+    for _, sourceType in ipairs({ strsplit("~", specItemSource.SourceType) }) do
+        table.insert(parts, getSourceColor(sourceType)..LBIS:GetSourceTypeDisplay(sourceType));
     end
-	return text;
+    return table.concat(parts, "|cFFCCCCCC/");
 end
 
 local ownershipTextures = {
@@ -163,6 +132,8 @@ end
 
 function LBIS.CreateItemRow(f, specItem, specItemSource)
     f.SpecItem = specItem;
+    local _, separators = string.gsub(specItemSource.Source, "~", "");
+    local sourceLineCount = separators + 1;
     f.OwnershipTexture = f:CreateTexture(nil, "BACKGROUND");
     f.OwnershipTexture:SetSize(24, 24);
     f.OwnershipTexture:SetPoint("TOPRIGHT", -2, -6);
@@ -250,9 +221,6 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
 		d:SetPoint("TOPLEFT", sourceX, -7);
         f.SourceTypeButton = bindTextTooltip(f, d, function() return d:GetText() end);
 
-        local dl = f:CreateFontString(nil, nil, "GameFontNormalSmall");
-        dl:SetTextColor(.9, .9, .9);
-
         local function showSourceButtons(items, text, isSpell)
             local itemSize = sourceIconSize(#items);
             local previous;
@@ -327,11 +295,34 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         local rightInset = iconCount > 0 and (46 + iconCount * iconSize + (iconCount - 1) * 12) or 32;
         local sourceWidth = math.max(1, rowWidth - sourceX - rightInset);
         d:SetWidth(sourceWidth);
-        dl:SetWidth(sourceWidth);
-        dl:SetWordWrap(false);
-        dl:SetNonSpaceWrap(false);
+        local sourceText = {};
+        f.SourceLines = {};
+        local sourceButtons = {};
+        for index = 1, sourceLineCount do
+            local line = f:CreateFontString(nil, nil, "GameFontNormalSmall");
+            line:SetTextColor(.9, .9, .9);
+            line:SetWidth(sourceWidth);
+            line:SetJustifyH("LEFT");
+            line:SetWordWrap(false);
+            line:SetNonSpaceWrap(false);
+            line:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -4 - (index - 1) * 11);
+            f.SourceLines[index] = line;
+            sourceButtons[index] = bindTextTooltip(f, line, function() return table.concat(sourceText, "\n") end);
+        end
+        f.SourceTextButton = sourceButtons[1];
         local function renderSource()
-            printItemSource(specItemSource, dl, printNumber, hiddenLocations);
+            sourceText = formatItemSources(specItemSource, printNumber, hiddenLocations);
+            for index, line in ipairs(f.SourceLines) do
+                local text = sourceText[index];
+                line:SetText(text or "");
+                if text then
+                    line:Show();
+                    sourceButtons[index]:Show();
+                else
+                    line:Hide();
+                    sourceButtons[index]:Hide();
+                end
+            end
         end
 
         if specItemSource.SourceType == LBIS.L["Tier Token"] then
@@ -363,7 +354,6 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
             end
         end
         renderSource();
-        dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -4);
         f.WatchQuestSource = function()
             LBIS:WatchQuestSource(specItemSource, f, function()
                 if f.SpecItem.Id == specItem.Id then
@@ -372,17 +362,8 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
             end);
         end;
         f.WatchQuestSource();
-        dl:SetJustifyH("LEFT");
-        f.SourceTextButton = bindTextTooltip(f, dl, function() return dl:GetText() end);
     end);
 
-    -- even if we are reusing, it may not be in the same order
-    local _, count = string.gsub(specItemSource.Source, "~", "")
-    if count > 1 then
-        count = count - 1;
-    else 
-        count = 0;
-    end
-    return (46 + (count * 10));
+    return 46 + math.max(0, sourceLineCount - 2) * 11;
 end
 
