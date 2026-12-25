@@ -13,6 +13,26 @@ assertSourceCaption("Profession", "0", "2", "Localized skill:")
 SKILL = nil
 assertSourceCaption("Profession", "0", "2", "Skill:")
 
+local start = #fontStrings
+local originalGetItemInfo = LBIS.GetItemInfo
+function LBIS:GetItemInfo(id, callback)
+	callback({ Id = id, Link = "|cffa335ee[Item]|r", Type = "Armor", Texture = "icon" })
+end
+LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" },
+	{ SourceType = "Quest", Source = "A quest", SourceNumber = "0", SourceLocation = "A zone" })
+local itemName, sourceType, sourceDetails
+for index = start + 1, #fontStrings do
+	local text = fontStrings[index]
+	if text.text == "|cffa335eeItem|r" then itemName = text end
+	if text.text == "|cFFFFB38AQuest" then sourceType = text end
+	if text.text == "A quest - A zone" then sourceDetails = text end
+end
+assert(itemName and not rawget(itemName, "textColor") and sourceType and sourceDetails
+	and sourceDetails.textColor[1] == .9 and sourceDetails.textColor[2] == .9
+	and sourceDetails.textColor[3] == .9,
+	"source details must be neutral without overriding item rarity colors")
+LBIS.GetItemInfo = originalGetItemInfo
+
 local sourceTooltips = {}
 function LBIS:SetTooltipOnButton(_, item, isSpell, description)
 	if description then table.insert(sourceTooltips, { id = item.Id, isSpell = isSpell, text = description }) end
@@ -191,7 +211,7 @@ for key, expected in pairs({
 }) do
 	assert(LBIS:GetSourceTypeDisplay(key) == expected, "source type must use the client translation")
 end
-assertSourceCaption("Saved drop~Quest", "0", "", "|cFF7727FFClient drop|cFFFFD100/|cFFFFEF27Client quest")
+assertSourceCaption("Saved drop~Quest", "0", "", "|cFF7727FFClient drop|cFFCCCCCC/|cFFFFB38AClient quest")
 local selectedSource
 local dropdown = LBIS:CreateDropdown({
 	parent = {}, title = "", items = { "Saved drop", "Quest" }, defaultVal = "Saved drop",

@@ -1,10 +1,21 @@
 return function()
 	local frames, lines, fontStrings = {}, {}, {}
 	local function widget()
-		local frame = { points = {}, scripts = {}, showCount = 0, visible = true }
+		local frame = { points = {}, scripts = {}, showCount = 0, visible = true, RowHighlight = false }
 		function frame:SetPoint(point, ...) self.points[point] = { ... } end
 		function frame:SetScript(name, callback) self.scripts[name] = callback end
+		function frame:HookScript(name, callback)
+			local previous = self.scripts[name]
+			self.scripts[name] = function(...)
+				if previous then previous(...) end
+				callback(...)
+			end
+		end
 		function frame:SetText(text) self.text = text end
+		function frame:SetTextColor(...) self.textColor = { ... } end
+		function frame:SetWordWrap(value) self.wordWrap = value end
+		function frame:SetNonSpaceWrap(value) self.nonSpaceWrap = value end
+		function frame:SetColorTexture(...) self.color = { ... } end
 		function frame:GetStringWidth() return (utf8.len(self.text or "") or 0) * 7 end
 		function frame:SetDefaultText(text) self.defaultText = text end
 		function frame:SetSelectionTranslator(translator) self.translator = translator end
@@ -15,8 +26,8 @@ return function()
 		function frame:Show() self.visible = true; self.showCount = (self.showCount or 0) + 1 end
 		function frame:Hide() self.visible = false end
 		function frame:GetName() return self.name end
-		function frame:GetWidth() return self.width or 775 end
-		function frame:GetHeight() return self.height or 500 end
+		function frame:GetWidth() return rawget(self, "width") or 775 end
+		function frame:GetHeight() return rawget(self, "height") or 500 end
 		function frame:GetFrameLevel() return 1 end
 		function frame:CreateFontString()
 			local fontString = widget()

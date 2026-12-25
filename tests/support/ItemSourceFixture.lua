@@ -31,6 +31,9 @@ return function(state)
 	dofile("LoonBestInSlot/Core/Common.lua")
 	dofile("LoonBestInSlot/UI/BrowserFilters.lua")
 	dofile("LoonBestInSlot/UI/ItemRow.lua")
+	if not LBIS.BrowserWindow.BindRowHover then
+		function LBIS.BrowserWindow:BindRowHover() end
+	end
 	GameTooltip = { IsShown = function() return false end }
 	LBIS.UserItems = {}
 	LBIS.BrowserWindow.Window.ScrollFrame = widget()

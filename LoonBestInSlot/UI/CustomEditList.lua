@@ -30,6 +30,7 @@ local function assignItemsToFrame(f, itemList)
                 if buttons.ItemId ~= item.Id then return end
                 buttons.ItemButton:SetNormalTexture(info.Texture);
                 LBIS:SetTooltipOnButton(buttons.ItemButton, info);
+                LBIS.BrowserWindow:BindRowHover(f, buttons.ItemButton);
             end);
             buttons.RankText:SetText(item.Rank);
             buttons:ShowButtons();
@@ -96,6 +97,7 @@ local function createCustomRow(f, slot, itemList, onChange)
             end
         end
     );
+    LBIS.BrowserWindow:BindRowHover(f, eb);
 
     assignItemsToFrame(f, itemList);
 

@@ -90,6 +90,7 @@ local window = {
 	Container = widget(), ScrollFrame = widget(),
 }
 LBIS.BrowserWindow = { Window = window }
+function LBIS.BrowserWindow:BindRowHover() end
 function LBIS.BrowserWindow:UpdateItemsForSpec(callback) callback(0) end
 function LBIS.BrowserWindow:CreateItemRow(slot, items, name, point, create, update)
 	local row = cachedRows[name]

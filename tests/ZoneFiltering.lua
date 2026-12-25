@@ -97,18 +97,53 @@ LBIS.EnchantSources = { [123] = {
 	Name = "Enchant", DesignId = "99999", TextureId = "", Source = "Source", SourceLocation = LBIS.Z["Alcaz Prison"],
 } }
 function LBIS.BrowserWindow:UpdateItemsForSpec(update) update(0) end
+local enchantRow, enchantRowHeight
 function LBIS.BrowserWindow:CreateItemRow(item, source, _, point, create)
-	create(widget(), item, source)
+	enchantRow = widget()
+	enchantRowHeight = create(enchantRow, item, source)
 	return point
 end
 for _, design in ipairs({ "99999", "2" }) do
 	LBIS.EnchantSources[123].DesignId = design
 	local start = #fontStrings
 	LBIS.EnchantList:UpdateItems()
-	local found
+	local found, sourceText, enchantName, slotText
 	for index = start + 1, #fontStrings do
-		if fontStrings[index].text == "Client Alcaz" then found = true end
+		if fontStrings[index].text == "Client Alcaz" then found = fontStrings[index] end
+		if fontStrings[index].text == "Source" then sourceText = fontStrings[index] end
+		if fontStrings[index].text == "Spell" then enchantName = fontStrings[index] end
+		if fontStrings[index].text == "Head" then slotText = fontStrings[index] end
 	end
-	assert(found, "enchant locations must use client area names with and without a design item")
+	assert(found and sourceText and enchantName and slotText
+		and sourceText.textColor[1] > found.textColor[1] and found.textColor[1] >= .9
+		and slotText.textColor[1] > slotText.textColor[2] and slotText.textColor[2] > slotText.textColor[3]
+		and sourceText.textColor[1] > sourceText.textColor[2] and sourceText.textColor[2] > sourceText.textColor[3],
+		"enchant slots and sources must use readable warm accents with or without a design item")
+	local icon = enchantName.points.LEFT[1]
+	assert(slotText.points.LEFT[1] == enchantRow and slotText.points.LEFT[3] == 6
+		and slotText.width == 86 and icon.points.TOPLEFT[2] == 100
+		and enchantName.points.LEFT[2] == "RIGHT" and enchantName.points.LEFT[3] == 6
+		and enchantName.width == LBIS.BrowserWindow.Window.ScrollFrame:GetWidth() * .6 - 150
+		and enchantRowHeight == 46,
+		"slot and enchant content must occupy distinct columns without changing row height")
+	if design == "99999" then
+		assert(sourceText.points.TOPLEFT[1] == LBIS.BrowserWindow.Window.ScrollFrame:GetWidth() * .6)
+	else
+		assert(sourceText.points.TOPLEFT[1].points.TOPLEFT[1] == LBIS.BrowserWindow.Window.ScrollFrame:GetWidth() * .6)
+	end
 end
+local longName = "Enchant Gloves - A Longer Localized Enchantment Name"
+LBIS.EnchantsBySpecAndId.FireMage[123].Slot = "Head~Chest~Hands"
+function LBIS:GetSpellInfo(id, callback) callback({ Id = id, Name = longName, Texture = "icon" }) end
+local start = #fontStrings
+LBIS.EnchantList:UpdateItems()
+local fullName, fullSlots
+for index = start + 1, #fontStrings do
+	if fontStrings[index].text == longName then fullName = fontStrings[index] end
+	if fontStrings[index].text == "Head/Chest/Hands" then fullSlots = fontStrings[index] end
+end
+assert(fullName and fullSlots and fullName.wordWrap and fullName.nonSpaceWrap
+	and fullSlots.wordWrap and fullSlots.nonSpaceWrap
+	and not rawget(fullName, "height") and not rawget(fullSlots, "height"),
+	"long enchant names and multi-slot labels must retain their text and be able to wrap")
 print("Zone filtering and enchant source checks passed")

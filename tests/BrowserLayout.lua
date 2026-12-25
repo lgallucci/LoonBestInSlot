@@ -16,7 +16,8 @@ assert(dropdowns[1].options.actionItems[1].text == LBIS.UIText.CreateCustomSpec)
 local scrollTop = frames.ScrollFrame.points.TOPLEFT[2]
 local headers = LBIS.BrowserWindow.Window.ColumnHeaders
 assert(headers.visible and headers.height == 15 and headers.Item.text == LBIS.UIText.Items
-	and headers.Source.text == LBIS.UIText.SourceLabel and headers.Status.text == LBIS.UIText.StatusHeader,
+	and headers.Source.text == LBIS.UIText.SourceLabel and headers.Status.text == LBIS.UIText.StatusHeader
+	and not headers.Slot.visible,
 	"the item list must have a compact, localized heading strip")
 assert(headers.Item.points.TOPLEFT[1] == 36 and headers.Source.points.TOPLEFT[1] == headers
 	and headers.Source.points.TOPLEFT[2] == "TOP" and headers.Status.points.TOPRIGHT[1] == -2,
@@ -79,6 +80,31 @@ LBIS.BrowserWindow:CreateItemRow({}, {}, "CustomSpecRow", 0, createRow)
 LBIS.BrowserWindow.CreateCustomSpecCallback("Mage", "Personal")
 LBIS.BrowserWindow:CreateItemRow({}, {}, "CustomSpecRow", 0, createRow)
 assert(rowsCreated == 1, "reselecting a custom spec must preserve its cached rows")
+local row = frames.CustomSpecRow
+assert(not row.RowHighlight.visible and row.RowHighlight.color[4] > 0 and row.RowHighlight.color[4] <= .1,
+	"rows must start with a subtle hidden highlight")
+row.scripts.OnEnter(row)
+assert(row.RowHighlight.visible, "entering a row must show its highlight")
+row.scripts.OnLeave(row)
+assert(not row.RowHighlight.visible, "leaving a row must hide its highlight")
+local child, entered, left = state.widget(), false, false
+child:SetScript("OnEnter", function() entered = true end)
+child:SetScript("OnLeave", function() left = true end)
+LBIS.BrowserWindow:BindRowHover(row, child)
+child.scripts.OnEnter(child)
+assert(entered and row.RowHighlight.visible, "child controls must retain their handler and highlight their row")
+child.scripts.OnLeave(child)
+assert(left and not row.RowHighlight.visible, "leaving a child must retain its handler and clear the highlight")
+row.scripts.OnEnter(row)
+row.scripts.OnHide(row)
+assert(not row.RowHighlight.visible, "hidden cached rows must not retain their highlight")
+local itemDivider = lines[#lines]
+LBISSettings.OpenTab = "EnchantList"
+LBIS.BrowserWindow:CreateItemRow({}, {}, "EnchantColorRow", 0, createRow)
+local enchantDivider = lines[#lines]
+assert(enchantDivider.color[4] < itemDivider.color[4] and enchantDivider.color[4] > 0,
+	"enchant row dividers must remain visible but quieter than item dividers")
+LBISSettings.OpenTab = "ItemList"
 createSpec.func()
 LBISSettings.SelectedGearSet = "PreRaid"
 StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = { GetText = function() return "Fire" end } }, state.popup.data)
@@ -141,6 +167,20 @@ for _, tab in ipairs({ "EnchantList", "CustomEditList", "ItemList" }) do
 		assert(headers.Item.text == (tab == "ItemList" and LBIS.UIText.Items or LBIS.UIText.Enchants)
 			and headers.Status.visible == (tab == "ItemList"),
 			"headings must match the selected list")
+		if tab == "EnchantList" then
+			assert(headers.Slot.visible and headers.Slot.text == LBIS.UIText.SlotLabel
+				and headers.Item.points.TOPLEFT[1] == 100
+				and headers.Source.points.TOPLEFT[1] == headers
+				and headers.Source.points.TOPLEFT[2] == frames.ScrollFrame:GetWidth() * .6
+				and headers.Slot:GetStringWidth() <= 94
+				and headers.Item:GetStringWidth() < frames.ScrollFrame:GetWidth() * .6 - 100
+				and headers.Source:GetStringWidth() < frames.ScrollFrame:GetWidth() * .4,
+				"enchant headings must align with the separate slot, enchant and source columns")
+		else
+			assert(not headers.Slot.visible and headers.Item.points.TOPLEFT[1] == 36
+				and headers.Source.points.TOPLEFT[2] == "TOP",
+				"switching back must restore the item headings")
+		end
 	end
 end
 

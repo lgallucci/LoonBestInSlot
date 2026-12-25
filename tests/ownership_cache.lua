@@ -28,6 +28,13 @@ CreateFrame = function(_, name, parent)
     local frame = { name = name, shown = true, scripts = {} }
     function frame:RegisterEvent() end
     function frame:SetScript(script, handler) self.scripts[script] = handler; if script == "OnEvent" then self.handler = handler end end
+    function frame:HookScript(script, callback)
+        local previous = self.scripts[script]
+        self.scripts[script] = function(...)
+            if previous then previous(...) end
+            callback(...)
+        end
+    end
     function frame:EnableMouse() end
     function frame:GetName() return self.name end
     function frame:IsShown() return self.shown end
@@ -42,6 +49,8 @@ CreateFrame = function(_, name, parent)
         function texture:SetSize() end
         function texture:SetPoint() end
         function texture:SetTexture(value) self.texture = value end
+        function texture:SetAllPoints() end
+        function texture:SetColorTexture() end
         function texture:Show() self.shown = true end
         function texture:Hide() self.shown = false end
         self.texture = texture
@@ -103,10 +112,12 @@ assert(pending and not row.texture.shown and not row.OwnershipButton.shown,
 local function assertOwnershipTooltip(expected)
     local button = row.OwnershipButton
     button.scripts.OnEnter(button)
-    assert(button.shown and GameTooltip.shown and GameTooltip.owner == button and GameTooltip.text == expected,
-        "ownership icon must explain its current state")
+    assert(button.shown and GameTooltip.shown and GameTooltip.owner == button and GameTooltip.text == expected
+        and row.RowHighlight.shown,
+        "ownership icon must explain its current state and highlight its row")
     button.scripts.OnLeave(button)
-    assert(not GameTooltip.shown, "ownership tooltip must close on mouse leave")
+    assert(not GameTooltip.shown and not row.RowHighlight.shown,
+        "ownership tooltip and row highlight must close on mouse leave")
 end
 
 equipped.WRISTSLOT = link(227017)

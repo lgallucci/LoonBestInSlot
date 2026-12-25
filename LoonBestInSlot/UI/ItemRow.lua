@@ -84,7 +84,7 @@ local function createSourceTypeText(specItemSource)
         elseif sourceType == LBIS.L["Reputation"] then
             return "|cFF23E4C4";
         elseif sourceType == LBIS.L["Quest"] then
-            return "|cFFFFEF27";
+            return "|cFFFFB38A";
         elseif sourceType == LBIS.L["Dungeon Token"] then
             return "|cFFFF276D";
         elseif sourceType == LBIS.L["Tier Token"] then
@@ -110,7 +110,7 @@ local function createSourceTypeText(specItemSource)
 
     if sourceType2 ~= nil then
         dtColor = getSourceColor(sourceType2);
-        text = text.."|cFFFFD100/"..dtColor..LBIS:GetSourceTypeDisplay(sourceType2);
+        text = text.."|cFFCCCCCC/"..dtColor..LBIS:GetSourceTypeDisplay(sourceType2);
     end
 	return text;
 end
@@ -161,6 +161,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         end
     end);
     f.OwnershipButton:SetScript("OnLeave", function() GameTooltip:Hide() end);
+    LBIS.BrowserWindow:BindRowHover(f, f.OwnershipButton);
     LBIS:UpdateItemOwnership(f);
 
     LBIS:GetItemInfo(specItem.Id, function(item)
@@ -179,6 +180,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         b:SetPoint("TOPLEFT", f, 2, -5);
 
         LBIS:SetTooltipOnButton(b, item);
+        LBIS.BrowserWindow:BindRowHover(f, b);
 
         local t = f:CreateFontString(nil, nil, "GameFontNormal");
         t:SetText((item.Link or item.Name):gsub("[%[%]]", ""));
@@ -206,6 +208,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
 		d:SetPoint("TOPLEFT", (window.ScrollFrame:GetWidth() / 2), -5);
 
         local dl = f:CreateFontString(nil, nil, "GameFontNormalSmall");
+        dl:SetTextColor(.9, .9, .9);
 
         local function showSourceButtons(items, text, isSpell)
             local itemSize = #items > 1 and 22 or 28;
@@ -218,6 +221,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
                 texture:SetTexture(sourceItem.Texture);
                 if previous then
                     local plus = f:CreateFontString(nil, nil, "GameFontNormalSmall");
+                    plus:SetTextColor(.9, .9, .9);
                     plus:SetText("+");
                     plus:SetPoint("RIGHT", previous, "LEFT", -1, 0);
                     button:SetPoint("RIGHT", plus, "LEFT", -1, 0);
@@ -226,6 +230,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
                 end
                 LBIS:SetTooltipOnButton(button, sourceItem, isSpell,
                     isSpell and LBIS.UIText.ProfessionSourceHelp or LBIS.UIText.ItemSourceHelp);
+                LBIS.BrowserWindow:BindRowHover(f, button);
                 previous = button;
             end
             local label = f:CreateFontString(nil, nil, "GameFontNormalSmall");

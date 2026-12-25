@@ -78,6 +78,12 @@ function LBIS:InitializeUI()
     end
 end
 
+function LBIS.BrowserWindow:BindRowHover(row, child)
+    if not row.RowHighlight then return end
+    child:HookScript("OnEnter", function() row.RowHighlight:Show() end);
+    child:HookScript("OnLeave", function() row.RowHighlight:Hide() end);
+end
+
 function LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, frameName, point, rowFunc, updateFunc)
     local window = LBIS.BrowserWindow.Window;
     local spacing = 1;
@@ -96,11 +102,23 @@ function LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, frameName, p
 
     if not reusing then        
         f = CreateFrame("Frame", frameName, window.Container);
+        f.RowHighlight = f:CreateTexture(nil, "BACKGROUND", nil, -1);
+        f.RowHighlight:SetAllPoints(f);
+        f.RowHighlight:SetColorTexture(1, 1, 1, 0.06);
+        f.RowHighlight:Hide();
+        f:EnableMouse(true);
+        f:SetScript("OnEnter", function() f.RowHighlight:Show() end);
+        f:SetScript("OnLeave", function() f.RowHighlight:Hide() end);
+        f:SetScript("OnHide", function() f.RowHighlight:Hide() end);
 
         local rowHeight = rowFunc(f, specItem, specItemSource);
         
         local l = f:CreateLine();
-        l:SetColorTexture(1,1,1,0.5);
+        if LBISSettings.OpenTab == "EnchantList" then
+            l:SetColorTexture(1, .9, .75, .25);
+        else
+            l:SetColorTexture(1,1,1,0.5);
+        end
         l:SetThickness(1);
         l:SetStartPoint("BOTTOMLEFT",5, 0);
         l:SetEndPoint("BOTTOMRIGHT",-5, 0);

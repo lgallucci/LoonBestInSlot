@@ -35,6 +35,7 @@ local function createItemRow(f, specEnchant, specEnchantSource)
 
     LBIS:GetSpellInfo(specEnchant.Id, function(item)
         local window = LBIS.BrowserWindow.Window;
+        local sourceX = window.ScrollFrame:GetWidth() * .6;
 
         local b = CreateFrame("Button", nil, f);
         b:SetSize(32, 32);
@@ -49,18 +50,28 @@ local function createItemRow(f, specEnchant, specEnchantSource)
             bt:SetTexture(item.Texture);
         end
 
-        b:SetPoint("TOPLEFT", f, 2, -5);
+        b:SetPoint("TOPLEFT", f, 100, -5);
 
         LBIS:SetTooltipOnButton(b, item, true);
+        LBIS.BrowserWindow:BindRowHover(f, b);
 
         local t = f:CreateFontString(nil, nil, "GameFontNormal");
+        t:SetTextColor(.98, .94, .87);
         t:SetText((item.Link or item.Name):gsub("[%[%]]", ""));
-        t:SetPoint("TOPLEFT", b, "TOPRIGHT", 2, -2);
+        t:SetWidth(sourceX - 150);
+        t:SetJustifyH("LEFT");
+        t:SetWordWrap(true);
+        t:SetNonSpaceWrap(true);
+        t:SetPoint("LEFT", b, "RIGHT", 6, 0);
 
         local st = f:CreateFontString(nil, nil,"GameFontNormalSmall");
-        st:SetTextColor(.6, .6, .6);
+        st:SetTextColor(1, .73, .4);
         st:SetText(specEnchant.Slot:gsub("~", "/"));
-        st:SetPoint("BOTTOMLEFT", b, "BOTTOMRIGHT", 2, 2);
+        st:SetWidth(86);
+        st:SetJustifyH("LEFT");
+        st:SetWordWrap(true);
+        st:SetNonSpaceWrap(true);
+        st:SetPoint("LEFT", f, "LEFT", 6, 0);
         
         if tonumber(specEnchantSource.DesignId) > 0 and tonumber(specEnchantSource.DesignId) < 99999 then
             LBIS:GetItemInfo(tonumber(specEnchantSource.DesignId), function(designItem)
@@ -74,28 +85,38 @@ local function createItemRow(f, specEnchant, specEnchantSource)
                 local bt2 = b2:CreateTexture();
                 bt2:SetAllPoints();
                 bt2:SetTexture(designItem.Texture);
-                b2:SetPoint("TOPLEFT", (window.ScrollFrame:GetWidth() / 2), -5);
+                b2:SetPoint("TOPLEFT", sourceX, -5);
 
                 LBIS:SetTooltipOnButton(b2, designItem);
+                LBIS.BrowserWindow:BindRowHover(f, b2);
 
                 local d = f:CreateFontString(nil, nil, "GameFontNormal");
+                d:SetTextColor(.96, .76, .53);
                 d:SetText(specEnchantSource.Source);
                 d:SetJustifyH("LEFT");
+                d:SetWidth(window.ScrollFrame:GetWidth() - sourceX - 39);
                 d:SetPoint("TOPLEFT", b2, "TOPRIGHT", 2, -2);
 
                 local dl = f:CreateFontString(nil, nil, "GameFontNormalSmall");
+                dl:SetTextColor(.9, .88, .85);
                 dl:SetText(specEnchantSource.SourceLocation);
+                dl:SetWidth(window.ScrollFrame:GetWidth() - sourceX - 39);
+                dl:SetJustifyH("LEFT");
                 dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
             end);
         else
             local d = f:CreateFontString(nil, nil, "GameFontNormal");
+            d:SetTextColor(.96, .76, .53);
             d:SetText(specEnchantSource.Source);
             d:SetJustifyH("LEFT");
-            d:SetWidth(window.ScrollFrame:GetWidth() / 2);
-            d:SetPoint("TOPLEFT", (window.ScrollFrame:GetWidth() / 2), -5);
+            d:SetWidth(window.ScrollFrame:GetWidth() - sourceX - 5);
+            d:SetPoint("TOPLEFT", sourceX, -5);
 
             local dl = f:CreateFontString(nil, nil, "GameFontNormalSmall");
+            dl:SetTextColor(.9, .88, .85);
             dl:SetText(specEnchantSource.SourceLocation);
+            dl:SetWidth(window.ScrollFrame:GetWidth() - sourceX - 5);
+            dl:SetJustifyH("LEFT");
             dl:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -5);
         end
     end);
