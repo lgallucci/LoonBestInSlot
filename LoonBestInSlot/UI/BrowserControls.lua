@@ -197,12 +197,35 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
     local lineTop = itemTab and -92 or -75;
     topLine:SetStartPoint("TOPLEFT", 10, lineTop);
     topLine:SetEndPoint("TOPRIGHT", -25, lineTop);
+    local headers = window.ColumnHeaders;
+    headers:ClearAllPoints();
+    headers:SetPoint("TOPLEFT", window, 10, lineTop - 1);
+    headers:SetPoint("TOPRIGHT", window, -25, lineTop - 1);
+    if editing then
+        headers:Hide();
+    else
+        headers.Item:SetText(itemTab and LBIS.UIText.Items or LBIS.UIText.Enchants);
+        if itemTab then headers.Status:Show() else headers.Status:Hide() end
+        headers:Show();
+    end
     scrollframe:ClearAllPoints();
-    scrollframe:SetPoint("TOPLEFT", 10, lineTop - 1);
+    scrollframe:SetPoint("TOPLEFT", 10, lineTop - (editing and 1 or 16));
     scrollframe:SetPoint("BOTTOMRIGHT", -25, 10);
 end
 
 function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureSpecCache)
+    local headers = CreateFrame("Frame", nil, window);
+    headers:SetHeight(15);
+    headers.Item = headers:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
+    headers.Item:SetPoint("TOPLEFT", 36, -1);
+    headers.Source = headers:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
+    headers.Source:SetPoint("TOPLEFT", headers, "TOP", 0, -1);
+    headers.Source:SetText(LBIS.UIText.SourceLabel);
+    headers.Status = headers:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
+    headers.Status:SetPoint("TOPRIGHT", -2, -1);
+    headers.Status:SetText(LBIS.UIText.StatusHeader);
+    window.ColumnHeaders = headers;
+
     local function selectSpec(name)
         if LBISSettings.SelectedSpec ~= name then
             LBISSettings.SelectedGearSet = LBIS.L["All"];

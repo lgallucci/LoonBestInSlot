@@ -22,6 +22,12 @@ if GetLocale() == "zhTW" then
     UI.RankLabel = "排名：";
     UI.SourceLabel = "來源：";
     UI.ZoneLabel = "區域：";
+    UI.StatusHeader = "狀態";
+    UI.OwnershipEquipped = "已裝備";
+    UI.OwnershipBags = "在背包中";
+    UI.OwnershipBank = "在銀行中（上次掃描）";
+    UI.ProfessionSourceHelp = "用於製作此物品的專業技能。";
+    UI.ItemSourceHelp = "用於取得此物品的物品。";
     UI.SearchItemsPrompt = "搜尋要加入%s清單的物品：";
     UI.PressTab = "按 Tab 變更選取項目";
     UI.Previous = "上一頁";

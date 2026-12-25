@@ -13,6 +13,39 @@ assertSourceCaption("Profession", "0", "2", "Localized skill:")
 SKILL = nil
 assertSourceCaption("Profession", "0", "2", "Skill:")
 
+local sourceTooltips = {}
+function LBIS:SetTooltipOnButton(_, item, isSpell, description)
+	if description then table.insert(sourceTooltips, { id = item.Id, isSpell = isSpell, text = description }) end
+end
+LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" },
+	{ SourceType = "Profession", Source = "Tailoring", SourceNumber = "0", SourceLocation = "2" })
+LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" },
+	{ SourceType = "Tier Token", Source = "Token", SourceNumber = "3", SourceLocation = "" })
+assert(sourceTooltips[1].id == 2 and sourceTooltips[1].isSpell
+	and sourceTooltips[1].text == LBIS.UIText.ProfessionSourceHelp
+	and sourceTooltips[2].id == 3 and not sourceTooltips[2].isSpell
+	and sourceTooltips[2].text == LBIS.UIText.ItemSourceHelp,
+	"profession and item source icons must explain their purpose")
+
+local tooltip = { lines = {} }
+function tooltip:SetOwner(owner) self.owner = owner end
+function tooltip:SetSpellByID(id) self.spellId = id end
+function tooltip:AddLine(text) table.insert(self.lines, text) end
+function tooltip:Show() self.shown = true end
+function tooltip:Hide() self.shown = false end
+function tooltip:IsShown() return self.shown end
+function tooltip:IsOwned(owner) return self.owner == owner end
+GameTooltip, UIParent = tooltip, {}
+IsShiftKeyDown = function() return false end
+local spellButton = widget()
+state.setTooltipOnButton(LBIS, spellButton, { Id = 2 }, true, LBIS.UIText.ProfessionSourceHelp)
+spellButton.scripts.OnEnter(spellButton)
+assert(tooltip.owner == spellButton and tooltip.spellId == 2 and tooltip.shown
+	and tooltip.lines[2] == LBIS.UIText.ProfessionSourceHelp,
+	"the profession explanation must be added to the existing spell tooltip")
+spellButton.scripts.OnLeave(spellButton)
+assert(not tooltip.shown, "the source tooltip must close on mouse leave")
+
 local function assertProfessionSources(source, expectedText, expectedIds)
 	local start = #fontStrings
 	local oldGetSpellInfo, oldTooltip = LBIS.GetSpellInfo, LBIS.SetTooltipOnButton
@@ -21,8 +54,11 @@ local function assertProfessionSources(source, expectedText, expectedIds)
 		table.insert(requested, id)
 		callbacks[id] = callback
 	end
-	function LBIS:SetTooltipOnButton(_, item, isSpell)
-		if isSpell then table.insert(shown, item.Id) end
+	function LBIS:SetTooltipOnButton(_, item, isSpell, description)
+		if isSpell then
+			assert(description == LBIS.UIText.ProfessionSourceHelp)
+			table.insert(shown, item.Id)
+		end
 	end
 	LBIS.CreateItemRow(widget(), { Id = 1, Slot = "Head", Bis = "BIS" }, source)
 	assert(#requested == #expectedIds, "each distinct profession skill must be requested once")
@@ -69,9 +105,9 @@ LBIS.L["Enchanting (300)"] = nil
 
 local createFrame = CreateFrame
 local questEventFrame
-CreateFrame = function(frameType, name, ...)
-	local frame = createFrame(frameType, name, ...)
-	if frameType == "Frame" and not name then questEventFrame = frame end
+CreateFrame = function(frameType, name, parent, ...)
+	local frame = createFrame(frameType, name, parent, ...)
+	if frameType == "Frame" and not name and not parent then questEventFrame = frame end
 	return frame
 end
 local titles, requests = {}, {}

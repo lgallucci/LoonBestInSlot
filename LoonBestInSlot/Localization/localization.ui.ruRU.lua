@@ -22,6 +22,12 @@ if GetLocale() == "ruRU" then
     UI.RankLabel = "Ранг:";
     UI.SourceLabel = "Источник:";
     UI.ZoneLabel = "Зона:";
+    UI.StatusHeader = "Статус";
+    UI.OwnershipEquipped = "Надето";
+    UI.OwnershipBags = "В ваших сумках";
+    UI.OwnershipBank = "В вашем банке (по последней проверке)";
+    UI.ProfessionSourceHelp = "Профессиональный навык для создания этого предмета.";
+    UI.ItemSourceHelp = "Предмет, необходимый для получения этого предмета.";
     UI.SearchItemsPrompt = "Поиск предметов для списка %s:";
     UI.PressTab = "Нажмите Tab, чтобы изменить выбор";
     UI.Previous = "Назад";

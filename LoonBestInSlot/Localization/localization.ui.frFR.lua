@@ -22,6 +22,12 @@ if GetLocale() == "frFR" then
     UI.RankLabel = "Rang :";
     UI.SourceLabel = "Source :";
     UI.ZoneLabel = "Zone :";
+    UI.StatusHeader = "Statut";
+    UI.OwnershipEquipped = "Équipé";
+    UI.OwnershipBags = "Dans vos sacs";
+    UI.OwnershipBank = "Dans votre banque (dernière vérification)";
+    UI.ProfessionSourceHelp = "Compétence de métier utilisée pour créer cet objet.";
+    UI.ItemSourceHelp = "Objet utilisé pour obtenir cet objet.";
     UI.SearchItemsPrompt = "Rechercher des objets à ajouter à la liste %s :";
     UI.PressTab = "Appuyez sur Tab pour changer la sélection";
     UI.Previous = "Précédent";

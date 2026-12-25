@@ -22,6 +22,12 @@ if GetLocale() == "deDE" then
     UI.RankLabel = "Rang:";
     UI.SourceLabel = "Quelle:";
     UI.ZoneLabel = "Gebiet:";
+    UI.StatusHeader = "Status";
+    UI.OwnershipEquipped = "Angelegt";
+    UI.OwnershipBags = "In deinen Taschen";
+    UI.OwnershipBank = "Auf deiner Bank (zuletzt erfasst)";
+    UI.ProfessionSourceHelp = "Berufsfertigkeit zur Herstellung dieses Gegenstands.";
+    UI.ItemSourceHelp = "Gegenstand zum Erhalt dieses Gegenstands.";
     UI.SearchItemsPrompt = "Suche nach Gegenständen für die Liste: %s";
     UI.PressTab = "Tab drücken, um die Auswahl zu ändern";
     UI.Previous = "Zurück";

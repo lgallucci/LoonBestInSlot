@@ -24,10 +24,11 @@ local function link(id)
 end
 
 local eventFrame, row
-CreateFrame = function(_, name)
-    local frame = { name = name, shown = true }
+CreateFrame = function(_, name, parent)
+    local frame = { name = name, shown = true, scripts = {} }
     function frame:RegisterEvent() end
-    function frame:SetScript(_, handler) self.handler = handler end
+    function frame:SetScript(script, handler) self.scripts[script] = handler; if script == "OnEvent" then self.handler = handler end end
+    function frame:EnableMouse() end
     function frame:GetName() return self.name end
     function frame:IsShown() return self.shown end
     function frame:Show() self.shown = true end
@@ -54,7 +55,7 @@ CreateFrame = function(_, name)
             SetEndPoint = function() end,
         }
     end
-    if not name then eventFrame = frame else row = frame end
+    if not name and not parent then eventFrame = frame elseif name then row = frame end
     return frame
 end
 
@@ -87,22 +88,47 @@ LBIS.BrowserWindow.Window = window
 
 local item = { Id = 227017, Slot = "Wrist", Bis = "BIS", SortOrder = 1 }
 local source = { Source = "Test", SourceType = "Drop", SourceLocation = "Test", SourceFaction = "B" }
+GameTooltip = {
+    SetOwner = function(self, owner) self.owner = owner end,
+    SetText = function(self, text) self.text = text end,
+    Show = function(self) self.shown = true end,
+    Hide = function(self) self.shown = false end,
+    IsShown = function(self) return self.shown end,
+    IsOwned = function(self, owner) return self.owner == owner end,
+}
 LBIS.BrowserWindow:CreateItemRow(item, source, "Item_Test_Wrist_227017_1", 0, LBIS.CreateItemRow)
-assert(pending and not row.texture.shown, "unowned item should not show an icon")
+assert(pending and not row.texture.shown and not row.OwnershipButton.shown,
+    "unowned item should not show an icon or hover target")
+
+local function assertOwnershipTooltip(expected)
+    local button = row.OwnershipButton
+    button.scripts.OnEnter(button)
+    assert(button.shown and GameTooltip.shown and GameTooltip.owner == button and GameTooltip.text == expected,
+        "ownership icon must explain its current state")
+    button.scripts.OnLeave(button)
+    assert(not GameTooltip.shown, "ownership tooltip must close on mouse leave")
+end
 
 equipped.WRISTSLOT = link(227017)
 fire("UNIT_INVENTORY_CHANGED", "player")
 assert(LBIS.UserItems[227017] == "player", "equipped item was not detected")
 assert(row.texture.shown and row.texture.texture:match("checkmark%.tga$"), "equipping must update an existing row")
+assertOwnershipTooltip(LBIS.UIText.OwnershipEquipped)
+row.OwnershipButton.scripts.OnEnter(row.OwnershipButton)
 
 equipped.WRISTSLOT = nil
 containers[0] = { link(227017) }
 fire("BAG_UPDATE", 0)
 assert(row.texture.shown and row.texture.texture:match("bag%.tga$"), "moving an item to bags must update its icon")
+assert(GameTooltip.shown and GameTooltip.text == LBIS.UIText.OwnershipBags,
+    "an open ownership tooltip must follow changes to the item location")
+assertOwnershipTooltip(LBIS.UIText.OwnershipBags)
+row.OwnershipButton.scripts.OnEnter(row.OwnershipButton)
 
 containers[0] = nil
 fire("BAG_UPDATE", 0)
-assert(not row.texture.shown, "removing an item must hide its icon")
+assert(not row.texture.shown and not row.OwnershipButton.shown, "removing an item must hide its icon and hover target")
+assert(not GameTooltip.shown, "removing an item must close its ownership tooltip")
 
 equipped.RANGEDSLOT = link(227017)
 fire("UNIT_INVENTORY_CHANGED", "player")
@@ -114,6 +140,7 @@ assert(LBIS.UserItems[227017] == "player", "equipped item must take precedence o
 equipped.RANGEDSLOT = nil
 fire("UNIT_INVENTORY_CHANGED", "player")
 assert(row.texture.texture:match("bank%.tga$"), "bank copy must appear when the equipped item is removed")
+assertOwnershipTooltip(LBIS.UIText.OwnershipBank)
 containers[-1] = nil
 fire("BANKFRAME_CLOSED")
 fire("BAG_UPDATE", 0)

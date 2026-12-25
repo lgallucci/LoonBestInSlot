@@ -1,7 +1,7 @@
 return function()
 	local frames, lines, fontStrings = {}, {}, {}
 	local function widget()
-		local frame = { points = {}, scripts = {}, showCount = 0 }
+		local frame = { points = {}, scripts = {}, showCount = 0, visible = true }
 		function frame:SetPoint(point, ...) self.points[point] = { ... } end
 		function frame:SetScript(name, callback) self.scripts[name] = callback end
 		function frame:SetText(text) self.text = text end
@@ -11,7 +11,9 @@ return function()
 		function frame:SetupMenu(callback) self.setupMenu = callback end
 		function frame:SetSize(width, height) self.width, self.height = width, height end
 		function frame:SetWidth(width) self.width = width end
-		function frame:Show() self.showCount = (self.showCount or 0) + 1 end
+		function frame:SetHeight(height) self.height = height end
+		function frame:Show() self.visible = true; self.showCount = (self.showCount or 0) + 1 end
+		function frame:Hide() self.visible = false end
 		function frame:GetName() return self.name end
 		function frame:GetWidth() return self.width or 775 end
 		function frame:GetHeight() return self.height or 500 end

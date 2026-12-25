@@ -120,15 +120,26 @@ local ownershipTextures = {
     bag = "Interface/AddOns/LoonBestInSlot/Icons/bag.tga",
     bank = "Interface/AddOns/LoonBestInSlot/Icons/bank.tga",
 };
+local ownershipText = {
+    player = "OwnershipEquipped",
+    bag = "OwnershipBags",
+    bank = "OwnershipBank",
+};
 local professionNames = { "Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring" };
 
 function LBIS:UpdateItemOwnership(f)
-    local texture = ownershipTextures[LBIS.UserItems[f.SpecItem.Id]];
+    local ownership = LBIS.UserItems[f.SpecItem.Id];
+    local texture = ownershipTextures[ownership];
+    local tooltipOpen = GameTooltip:IsShown() and GameTooltip:IsOwned(f.OwnershipButton);
     if texture then
         f.OwnershipTexture:SetTexture(texture);
         f.OwnershipTexture:Show();
+        f.OwnershipButton:Show();
+        if tooltipOpen then GameTooltip:SetText(LBIS.UIText[ownershipText[ownership]]) end
     else
         f.OwnershipTexture:Hide();
+        f.OwnershipButton:Hide();
+        if tooltipOpen then GameTooltip:Hide() end
     end
 end
 
@@ -137,6 +148,19 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
     f.OwnershipTexture = f:CreateTexture(nil, "BACKGROUND");
     f.OwnershipTexture:SetSize(24, 24);
     f.OwnershipTexture:SetPoint("TOPRIGHT", -2, -6);
+    f.OwnershipButton = CreateFrame("Frame", nil, f);
+    f.OwnershipButton:SetSize(24, 24);
+    f.OwnershipButton:SetPoint("TOPRIGHT", f, -2, -6);
+    f.OwnershipButton:EnableMouse(true);
+    f.OwnershipButton:SetScript("OnEnter", function(self)
+        local text = ownershipText[LBIS.UserItems[f.SpecItem.Id]];
+        if text then
+            GameTooltip:SetOwner(self, "ANCHOR_LEFT");
+            GameTooltip:SetText(LBIS.UIText[text]);
+            GameTooltip:Show();
+        end
+    end);
+    f.OwnershipButton:SetScript("OnLeave", function() GameTooltip:Hide() end);
     LBIS:UpdateItemOwnership(f);
 
     LBIS:GetItemInfo(specItem.Id, function(item)
@@ -200,7 +224,8 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
                 else
                     button:SetPoint("TOPRIGHT", -40, -16);
                 end
-                LBIS:SetTooltipOnButton(button, sourceItem, isSpell);
+                LBIS:SetTooltipOnButton(button, sourceItem, isSpell,
+                    isSpell and LBIS.UIText.ProfessionSourceHelp or LBIS.UIText.ItemSourceHelp);
                 previous = button;
             end
             local label = f:CreateFontString(nil, nil, "GameFontNormalSmall");

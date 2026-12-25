@@ -22,6 +22,12 @@ if GetLocale() == "koKR" then
     UI.RankLabel = "순위:";
     UI.SourceLabel = "출처:";
     UI.ZoneLabel = "지역:";
+    UI.StatusHeader = "상태";
+    UI.OwnershipEquipped = "장착 중";
+    UI.OwnershipBags = "가방에 있음";
+    UI.OwnershipBank = "은행에 있음 (마지막 확인 기준)";
+    UI.ProfessionSourceHelp = "이 아이템을 만드는 데 사용되는 전문 기술입니다.";
+    UI.ItemSourceHelp = "이 아이템을 얻는 데 사용되는 아이템입니다.";
     UI.SearchItemsPrompt = "%s 목록에 추가할 아이템 검색:";
     UI.PressTab = "Tab을 눌러 선택 변경";
     UI.Previous = "이전";

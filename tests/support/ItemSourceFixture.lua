@@ -31,6 +31,7 @@ return function(state)
 	dofile("LoonBestInSlot/Core/Common.lua")
 	dofile("LoonBestInSlot/UI/BrowserFilters.lua")
 	dofile("LoonBestInSlot/UI/ItemRow.lua")
+	GameTooltip = { IsShown = function() return false end }
 	LBIS.UserItems = {}
 	LBIS.BrowserWindow.Window.ScrollFrame = widget()
 	LBIS.BrowserWindow.Window.ScrollFrame:SetWidth(500)
@@ -40,6 +41,7 @@ return function(state)
 	function LBIS:GetSpellInfo(id, callback)
 		callback({ Id = id, Name = "Spell", Texture = "icon" })
 	end
+	state.setTooltipOnButton = LBIS.SetTooltipOnButton
 	function LBIS:SetTooltipOnButton() end
 	local function assertSourceCaption(sourceType, number, location, expected)
 		local start = #fontStrings

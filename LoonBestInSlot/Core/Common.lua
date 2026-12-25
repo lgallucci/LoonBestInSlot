@@ -128,7 +128,7 @@ function LBIS:CreateDropdown(opts, width)
 end
 
 local itemIsOnEnter = nil;
-function LBIS:SetTooltipOnButton(b, item, isSpell)
+function LBIS:SetTooltipOnButton(b, item, isSpell, description)
 
     b.ItemId = item.Id;
     b.ItemLink = item.Link;
@@ -162,6 +162,10 @@ function LBIS:SetTooltipOnButton(b, item, isSpell)
                 GameTooltip:SetItemByID(b.ItemId);
             else
                 GameTooltip:SetSpellByID(b.ItemId);
+            end
+            if description then
+                GameTooltip:AddLine(" ");
+                GameTooltip:AddLine(description, 1, 1, 1, true);
             end
             GameTooltip:Show();
             itemIsOnEnter = GameTooltip;

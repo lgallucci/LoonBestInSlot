@@ -14,6 +14,16 @@ assert(dropdowns[1].options.title == LBIS.UIText.SpecLabel)
 assert(dropdowns[1].options.actionItems[1].text == LBIS.UIText.CreateCustomSpec)
 
 local scrollTop = frames.ScrollFrame.points.TOPLEFT[2]
+local headers = LBIS.BrowserWindow.Window.ColumnHeaders
+assert(headers.visible and headers.height == 15 and headers.Item.text == LBIS.UIText.Items
+	and headers.Source.text == LBIS.UIText.SourceLabel and headers.Status.text == LBIS.UIText.StatusHeader,
+	"the item list must have a compact, localized heading strip")
+assert(headers.Item.points.TOPLEFT[1] == 36 and headers.Source.points.TOPLEFT[1] == headers
+	and headers.Source.points.TOPLEFT[2] == "TOP" and headers.Status.points.TOPRIGHT[1] == -2,
+	"headings must align with the item, source and ownership columns")
+assert(headers.Item:GetStringWidth() < 775 / 2 - 36
+	and headers.Source:GetStringWidth() + headers.Status:GetStringWidth() < 775 / 2 - 4,
+	"translated headings must fit without overlapping")
 for _, row in ipairs({ { 1, 2, 3 }, { 4, 5, 6 } }) do
 	local previousRight = 0
 	for _, index in ipairs(row) do
@@ -31,8 +41,8 @@ assert(dropdowns[1].points.TOPLEFT[3] == dropdowns[3].points.TOPLEFT[3]
 	"item filters must occupy two rows")
 assert(scrollTop <= dropdowns[4].points.TOPLEFT[3] - 24,
 	"scroll viewer must begin below the second filter row")
-assert(lines[1].start[3] == scrollTop + 1 and lines[1].finish[3] == scrollTop + 1,
-	"the separator must follow the scroll viewer")
+assert(lines[1].start[3] == scrollTop + 16 and lines[1].finish[3] == scrollTop + 16,
+	"the heading strip must fit between the separator and scroll viewer")
 LBISSettings.OpenTab = "ItemList"
 LBISSettings.SelectedGearSet = "PreRaid"
 dropdowns[1].options.changeFunc(dropdowns[1], "Mage: Fire")
@@ -123,8 +133,15 @@ for _, tab in ipairs({ "EnchantList", "CustomEditList", "ItemList" }) do
 	LBISSettings.OpenTab = tab
 	refreshItems(LBIS.BrowserWindow)
 	local lineTop = tab == "ItemList" and -92 or -75
-	assert(frames.ScrollFrame.points.TOPLEFT[2] == lineTop - 1 and lines[1].start[3] == lineTop,
+	assert(frames.ScrollFrame.points.TOPLEFT[2] == lineTop - (tab == "CustomEditList" and 1 or 16)
+		and lines[1].start[3] == lineTop,
 		"the scroll area must stay below the visible filter rows on every tab")
+	assert(headers.visible == (tab ~= "CustomEditList"), "headings must be hidden in the editor")
+	if tab ~= "CustomEditList" then
+		assert(headers.Item.text == (tab == "ItemList" and LBIS.UIText.Items or LBIS.UIText.Enchants)
+			and headers.Status.visible == (tab == "ItemList"),
+			"headings must match the selected list")
+	end
 end
 
 dofile("LoonBestInSlot/UI/NewFeaturesWindow.lua")

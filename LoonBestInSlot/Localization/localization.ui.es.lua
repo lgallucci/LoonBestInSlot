@@ -23,6 +23,12 @@ if locale == "esES" or locale == "esMX" then
     UI.RankLabel = "Rango:";
     UI.SourceLabel = "Fuente:";
     UI.ZoneLabel = "Zona:";
+    UI.StatusHeader = "Estado";
+    UI.OwnershipEquipped = "Equipado";
+    UI.OwnershipBags = "En tus bolsas";
+    UI.OwnershipBank = "En tu banco (última consulta)";
+    UI.ProfessionSourceHelp = "Habilidad de profesión usada para crear este objeto.";
+    UI.ItemSourceHelp = "Objeto usado para obtener este objeto.";
     UI.SearchItemsPrompt = "Busca objetos para añadir a la lista de %s:";
     UI.PressTab = "Pulsa Tab para cambiar la selección";
     UI.Previous = "Anterior";
