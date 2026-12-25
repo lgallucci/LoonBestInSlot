@@ -167,34 +167,120 @@ local function getZoneItems()
     };
 end
 
+local function createFilterButton(parent)
+    local button = CreateFrame("Button", nil, parent, "BackdropTemplate");
+    button:SetBackdrop({
+        bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\Buttons\\WHITE8X8",
+        edgeSize = 1,
+    });
+    local text = button:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall");
+    text:SetPoint("CENTER");
+    button:SetFontString(text);
+    button.Hovered = false;
+    local function updateAppearance(self)
+        if self.Selected then
+            self:SetBackdropColor(.30, .23, .14, .95);
+            self:SetBackdropBorderColor(.75, .58, .34, 1);
+        elseif self.Hovered then
+            self:SetBackdropColor(.22, .19, .15, .95);
+            self:SetBackdropBorderColor(.65, .53, .38, 1);
+        else
+            self:SetBackdropColor(.13, .12, .10, .95);
+            self:SetBackdropBorderColor(.43, .37, .28, 1);
+        end
+    end
+    function button:SetSelected(selected)
+        self.Selected = selected;
+        updateAppearance(self);
+    end
+    button:SetScript("OnEnter", function(self) self.Hovered = true; updateAppearance(self) end);
+    button:SetScript("OnLeave", function(self) self.Hovered = false; updateAppearance(self) end);
+    button:SetSelected(false);
+    return button;
+end
+
+local function bindSelectionTooltip(dropdown, getSelection)
+    dropdown:HookScript("OnEnter", function(self)
+        local selected = getSelection();
+        if selected and selected ~= "" then
+            GameTooltip:SetOwner(self, "ANCHOR_TOP");
+            GameTooltip:SetText(selected, 1, 1, 1, 1, true);
+            GameTooltip:Show();
+        end
+    end);
+    dropdown:HookScript("OnLeave", function(self)
+        if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
+    end);
+end
+
 local function layoutFilters(window, scrollframe, topLine, deleteButton)
     local itemTab = LBISSettings.OpenTab == "ItemList";
     local editing = LBISSettings.OpenTab == "CustomEditList";
-    local firstRow = itemTab and -34 or -40;
+    local expanded = itemTab and window.AdvancedFiltersExpanded;
+    local firstRow = expanded and -34 or -40;
 
-    local function place(dropdown, left, top)
+    local all = LBIS.L["All"];
+    local active = LBISSettings.SelectedRank == "BIS" and 1 or 0;
+    if LBISSettings.SelectedSourceType and LBISSettings.SelectedSourceType ~= all then active = active + 1 end
+    if LBISSettings.SelectedZone and LBISSettings.SelectedZone ~= all then active = active + 1 end
+    local count = active > 0 and (" ("..active..")") or "";
+    window.FiltersButton:SetText(LBIS.UIText.Filters..count..(expanded and " -" or " +"));
+    window.FiltersButton:SetSelected(expanded);
+    if itemTab then
+        window.FiltersButton:Show();
+        window.GearSetDropDown:SetWidth(100);
+        window.SlotDropDown:SetWidth(90);
+        local labels = window.SpecDropDown.Label:GetStringWidth() + window.GearSetDropDown.Label:GetStringWidth()
+            + window.SlotDropDown.Label:GetStringWidth();
+        local available = scrollframe:GetWidth() - 15 - labels - 15 - 18
+            - window.GearSetDropDown:GetWidth() - window.SlotDropDown:GetWidth()
+            - window.FiltersButton:GetWidth() - 5;
+        window.SpecDropDown:SetWidth(math.max(165, math.min(230, available)));
+    else
+        window.FiltersButton:Hide();
+        window.SpecDropDown:SetWidth(230);
+        window.GearSetDropDown:SetWidth(120);
+        window.SlotDropDown:SetWidth(105);
+    end
+
+    local function place(dropdown, left, top, gap)
         local x = left + dropdown.Label:GetStringWidth() + 5;
         dropdown:ClearAllPoints();
         dropdown:SetPoint("TOPLEFT", window, x, top);
-        return x + dropdown:GetWidth() + 12;
+        return x + dropdown:GetWidth() + (gap or 12);
     end
 
-    local nextX = place(window.SpecDropDown, 15, firstRow);
+    local nextX = place(window.SpecDropDown, 15, firstRow, itemTab and 6 or 12);
     deleteButton:ClearAllPoints();
     deleteButton:SetPoint("TOPLEFT", window, nextX, firstRow);
 
     if editing then
         place(window.GearSetDropDown, nextX + deleteButton:GetWidth() + 12, firstRow);
+    elseif itemTab then
+        nextX = place(window.GearSetDropDown, nextX, firstRow, 6);
+        nextX = place(window.SlotDropDown, nextX, firstRow, 6);
+        window.FiltersButton:ClearAllPoints();
+        window.FiltersButton:SetPoint("TOPLEFT", window, nextX, firstRow);
     else
         nextX = place(window.SlotDropDown, nextX, firstRow);
         place(window.GearSetDropDown, nextX, firstRow);
     end
 
-    nextX = place(window.RankDropDown, 15, -62);
+    nextX = place(window.RankFilter, 15, -62);
     nextX = place(window.SourceDropDown, nextX, -62);
-    place(window.RaidDropDown, nextX, -62);
+    local zoneWidth = scrollframe:GetWidth() - nextX - window.RaidDropDown.Label:GetStringWidth()
+        - window.ClearFiltersButton:GetWidth() - 22;
+    window.RaidDropDown:SetWidth(math.max(80, math.min(220, zoneWidth)));
+    nextX = place(window.RaidDropDown, nextX, -62);
+    window.ClearFiltersButton:ClearAllPoints();
+    window.ClearFiltersButton:SetPoint("TOPLEFT", window, nextX, -62);
+    for _, control in ipairs({ window.RankFilter, window.SourceDropDown, window.RaidDropDown, window.ClearFiltersButton }) do
+        if expanded then control:Show() else control:Hide() end
+    end
+    window.RankFilter:SetSelectedValue(LBISSettings.SelectedRank);
 
-    local lineTop = itemTab and -92 or -75;
+    local lineTop = expanded and -92 or -75;
     topLine:SetStartPoint("TOPLEFT", 10, lineTop);
     topLine:SetEndPoint("TOPRIGHT", -25, lineTop);
     local headers = window.ColumnHeaders;
@@ -234,6 +320,7 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
 end
 
 function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureSpecCache)
+    window.AdvancedFiltersExpanded = false;
     local headers = CreateFrame("Frame", nil, window);
     headers:SetHeight(15);
     headers.Slot = headers:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
@@ -292,6 +379,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         end
     }
     window.SpecDropDown = LBIS:CreateDropdown(spec_opts, 230);
+    bindSelectionTooltip(window.SpecDropDown, function() return LBISSettings.SelectedSpec end);
 
     LBIS.BrowserWindow.CreateCustomSpecCallback = function(class, specName, gearSetName)
         local existing = LBIS:GetSpecId(class..": "..specName);
@@ -310,7 +398,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         LBIS.BrowserWindow:RefreshItems();
     end
 
-    local deleteButton = CreateFrame("Button", nil, window, "UIPanelButtonTemplate");
+    local deleteButton = createFilterButton(window);
     deleteButton:SetSize(150, 20);
     deleteButton:SetText(LBIS.UIText.DeleteCustomSpec);
     deleteButton:SetScript("OnClick", function()
@@ -357,7 +445,8 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
             LBIS.BrowserWindow:RefreshItems()
         end
     }
-    window.SlotDropDown = LBIS:CreateDropdown(slot_opts, 115);
+    window.SlotDropDown = LBIS:CreateDropdown(slot_opts, 95);
+    bindSelectionTooltip(window.SlotDropDown, function() return LBISSettings.SelectedSlot end);
 
     local gearset_opts = {
         ['name']='gearset',
@@ -374,7 +463,12 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.GearSetDropDown = LBIS:CreateDropdown(gearset_opts, 140);
+    window.GearSetDropDown = LBIS:CreateDropdown(gearset_opts, 105);
+    bindSelectionTooltip(window.GearSetDropDown, function()
+        local selected = LBISSettings.SelectedGearSet;
+        if LBISSettings.OpenTab == "CustomEditList" then selected = LBISSettings.SelectedEditGearSet end
+        return selected;
+    end);
 
     local gearSetActions = {
         {
@@ -426,18 +520,36 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         window.GearSetDropDown:SetSelectedValue(selected or "");
     end
 
-    local rank_opts = {
-        ['name']='rank',
-        ['parent']=window,
-        ['title']=LBIS.UIText.RankLabel,
-        ['items']= { LBIS.L["All"], "BIS" },
-        ['defaultVal']=LBISSettings.SelectedRank,
-        ['changeFunc']=function(dropdown_frame, dropdown_val)
-            LBISSettings.SelectedRank = dropdown_val;
+    local rankFilter = CreateFrame("Frame", nil, window);
+    rankFilter:SetHeight(20);
+    rankFilter.Label = rankFilter:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall");
+    rankFilter.Label:SetText(LBIS.UIText.RankLabel);
+    rankFilter.Label:SetPoint("RIGHT", rankFilter, "LEFT", -5, 0);
+    rankFilter.Buttons = {};
+    local rankWidth = 0;
+    for _, value in ipairs({ LBIS.L["All"], "BIS" }) do
+        local rank = value;
+        local button = createFilterButton(rankFilter);
+        button:SetSize(120, 20);
+        button:SetText(rank);
+        button:SetWidth(math.max(38, button:GetFontString():GetStringWidth() + 16));
+        button:SetPoint("TOPLEFT", rankFilter, "TOPLEFT", rankWidth, 0);
+        button:SetScript("OnClick", function()
+            LBISSettings.SelectedRank = rank;
+            rankFilter:SetSelectedValue(rank);
             LBIS.BrowserWindow:RefreshItems();
+        end);
+        rankFilter.Buttons[rank] = button;
+        rankWidth = rankWidth + button:GetWidth();
+    end
+    rankFilter:SetWidth(rankWidth);
+    function rankFilter:SetSelectedValue(value)
+        for rank, button in pairs(self.Buttons) do
+            local selected = rank == (value == "BIS" and "BIS" or LBIS.L["All"]);
+            button:SetSelected(selected);
         end
-    }
-    window.RankDropDown = LBIS:CreateDropdown(rank_opts, 90);
+    end
+    window.RankFilter = rankFilter;
 
     local source_opts = {
         ['name']='source',
@@ -452,7 +564,10 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.SourceDropDown = LBIS:CreateDropdown(source_opts, 145);
+    window.SourceDropDown = LBIS:CreateDropdown(source_opts, 130);
+    bindSelectionTooltip(window.SourceDropDown, function()
+        return LBIS:GetSourceTypeDisplay(LBISSettings.SelectedSourceType);
+    end);
 
     local zone_opts = {
         ['name']='zone',
@@ -466,6 +581,45 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         end
     }
     window.RaidDropDown = LBIS:CreateDropdown(zone_opts, 220);
+    bindSelectionTooltip(window.RaidDropDown, function() return LBISSettings.SelectedZone end);
+
+    local clearFilters = createFilterButton(window);
+    clearFilters:SetSize(200, 20);
+    clearFilters:SetText(LBIS.UIText.ClearFilters);
+    clearFilters:SetWidth(clearFilters:GetFontString():GetStringWidth() + 20);
+    clearFilters:SetScript("OnClick", function()
+        local all = LBIS.L["All"];
+        LBISSettings.SelectedSlot, LBISSettings.SelectedRank = all, all;
+        LBISSettings.SelectedSourceType, LBISSettings.SelectedZone = all, all;
+        window.SlotDropDown:SetSelectedValue(all);
+        window.SourceDropDown:SetSelectedValue(all);
+        window.RaidDropDown:SetSelectedValue(all);
+        rankFilter:SetSelectedValue(all);
+        LBIS.BrowserWindow:RefreshItems();
+    end);
+    window.ClearFiltersButton = clearFilters;
+
+    local filtersButton = createFilterButton(window);
+    filtersButton:SetSize(200, 20);
+    filtersButton:SetText(LBIS.UIText.Filters.." (3) +");
+    filtersButton:SetWidth(filtersButton:GetFontString():GetStringWidth() + 20);
+    filtersButton:SetScript("OnClick", function()
+        window.AdvancedFiltersExpanded = not window.AdvancedFiltersExpanded;
+        LBIS.BrowserWindow:RefreshItems();
+    end);
+    filtersButton:HookScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP");
+        GameTooltip:SetText(LBIS.UIText.Filters);
+        GameTooltip:AddLine(LBIS.UIText.RankLabel.." "..LBISSettings.SelectedRank, 1, 1, 1, true);
+        GameTooltip:AddLine(LBIS.UIText.SourceLabel.." "..LBIS:GetSourceTypeDisplay(LBISSettings.SelectedSourceType),
+            1, 1, 1, true);
+        GameTooltip:AddLine(LBIS.UIText.ZoneLabel.." "..LBISSettings.SelectedZone, 1, 1, 1, true);
+        GameTooltip:Show();
+    end);
+    filtersButton:HookScript("OnLeave", function(self)
+        if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
+    end);
+    window.FiltersButton = filtersButton;
 
     function LBIS.BrowserWindow:LayoutFilters()
         layoutFilters(window, scrollframe, topLine, deleteButton);

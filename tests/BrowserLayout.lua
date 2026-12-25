@@ -13,6 +13,46 @@ assert(dropdowns[3].options.title == LBIS.UIText.GearSetLabel)
 assert(dropdowns[1].options.title == LBIS.UIText.SpecLabel)
 assert(dropdowns[1].options.actionItems[1].text == LBIS.UIText.CreateCustomSpec)
 
+local window = LBIS.BrowserWindow.Window
+local rankFilter, clearFilters, filtersButton = window.RankFilter, window.ClearFiltersButton, window.FiltersButton
+assert(filtersButton.visible and filtersButton.text == LBIS.UIText.Filters.." +"
+	and not rankFilter.visible and not dropdowns[4].visible and not dropdowns[5].visible
+	and not clearFilters.visible and frames.ScrollFrame.points.TOPLEFT[2] == -91,
+	"the item browser must start with one primary row and collapsed advanced filters")
+local primaryEnd = 0
+for _, dropdown in ipairs({ dropdowns[1], dropdowns[3], dropdowns[2] }) do
+	local x = dropdown.points.TOPLEFT[2]
+	assert(x - dropdown.Label:GetStringWidth() - 5 >= primaryEnd, "primary filters must not overlap")
+	primaryEnd = x + dropdown:GetWidth()
+end
+assert(filtersButton.points.TOPLEFT[2] >= primaryEnd
+	and filtersButton.points.TOPLEFT[2] + filtersButton:GetWidth() <= 775,
+	"the filters button must fit after the primary filters")
+assert(filtersButton.backdrop and filtersButton.backdrop.bgFile == "Interface\\Buttons\\WHITE8X8"
+	and not filtersButton.Selected, "filter buttons must use the subdued custom skin")
+local normalColor = filtersButton.backdropColor[1]
+local initialTooltip, originalSourceDisplay = GameTooltip, LBIS.GetSourceTypeDisplay
+GameTooltip = {
+	lines = {},
+	SetOwner = function(self, owner) self.owner = owner end,
+	SetText = function(self, text) self.text = text end,
+	AddLine = function(self, text) table.insert(self.lines, text) end,
+	Show = function(self) self.shown = true end,
+	Hide = function(self) self.shown = false end,
+	IsOwned = function(self, owner) return self.owner == owner end,
+}
+LBIS.GetSourceTypeDisplay = function(_, value) return value end
+filtersButton.scripts.OnEnter(filtersButton)
+assert(filtersButton.backdropColor[1] > normalColor and #GameTooltip.lines == 3 and GameTooltip.shown,
+	"the custom button must highlight and summarize the advanced filters on hover")
+filtersButton.scripts.OnLeave(filtersButton)
+assert(filtersButton.backdropColor[1] == normalColor and not GameTooltip.shown,
+	"the hover style and summary must clear on leave")
+GameTooltip, LBIS.GetSourceTypeDisplay = initialTooltip, originalSourceDisplay
+filtersButton.scripts.OnClick()
+assert(window.AdvancedFiltersExpanded and filtersButton.Selected and filtersButton.text == LBIS.UIText.Filters.." -"
+	and rankFilter.visible and dropdowns[4].visible and dropdowns[5].visible and clearFilters.visible,
+	"the filters button must expand the advanced controls")
 local scrollTop = frames.ScrollFrame.points.TOPLEFT[2]
 local headers = LBIS.BrowserWindow.Window.ColumnHeaders
 assert(headers.visible and headers.height == 15 and headers.Item.text == LBIS.UIText.Items
@@ -27,29 +67,49 @@ assert(headers.Slot:GetStringWidth() <= 94
 	and headers.Item:GetStringWidth() < 775 * .5 - 100
 	and headers.Source:GetStringWidth() + headers.Status:GetStringWidth() < 775 * .5 - 4,
 	"translated headings must fit without overlapping")
-for _, row in ipairs({ { 1, 2, 3 }, { 4, 5, 6 } }) do
+for _, row in ipairs({ { dropdowns[1], dropdowns[3], dropdowns[2] },
+	{ rankFilter, dropdowns[4], dropdowns[5] } }) do
 	local previousRight = 0
-	for _, index in ipairs(row) do
-		local dropdown = dropdowns[index]
+	for _, dropdown in ipairs(row) do
 		local x = dropdown.points.TOPLEFT[2]
 		assert(x - dropdown.Label:GetStringWidth() - 5 >= previousRight, "filter labels must not overlap")
 		previousRight = x + dropdown:GetWidth()
 		assert(previousRight <= 775, "filters must fit in the browser")
 	end
 end
+assert(clearFilters.visible and clearFilters.points.TOPLEFT[2] >=
+	dropdowns[5].points.TOPLEFT[2] + dropdowns[5]:GetWidth()
+	and clearFilters.points.TOPLEFT[2] + clearFilters:GetWidth() <= 775,
+	"clear filters must fit after the zone filter")
+assert(dropdowns[5]:GetWidth() >= 180 and dropdowns[5]:GetWidth() <= 220,
+	"the zone filter must use available space for long names")
+local originalRankWidth, originalZoneWidth = rankFilter:GetWidth(), dropdowns[5]:GetWidth()
+rankFilter:SetWidth(originalRankWidth + 40)
+LBIS.BrowserWindow:LayoutFilters()
+assert(dropdowns[5]:GetWidth() <= originalZoneWidth
+	and clearFilters.points.TOPLEFT[2] + clearFilters:GetWidth() <= 775,
+	"longer translated controls must reduce the zone width instead of overlapping")
+rankFilter:SetWidth(originalRankWidth)
+LBIS.BrowserWindow:LayoutFilters()
 assert(dropdowns[1]:GetWidth() > 165, "the spec filter must be wider than before")
+assert(dropdowns[3]:GetWidth() < 140 and rankFilter:GetWidth() < 90,
+	"gear set and rank controls must remain compact")
 assert(dropdowns[1].points.TOPLEFT[3] == dropdowns[3].points.TOPLEFT[3]
-	and dropdowns[4].points.TOPLEFT[3] == dropdowns[6].points.TOPLEFT[3]
-	and dropdowns[4].points.TOPLEFT[3] < dropdowns[1].points.TOPLEFT[3],
+	and dropdowns[1].points.TOPLEFT[3] == dropdowns[2].points.TOPLEFT[3]
+	and rankFilter.points.TOPLEFT[3] == dropdowns[5].points.TOPLEFT[3]
+	and rankFilter.points.TOPLEFT[3] == clearFilters.points.TOPLEFT[3]
+	and rankFilter.points.TOPLEFT[3] < dropdowns[1].points.TOPLEFT[3],
 	"item filters must occupy two rows")
-assert(scrollTop <= dropdowns[4].points.TOPLEFT[3] - 24,
+assert(scrollTop <= rankFilter.points.TOPLEFT[3] - 24,
 	"scroll viewer must begin below the second filter row")
 assert(lines[1].start[3] == scrollTop + 16 and lines[1].finish[3] == scrollTop + 16,
 	"the heading strip must fit between the separator and scroll viewer")
 LBISSettings.OpenTab = "ItemList"
 LBISSettings.SelectedGearSet = "PreRaid"
+local previousReselectRefreshes = state.refreshes
 dropdowns[1].options.changeFunc(dropdowns[1], "Mage: Fire")
-assert(state.refreshes == 1 and dropdowns[3].selected == "PreRaid", "reselecting a spec must preserve its gear set")
+assert(state.refreshes == previousReselectRefreshes + 1 and dropdowns[3].selected == "PreRaid",
+	"reselecting a spec must preserve its gear set")
 dropdowns[1].options.changeFunc(dropdowns[1], "Mage: Frost")
 assert(LBISSettings.SelectedGearSet == "All" and dropdowns[3].selected == "All",
 	"changing specs must reset the gear set even when both specs have that set")
@@ -154,18 +214,77 @@ LBISSettings.SelectedGearSet = "Raid"
 LBIS.BrowserWindow:RefreshGearSetDropdown()
 assert(gearDropdown.selected == "All" and gearDropdown.options.items[1] == "All"
 	and not gearDropdown.options.actionItems, "the item filter must reset stale sets and hide edit actions")
-local rankDropdown = dropdowns[4]
-assert(rankDropdown.options.items[1] == "All" and rankDropdown.options.items[2] == "BIS")
-rankDropdown.options.changeFunc(rankDropdown, "BIS")
-assert(LBISSettings.SelectedRank == "BIS", "selecting BIS must update the rank filter")
-rankDropdown.options.changeFunc(rankDropdown, "All")
-assert(LBISSettings.SelectedRank == "All", "selecting All must clear the rank filter")
+local allButton, bisButton = rankFilter.Buttons[LBIS.L.All], rankFilter.Buttons.BIS
+assert(allButton.Selected and not bisButton.Selected,
+	"the current rank must be visibly selected")
+bisButton.scripts.OnClick()
+assert(LBISSettings.SelectedRank == "BIS" and bisButton.Selected
+	and not allButton.Selected, "selecting BIS must update the rank filter")
+allButton.scripts.OnClick()
+assert(LBISSettings.SelectedRank == "All" and allButton.Selected
+	and not bisButton.Selected, "selecting All must clear the rank filter")
+LBISSettings.SelectedSpec, LBISSettings.SelectedGearSet = "Mage: Fire", "PreRaid"
+LBISSettings.SelectedEditGearSet = "Personal set"
+dropdowns[2].options.changeFunc(dropdowns[2], "Head")
+assert(filtersButton.text == LBIS.UIText.Filters.." -", "the visible slot filter must not count as hidden")
+dropdowns[4].options.changeFunc(dropdowns[4], "Quest")
+dropdowns[5].options.changeFunc(dropdowns[5], "A zone")
+bisButton.scripts.OnClick()
+assert(filtersButton.text == LBIS.UIText.Filters.." (3) -", "active advanced filters must be counted")
+filtersButton.scripts.OnClick()
+assert(not window.AdvancedFiltersExpanded and filtersButton.text == LBIS.UIText.Filters.." (3) +"
+	and not rankFilter.visible and not dropdowns[4].visible and not dropdowns[5].visible
+	and not clearFilters.visible and frames.ScrollFrame.points.TOPLEFT[2] == -91
+	and LBISSettings.SelectedRank == "BIS" and LBISSettings.SelectedSourceType == "Quest"
+	and LBISSettings.SelectedZone == "A zone",
+	"collapsing filters must retain selections and indicate active hidden filters")
+filtersButton.scripts.OnClick()
+local previousRefreshes = state.refreshes
+clearFilters.scripts.OnClick()
+assert(LBISSettings.SelectedSlot == "All" and LBISSettings.SelectedRank == "All"
+	and LBISSettings.SelectedSourceType == "All" and LBISSettings.SelectedZone == "All"
+	and dropdowns[2].selected == "All" and dropdowns[4].selected == "All"
+	and dropdowns[5].selected == "All" and allButton.Selected
+	and not bisButton.Selected and filtersButton.text == LBIS.UIText.Filters.." -"
+	and state.refreshes == previousRefreshes + 1,
+	"clearing filters must reset their values and visible controls with one refresh")
+assert(LBISSettings.SelectedSpec == "Mage: Fire" and LBISSettings.SelectedGearSet == "PreRaid"
+	and LBISSettings.SelectedEditGearSet == "Personal set",
+	"clearing filters must preserve the spec and gear sets")
+local oldTooltip = GameTooltip
+GameTooltip = {
+	SetOwner = function(self, owner) self.owner = owner end,
+	SetText = function(self, text) self.text = text end,
+	Show = function(self) self.shown = true end,
+	Hide = function(self) self.shown = false end,
+	IsOwned = function(self, owner) return self.owner == owner end,
+}
+LBISSettings.SelectedGearSet = "A very long custom gear set name"
+gearDropdown.scripts.OnEnter(gearDropdown)
+assert(GameTooltip.text == "A very long custom gear set name" and GameTooltip.shown,
+	"gear set hover must show the full selected name")
+gearDropdown.scripts.OnLeave(gearDropdown)
+assert(not GameTooltip.shown, "gear set hover must close its tooltip")
+LBISSettings.SelectedGearSet = "PreRaid"
+LBISSettings.SelectedSpec = "A very long selected spec name"
+dropdowns[1].scripts.OnEnter(dropdowns[1])
+assert(GameTooltip.text == LBISSettings.SelectedSpec, "spec hover must show the full selected name")
+dropdowns[1].scripts.OnLeave(dropdowns[1])
+LBISSettings.SelectedSpec = "Mage: Fire"
+LBISSettings.OpenTab = "CustomEditList"
+gearDropdown.scripts.OnEnter(gearDropdown)
+assert(GameTooltip.text == "Personal set", "gear set hover must use the editor selection on the edit tab")
+gearDropdown.scripts.OnLeave(gearDropdown)
+GameTooltip = oldTooltip
 LBIS.ItemList = { UpdateItems = function() end }
 LBIS.EnchantList = { UpdateItems = function() end }
 LBIS.CustomEditList.UpdateItems = function() end
 for _, tab in ipairs({ "EnchantList", "CustomEditList", "ItemList" }) do
 	LBISSettings.OpenTab = tab
 	refreshItems(LBIS.BrowserWindow)
+	assert(clearFilters.visible == (tab == "ItemList"),
+		"clear filters must only appear on the item tab")
+	assert(filtersButton.visible == (tab == "ItemList"), "advanced filters are only available on the item tab")
 	local lineTop = tab == "ItemList" and -92 or -75
 	assert(frames.ScrollFrame.points.TOPLEFT[2] == lineTop - 16
 		and lines[1].start[3] == lineTop,

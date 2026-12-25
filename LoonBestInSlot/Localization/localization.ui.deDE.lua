@@ -22,6 +22,8 @@ if GetLocale() == "deDE" then
     UI.RankLabel = "Rang:";
     UI.SourceLabel = "Quelle:";
     UI.ZoneLabel = "Gebiet:";
+    UI.ClearFilters = "Filter zurücksetzen";
+    UI.Filters = "Filter";
     UI.StatusHeader = "Status";
     UI.OwnershipEquipped = "Angelegt";
     UI.OwnershipBags = "In deinen Taschen";

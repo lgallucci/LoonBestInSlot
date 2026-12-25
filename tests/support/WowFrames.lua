@@ -11,8 +11,18 @@ return function()
 				callback(...)
 			end
 		end
-		function frame:SetText(text) self.text = text end
+		function frame:SetText(text)
+			self.text = text
+			local fontString = rawget(self, "fontString")
+			if fontString then fontString.text = text end
+		end
 		function frame:GetText() return self.text end
+		function frame:SetFontString(value) self.fontString = value end
+		function frame:GetFontString() return rawget(self, "fontString") or self end
+		function frame:SetButtonState(state, locked) self.buttonState, self.locked = state, locked end
+		function frame:SetBackdrop(value) self.backdrop = value end
+		function frame:SetBackdropColor(...) self.backdropColor = { ... } end
+		function frame:SetBackdropBorderColor(...) self.backdropBorderColor = { ... } end
 		function frame:SetTextColor(...) self.textColor = { ... } end
 		function frame:SetWordWrap(value) self.wordWrap = value end
 		function frame:SetNonSpaceWrap(value) self.nonSpaceWrap = value end

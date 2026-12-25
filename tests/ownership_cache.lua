@@ -164,7 +164,7 @@ assert(row.texture.shown, "hidden rows should not be refreshed until reused")
 
 dofile("LoonBestInSlot/UI/ItemList.lua")
 local dropdown = { Show = function() end }
-window.SlotDropDown, window.GearSetDropDown, window.RankDropDown = dropdown, dropdown, dropdown
+window.SlotDropDown, window.GearSetDropDown, window.RankFilter = dropdown, dropdown, dropdown
 window.SourceDropDown, window.RaidDropDown = dropdown, dropdown
 LBISSettings.SelectedGearSet, LBISSettings.SelectedRank = "All", "All"
 LBISSettings.SelectedSlot, LBISSettings.SelectedSourceType, LBISSettings.SelectedZone = "All", "All", "All"

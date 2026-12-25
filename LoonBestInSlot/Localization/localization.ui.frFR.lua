@@ -22,6 +22,8 @@ if GetLocale() == "frFR" then
     UI.RankLabel = "Rang :";
     UI.SourceLabel = "Source :";
     UI.ZoneLabel = "Zone :";
+    UI.ClearFilters = "Effacer les filtres";
+    UI.Filters = "Filtres";
     UI.StatusHeader = "Statut";
     UI.OwnershipEquipped = "Équipé";
     UI.OwnershipBags = "Dans vos sacs";

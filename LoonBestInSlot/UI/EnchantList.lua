@@ -135,7 +135,7 @@ function LBIS.EnchantList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Show();
     LBIS.BrowserWindow.Window.GearSetDropDown:Hide();
-    LBIS.BrowserWindow.Window.RankDropDown:Hide();
+    LBIS.BrowserWindow.Window.RankFilter:Hide();
     LBIS.BrowserWindow.Window.SourceDropDown:Hide();
     LBIS.BrowserWindow.Window.RaidDropDown:Hide();
 

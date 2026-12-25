@@ -148,7 +148,7 @@ function LBIS.CustomEditList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Hide();
     LBIS.BrowserWindow.Window.GearSetDropDown:Show();
-    LBIS.BrowserWindow.Window.RankDropDown:Hide();
+    LBIS.BrowserWindow.Window.RankFilter:Hide();
     LBIS.BrowserWindow.Window.SourceDropDown:Hide();
     LBIS.BrowserWindow.Window.RaidDropDown:Hide();
 

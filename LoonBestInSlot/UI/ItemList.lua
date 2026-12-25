@@ -93,9 +93,6 @@ function LBIS.ItemList:UpdateItems()
 
     LBIS.BrowserWindow.Window.SlotDropDown:Show();
     LBIS.BrowserWindow.Window.GearSetDropDown:Show();
-    LBIS.BrowserWindow.Window.RankDropDown:Show();
-    LBIS.BrowserWindow.Window.SourceDropDown:Show();
-    LBIS.BrowserWindow.Window.RaidDropDown:Show();
 
     LBIS.BrowserWindow:UpdateItemsForSpec(function(point)
 

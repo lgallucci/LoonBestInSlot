@@ -79,6 +79,7 @@ dofile("LoonBestInSlot/UI/BrowserControls.lua")
 local refreshItems = LBIS.BrowserWindow.RefreshItems
 LBIS.BrowserWindow.RefreshItems = function(self)
 	state.refreshes = state.refreshes + 1
+	self:LayoutFilters()
 	self:RefreshGearSetDropdown()
 end
 LBIS.BrowserWindow:CreateBrowserWindow()

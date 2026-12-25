@@ -23,6 +23,8 @@ if locale == "esES" or locale == "esMX" then
     UI.RankLabel = "Rango:";
     UI.SourceLabel = "Fuente:";
     UI.ZoneLabel = "Zona:";
+    UI.ClearFilters = "Limpiar filtros";
+    UI.Filters = "Filtros";
     UI.StatusHeader = "Estado";
     UI.OwnershipEquipped = "Equipado";
     UI.OwnershipBags = "En tus bolsas";

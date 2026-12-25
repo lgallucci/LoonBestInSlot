@@ -22,6 +22,8 @@ if GetLocale() == "zhCN" then
     UI.RankLabel = "排名：";
     UI.SourceLabel = "来源：";
     UI.ZoneLabel = "区域：";
+    UI.ClearFilters = "清除筛选";
+    UI.Filters = "筛选";
     UI.StatusHeader = "状态";
     UI.OwnershipEquipped = "已装备";
     UI.OwnershipBags = "在背包中";

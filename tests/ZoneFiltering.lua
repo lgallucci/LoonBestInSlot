@@ -4,7 +4,7 @@ local widget, fontStrings, dropdowns = state.widget, state.fontStrings, state.dr
 local clientAreas, assertSourceCaption = state.clientAreas, state.assertSourceCaption
 
 BATTLE_PET_SOURCE_1 = "Client drop"
-assert(dropdowns[5].options.displayFunc("Drop") == "Client drop",
+assert(dropdowns[4].options.displayFunc("Drop") == "Client drop",
 	"the browser's source filter must use the client display translation")
 
 local originalLocale = GetLocale
@@ -28,7 +28,7 @@ assert(foundAlcaz and alcazSource.SourceLocation == "Client Alcaz",
 	"item database source locations must use client area names")
 assert(LBIS.ItemSources[279833].SourceLocation == "Client Stormwind & Client Alcaz",
 	"compound item source locations must use both client area names")
-local zoneDropdown = dropdowns[6]
+local zoneDropdown = dropdowns[5]
 zoneDropdown.options.changeFunc(zoneDropdown, "Client Alcaz")
 assert(LBISSettings.SelectedZone == "Client Alcaz" and LBIS:IsInZone(alcazSource)
 	and LBIS:IsInZone(LBIS.ItemSources[279833]),

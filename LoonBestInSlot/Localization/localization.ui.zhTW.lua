@@ -22,6 +22,8 @@ if GetLocale() == "zhTW" then
     UI.RankLabel = "排名：";
     UI.SourceLabel = "來源：";
     UI.ZoneLabel = "區域：";
+    UI.ClearFilters = "清除篩選";
+    UI.Filters = "篩選";
     UI.StatusHeader = "狀態";
     UI.OwnershipEquipped = "已裝備";
     UI.OwnershipBags = "在背包中";

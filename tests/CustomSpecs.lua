@@ -96,7 +96,7 @@ local addItem
 LBIS.AutoComplete = { Clear = function() end, Create = function(_, _, _, callback) addItem = callback end }
 local rows, cachedRows = {}, {}
 local window = {
-	SlotDropDown = widget(), GearSetDropDown = widget(), RankDropDown = widget(),
+	SlotDropDown = widget(), GearSetDropDown = widget(), RankFilter = widget(),
 	SourceDropDown = widget(), RaidDropDown = widget(), ScrollBar = widget(),
 	Container = widget(), ScrollFrame = widget(), ColumnHeaders = widget(),
 }
@@ -409,7 +409,7 @@ assert(#shown == 12, "All must include items from both sets, including multi-slo
 LBISSettings.SelectedRank = "BIS"
 shown = {}
 LBIS.ItemList:UpdateItems()
-assert(window.RankDropDown.shown and #shown == 3 and shown[1].Id == 9 and shown[2].Id == 9
+assert(#shown == 3 and shown[1].Id == 9 and shown[2].Id == 9
 	and shown[3].Id == 1 and shown[3].GearSet == "Raid",
 	"BIS-only must show the matching membership, not another set's rank for the same item")
 LBISSettings.SelectedGearSet = "PreRaid"

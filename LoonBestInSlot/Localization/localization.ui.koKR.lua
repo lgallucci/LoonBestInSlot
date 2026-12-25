@@ -22,6 +22,8 @@ if GetLocale() == "koKR" then
     UI.RankLabel = "순위:";
     UI.SourceLabel = "출처:";
     UI.ZoneLabel = "지역:";
+    UI.ClearFilters = "필터 초기화";
+    UI.Filters = "필터";
     UI.StatusHeader = "상태";
     UI.OwnershipEquipped = "장착 중";
     UI.OwnershipBags = "가방에 있음";
