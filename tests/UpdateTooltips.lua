@@ -30,6 +30,19 @@ LBIS = {
 		end,
 	}),
 }
+UnitClass = function() return "Mage" end
+local activeSpec = "Fire"
+C_SpecializationInfo = {
+	GetSpecialization = function() return activeSpec and 1 end,
+	GetSpecializationInfo = function() return 1, activeSpec end,
+}
+hooksecurefunc = function(object, method, callback)
+	local original = object[method]
+	object[method] = function(self, ...)
+		original(self, ...)
+		callback(self, ...)
+	end
+end
 dofile("LoonBestInSlot/Localization/localization.ui.lua")
 LBISSettings = { Tooltip = { test = true } }
 RAID_CLASS_COLORS = { MAGE = { r = 1, g = 1, b = 1 } }
@@ -38,16 +51,43 @@ CLASS_ICON_TCOORDS = { MAGE = { 0, 1, 0, 1 } }
 dofile("LoonBestInSlot/UI/UpdateTooltips.lua")
 startup()
 
+local function newTooltip()
+	local tooltip = { lines = {}, textures = {}, scripts = {} }
+	function tooltip:IsForbidden() return false end
+	function tooltip:GetSpell() return nil, self.spellId end
+	function tooltip:GetItem() return nil, self.itemLink end
+	function tooltip:NumLines() return #self.lines end
+	function tooltip:GetLeftLine(index) return self.lines[index].font end
+	function tooltip:AddLine(text)
+		table.insert(self.lines, { left = text, font = {} })
+	end
+	function tooltip:AddDoubleLine(left, right, lr, lg, lb, rr, rg, rb)
+		table.insert(self.lines, { left = left, right = right, font = {}, rightColor = { rr, rg, rb } })
+	end
+	function tooltip:ClearLines() self.lines = {} end
+	function tooltip:SetText(text) self.lines = { { left = text, font = {} } } end
+	function tooltip:HookScript(name, callback) self.scripts[name] = callback end
+	function tooltip:CreateTexture(_, layer, _, sublevel)
+		local texture = { layer = layer, sublevel = sublevel, points = {} }
+		function texture:SetColorTexture(...) self.color = { ... } end
+		function texture:SetPoint(point, ...) self.points[point] = { ... } end
+		function texture:ClearAllPoints() self.points = {} end
+		function texture:SetHeight(height) self.height = height end
+		function texture:SetWidth(width) self.width = width end
+		function texture:Show() self.shown = true end
+		function texture:Hide() self.shown = false end
+		table.insert(self.textures, texture)
+		return texture
+	end
+	return tooltip
+end
+
 local function checkTooltip(spellId, expectedLines)
-	local lines = 0
-	local tooltip = {
-		IsForbidden = function() return false end,
-		GetSpell = function() return nil, spellId end,
-		AddLine = function() lines = lines + 1 end,
-		AddDoubleLine = function() lines = lines + 1 end,
-	}
+	local tooltip = newTooltip()
+	tooltip.spellId = spellId
 	spellCallback(tooltip)
-	assert(lines == expectedLines, "unexpected tooltip lines")
+	assert(#tooltip.lines == expectedLines, "unexpected tooltip lines")
+	return tooltip
 end
 
 checkTooltip(secretSpellId, 0)
@@ -60,19 +100,47 @@ LBIS.TierSources = {}
 local activeItem = defaultItem
 LBIS.GetEntriesForId = function() return activeItem and { test = activeItem } or {} end
 local function checkItemTooltip(expected)
-	local shown = {}
-	local tooltip = {
-		IsForbidden = function() return false end,
-		GetItem = function() return nil, "item:42" end,
-		AddLine = function() end,
-		AddDoubleLine = function(_, _, text) table.insert(shown, text) end,
-	}
+	local tooltip = newTooltip()
+	tooltip.itemLink = "item:42"
 	itemCallback(tooltip)
+	local shown = {}
+	for _, line in ipairs(tooltip.lines) do
+		if line.right then table.insert(shown, line.right) end
+	end
 	assert(#shown == #expected)
 	for index, text in ipairs(expected) do assert(shown[index] == text) end
+	return tooltip
 end
 
-checkItemTooltip({ "Default" })
+local itemTooltip = checkItemTooltip({ "Default" })
+assert(#itemTooltip.textures == 5 and itemTooltip.LBISBox[1].color[4] >= .9,
+	"the addon section must have an opaque background and a complete border")
+local background = itemTooltip.LBISBox[1]
+assert(background.layer == "BACKGROUND" and background.points.TOP[1] == itemTooltip.lines[2].font
+	and background.points.BOTTOM[1] == itemTooltip.lines[3].font
+	and background.points.LEFT[1] == itemTooltip and background.points.RIGHT[1] == itemTooltip,
+	"the box must span only the addon section and the full tooltip width")
+itemTooltip:ClearLines()
+for _, texture in ipairs(itemTooltip.textures) do
+	assert(not texture.shown, "clearing a tooltip must hide every part of the box")
+end
+itemCallback(itemTooltip)
+assert(#itemTooltip.textures == 5 and background.shown, "reused tooltips must reuse their box")
+itemTooltip:ClearLines()
+itemTooltip:AddLine("Base item")
+itemCallback(itemTooltip)
+itemTooltip:AddLine("Another addon's text")
+assert(background.points.TOP[1] == itemTooltip.lines[3].font
+	and background.points.BOTTOM[1] == itemTooltip.lines[4].font,
+	"the box must not cover tooltip lines added before or after the addon section")
+itemTooltip.scripts.OnHide(itemTooltip)
+for _, texture in ipairs(itemTooltip.textures) do
+	assert(not texture.shown, "hiding a tooltip must hide every part of the box")
+end
+itemTooltip:ClearLines()
+itemCallback(itemTooltip)
+itemTooltip:SetText("Unrelated tooltip")
+assert(not background.shown, "replacing a tooltip with plain text must hide the addon box")
 LBIS.ClassSpec.test.Custom = true
 activeItem = nil
 checkItemTooltip({})
@@ -86,3 +154,74 @@ checkItemTooltip({ "Default" })
 issecretvalue = nil
 checkTooltip(nil, 0)
 checkTooltip(123, 3)
+
+LBIS.ClassSpec = {
+	fire = { Class = "Mage", Spec = "Fire" },
+	frost = { Class = "Mage", Spec = "Frost" },
+	arcane = { Class = "Mage", Spec = "Arcane" },
+	rogue = { Class = "Rogue", Spec = "Subtlety" },
+}
+LBIS.ENGLISH_CLASS.Rogue = "Rogue"
+RAID_CLASS_COLORS.ROGUE = { r = 1, g = 1, b = 0 }
+CLASS_ICON_TCOORDS.ROGUE = { 0, 1, 0, 1 }
+LBISSettings.Tooltip = { fire = true, frost = true, arcane = true, rogue = true }
+LBISSettings.SelectedSpec = "Rogue: Subtlety"
+local entries = {
+	fire = { Bis = "PreRaid Alt" },
+	frost = { Bis = "Raid BIS" },
+	rogue = { Bis = "PreRaid BIS" },
+}
+LBIS.GetEntriesForId = function() return entries end
+activeSpec = "Frost"
+local ordered = newTooltip()
+ordered.itemLink = "item:42"
+itemCallback(ordered)
+assert(#ordered.lines == 5 and ordered.lines[3].left:find("Mage Frost", 1, true)
+	and ordered.lines[3].right == "Raid BIS"
+	and ordered.lines[4].left:find("Mage Fire", 1, true)
+	and ordered.lines[4].right == "PreRaid Alt"
+	and ordered.lines[5].left:find("Rogue Subtlety", 1, true)
+	and ordered.lines[5].right == "PreRaid BIS"
+	and ordered.lines[3].rightColor[1] == ordered.lines[5].rightColor[1]
+	and ordered.lines[3].rightColor[2] == ordered.lines[5].rightColor[2]
+	and ordered.lines[3].rightColor[3] == ordered.lines[5].rightColor[3],
+	"the active player spec must come first, with every other spec and rank retained in aligned rows")
+LBISSettings.Tooltip.frost = false
+ordered:ClearLines()
+itemCallback(ordered)
+assert(#ordered.lines == 4 and ordered.lines[3].left:find("Mage Fire", 1, true)
+	and ordered.lines[4].left:find("Rogue Subtlety", 1, true),
+	"prioritization must not bypass disabled tooltip specs")
+LBISSettings.Tooltip.frost = true
+LBIS.SpellsByIdAndSpec[123] = entries
+local spell = checkTooltip(123, 5)
+assert(spell.lines[3].left:find("Mage Frost", 1, true) and spell.lines[3].right == "Raid BIS"
+	and spell.LBISBox[1].shown, "spell tooltips must use the same ordering and boxed columns")
+
+entries = {
+	fire = { Bis = "BIS" },
+	frost = { Bis = "BIS" },
+	arcane = { Bis = "BIS" },
+}
+ordered:ClearLines()
+itemCallback(ordered)
+assert(#ordered.lines == 3 and ordered.lines[3].left:find("Frost, Arcane, Fire", 1, true),
+	"a combined row must identify the active spec first without hiding the other specs")
+activeSpec = nil
+ordered:ClearLines()
+itemCallback(ordered)
+assert(#ordered.lines == 3 and ordered.lines[3].left:find("Mage", 1, true)
+	and ordered.lines[3].left:find("Arcane, Fire, Frost", 1, true),
+	"without an active specialization, all combined spec names must remain visible")
+local specializationApi = C_SpecializationInfo
+C_SpecializationInfo = nil
+ordered:ClearLines()
+itemCallback(ordered)
+assert(ordered.lines[3].left:find("Arcane, Fire, Frost", 1, true),
+	"missing specialization APIs must leave all entries available in a stable order")
+C_SpecializationInfo = specializationApi
+ordered:ClearLines()
+entries = {}
+itemCallback(ordered)
+assert(not background.shown and not ordered.LBISBox[1].shown,
+	"an item without entries must not retain an old addon background")

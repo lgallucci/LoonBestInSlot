@@ -6,60 +6,116 @@ local function iconOffset(col, row)
 	return offsetString .. ":" .. (row * 64 + iconCutoff) .. ":" .. ((row + 1) * 64 - iconCutoff)
 end
 
-local function countEnabledSpecs()
-	local enabled = {};
-	for specId, classSpec in pairs(LBIS.ClassSpec) do
-		if LBISSettings.Tooltip[specId] or classSpec.Custom then
-			enabled[classSpec.Class] = (enabled[classSpec.Class] or 0) + 1;
-		end
+local function currentPlayerSpec()
+	if not UnitClass or not C_SpecializationInfo
+		or not C_SpecializationInfo.GetSpecialization or not C_SpecializationInfo.GetSpecializationInfo then
+		return;
 	end
-	return enabled;
+	local index = C_SpecializationInfo.GetSpecialization();
+	if (issecretvalue and issecretvalue(index)) or not index or index == 0 then return end
+	local _, spec = C_SpecializationInfo.GetSpecializationInfo(index);
+	local class = UnitClass("player");
+	if (issecretvalue and (issecretvalue(class) or issecretvalue(spec))) or not class or not spec then return end
+	return class, spec;
 end
 
 local function buildCombinedTooltip(entry, combinedTooltip)
 
-	local classCount = {};
 	local combinedSpecs = {};
-	local enabledSpecs = countEnabledSpecs();
+	local playerClass, playerSpec = currentPlayerSpec();
 
 	for k, v in pairs(entry) do
 		local classSpec = LBIS.ClassSpec[k];
 		if classSpec and (LBISSettings.Tooltip[k] or v.UserCreated) then
-
-			classCount[classSpec.Class..v.Bis] = (classCount[classSpec.Class..v.Bis] or 0) + 1;
-			if (combinedSpecs[classSpec.Class..v.Bis] == nil) then
-				combinedSpecs[classSpec.Class..v.Bis] = { Class = classSpec.Class, Spec = classSpec.Spec, Bis = v.Bis }
-			else
-				combinedSpecs[classSpec.Class..v.Bis].Spec = combinedSpecs[classSpec.Class..v.Bis].Spec..", "..classSpec.Spec;
+			local class = classSpec.Class;
+			combinedSpecs[class] = combinedSpecs[class] or {};
+			local group = combinedSpecs[class][v.Bis];
+			if not group then
+				group = { Class = class, Specs = {}, Bis = v.Bis };
+				combinedSpecs[class][v.Bis] = group;
 			end
+			table.insert(group.Specs, classSpec.Spec);
+			if class == playerClass and classSpec.Spec == playerSpec then group.Current = true end
 		end
 	end
 
-	for _, v in pairs(combinedSpecs) do
-		local count = classCount[v.Class..v.Bis];
-		if count > 1 and count == enabledSpecs[v.Class] then
-			v.Spec = "";
+	for _, groups in pairs(combinedSpecs) do
+		for _, v in pairs(groups) do
+			table.sort(v.Specs, function(a, b)
+				if v.Current and (a == playerSpec) ~= (b == playerSpec) then return a == playerSpec end
+				return a < b;
+			end);
+			table.insert(combinedTooltip, {
+				Class = v.Class, Spec = table.concat(v.Specs, ", "), Bis = v.Bis, Current = v.Current
+			});
 		end
-		table.insert(combinedTooltip, { Class = v.Class, Spec = v.Spec, Bis = v.Bis })
 	end
+	table.sort(combinedTooltip, function(a, b)
+		if not not a.Current ~= not not b.Current then return not not a.Current end
+		if a.Class ~= b.Class then return a.Class < b.Class end
+		if a.Spec ~= b.Spec then return a.Spec < b.Spec end
+		return a.Bis < b.Bis;
+	end);
+end
+
+local function hideTooltipBox(tooltip)
+	if tooltip.LBISBox then
+		for _, texture in ipairs(tooltip.LBISBox) do texture:Hide() end
+	end
+end
+
+local function showTooltipBox(tooltip, firstLine, lastLine)
+	local first = assert(tooltip:GetLeftLine(firstLine), "LBIS: missing tooltip header line");
+	local last = assert(tooltip:GetLeftLine(lastLine), "LBIS: missing tooltip last line");
+	if not tooltip.LBISBox then
+		local background = tooltip:CreateTexture(nil, "BACKGROUND", nil, 7);
+		background:SetColorTexture(.025, .02, .015, .94);
+		tooltip.LBISBox = { background };
+		for _, edge in ipairs({ "TOP", "BOTTOM", "LEFT", "RIGHT" }) do
+			local line = tooltip:CreateTexture(nil, "BORDER");
+			line:SetColorTexture(.65, .48, .22, .65);
+			if edge == "TOP" or edge == "BOTTOM" then
+				line:SetPoint(edge.."LEFT", background, edge.."LEFT");
+				line:SetPoint(edge.."RIGHT", background, edge.."RIGHT");
+				line:SetHeight(1);
+			else
+				line:SetPoint("TOP"..edge, background, "TOP"..edge);
+				line:SetPoint("BOTTOM"..edge, background, "BOTTOM"..edge);
+				line:SetWidth(1);
+			end
+			table.insert(tooltip.LBISBox, line);
+		end
+		hooksecurefunc(tooltip, "ClearLines", hideTooltipBox);
+		hooksecurefunc(tooltip, "SetText", hideTooltipBox);
+		tooltip:HookScript("OnHide", hideTooltipBox);
+	end
+	local background = tooltip.LBISBox[1];
+	background:ClearAllPoints();
+	background:SetPoint("TOP", first, "TOP", 0, 2);
+	background:SetPoint("BOTTOM", last, "BOTTOM", 0, -2);
+	background:SetPoint("LEFT", tooltip, "LEFT", 4, 0);
+	background:SetPoint("RIGHT", tooltip, "RIGHT", -4, 0);
+	for _, texture in ipairs(tooltip.LBISBox) do texture:Show() end
 end
 
 local function buildTooltip(tooltip, combinedTooltip)
 
-	if #combinedTooltip > 0 then
-		local r,g,b = .9,.8,.5
-		tooltip:AddLine(" ",r,g,b,true)
-		tooltip:AddLine(LBIS.UIText.BestFor,r,g,b,true)
-	end
+	if #combinedTooltip == 0 then return end
+	local r,g,b = 1,.82,0
+	tooltip:AddLine(" ",r,g,b,true)
+	tooltip:AddLine(LBIS.UIText.BestFor,r,g,b,true)
+	local firstLine = tooltip:NumLines();
 
-	for k, v in pairs(combinedTooltip) do
+	for _, v in ipairs(combinedTooltip) do
 		local class = LBIS.ENGLISH_CLASS[v.Class]:upper()
 		local color = RAID_CLASS_COLORS[class]
 		local coords = CLASS_ICON_TCOORDS[class]
 		local classfontstring = "|T" .. iconpath .. ":14:14:::256:256:" .. iconOffset(coords[1] * 4, coords[3] * 4) .. "|t"
 
-        tooltip:AddDoubleLine(classfontstring .. " " .. v.Class .. " " .. v.Spec, v.Bis, color.r, color.g, color.b, color.r, color.g, color.b, true)
+		local label = classfontstring .. " " .. v.Class .. (v.Spec ~= "" and " " .. v.Spec or "");
+		tooltip:AddDoubleLine(label, v.Bis, color.r, color.g, color.b, 1, 1, 1)
 	end
+	showTooltipBox(tooltip, firstLine, tooltip:NumLines());
 end
 
 local function onTooltipSetItem(tooltip)
