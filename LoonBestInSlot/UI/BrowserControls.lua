@@ -82,7 +82,7 @@ StaticPopupDialogs["LBIS_CREATE_GEAR_SET"] = {
     OnAccept = function(self, specId)
         if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= specId then
             LBIS:Error(LBIS.UIText.SelectedSpecChanged);
-        elseif LBIS.CustomEditList:CreateGearSet(specId, self.EditBox:GetText()) then
+        elseif LBIS.GearSets:CreateGearSet(specId, self.EditBox:GetText()) then
             LBIS.BrowserWindow:RefreshItems();
         end
     end,
@@ -98,9 +98,9 @@ StaticPopupDialogs["LBIS_DELETE_GEAR_SET"] = {
     OnAccept = function(self, data)
         if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= data.specId
             or LBISSettings.SelectedEditGearSet ~= data.name
-            or LBIS.CustomEditList:GetGearSets(data.specId) ~= data.sets then
+            or LBIS.GearSets:GetGearSets(data.specId) ~= data.sets then
             LBIS:Error(LBIS.UIText.SelectedSpecChanged);
-        elseif LBIS.CustomEditList:DeleteGearSet(data.specId, data.name) then
+        elseif LBIS.GearSets:DeleteGearSet(data.specId, data.name) then
             LBIS.BrowserWindow:RefreshItems();
         end
     end,
@@ -276,7 +276,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         if not spec or not spec.Custom then return end
         local specName, class = spec.Name, spec.Class;
         LBIS:DeleteCustomSpec(specId);
-        LBIS.CustomEditList:ClearDraft(specId);
+        LBIS.GearSets:ClearDraft(specId);
         spec_opts.items = getSpecList();
         if LBISSettings.SelectedSpec == specName and not LBIS.ClassSpec[specId] then
             local replacement;
@@ -342,7 +342,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
                 local specId, name = LBIS:GetSpecId(LBISSettings.SelectedSpec), LBISSettings.SelectedEditGearSet;
                 if specId and name then
                     StaticPopup_Show("LBIS_DELETE_GEAR_SET", name, nil, {
-                        specId = specId, name = name, sets = LBIS.CustomEditList:GetGearSets(specId)
+                        specId = specId, name = name, sets = LBIS.GearSets:GetGearSets(specId)
                     });
                 else
                     LBIS:Error(LBIS.UIText.SelectGearSetFirst);
@@ -354,7 +354,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
     function LBIS.BrowserWindow:RefreshGearSetDropdown()
         local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
         local editing = LBISSettings.OpenTab == "CustomEditList";
-        local sets = editing and LBIS.CustomEditList:GetGearSets(specId) or LBIS:GetGuideGearSets(specId);
+        local sets = editing and LBIS.GearSets:GetGearSets(specId) or LBIS:GetGuideGearSets(specId);
         local names = {};
         for name in pairs(sets) do table.insert(names, name) end
         table.sort(names);

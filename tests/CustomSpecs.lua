@@ -46,6 +46,7 @@ LBIS.ItemSources[10] = { Name = "Crafted", SourceFaction = "B", SourceType = "Pr
 local errors = {}
 function LBIS:Error(message, detail) errors[#errors + 1] = { message, detail } end
 dofile("LoonBestInSlot/Model.lua")
+dofile("LoonBestInSlot/GearSets.lua")
 local function loadDefault()
 	local spec = LBIS:RegisterSpec("Mage", "Fire", "PreRaid")
 	LBIS:AddEnchant(spec, "2", "Head")
@@ -56,6 +57,13 @@ local function loadDefault()
 end
 local default = loadDefault()
 local originalItems = LBIS.ItemsBySpecAndId[default.Id]
+local draft = LBIS.GearSets:GetGearSets(default.Id)
+assert(draft.PreRaid.Head[8].Id == 8 and LBIS.GearSets:GetGearSets(default.Id) == draft
+	and not LBISServerSettings.CustomGuideSets[default.Id] and not default.Custom,
+	"drafts must be available without the editor and must not create an override")
+LBIS.GearSets:ClearDraft(default.Id)
+assert(LBIS.GearSets:GetGearSets(default.Id) ~= draft,
+	"clearing a draft must rebuild it from the shipped guide")
 
 LBIS.ItemSlotOrder = { Head = 1, ["Main Hand"] = 2, ["Off Hand"] = 3 }
 function LBIS:spairs(values, order)

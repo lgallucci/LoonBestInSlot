@@ -118,14 +118,15 @@ function LBIS:Error() errors = errors + 1 end
 local sets = { PreRaid = {} }
 function LBIS:GetGuideGearSets() return sets end
 LBIS.CustomEditList = {}
-function LBIS.CustomEditList:ClearDraft() end
-function LBIS.CustomEditList:GetGearSets() return sets end
-function LBIS.CustomEditList:CreateGearSet(_, name)
+LBIS.GearSets = {}
+function LBIS.GearSets:ClearDraft() end
+function LBIS.GearSets:GetGearSets() return sets end
+function LBIS.GearSets:CreateGearSet(_, name)
 	sets[name] = {}
 	LBISSettings.SelectedEditGearSet = name
 	return true
 end
-function LBIS.CustomEditList:DeleteGearSet(_, name)
+function LBIS.GearSets:DeleteGearSet(_, name)
 	sets[name] = nil
 	LBISSettings.SelectedEditGearSet = nil
 	return true

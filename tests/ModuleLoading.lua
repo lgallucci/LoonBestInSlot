@@ -10,10 +10,12 @@ StaticPopupDialogs = {}
 local modules = {
 	["Common.lua"] = true,
 	["ItemData.lua"] = true,
+	["GearSets.lua"] = true,
 	["UI/BrowserFilters.lua"] = true,
 	["UI/ItemRow.lua"] = true,
 	["UI/LootBrowser.lua"] = true,
 	["UI/BrowserControls.lua"] = true,
+	["UI/CustomEditList.lua"] = true,
 }
 local manifest = assert(io.open("LoonBestInSlot/LoonBestInSlot.toc"))
 local loaded = {}
@@ -31,6 +33,12 @@ for path in pairs(modules) do
 end
 assert(type(LBIS.BrowserWindow.CreateControls) == "function",
 	"browser controls must be registered after the browser window")
+for _, name in ipairs({ "ClearDraft", "GetGearSets", "CreateGearSet", "DeleteGearSet", "EnsureSlots" }) do
+	assert(type(LBIS.GearSets[name]) == "function", name.." must be available from the gear-set module")
+end
+for _, name in ipairs({ "ClearDraft", "GetGearSets", "CreateGearSet", "DeleteGearSet" }) do
+	assert(LBIS.CustomEditList[name] == LBIS.GearSets[name], name.." must remain available through the editor")
+end
 
 for _, name in ipairs({
 	"LoadGuides", "ConvertCustomList", "PreCacheItems", "CacheItem", "ReCacheItem",
