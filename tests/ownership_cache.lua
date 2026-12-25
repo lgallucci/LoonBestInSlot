@@ -59,10 +59,10 @@ CreateFrame = function(_, name)
 end
 
 dofile("LoonBestInSlot/Localization/localization.zones.lua")
-dofile("LoonBestInSlot/Common.lua")
+dofile("LoonBestInSlot/Core/Common.lua")
 dofile("LoonBestInSlot/UI/BrowserFilters.lua")
 dofile("LoonBestInSlot/UI/ItemRow.lua")
-dofile("LoonBestInSlot/UserItemCache.lua")
+dofile("LoonBestInSlot/Data/UserItemCache.lua")
 dofile("LoonBestInSlot/UI/LootBrowser.lua")
 
 assert(LBIS:GetItemIdFromLink(link(227017)) == "227017", "quality color must not be mistaken for an item ID")

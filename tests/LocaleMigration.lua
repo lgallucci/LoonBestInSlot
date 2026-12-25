@@ -12,8 +12,9 @@ GetLocale = function() return "deDE" end
 dofile("LoonBestInSlot/Localization/localization.deDE.lua")
 dofile("LoonBestInSlot/Localization/localization.ui.lua")
 dofile("LoonBestInSlot/Localization/localization.zones.lua")
-dofile("LoonBestInSlot/Common.lua")
-dofile("LoonBestInSlot/Settings.lua")
+dofile("LoonBestInSlot/Core/Common.lua")
+dofile("LoonBestInSlot/Settings/SettingsMigration.lua")
+dofile("LoonBestInSlot/Settings/Settings.lua")
 LibStub = function(name)
 	if name == "AceConfig-3.0" then return { RegisterOptionsTable = function() end } end
 	return { AddToBlizOptions = function() return nil, 1 end }
@@ -21,6 +22,40 @@ end
 
 local oldId, newId = "FireMagier", LBIS.L.Fire.."Magier"
 local oldItem, existingItem = { Id = 101, Rank = "BIS" }, { Id = 102, Rank = "Alt" }
+
+LBISSettings, LBISServerSettings = nil, nil
+LBIS:CreateSettings()
+assert(LBISSettings.LocaleSyntaxMigrated and LBISServerSettings.LocaleSyntaxMigrated
+	and LBISSettings.SelectedSpec == "" and LBISSettings.SelectedGearSet == LBIS.L.All
+	and not next(LBISServerSettings.CustomSpecs) and not next(LBISServerSettings.CustomGuideSets),
+	"fresh settings must initialize without creating custom guides")
+
+local preservedCache = { [101] = { Slot = "Head" } }
+local preservedList = { Head = { oldItem } }
+LBISSettings = {
+	LocaleSyntaxMigrated = true, SelectedSpec = "Magier: Fire", SelectedSlot = "Head",
+	Tooltip = { [oldId] = false },
+}
+LBISServerSettings = {
+	LocaleSyntaxMigrated = true, CustomSpecs = {}, CustomList = { [oldId] = preservedList },
+	CustomGuideSets = {}, ItemCache = preservedCache,
+}
+LBIS:CreateSettings()
+assert(LBISSettings.SelectedSpec == "Magier: Fire" and LBISSettings.SelectedSlot == "Head"
+	and LBISSettings.Tooltip[oldId] == false and LBISServerSettings.CustomList[oldId] == preservedList
+	and preservedList.Head[1] == oldItem and LBISServerSettings.ItemCache == preservedCache,
+	"already-migrated settings and cached data must remain unchanged")
+
+LBISSettings = { SelectedSpec = "Magier: Fire", SelectedSlot = "Head" }
+LBISServerSettings = {
+	LocaleSyntaxMigrated = true, CustomSpecs = {}, CustomList = {}, CustomGuideSets = {},
+	ItemCache = preservedCache,
+}
+LBIS:CreateSettings()
+assert(LBISSettings.LocaleSyntaxMigrated and LBISSettings.SelectedSpec == "Magier: "..LBIS.L.Fire
+	and LBISSettings.SelectedSlot == LBIS.L.Head and LBISServerSettings.ItemCache == preservedCache,
+	"a new character must migrate its settings without remigrating the account")
+
 LBISSettings = {
 	SelectedSpec = "Magier: Fire", SelectedSlot = "Head", SelectedGearSet = "Raid",
 	SelectedRank = "All", SelectedSourceType = "Drop", SelectedZone = "Blackrock Depths",
@@ -76,7 +111,7 @@ assert(LBISServerSettings.CustomGuideSets[oldId] == oldSets
 assert(LBISServerSettings.CustomSpecs[2].Spec == "Fire"
 	and LBISSettings.SelectedSpec == "Magier: Fire", "conflicting old guides must remain selectable")
 LBIS.ItemSources, LBIS.EnchantSources, LBIS.ItemSlotOrder = {}, {}, { [LBIS.L.Head] = 1 }
-dofile("LoonBestInSlot/Model.lua")
+dofile("LoonBestInSlot/Data/Model.lua")
 LBIS:RegisterSpec("Magier", LBIS.L.Fire, "Raid")
 LBIS:LoadCustomSpecs()
 assert(LBIS:GetSpecId("Magier: Fire") == oldId and LBIS.ClassSpec[oldId].Custom
@@ -96,7 +131,7 @@ for _, locale in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ruRU", "zhCN"
 	LBIS.L = setmetatable({ Mage = "Class" }, { __index = function(_, key) return key end })
 	LBIS.ProfessionLabels = {}
 	dofile("LoonBestInSlot/Localization/localization."..locale..".lua")
-	dofile("LoonBestInSlot/Settings.lua")
+	dofile("LoonBestInSlot/Settings/Settings.lua")
 	LBISSettings = { SelectedSpec = "Class: Fire", SelectedSlot = "Head", Tooltip = { FireClass = false } }
 	LBISServerSettings = { CustomList = { FireClass = { Head = { oldItem } } } }
 	LBIS:CreateSettings()

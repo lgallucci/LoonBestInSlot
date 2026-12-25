@@ -7,13 +7,13 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AddonManager", "AddonManage
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "LoonBestInSlot", "LoonBestInSlot", "{FD14C287-3398-46A3-BCC5-F8C68903B6ED}"
 	ProjectSection(SolutionItems) = preProject
-		LoonBestInSlot\Common.lua = LoonBestInSlot\Common.lua
+		LoonBestInSlot\Core\Common.lua = LoonBestInSlot\Core\Common.lua
 		LoonBestInSlot\LoonBestInSlot.lua = LoonBestInSlot\LoonBestInSlot.lua
 		LoonBestInSlot\LoonBestInSlot.toc = LoonBestInSlot\LoonBestInSlot.toc
-		LoonBestInSlot\MinimapButton.lua = LoonBestInSlot\MinimapButton.lua
-		LoonBestInSlot\Settings.lua = LoonBestInSlot\Settings.lua
-		LoonBestInSlot\UpdateTooltips.lua = LoonBestInSlot\UpdateTooltips.lua
-		LoonBestInSlot\UserItemCache.lua = LoonBestInSlot\UserItemCache.lua
+		LoonBestInSlot\UI\MinimapButton.lua = LoonBestInSlot\UI\MinimapButton.lua
+		LoonBestInSlot\Settings\Settings.lua = LoonBestInSlot\Settings\Settings.lua
+		LoonBestInSlot\UI\UpdateTooltips.lua = LoonBestInSlot\UI\UpdateTooltips.lua
+		LoonBestInSlot\Data\UserItemCache.lua = LoonBestInSlot\Data\UserItemCache.lua
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Icons", "Icons", "{6CCD2B99-F189-4674-A1A1-9B8BB8954ECD}"

@@ -36,7 +36,7 @@ dofile("LoonBestInSlot/Localization/localization.ui.lua")
 dofile("LoonBestInSlot/Localization/localization.zones.lua")
 LBISSettings = { SelectedSpec = "Mage: Fire", SelectedGearSet = "All", SelectedEditGearSet = "PreRaid", SelectedRank = "All", Tooltip = { FireMage = true } }
 LBISServerSettings = { CustomSpecs = {}, CustomList = {}, CustomGuideSets = {} }
-dofile("LoonBestInSlot/Common.lua")
+dofile("LoonBestInSlot/Core/Common.lua")
 LBIS.ItemSources = {}
 LBIS.EnchantSources = { [2] = { IsSpell = "False" }, [25] = { IsSpell = "True" } }
 for i = 1, 9 do
@@ -45,8 +45,8 @@ end
 LBIS.ItemSources[10] = { Name = "Crafted", SourceFaction = "B", SourceType = "Profession", SourceNumber = "110" }
 local errors = {}
 function LBIS:Error(message, detail) errors[#errors + 1] = { message, detail } end
-dofile("LoonBestInSlot/Model.lua")
-dofile("LoonBestInSlot/GearSets.lua")
+dofile("LoonBestInSlot/Data/Model.lua")
+dofile("LoonBestInSlot/Data/GearSets.lua")
 local function loadDefault()
 	local spec = LBIS:RegisterSpec("Mage", "Fire", "PreRaid")
 	LBIS:AddEnchant(spec, "2", "Head")
@@ -178,7 +178,7 @@ assert(#shown == 4 and #errors == 1, "unknown sources and duplicate multi-slot i
 assert(shown[3].Id == 9 and shown[3].Bis == "Custom Main" and shown[4].Id == 9 and shown[4].Bis == "Custom Off")
 LBIS:SaveCustomOverride(default.Id, saved)
 
-dofile("LoonBestInSlot/Model.lua")
+dofile("LoonBestInSlot/Data/Model.lua")
 default = loadDefault()
 LBIS:LoadCustomSpecs()
 assert(default.Custom and not default.CustomOnly, "override must survive reload")
@@ -266,7 +266,7 @@ assert(recovered[1].Rank == "#1" and LBIS:GetEntriesForId(5).LegacyMage.Bis == "
 	and LBISServerSettings.CustomGuideSets.LegacyMage["Custom (Imported 2)"] == imported
 	and not LBISServerSettings.CustomGuideSets.LegacyMage["Custom (Imported 3)"],
 	"recovering a gear set must be idempotent")
-dofile("LoonBestInSlot/Model.lua")
+dofile("LoonBestInSlot/Data/Model.lua")
 default = loadDefault()
 LBIS:LoadCustomSpecs()
 assert(LBIS:GetEntriesForId(5).LegacyMage.Bis == "Custom #1"
@@ -328,7 +328,7 @@ assert(#shown == 1 and shown[1].Id == 1, "BIS-only must include matching custom 
 LBISSettings.SelectedRank = "All"
 LBISSettings.SelectedGearSet = "All"
 
-dofile("LoonBestInSlot/Model.lua")
+dofile("LoonBestInSlot/Data/Model.lua")
 default = loadDefault()
 LBIS:LoadCustomSpecs()
 sets = LBISServerSettings.CustomGuideSets[default.Id]
@@ -341,7 +341,7 @@ assert(LBIS.CustomEditList:DeleteGearSet(default.Id, "Raid"), "the last set must
 assert(not next(sets) and not LBIS:GetEntriesForId(1)[default.Id], "deleting the last set must leave an empty guide")
 assert(LBIS:GetEntriesForId(2)[default.Id].Bis == "", "removing shared items must restore their enchant tooltip")
 assert(LBIS.CustomEditList:CreateGearSet(default.Id, "Empty"), "a set can be created after all sets are deleted")
-dofile("LoonBestInSlot/Model.lua")
+dofile("LoonBestInSlot/Data/Model.lua")
 default = loadDefault()
 LBIS:LoadCustomSpecs()
 assert(LBISServerSettings.CustomGuideSets[default.Id].Empty, "empty sets must survive reload")
@@ -356,7 +356,7 @@ assert(LBIS.ClassSpec.LegacyMage.CustomOnly and LBISServerSettings.CustomGuideSe
 assert(not LBISServerSettings.CustomList.LegacyMage and LBIS:GetEntriesForId(3).LegacyMage.Bis == "Custom #1",
 	"migrated custom spec items must remain active")
 local namedId = LBIS:RegisterCustomSpec("Mage", "Named", " Dungeon ")
-dofile("LoonBestInSlot/Model.lua")
+dofile("LoonBestInSlot/Data/Model.lua")
 loadDefault()
 LBIS:LoadCustomSpecs()
 assert(LBIS:GetGuideGearSets(namedId).Dungeon and not LBIS:GetGuideGearSets(namedId).Custom,
@@ -379,7 +379,7 @@ shown = {}
 function LBIS.BrowserWindow:CreateItemRow(item) table.insert(shown, item); return 0 end
 LBIS.ItemList:UpdateItems()
 assert(#shown == 1 and shown[1].Bis == "Dungeon BIS", "the item browser must show the gear set and edited rank")
-dofile("LoonBestInSlot/Model.lua")
+dofile("LoonBestInSlot/Data/Model.lua")
 loadDefault()
 LBIS:LoadCustomSpecs()
 assert(LBIS:GetEntriesForId(1)[namedId].Rank == "BIS" and LBIS:GetEntriesForId(1)[namedId].Bis == "Dungeon BIS",

@@ -18,15 +18,21 @@ Loon Best in Slot addon for WOW TBC Classic
 
 /bis - Opens the loot browser window
 
+## Addon structure
+
+Addon runtime files are grouped into `Core/`, `Data/`, `Settings/`, and `UI/`;
+generated sources and guides remain in `DB/` and `Guides/`. The `.toc` file
+determines their load order.
+
+Gear-set drafts and editor operations live in [GearSets.lua](LoonBestInSlot/Data/GearSets.lua).
+[Model.lua](LoonBestInSlot/Data/Model.lua) maintains saved overrides and active guide
+indexes; the editor UI remains in [CustomEditList.lua](LoonBestInSlot/UI/CustomEditList.lua).
+
 ## Lua tests
 
 Run all Lua tests with `./tests/run-lua-tests.sh` (requires Lua). The runner
 executes each `tests/*.lua` file separately, reports all failures, and exits
 with a nonzero status if any test fails.
-
-Gear-set drafts and editor operations live in [GearSets.lua](LoonBestInSlot/GearSets.lua).
-[Model.lua](LoonBestInSlot/Model.lua) maintains saved overrides and active guide
-indexes; the editor UI remains in [CustomEditList.lua](LoonBestInSlot/UI/CustomEditList.lua).
 
 ## UI translations
 

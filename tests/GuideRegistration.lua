@@ -81,7 +81,7 @@ for standing, itemIds in pairs(watchersRings) do
 	end
 end
 dofile("LoonBestInSlot/DB/EnchantSources.lua")
-dofile("LoonBestInSlot/Model.lua")
+dofile("LoonBestInSlot/Data/Model.lua")
 function LBIS:Error() end
 for filename in manifest:gmatch('<Script file="([^"]+)"') do
 	local source = read("LoonBestInSlot/Guides/"..filename)

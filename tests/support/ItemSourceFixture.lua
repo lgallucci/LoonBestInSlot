@@ -28,7 +28,7 @@ return function(state)
 	gsub, strfind = string.gsub, string.find
 	dofile("LoonBestInSlot/Localization/localization.questnames.lua")
 	dofile("LoonBestInSlot/Localization/localization.quests.lua")
-	dofile("LoonBestInSlot/Common.lua")
+	dofile("LoonBestInSlot/Core/Common.lua")
 	dofile("LoonBestInSlot/UI/BrowserFilters.lua")
 	dofile("LoonBestInSlot/UI/ItemRow.lua")
 	LBIS.UserItems = {}

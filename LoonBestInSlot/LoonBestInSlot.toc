@@ -15,24 +15,25 @@ libs\AceConfig-3.0\AceConfig-3.0.xml
 
 Localization\Localization.xml
 
-Settings.lua
+Settings\SettingsMigration.lua
+Settings\Settings.lua
 
 DB\ItemSources.lua
 DB\EnchantSources.lua
 DB\TierSources.lua
 
 LoonBestInSlot.lua
-Events.lua
-Model.lua
-GearSets.lua
-Common.lua
-ItemData.lua
+Core\Events.lua
+Data\Model.lua
+Data\GearSets.lua
+Core\Common.lua
+Data\ItemData.lua
 UI\BrowserFilters.lua
 UI\ItemRow.lua
 Guides\Guides.xml
-UpdateTooltips.lua
-UserItemCache.lua
-MinimapButton.lua
+UI\UpdateTooltips.lua
+Data\UserItemCache.lua
+UI\MinimapButton.lua
 
 UI\LootBrowser.lua
 UI\BrowserControls.lua
