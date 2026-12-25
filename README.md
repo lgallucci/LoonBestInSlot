@@ -11,6 +11,7 @@ Loon Best in Slot addon for WOW TBC Classic
 - Use the Rank filter to show only items marked BIS in the selected gear set, or across all sets. Custom ranks match when they contain the word BIS, regardless of case.
 - Show recommended enchants for your class and spec
 - Create custom specs and name their first gear set from the spec menu, or edit a default spec on the Edit tab. Edit each item's rank; the browser and tooltips show it with the gear set name. Use the Edit tab's gear set menu to create or delete sets for that spec; deleting a set also deletes its items. Deleting an override restores the original guide and its sets.
+- In the slot editor, select a search result and choose Add, then reorder, remove, or rank items in the current list. Changes apply immediately and are saved when you log out or use `/reload`; use Gear overview to return to the grid.
 - Older custom lists migrate to a Custom gear set (or an Imported set if that name is already in use). For default specs, the migrated list overrides the shipped guide until the override is deleted.
 - Loot browser will show you any item you are currently wearing or is in your bags.  With bagnon installed will also show what's in your bank.
 - Hover over a row's status icon to see whether the item is equipped, in your bags, or in your last scanned bank contents. Source icons explain the required profession skill or item.

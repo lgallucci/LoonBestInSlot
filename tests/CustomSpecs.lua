@@ -22,6 +22,7 @@ local function widget()
 	function frame:Hide() self.shown = false end
 	function frame:Enable() self.enabled = true end
 	function frame:Disable() self.enabled = false end
+	function frame:IsEnabled() return self.enabled end
 	function frame:CreateFontString() return widget() end
 	function frame:GetWidth() return 800 end
 	function frame:GetHeight() return 500 end
@@ -92,12 +93,12 @@ function LBIS:GetItemInfo(id, callback)
 end
 function LBIS:SetTooltipOnButton() end
 local addItem
-LBIS.AutoComplete = { Clear = function() end, Create = function(_, _, callback) addItem = callback end }
+LBIS.AutoComplete = { Clear = function() end, Create = function(_, _, _, callback) addItem = callback end }
 local rows, cachedRows = {}, {}
 local window = {
 	SlotDropDown = widget(), GearSetDropDown = widget(), RankDropDown = widget(),
 	SourceDropDown = widget(), RaidDropDown = widget(), ScrollBar = widget(),
-	Container = widget(), ScrollFrame = widget(),
+	Container = widget(), ScrollFrame = widget(), ColumnHeaders = widget(),
 }
 LBIS.BrowserWindow = { Window = window }
 function LBIS.BrowserWindow:BindRowHover() end
@@ -185,8 +186,26 @@ handEdit.scripts.OnLeave(handEdit)
 
 rows.Head.EditButton.scripts.OnClick(nil, "LeftButton")
 local editor = LBIS.SearchFrame.Frame.ItemListFrame
-assert(LBIS.SearchFrame.Frame.SearchLabel.text == LBIS.UIText.SearchItemsPrompt:format("Head"),
-	"the item search label must format the selected slot")
+assert(LBIS.SearchFrame.Frame.Title.text == LBIS.UIText.EditingSlotSet:format("Head", "PreRaid")
+	and LBIS.SearchFrame.Frame.SearchLabel.text == LBIS.UIText.AddAnItem
+	and LBIS.SearchFrame.Frame.BackButton.text == LBIS.UIText.GearOverview
+	and not window.ColumnHeaders.shown,
+	"the editor must identify the slot and gear set, search section and way back")
+for index, buttons in ipairs(editor.CustomButtons) do
+	assert(buttons.ItemButton.points.TOPLEFT[2] == 30
+		and buttons.ItemButton.points.TOPLEFT[3] == -8 - (index - 1) * 58,
+		"editor items must appear in one vertical ordered column")
+end
+for _, action in ipairs({
+	{ editor.CustomButtons[1].UpButton, LBIS.UIText.MoveUp },
+	{ editor.CustomButtons[1].DownButton, LBIS.UIText.MoveDown },
+	{ editor.CustomButtons[1].DeleteButton, LBIS.UIText.RemoveItem },
+}) do
+	action[1].scripts.OnEnter(action[1])
+	assert(GameTooltip.shown and GameTooltip.text == action[2], "editor actions must explain themselves on hover")
+	action[1].scripts.OnLeave(action[1])
+	assert(not GameTooltip.shown)
+end
 assert(editor.PageText.text == "1 / 2")
 assert(editor.CustomButtons[1].NumberText.text == "1: " and editor.CustomButtons[6].NumberText.text == "6: ",
 	"the first page must show the first six positions")
