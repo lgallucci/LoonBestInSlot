@@ -156,10 +156,10 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specRaid, "278497", LBIS.L["Waist"], "Alt") --Cord of Ancient Burden
     LBIS:AddItem(specRaid, "280872", LBIS.L["Legs"], "BIS") --Grimstitch Pants
     LBIS:AddItem(specRaid, "278294", LBIS.L["Legs"], "Alt") --Dusksong Dungarees
-    LBIS:AddItem(specRaid, "22740", LBIS.L["Legs"], "Alt") --Outrider's Leather Pants
-    LBIS:AddItem(specRaid, "22749", LBIS.L["Legs"], "Alt") --Sentinel's Leather Pants
     LBIS:AddItem(specRaid, "18736", LBIS.L["Legs"], "Alt") --Plaguehound Leggings
     LBIS:AddItem(specRaid, "15062", LBIS.L["Legs"], "Alt") --Devilsaur Leggings
+    LBIS:AddItem(specRaid, "22740", LBIS.L["Legs"], "Alt") --Outrider's Leather Pants
+    LBIS:AddItem(specRaid, "22749", LBIS.L["Legs"], "Alt") --Sentinel's Leather Pants
     LBIS:AddItem(specRaid, "280878", LBIS.L["Feet"], "BIS") --Grimstitch Boots
     LBIS:AddItem(specRaid, "278930", LBIS.L["Feet"], "Alt") --Stillwater Striders
     LBIS:AddItem(specRaid, "278480", LBIS.L["Feet"], "Alt") --Foreststalker Treads
@@ -182,27 +182,27 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specRaid, "19325", LBIS.L["Ring"], "Alt") --Don Julio's Band
     LBIS:AddItem(specRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Maelstrom
-    LBIS:AddItem(specRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
     LBIS:AddItem(specRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
+    LBIS:AddItem(specRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
     LBIS:AddItem(specRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
     LBIS:AddItem(specRaid, "278939", LBIS.L["Trinket"], "Alt") --The Hanging Thread
     LBIS:AddItem(specRaid, "11815", LBIS.L["Trinket"], "Alt") --Hand of Justice
     LBIS:AddItem(specRaid, "278218", LBIS.L["Main Hand"], "BIS") --Rumination
     LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "Alt") --Deathbringer
-    LBIS:AddItem(specRaid, "278670", LBIS.L["Main Hand"], "Alt") --Edge of Obsession
     LBIS:AddItem(specRaid, "278224", LBIS.L["Main Hand"], "Alt") --Yjn'raathma, Sword of the Still Wind
+    LBIS:AddItem(specRaid, "278670", LBIS.L["Main Hand"], "Alt") --Edge of Obsession
     LBIS:AddItem(specRaid, "278555", LBIS.L["Main Hand"], "Alt") --Deepscar Knucklebreaker
     LBIS:AddItem(specRaid, "17075", LBIS.L["Main Hand"], "Alt") --Vis'kag the Bloodletter
     LBIS:AddItem(specRaid, "18202", LBIS.L["Off Hand"], "BIS") --Eskhandar's Left Claw
-    LBIS:AddItem(specRaid, "13368", LBIS.L["Off Hand"], "Alt") --Bonescraper
-    LBIS:AddItem(specRaid, "278461", LBIS.L["Off Hand"], "Alt") --Secare'alas, Edge of Shattering Skies
     LBIS:AddItem(specRaid, "278447", LBIS.L["Off Hand"], "Alt") --Sacred Glade Talwar
+    LBIS:AddItem(specRaid, "278461", LBIS.L["Off Hand"], "Alt") --Secare'alas, Edge of Shattering Skies
+    LBIS:AddItem(specRaid, "13368", LBIS.L["Off Hand"], "Alt") --Bonescraper
     LBIS:AddItem(specRaid, "278220", LBIS.L["Off Hand"], "Alt") --Stormwraith's Talon
     LBIS:AddItem(specRaid, "280207", LBIS.L["Off Hand"], "Alt") --Amalgamation Splitter
     LBIS:AddItem(specRaid, "278666", LBIS.L["Ranged"], "BIS") --Crystalstring Hornbow
     LBIS:AddItem(specRaid, "2100", LBIS.L["Ranged"], "Alt") --Precisely Calibrated Boomstick
     LBIS:AddItem(specRaid, "228165", LBIS.L["Ranged"], "Alt") --Dragonslayer's Javelin
-    LBIS:AddItem(specRaid, "278260", LBIS.L["Ranged"], "Alt") --Wraithfang Knives
     LBIS:AddItem(specRaid, "12653", LBIS.L["Ranged"], "Alt") --Riphook
-    LBIS:AddItem(specRaid, "18680", LBIS.L["Ranged"], "Alt") --Ancient Bone Bow
+    LBIS:AddItem(specRaid, "278260", LBIS.L["Ranged"], "Alt") --Wraithfang Knives
+    LBIS:AddItem(specRaid, "280020", LBIS.L["Ranged"], "Alt") --Deep Jungle Rifle
 end

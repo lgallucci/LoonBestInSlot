@@ -203,7 +203,7 @@ function LBIS:LoadPaladinRetribution()
     LBIS:AddItem(specRaid, "278427", LBIS.L["Main Hand"], "Alt") --Worldspine Maul
     LBIS:AddItem(specRaid, "278614", LBIS.L["Main Hand"], "Alt") --Strataspike
     LBIS:AddItem(specRaid, "278661", LBIS.L["Main Hand"], "Alt") --Hexcalibur
-    LBIS:AddItem(specRaid, "647", LBIS.L["Main Hand"], "Alt") --Destiny
+    LBIS:AddItem(specRaid, "278478", LBIS.L["Main Hand"], "Alt") --Temerabor, Greatsword of Reckoning
     LBIS:AddItem(specRaid, "272435", LBIS.L["Ranged"], "BIS") --Libram of Law
     LBIS:AddItem(specRaid, "249442", LBIS.L["Ranged"], "Alt") --Libram of Invocation
     LBIS:AddItem(specRaid, "22400", LBIS.L["Ranged"], "Alt") --Libram of Truth
