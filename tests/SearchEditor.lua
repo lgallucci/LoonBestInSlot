@@ -154,6 +154,20 @@ finishSearch()
 assert(results.buttonCount == 1 and results.buttons[1].ItemId == 20,
 	"short non-Latin item names must remain searchable")
 
+LBISServerSettings.ItemCache[21] = {
+	Id = 21, Name = "Colossal Greatsword", Link = "[Colossal Greatsword]",
+	Slot = "2H Weapon", Type = "Weapon", SubType = "Two-Handed Swords",
+}
+LBIS.SearchFrame:HideSearchFrame()
+LBIS.SearchFrame:ShowSearchFrame("Main Hand", items, function() closes = closes + 1 end, function() saves = saves + 1 end)
+typeSearch("colossal")
+finishSearch()
+assert(results.buttonCount == 1 and results.buttons[1].ItemId == 21,
+	"main-hand editing must include two-handed weapons")
+LBIS.SearchFrame:HideSearchFrame()
+LBIS.SearchFrame:ShowSearchFrame("Head", items, function() closes = closes + 1 end, function() saves = saves + 1 end)
+closes = 0
+
 for index = 4, 15 do
 	LBISServerSettings.ItemCache[index] = {
 		Id = index, Name = "Result "..index, Link = "[Result "..index.."]", Slot = "Head", Type = "Armor",

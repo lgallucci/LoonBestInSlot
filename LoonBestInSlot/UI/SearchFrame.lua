@@ -2,10 +2,47 @@ LBIS.SearchFrame = {}
 LBIS.SearchFrame.Slot = "";
 LBIS.SearchFrame.ItemList = {};
 
+local function matchesSlot(item, selectedSlot)
+    local itemSlot = item.Slot;
+    if not itemSlot then return false end
+
+    for slot in (selectedSlot.."~"):gmatch("(.-)~") do
+        if itemSlot:find(slot, 1, true) then return true end
+    end
+    if itemSlot:find("/", 1, true) then
+        for slot in (itemSlot.."/"):gmatch("(.-)/") do
+            if selectedSlot:find(slot, 1, true) then return true end
+        end
+    end
+
+    local mainHandSlot = LBIS.L and LBIS.L["Main Hand"] or "Main Hand";
+    if selectedSlot == mainHandSlot then
+        local subtype = item.SubType or item.Subtype or item.Type;
+        if subtype then
+            local normalizedSubtype = subtype:lower();
+            if normalizedSubtype:find("2h", 1, true)
+                or normalizedSubtype:find("two-hand", 1, true)
+                or normalizedSubtype:find("two hand", 1, true)
+                or normalizedSubtype:find("two-handed", 1, true) then
+                return true;
+            end
+        end
+
+        if itemSlot:lower():find("2h", 1, true)
+            or itemSlot:lower():find("two-hand", 1, true)
+            or itemSlot:lower():find("two hand", 1, true)
+            or itemSlot:lower():find("two-handed", 1, true) then
+            return true;
+        end
+    end
+
+    return false;
+end
+
 local function conductSearch(text)
     local foundItems = {};
     for _, item in pairs(LBISServerSettings.ItemCache) do
-        if item.Name and item.Slot and item.Slot:find(LBIS.SearchFrame.Slot, 1, true) then
+        if item.Name and matchesSlot(item, LBIS.SearchFrame.Slot) then
             local name, position, matched = item.Name:lower(), 1, true;
             for word in text:lower():gmatch("%S+") do
                 local _, finish = name:find(word, position, true);

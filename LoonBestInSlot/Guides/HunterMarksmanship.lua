@@ -96,6 +96,11 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specPreRaid, "9533", LBIS.L["Ring"], "Alt") --Masons Fraternity Ring
     LBIS:AddItem(specPreRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specPreRaid, "13965", LBIS.L["Trinket"], "BIS") --Blackhand's Breadth
+    LBIS:AddItem(specPreRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
+    LBIS:AddItem(specPreRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
+    LBIS:AddItem(specPreRaid, "18473", LBIS.L["Trinket"], "Alt") --Royal Seal of Eldre'Thalas
+    LBIS:AddItem(specPreRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
+    LBIS:AddItem(specPreRaid, "19992", LBIS.L["Trinket"], "Alt") --Devilsaur Tooth
     LBIS:AddItem(specPreRaid, "280068", LBIS.L["Main Hand"], "BIS") --Bloody Claws of Attack
     LBIS:AddItem(specPreRaid, "811", LBIS.L["Main Hand"], "Alt") --Axe of the Deep Woods
     LBIS:AddItem(specPreRaid, "19554", LBIS.L["Main Hand"], "Alt") --Protector's Sword

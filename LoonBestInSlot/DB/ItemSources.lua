@@ -1850,6 +1850,7 @@ LBIS.ItemSources =
     [20159] = { Name = "Defiler's Cloth Boots", SourceType = LBIS.L["PvP"], Source = LBIS.L["PvP Vendor"], SourceNumber = "0", SourceLocation = LBIS.Z["Arathi Basin"], SourceFaction = "H" },
     [20163] = { Name = "Defiler's Cloth Girdle", SourceType = LBIS.L["PvP"], Source = LBIS.L["PvP Vendor"], SourceNumber = "0", SourceLocation = LBIS.Z["Arathi Basin"], SourceFaction = "H" },
     [20171] = { Name = "Defiler's Lizardhide Girdle", SourceType = LBIS.L["PvP"], Source = LBIS.L["PvP Vendor"], SourceNumber = "0", SourceLocation = LBIS.Z["Arathi Basin"], SourceFaction = "H" },
+    [20175] = { Name = "Defiler's Lizardhide Shoulders", SourceType = LBIS.L["PvP"], Source = LBIS.L["PvP Vendor"], SourceNumber = "0", SourceLocation = LBIS.Z["Arathi Basin"], SourceFaction = "H" },
     [20176] = { Name = "Defiler's Epaulets", SourceType = LBIS.L["PvP"], Source = LBIS.L["PvP Vendor"], SourceNumber = "0", SourceLocation = LBIS.Z["Arathi Basin"], SourceFaction = "H" },
     [20177] = { Name = "Defiler's Lamellar Girdle", SourceType = LBIS.L["PvP"], Source = LBIS.L["PvP Vendor"], SourceNumber = "0", SourceLocation = LBIS.Z["Arathi Basin"], SourceFaction = "H" },
     [20181] = { Name = "Defiler's Lamellar Greaves", SourceType = LBIS.L["PvP"], Source = LBIS.L["PvP Vendor"], SourceNumber = "0", SourceLocation = LBIS.Z["Arathi Basin"], SourceFaction = "H" },

@@ -54,7 +54,7 @@ function LBIS:LoadRogueCombat()
     LBIS:AddItem(specPreRaid, "272099", LBIS.L["Hands"], "Alt") --Raider Gloves
     LBIS:AddItem(specPreRaid, "19049", LBIS.L["Hands"], "Alt") --Timbermaw Brawlers
     LBIS:AddItem(specPreRaid, "226828", LBIS.L["Hands"], "Alt") --Darkmantle Grips
-    LBIS:AddItem(specPreRaid, "21278", LBIS.L["Hands"], "Alt") --Stormshroud Gloves
+    LBIS:AddItem(specPreRaid, "14640", LBIS.L["Hands"], "Alt") --Cadaverous Gloves
     LBIS:AddItem(specPreRaid, "272395", LBIS.L["Waist"], "BIS") --Assassin's Waistguard
     LBIS:AddItem(specPreRaid, "20045", LBIS.L["Waist"], "Alt") --Highlander's Leather Girdle
     LBIS:AddItem(specPreRaid, "20190", LBIS.L["Waist"], "Alt") --Defiler's Leather Girdle
@@ -88,6 +88,12 @@ function LBIS:LoadRogueCombat()
     LBIS:AddItem(specPreRaid, "19514", LBIS.L["Ring"], "Alt") --Protector's Band
     LBIS:AddItem(specPreRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specPreRaid, "19289", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Maelstrom
+    LBIS:AddItem(specPreRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
+    LBIS:AddItem(specPreRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
+    LBIS:AddItem(specPreRaid, "11815", LBIS.L["Trinket"], "Alt") --Hand of Justice
+    LBIS:AddItem(specPreRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
+    LBIS:AddItem(specPreRaid, "19120", LBIS.L["Trinket"], "Alt") --Rune of the Guard Captain
+    LBIS:AddItem(specPreRaid, "270275", LBIS.L["Trinket"], "Alt") --Cleansed Vilebranch Medallion
     LBIS:AddItem(specPreRaid, "11684", LBIS.L["Main Hand"], "BIS") --Ironfoe
     LBIS:AddItem(specPreRaid, "10847", LBIS.L["Main Hand"].."~"..LBIS.L["Off Hand"], "BIS") --Dragon's Call
     LBIS:AddItem(specPreRaid, "1728", LBIS.L["Main Hand"], "Alt") --Teebu's Blazing Longsword
