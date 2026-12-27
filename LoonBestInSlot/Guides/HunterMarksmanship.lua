@@ -165,7 +165,7 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specRaid, "278256", LBIS.L["Waist"], "Alt") --Belt of Endless Marches
     LBIS:AddItem(specRaid, "272397", LBIS.L["Waist"], "Alt") --Ranger's Belt
     LBIS:AddItem(specRaid, "278965", LBIS.L["Waist"], "Alt") --Lover's Guile
-    LBIS:AddItem(specRaid, "18393", LBIS.L["Waist"], "Alt") --Warpwood Binding
+    LBIS:AddItem(specRaid, "22232", LBIS.L["Waist"], "Alt") --Marksman's Girdle
     LBIS:AddItem(specRaid, "278436", LBIS.L["Legs"], "BIS") --Leggings of Borrowed Flesh
     LBIS:AddItem(specRaid, "22673", LBIS.L["Legs"], "Alt") --Outrider's Chain Leggings
     LBIS:AddItem(specRaid, "22748", LBIS.L["Legs"], "Alt") --Sentinel's Chain Leggings
@@ -180,17 +180,17 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specRaid, "226881", LBIS.L["Feet"], "Alt") --Beastmaster's Treads
     LBIS:AddItem(specRaid, "279498", LBIS.L["Neck"], "BIS") --Locket of Forbidden Love
     LBIS:AddItem(specRaid, "278271", LBIS.L["Neck"], "Alt") --Seed of Unreason
+    LBIS:AddItem(specRaid, "15411", LBIS.L["Neck"], "Alt") --Mark of Fordring
     LBIS:AddItem(specRaid, "278298", LBIS.L["Neck"], "Alt") --Skywarden Pendant
     LBIS:AddItem(specRaid, "18404", LBIS.L["Neck"], "Alt") --Onyxia Tooth Pendant
-    LBIS:AddItem(specRaid, "15411", LBIS.L["Neck"], "Alt") --Mark of Fordring
     LBIS:AddItem(specRaid, "18205", LBIS.L["Neck"], "Alt") --Eskhandar's Collar
     LBIS:AddItem(specRaid, "278433", LBIS.L["Ring"], "BIS") --Loop of Lingering Echoes
     LBIS:AddItem(specRaid, "280212", LBIS.L["Ring"], "BIS") --Band of Fallen Ambition
     LBIS:AddItem(specRaid, "278945", LBIS.L["Ring"], "Alt") --The Uncertain Circle
     LBIS:AddItem(specRaid, "18403", LBIS.L["Ring"], "Alt") --Dragonslayer's Signet
     LBIS:AddItem(specRaid, "278426", LBIS.L["Ring"], "Alt") --Gloomrunner's Ring
-    LBIS:AddItem(specRaid, "13098", LBIS.L["Ring"], "Alt") --Painweaver Band
     LBIS:AddItem(specRaid, "22326", LBIS.L["Ring"], "Alt") --Amalgam's Band
+    LBIS:AddItem(specRaid, "13098", LBIS.L["Ring"], "Alt") --Painweaver Band
     LBIS:AddItem(specRaid, "272408", LBIS.L["Ring"], "Alt") --Cutthroat's Signet
     LBIS:AddItem(specRaid, "278311", LBIS.L["Ring"], "Alt") --Ring of Last Light
     LBIS:AddItem(specRaid, "278981", LBIS.L["Ring"], "Alt") --Signet of Darkhallow
@@ -201,13 +201,12 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specRaid, "278939", LBIS.L["Trinket"], "Alt") --The Hanging Thread
     LBIS:AddItem(specRaid, "18473", LBIS.L["Trinket"], "Alt") --Royal Seal of Eldre'Thalas
     LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
-    LBIS:AddItem(specRaid, "19120", LBIS.L["Trinket"], "Alt") --Rune of the Guard Captain
     LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "BIS") --Deathbringer
     LBIS:AddItem(specRaid, "278218", LBIS.L["Main Hand"], "Alt") --Rumination
     LBIS:AddItem(specRaid, "278224", LBIS.L["Main Hand"], "Alt") --Yjn'raathma, Sword of the Still Wind
     LBIS:AddItem(specRaid, "278227", LBIS.L["Main Hand"], "Alt") --Dreadmire Hatchet
     LBIS:AddItem(specRaid, "17075", LBIS.L["Main Hand"], "Alt") --Vis'kag the Bloodletter
-    LBIS:AddItem(specRaid, "19103", LBIS.L["Main Hand"], "Alt") --Frostbite
+    LBIS:AddItem(specRaid, "811", LBIS.L["Main Hand"], "Alt") --Axe of the Deep Woods
     LBIS:AddItem(specRaid, "278670", LBIS.L["Off Hand"], "BIS") --Edge of Obsession
     LBIS:AddItem(specRaid, "280021", LBIS.L["Off Hand"], "Alt") --Tooth of the Matriarch
     LBIS:AddItem(specRaid, "18347", LBIS.L["Off Hand"], "Alt") --Well Balanced Axe
