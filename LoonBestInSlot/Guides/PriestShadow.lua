@@ -157,11 +157,11 @@ function LBIS:LoadPriestShadow()
     LBIS:AddItem(specRaid, "278520", LBIS.L["Legs"], "Alt") --Moonscribe Trousers
     LBIS:AddItem(specRaid, "280922", LBIS.L["Legs"], "Alt") --Pants of Conviction
     LBIS:AddItem(specRaid, "278463", LBIS.L["Feet"], "BIS") --Shriekstep Slippers
+    LBIS:AddItem(specRaid, "278501", LBIS.L["Feet"], "Alt") --Blackthorne Boots
     LBIS:AddItem(specRaid, "280921", LBIS.L["Feet"], "Alt") --Treads of Conviction
     LBIS:AddItem(specRaid, "278455", LBIS.L["Feet"], "Alt") --Footwraps of Serenity
     LBIS:AddItem(specRaid, "278976", LBIS.L["Feet"], "Alt") --Footpads of Final Judgment
     LBIS:AddItem(specRaid, "278254", LBIS.L["Feet"], "Alt") --Footwraps of the Fallen Watch
-    LBIS:AddItem(specRaid, "275606", LBIS.L["Feet"], "Alt") --Venomspew Footpads
     LBIS:AddItem(specRaid, "278495", LBIS.L["Neck"], "BIS") --King's Covenant
     LBIS:AddItem(specRaid, "278546", LBIS.L["Neck"], "Alt") --Shockseed Amulet
     LBIS:AddItem(specRaid, "18404", LBIS.L["Neck"], "Alt") --Onyxia Tooth Pendant

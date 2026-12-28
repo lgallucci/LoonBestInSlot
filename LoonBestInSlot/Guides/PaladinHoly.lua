@@ -95,15 +95,19 @@ function LBIS:LoadPaladinHoly()
     LBIS:AddItem(specPreRaid, "13001", LBIS.L["Ring"], "Alt") --Maiden's Circle
     LBIS:AddItem(specPreRaid, "20505", LBIS.L["Ring"], "Alt") --Chivalrous Signet
     LBIS:AddItem(specPreRaid, "22257", LBIS.L["Ring"], "Alt") --Bloodclot Band
-    LBIS:AddItem(specPreRaid, "18371", LBIS.L["Trinket"], "BIS") --Mindtap Talisman
-    LBIS:AddItem(specPreRaid, "11832", LBIS.L["Trinket"], "BIS") --Burst of Knowledge
-    LBIS:AddItem(specPreRaid, "11819", LBIS.L["Trinket"], "Alt") --Second Wind
+    LBIS:AddItem(specPreRaid, "11819", LBIS.L["Trinket"], "BIS") --Second Wind
+    LBIS:AddItem(specPreRaid, "272439", LBIS.L["Trinket"], "BIS") --Serenity Field
+    LBIS:AddItem(specPreRaid, "11832", LBIS.L["Trinket"], "Alt") --Burst of Knowledge
+    LBIS:AddItem(specPreRaid, "18472", LBIS.L["Trinket"], "Alt") --Royal Seal of Eldre'Thalas
+    LBIS:AddItem(specPreRaid, "280074", LBIS.L["Trinket"], "Alt") --Scalding Flamehoof
     LBIS:AddItem(specPreRaid, "19288", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Blue Dragon
-    LBIS:AddItem(specPreRaid, "10659", LBIS.L["Trinket"], "Alt") --Shard of the Splithooves
-    LBIS:AddItem(specPreRaid, "274641", LBIS.L["Trinket"], "Alt") --Theka's Last Breath
     LBIS:AddItem(specPreRaid, "271903", LBIS.L["Trinket"], "Alt") --Enriched Seal
     LBIS:AddItem(specPreRaid, "272061", LBIS.L["Trinket"], "Alt") --Darkspear Voodoo Seal
-    LBIS:AddItem(specPreRaid, "280074", LBIS.L["Trinket"], "Alt") --Scalding Flamehoof
+    LBIS:AddItem(specPreRaid, "10659", LBIS.L["Trinket"], "Alt") --Shard of the Splithooves
+    LBIS:AddItem(specPreRaid, "11302", LBIS.L["Trinket"], "Alt") --Uther's Strength
+    LBIS:AddItem(specPreRaid, "272438", LBIS.L["Trinket"], "Alt") --Weakness Analyzer
+    LBIS:AddItem(specPreRaid, "20512", LBIS.L["Trinket"], "Alt") --Sanctified Orb
+    LBIS:AddItem(specPreRaid, "12930", LBIS.L["Trinket"], "Alt") --Briarwood Reed
     LBIS:AddItem(specPreRaid, "18717", LBIS.L["Main Hand"], "BIS") --Hammer of the Grand Crusader
     LBIS:AddItem(specPreRaid, "22333", LBIS.L["Main Hand"], "Alt") --Hammer of Divine Might
     LBIS:AddItem(specPreRaid, "19323", LBIS.L["Main Hand"], "Alt") --The Unstoppable Force

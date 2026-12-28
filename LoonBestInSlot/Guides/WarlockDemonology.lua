@@ -162,11 +162,11 @@ function LBIS:LoadWarlockDemonology()
     LBIS:AddItem(specRaid, "280886", LBIS.L["Legs"], "Alt") --Demonheart Leggings
     LBIS:AddItem(specRaid, "278970", LBIS.L["Legs"], "Alt") --Legwraps of Gathering Flame
     LBIS:AddItem(specRaid, "278463", LBIS.L["Feet"], "BIS") --Shriekstep Slippers
+    LBIS:AddItem(specRaid, "278501", LBIS.L["Feet"], "Alt") --Blackthorne Boots
     LBIS:AddItem(specRaid, "278455", LBIS.L["Feet"], "Alt") --Footwraps of Serenity
     LBIS:AddItem(specRaid, "278976", LBIS.L["Feet"], "Alt") --Footpads of Final Judgment
     LBIS:AddItem(specRaid, "278254", LBIS.L["Feet"], "Alt") --Footwraps of the Fallen Watch
     LBIS:AddItem(specRaid, "280889", LBIS.L["Feet"], "Alt") --Demonheart Boots
-    LBIS:AddItem(specRaid, "11822", LBIS.L["Feet"], "Alt") --Omnicast Boots
     LBIS:AddItem(specRaid, "278495", LBIS.L["Neck"], "BIS") --King's Covenant
     LBIS:AddItem(specRaid, "278546", LBIS.L["Neck"], "Alt") --Shockseed Amulet
     LBIS:AddItem(specRaid, "18404", LBIS.L["Neck"], "Alt") --Onyxia Tooth Pendant

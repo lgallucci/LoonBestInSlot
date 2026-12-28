@@ -199,7 +199,7 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddItem(specRaid, "278221", LBIS.L["Main Hand"], "Alt") --Eventide Blade
     LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "Alt") --Deathbringer
     LBIS:AddItem(specRaid, "278222", LBIS.L["Main Hand"], "Alt") --Beastbreaker
-    LBIS:AddItem(specRaid, "8190", LBIS.L["Main Hand"], "Alt") --Hanzo Sword
+    LBIS:AddItem(specRaid, "278224", LBIS.L["Main Hand"], "Alt") --Yjn'raathma, Sword of the Still Wind
     LBIS:AddItem(specRaid, "278658", LBIS.L["Off Hand"], "BIS") --Crystalline Rampart
     LBIS:AddItem(specRaid, "22336", LBIS.L["Off Hand"], "Alt") --Draconian Aegis of the Legion
     LBIS:AddItem(specRaid, "13375", LBIS.L["Off Hand"], "Alt") --Crest of Retribution

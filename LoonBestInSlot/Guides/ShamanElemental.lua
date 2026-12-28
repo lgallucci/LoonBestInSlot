@@ -165,9 +165,9 @@ function LBIS:LoadShamanElemental()
     LBIS:AddItem(specRaid, "278301", LBIS.L["Feet"], "BIS") --Phasewalkers
     LBIS:AddItem(specRaid, "278966", LBIS.L["Feet"], "Alt") --Footpads of Secret Trysts
     LBIS:AddItem(specRaid, "280959", LBIS.L["Feet"], "Alt") --Spiritcaller Boots
+    LBIS:AddItem(specRaid, "278501", LBIS.L["Feet"], "Alt") --Blackthorne Boots
     LBIS:AddItem(specRaid, "280953", LBIS.L["Feet"], "Alt") --Spiritcaller Treads
     LBIS:AddItem(specRaid, "278976", LBIS.L["Feet"], "Alt") --Footpads of Final Judgment
-    LBIS:AddItem(specRaid, "227007", LBIS.L["Feet"], "Alt") --Slippers of The Five Thunders
     LBIS:AddItem(specRaid, "278495", LBIS.L["Neck"], "BIS") --King's Covenant
     LBIS:AddItem(specRaid, "278546", LBIS.L["Neck"], "Alt") --Shockseed Amulet
     LBIS:AddItem(specRaid, "22403", LBIS.L["Neck"], "Alt") --Nacreous Shell Necklace

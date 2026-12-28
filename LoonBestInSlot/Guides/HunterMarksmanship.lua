@@ -202,8 +202,8 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specRaid, "18473", LBIS.L["Trinket"], "Alt") --Royal Seal of Eldre'Thalas
     LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
     LBIS:AddItem(specRaid, "17068", LBIS.L["Main Hand"], "BIS") --Deathbringer
-    LBIS:AddItem(specRaid, "278218", LBIS.L["Main Hand"], "Alt") --Rumination
     LBIS:AddItem(specRaid, "278224", LBIS.L["Main Hand"], "Alt") --Yjn'raathma, Sword of the Still Wind
+    LBIS:AddItem(specRaid, "278218", LBIS.L["Main Hand"], "Alt") --Rumination
     LBIS:AddItem(specRaid, "278227", LBIS.L["Main Hand"], "Alt") --Dreadmire Hatchet
     LBIS:AddItem(specRaid, "17075", LBIS.L["Main Hand"], "Alt") --Vis'kag the Bloodletter
     LBIS:AddItem(specRaid, "811", LBIS.L["Main Hand"], "Alt") --Axe of the Deep Woods

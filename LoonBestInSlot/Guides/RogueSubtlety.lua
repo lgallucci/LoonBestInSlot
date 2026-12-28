@@ -194,8 +194,8 @@ function LBIS:LoadRogueSubtlety()
     LBIS:AddItem(specRaid, "278555", LBIS.L["Main Hand"], "Alt") --Deepscar Knucklebreaker
     LBIS:AddItem(specRaid, "17075", LBIS.L["Main Hand"], "Alt") --Vis'kag the Bloodletter
     LBIS:AddItem(specRaid, "18202", LBIS.L["Off Hand"], "BIS") --Eskhandar's Left Claw
-    LBIS:AddItem(specRaid, "278447", LBIS.L["Off Hand"], "Alt") --Sacred Glade Talwar
     LBIS:AddItem(specRaid, "278461", LBIS.L["Off Hand"], "Alt") --Secare'alas, Edge of Shattering Skies
+    LBIS:AddItem(specRaid, "278447", LBIS.L["Off Hand"], "Alt") --Sacred Glade Talwar
     LBIS:AddItem(specRaid, "13368", LBIS.L["Off Hand"], "Alt") --Bonescraper
     LBIS:AddItem(specRaid, "278220", LBIS.L["Off Hand"], "Alt") --Stormwraith's Talon
     LBIS:AddItem(specRaid, "280207", LBIS.L["Off Hand"], "Alt") --Amalgamation Splitter

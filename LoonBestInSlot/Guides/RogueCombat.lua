@@ -197,7 +197,7 @@ function LBIS:LoadRogueCombat()
     LBIS:AddItem(specRaid, "18202", LBIS.L["Off Hand"], "Alt") --Eskhandar's Left Claw
     LBIS:AddItem(specRaid, "278447", LBIS.L["Off Hand"], "Alt") --Sacred Glade Talwar
     LBIS:AddItem(specRaid, "280207", LBIS.L["Off Hand"], "Alt") --Amalgamation Splitter
-    LBIS:AddItem(specRaid, "278222", LBIS.L["Off Hand"], "Alt") --Beastbreaker
+    LBIS:AddItem(specRaid, "278461", LBIS.L["Off Hand"], "Alt") --Secare'alas, Edge of Shattering Skies
     LBIS:AddItem(specRaid, "278666", LBIS.L["Ranged"], "BIS") --Crystalstring Hornbow
     LBIS:AddItem(specRaid, "2100", LBIS.L["Ranged"], "Alt") --Precisely Calibrated Boomstick
     LBIS:AddItem(specRaid, "278260", LBIS.L["Ranged"], "Alt") --Wraithfang Knives

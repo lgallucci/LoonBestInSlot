@@ -170,10 +170,10 @@ function LBIS:LoadPaladinRetribution()
     LBIS:AddItem(specRaid, "22741", LBIS.L["Legs"], "Alt") --Outrider's Lizardhide Pants
     LBIS:AddItem(specRaid, "278459", LBIS.L["Feet"], "BIS") --Direclaw Greaves
     LBIS:AddItem(specRaid, "280926", LBIS.L["Feet"], "Alt") --Justice Greaves
+    LBIS:AddItem(specRaid, "278501", LBIS.L["Feet"], "Alt") --Blackthorne Boots
     LBIS:AddItem(specRaid, "278444", LBIS.L["Feet"], "Alt") --Boots of Emerald Lightning
     LBIS:AddItem(specRaid, "280932", LBIS.L["Feet"], "Alt") --Justice Treads
     LBIS:AddItem(specRaid, "278937", LBIS.L["Feet"], "Alt") --Flickerstep Treads
-    LBIS:AddItem(specRaid, "278301", LBIS.L["Feet"], "Alt") --Phasewalkers
     LBIS:AddItem(specRaid, "279498", LBIS.L["Neck"], "BIS") --Locket of Forbidden Love
     LBIS:AddItem(specRaid, "278475", LBIS.L["Neck"], "Alt") --Gorget of Remorse
     LBIS:AddItem(specRaid, "278271", LBIS.L["Neck"], "Alt") --Seed of Unreason

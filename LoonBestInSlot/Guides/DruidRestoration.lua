@@ -83,6 +83,7 @@ function LBIS:LoadDruidRestoration()
     LBIS:AddItem(specPreRaid, "22257", LBIS.L["Ring"], "Alt") --Bloodclot Band
     LBIS:AddItem(specPreRaid, "13001", LBIS.L["Ring"], "Alt") --Maiden's Circle
     LBIS:AddItem(specPreRaid, "13392", LBIS.L["Ring"], "Alt") --The Postmaster's Seal
+    LBIS:AddItem(specPreRaid, "13096", LBIS.L["Ring"], "Alt") --Band of the Hierophant
     LBIS:AddItem(specPreRaid, "18022", LBIS.L["Ring"], "Alt") --Royal Seal of Alexis
     LBIS:AddItem(specPreRaid, "18371", LBIS.L["Trinket"], "BIS") --Mindtap Talisman
     LBIS:AddItem(specPreRaid, "19288", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Blue Dragon
