@@ -44,7 +44,7 @@ hooksecurefunc = function(object, method, callback)
 	end
 end
 dofile("LoonBestInSlot/Localization/localization.ui.lua")
-LBISSettings = { Tooltip = { test = true } }
+LBISSettings = { Tooltip = { test = true }, HiddenTooltipGearSets = {} }
 RAID_CLASS_COLORS = { MAGE = { r = 1, g = 1, b = 1 } }
 CLASS_ICON_TCOORDS = { MAGE = { 0, 1, 0, 1 } }
 
@@ -151,6 +151,16 @@ LBIS.ClassSpec.test.Custom = nil
 LBISSettings.Tooltip.test = true
 activeItem = defaultItem
 checkItemTooltip({ "Default" })
+LBISSettings.HiddenTooltipGearSets.Raid = true
+activeItem = { Id = 42, Bis = "Raid BIS", GearSet = "Raid", Rank = "BIS" }
+checkItemTooltip({})
+LBISSettings.HiddenTooltipGearSets.Raid = nil
+activeItem = { Id = 42, Bis = "PreRaid BIS; Raid BIS",
+	GearSetStatuses = { PreRaid = "PreRaid BIS", Raid = "Raid BIS" } }
+LBISSettings.HiddenTooltipGearSets.Raid = true
+checkItemTooltip({ "PreRaid BIS" })
+LBISSettings.HiddenTooltipGearSets.Raid = nil
+activeItem = defaultItem
 issecretvalue = nil
 checkTooltip(nil, 0)
 checkTooltip(123, 3)
@@ -165,6 +175,7 @@ LBIS.ENGLISH_CLASS.Rogue = "Rogue"
 RAID_CLASS_COLORS.ROGUE = { r = 1, g = 1, b = 0 }
 CLASS_ICON_TCOORDS.ROGUE = { 0, 1, 0, 1 }
 LBISSettings.Tooltip = { fire = true, frost = true, arcane = true, rogue = true }
+LBISSettings.HiddenTooltipGearSets = {}
 LBISSettings.SelectedSpec = "Rogue: Subtlety"
 local entries = {
 	fire = { Bis = "PreRaid Alt" },

@@ -70,6 +70,8 @@ if GetLocale() == "zhCN" then
     UI.RestoreGuide = "恢复默认指南";
     UI.RestoreGuideHelp = "在编辑标签中选择删除自定义专精，即可移除更改并恢复原始指南。";
     UI.HideObsoleteItems = "隐藏过时物品";
+    UI.HideGearSetHeader = "装备套装";
+    UI.HideGearSet = "在鼠标提示中隐藏%s";
     UI.WindowScale = "窗口缩放";
     UI.ScaleSmall = "小";
     UI.ScaleMedium = "中";

@@ -28,14 +28,33 @@ local function buildCombinedTooltip(entry, combinedTooltip)
 		local classSpec = LBIS.ClassSpec[k];
 		if classSpec and (LBISSettings.Tooltip[k] or v.UserCreated) then
 			local class = classSpec.Class;
-			combinedSpecs[class] = combinedSpecs[class] or {};
-			local group = combinedSpecs[class][v.Bis];
-			if not group then
-				group = { Class = class, Specs = {}, Bis = v.Bis };
-				combinedSpecs[class][v.Bis] = group;
+			local status = v.Bis;
+			if v.GearSetStatuses then
+				local statuses = {};
+				for gearSet, gearSetStatus in pairs(v.GearSetStatuses) do
+					if not LBISSettings.HiddenTooltipGearSets[gearSet] then
+						table.insert(statuses, gearSetStatus);
+					end
+				end
+				if #statuses == 0 then
+					status = nil;
+				else
+					table.sort(statuses);
+					status = table.concat(statuses, "; ");
+				end
+			elseif LBISSettings.HiddenTooltipGearSets[v.GearSet] then
+				status = nil;
 			end
-			table.insert(group.Specs, classSpec.Spec);
-			if class == playerClass and classSpec.Spec == playerSpec then group.Current = true end
+			if status then
+				combinedSpecs[class] = combinedSpecs[class] or {};
+				local group = combinedSpecs[class][status];
+				if not group then
+					group = { Class = class, Specs = {}, Bis = status };
+					combinedSpecs[class][status] = group;
+				end
+				table.insert(group.Specs, classSpec.Spec);
+				if class == playerClass and classSpec.Spec == playerSpec then group.Current = true end
+			end
 		end
 	end
 

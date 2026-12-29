@@ -19,6 +19,7 @@ LBISSettingsDefault =
 		minimapPos = 180
 	},
 	Tooltip = {},
+	HiddenTooltipGearSets = {},
 	BankItems = {}
 };
 
@@ -99,8 +100,65 @@ local function CreateAdditionalOptions(lbis_options)
 		get = function(info) return LBISSettings.WindowScale end,
 		set = function(info, val) LBISSettings.WindowScale = val end,
 		width = 1.1,
-		order = 1003,
+		order = 1004,
 	};
+end
+
+local function GetTooltipGearSets()
+	local names = {};
+	local seen = {};
+
+	local function add(name)
+		if type(name) == "string" and name ~= "" and not seen[name] then
+			seen[name] = true;
+			table.insert(names, name);
+		end
+	end
+
+	for _, spec in pairs(LBIS.ClassSpec or {}) do
+		add(spec.GearSet);
+		for _, entry in pairs(LBIS.ItemsBySpecAndId[spec.Id] or {}) do
+			add(entry.GearSet);
+		end
+	end
+	for specId, sets in pairs(LBISServerSettings.CustomGuideSets or {}) do
+		for name in pairs(sets) do add(name) end
+	end
+
+	table.sort(names, function(a, b)
+		return (LBIS.L[a] or a):lower() < (LBIS.L[b] or b):lower();
+	end);
+	return names;
+end
+
+local function CreateGearSetOptions(lbis_options)
+	lbis_options.args["gearSetHeader"] = {
+		type = "header",
+		name = LBIS.UIText.HideGearSetHeader,
+		width = "full",
+		order = 200,
+	};
+
+	LBISSettings.HiddenTooltipGearSets = LBISSettings.HiddenTooltipGearSets or {};
+	for index, gearSet in ipairs(GetTooltipGearSets()) do
+		local label = LBIS.L[gearSet] or gearSet;
+		if LBISSettings.HiddenTooltipGearSets[gearSet] == nil then
+			LBISSettings.HiddenTooltipGearSets[gearSet] = false;
+		end
+		lbis_options.args["hideGearSet"..index] = {
+			type = "toggle",
+			name = LBIS.UIText.HideGearSet:format(label),
+			desc = LBIS.UIText.HideGearSet:format(label),
+			get = function(info)
+				return LBISSettings.HiddenTooltipGearSets[gearSet] == true;
+			end,
+			set = function(info, val)
+				LBISSettings.HiddenTooltipGearSets[gearSet] = val or nil;
+			end,
+			width = 1.5,
+			order = 202 + index,
+		};
+	end
 end
 
 local function CreateClassOptions(lbis_options)
@@ -124,7 +182,7 @@ local function CreateClassOptions(lbis_options)
 		confirm = false,
 		func = function(info, val) SetAllTooltips(true); end,
 		width = 1.6,
-		order = 1000,
+		order = 201,
 	};
 	lbis_options.args["deSelectAll"] = {
 		type = "execute",
@@ -133,7 +191,7 @@ local function CreateClassOptions(lbis_options)
 		confirm = false,
 		func = function(info, val) SetAllTooltips(false); end,
 		width = 1.6,
-		order = 1000.5,
+		order = 201.5,
 	};
 end
 
@@ -171,6 +229,7 @@ local function CreateOptions()
 
 	CreateClassOptions(lbis_options);
 	CreateAdditionalOptions(lbis_options);
+	CreateGearSetOptions(lbis_options);
 
 	return lbis_options;
 end
@@ -190,4 +249,8 @@ function LBIS:CreateSettings()
 	LibStub("AceConfig-3.0"):RegisterOptionsTable("Loon Best In Slot", CreateOptions(), nil)
 	local _, settingsCategoryId = LibStub("AceConfigDialog-3.0"):AddToBlizOptions("Loon Best In Slot")
 	LBIS.SettingsCategoryId = settingsCategoryId
+end
+
+function LBIS:RefreshSettings()
+	LibStub("AceConfig-3.0"):RegisterOptionsTable("Loon Best In Slot", CreateOptions(), nil)
 end

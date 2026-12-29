@@ -225,6 +225,10 @@ local function indexGuideItem(specId, itemId)
 	end
 	table.sort(memberships, function(a, b) return a.SortOrder < b.SortOrder end);
 	local indexed = memberships[#memberships];
+	local statuses = {};
+	for _, item in ipairs(memberships) do
+		statuses[item.GearSet] = item.Bis;
+	end
 	if #memberships > 1 then
 		local labels = {};
 		for _, item in ipairs(memberships) do table.insert(labels, item.Bis) end
@@ -232,6 +236,7 @@ local function indexGuideItem(specId, itemId)
 		for field, value in pairs(memberships[#memberships]) do indexed[field] = value end
 		indexed.Bis = table.concat(labels, "; ");
 	end
+	indexed.GearSetStatuses = statuses;
 	store(LBIS.ItemsByIdAndSpec, itemId, specId, indexed);
 end
 
@@ -285,6 +290,7 @@ function LBIS:ApplyUserGuide(specId)
 					sortOrder = sortOrder + 1;
 					local entry = newEntry(item.Id, slot, setName, item.Rank);
 					entry.SortOrder, entry.UserCreated = sortOrder, true;
+					entry.GearSetStatuses = { [setName] = entry.Bis };
 					local key = item.Id;
 					if entries[key] then key = setName..":"..slot..":"..index..":"..item.Id end
 					entries[key] = entry;
@@ -310,6 +316,10 @@ function LBIS:ApplyUserGuide(specId)
 			local combined = {};
 			for key, value in pairs(indexed) do combined[key] = value end
 			combined.Bis = table.concat(labels, "; ");
+			combined.GearSetStatuses = itemSets[itemId];
+			for gearSet, entry in pairs(combined.GearSetStatuses) do
+				combined.GearSetStatuses[gearSet] = entry.Bis;
+			end
 			LBIS.ItemsByIdAndSpec[itemId][specId] = combined;
 		end
 	end

@@ -24,6 +24,7 @@ function LBIS:Startup()
     LBIS:PreCacheItems();
 	LBIS:LoadGuides();
 	LBIS:LoadCustomSpecs();
+    LBIS:RefreshSettings();
 	LBIS:InitializeUI();
 
 	print("|cffffff00"..LBIS.UIText.Startup.."|r");

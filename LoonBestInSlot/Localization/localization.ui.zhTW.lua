@@ -70,6 +70,8 @@ if GetLocale() == "zhTW" then
     UI.RestoreGuide = "還原預設指南";
     UI.RestoreGuideHelp = "在編輯分頁中選擇刪除自訂專精，即可移除變更並還原原始指南。";
     UI.HideObsoleteItems = "隱藏過時物品";
+    UI.HideGearSetHeader = "裝備套裝";
+    UI.HideGearSet = "在工具提示中隱藏%s";
     UI.WindowScale = "視窗縮放";
     UI.ScaleSmall = "小";
     UI.ScaleMedium = "中";
