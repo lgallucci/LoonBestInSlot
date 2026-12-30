@@ -80,6 +80,16 @@ if GetLocale() == "deDE" then
     UI.SelectAll = "Alle auswählen";
     UI.DeselectAll = "Alle abwählen";
     UI.Settings = "Einstellungen";
+    UI.General = "Allgemein";
+    UI.Tooltip = "Tooltip";
+    UI.TransferHeader = "Eigene Guides übertragen";
+    UI.TransferExport = "Eigene Guides exportieren";
+    UI.TransferCopy = "Diesen Text kopieren";
+    UI.TransferPaste = "Importtext";
+    UI.TransferHelp = "Text einfügen und den Knopf unter dem Feld klicken. Vorhandene Sets bleiben erhalten; Konflikte werden umbenannt.";
+    UI.TransferExportFailed = "Eigene Guides konnten nicht exportiert werden: Daten ungültig oder zu groß.";
+    UI.TransferInvalidData = "Ungültige oder nicht unterstützte Übertragungsdaten. Es wurde nichts importiert.";
+    UI.TransferImported = "Eigene Guides importiert. Konfliktierende Sets wurden umbenannt.";
     UI.ShowMinimapButton = "Minikartenknopf anzeigen";
     UI.ShowTooltip = "Tooltip anzeigen";
     UI.LeftClick = "Linksklick";

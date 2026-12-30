@@ -16,6 +16,7 @@ libs\AceConfig-3.0\AceConfig-3.0.xml
 Localization\Localization.xml
 
 Settings\SettingsMigration.lua
+Settings\SettingsTransfer.lua
 Settings\Settings.lua
 
 DB\ItemSources.lua

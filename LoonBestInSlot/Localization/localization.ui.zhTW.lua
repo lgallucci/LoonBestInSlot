@@ -80,6 +80,16 @@ if GetLocale() == "zhTW" then
     UI.SelectAll = "全選";
     UI.DeselectAll = "取消全選";
     UI.Settings = "設定";
+    UI.General = "一般";
+    UI.Tooltip = "滑鼠提示";
+    UI.TransferHeader = "自訂指南傳輸";
+    UI.TransferExport = "匯出自訂指南";
+    UI.TransferCopy = "複製此文字";
+    UI.TransferPaste = "匯入文字";
+    UI.TransferHelp = "貼上文字並按輸入框下方的按鈕。現有套裝會保留，重名套裝會重新命名。";
+    UI.TransferExportFailed = "無法匯出自訂指南：資料無效或過大。";
+    UI.TransferInvalidData = "傳輸資料無效或不受支援，未匯入任何內容。";
+    UI.TransferImported = "已匯入自訂指南，重名套裝已重新命名。";
     UI.ShowMinimapButton = "顯示小地圖按鈕";
     UI.ShowTooltip = "顯示滑鼠提示";
     UI.LeftClick = "左鍵點擊";

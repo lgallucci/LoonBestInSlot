@@ -14,9 +14,11 @@ dofile("LoonBestInSlot/Localization/localization.ui.lua")
 dofile("LoonBestInSlot/Localization/localization.zones.lua")
 dofile("LoonBestInSlot/Core/Common.lua")
 dofile("LoonBestInSlot/Settings/SettingsMigration.lua")
+dofile("LoonBestInSlot/Settings/SettingsTransfer.lua")
 dofile("LoonBestInSlot/Settings/Settings.lua")
 LibStub = function(name)
 	if name == "AceConfig-3.0" then return { RegisterOptionsTable = function() end } end
+	if name == "AceGUI-3.0" then return { GetWidgetVersion = function() return 1 end } end
 	return { AddToBlizOptions = function() return nil, 1 end }
 end
 

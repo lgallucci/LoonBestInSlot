@@ -81,6 +81,16 @@ if locale == "esES" or locale == "esMX" then
     UI.SelectAll = "Seleccionar todo";
     UI.DeselectAll = "Deseleccionar todo";
     UI.Settings = "Configuración";
+    UI.General = "General";
+    UI.Tooltip = "Información emergente";
+    UI.TransferHeader = "Transferencia de guías personalizadas";
+    UI.TransferExport = "Exportar guías personalizadas";
+    UI.TransferCopy = "Copia este texto";
+    UI.TransferPaste = "Texto de importación";
+    UI.TransferHelp = "Pega el texto y pulsa el botón debajo del cuadro. Se conservan los conjuntos existentes y se renombran los duplicados.";
+    UI.TransferExportFailed = "No se pudieron exportar las guías: los datos no son válidos o son demasiado grandes.";
+    UI.TransferInvalidData = "Datos de transferencia no válidos o no compatibles. No se importó nada.";
+    UI.TransferImported = "Guías personalizadas importadas. Se renombraron los conjuntos duplicados.";
     UI.ShowMinimapButton = "Mostrar botón del minimapa";
     UI.ShowTooltip = "Mostrar información emergente";
     UI.LeftClick = "Clic izquierdo";

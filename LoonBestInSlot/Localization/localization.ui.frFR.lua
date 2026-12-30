@@ -80,6 +80,16 @@ if GetLocale() == "frFR" then
     UI.SelectAll = "Tout sélectionner";
     UI.DeselectAll = "Tout désélectionner";
     UI.Settings = "Paramètres";
+    UI.General = "Général";
+    UI.Tooltip = "Infobulle";
+    UI.TransferHeader = "Transfert des guides personnalisés";
+    UI.TransferExport = "Exporter les guides personnalisés";
+    UI.TransferCopy = "Copiez ce texte";
+    UI.TransferPaste = "Texte à importer";
+    UI.TransferHelp = "Collez le texte puis cliquez sur le bouton sous la zone. Les ensembles existants sont conservés et les doublons renommés.";
+    UI.TransferExportFailed = "Impossible d'exporter les guides : données invalides ou trop volumineuses.";
+    UI.TransferInvalidData = "Données de transfert invalides ou non prises en charge. Aucun import effectué.";
+    UI.TransferImported = "Guides personnalisés importés. Les ensembles en conflit ont été renommés.";
     UI.ShowMinimapButton = "Afficher le bouton de la minicarte";
     UI.ShowTooltip = "Afficher l'infobulle";
     UI.LeftClick = "Clic gauche";

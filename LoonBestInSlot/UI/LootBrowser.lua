@@ -59,6 +59,10 @@ local function ensureSpecCache(name)
     end
 end
 
+function LBIS.BrowserWindow:EnsureSpecCache(name)
+    ensureSpecCache(name);
+end
+
 function LBIS.BrowserWindow:RefreshItemOwnership()
     if not self.Window or not self.Window:IsShown() then return end
     local rows = window_cache[LBISSettings.SelectedSpec];

@@ -80,6 +80,16 @@ if GetLocale() == "zhCN" then
     UI.SelectAll = "全选";
     UI.DeselectAll = "取消全选";
     UI.Settings = "设置";
+    UI.General = "常规";
+    UI.Tooltip = "鼠标提示";
+    UI.TransferHeader = "自定义指南传输";
+    UI.TransferExport = "导出自定义指南";
+    UI.TransferCopy = "复制此文本";
+    UI.TransferPaste = "导入文本";
+    UI.TransferHelp = "粘贴文本并点击输入框下方的按钮。现有套装会保留，重名套装会重命名。";
+    UI.TransferExportFailed = "无法导出自定义指南：数据无效或过大。";
+    UI.TransferInvalidData = "传输数据无效或不受支持，未导入任何内容。";
+    UI.TransferImported = "已导入自定义指南，重名套装已重命名。";
     UI.ShowMinimapButton = "显示小地图按钮";
     UI.ShowTooltip = "显示鼠标提示";
     UI.LeftClick = "左键点击";

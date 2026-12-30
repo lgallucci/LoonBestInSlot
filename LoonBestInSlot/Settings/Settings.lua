@@ -212,36 +212,52 @@ local function CreateOptions()
 		name = "Loon Best In Slot",
 		handler = LBIS,
 		type = "group",
+		childGroups = "tab",
 		args = {
-			spacer0 = {
-				type = "header",
-				name = LBIS.UIText.Settings,
-				width = "full",
+			general = {
+				type = "group",
+				name = LBIS.UIText.General,
 				order = 1,
+				args = {
+					spacer0 = {
+						type = "header",
+						name = LBIS.UIText.Settings,
+						width = "full",
+						order = 1,
+					},
+					showMinimapButton = {
+						type = "toggle",
+						name = LBIS.UIText.ShowMinimapButton,
+						desc = LBIS.UIText.ShowMinimapButton,
+						get = function(info) return not LBISSettings.minimap.hide end,
+						set = function(info, val)
+							LBIS:ShowHideMiniMap(not val)
+						end,
+						width = 2.5,
+						order = 2,
+					},
+				},
 			},
-			showMinimapButton = {
-				type = "toggle",
-				name = LBIS.UIText.ShowMinimapButton,
-				desc = LBIS.UIText.ShowMinimapButton,
-				get = function(info) return not LBISSettings.minimap.hide end,
-				set = function(info, val)
-						LBIS:ShowHideMiniMap(not val)
-					end,
-				width = 2.5,
+			tooltip = {
+				type = "group",
+				name = LBIS.UIText.Tooltip,
 				order = 2,
-			},
-			spacer1 = {
-				type = "header",
-				name = LBIS.UIText.ShowTooltip,
-				width = "full",
-				order = 3,
+				args = {
+					spacer1 = {
+						type = "header",
+						name = LBIS.UIText.ShowTooltip,
+						width = "full",
+						order = 3,
+					},
+				},
 			},
 		}
 	};
 
-	CreateClassOptions(lbis_options);
-	CreateAdditionalOptions(lbis_options);
-	CreateGearSetOptions(lbis_options);
+	CreateClassOptions(lbis_options.args.tooltip);
+	CreateAdditionalOptions(lbis_options.args.general);
+	CreateGearSetOptions(lbis_options.args.tooltip);
+	LBIS.SettingsTransfer:AddOptions(lbis_options.args.general, Specs);
 
 	return lbis_options;
 end

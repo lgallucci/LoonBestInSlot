@@ -80,6 +80,16 @@ if GetLocale() == "koKR" then
     UI.SelectAll = "모두 선택";
     UI.DeselectAll = "모두 선택 해제";
     UI.Settings = "설정";
+    UI.General = "일반";
+    UI.Tooltip = "툴팁";
+    UI.TransferHeader = "사용자 가이드 전송";
+    UI.TransferExport = "사용자 가이드 내보내기";
+    UI.TransferCopy = "이 텍스트를 복사하세요";
+    UI.TransferPaste = "가져올 텍스트";
+    UI.TransferHelp = "텍스트를 붙여넣고 상자 아래 버튼을 누르세요. 기존 세트는 유지되고 중복된 세트는 이름이 변경됩니다.";
+    UI.TransferExportFailed = "사용자 가이드를 내보내지 못했습니다. 데이터가 유효하지 않거나 너무 큽니다.";
+    UI.TransferInvalidData = "전송 데이터가 올바르지 않거나 지원되지 않습니다. 가져온 항목이 없습니다.";
+    UI.TransferImported = "사용자 가이드를 가져왔습니다. 중복된 세트의 이름이 변경되었습니다.";
     UI.ShowMinimapButton = "미니맵 버튼 표시";
     UI.ShowTooltip = "툴팁 표시";
     UI.LeftClick = "좌클릭";

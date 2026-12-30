@@ -169,12 +169,29 @@ LBIS.ItemsBySpecAndId = { test = {} }
 LBISServerSettings = { CustomGuideSets = { test = { PreRaid = {} } } }
 local options
 LibStub = function(name)
+	if name == "AceGUI-3.0" then return { GetWidgetVersion = function() return 1 end } end
 	assert(name == "AceConfig-3.0")
 	return { RegisterOptionsTable = function(_, _, value) options = value end }
 end
+dofile("LoonBestInSlot/Settings/SettingsTransfer.lua")
 dofile("LoonBestInSlot/Settings/Settings.lua")
 LBIS:RefreshSettings()
-local args = options.args
+assert(options.childGroups == "tab" and options.args.general.order < options.args.tooltip.order,
+	"settings must display General and Tooltip tabs in that order")
+local general = options.args.general.args
+local args = options.args.tooltip.args
+assert(general.showMinimapButton and general.hideObsolete and general.windowScale
+	and general.export and general.exportText and general.importText
+	and not general.showFireMage and not general.gearSetHeader
+	and args.showFireMage and args.gearSetHeader and not args.showMinimapButton,
+	"general and tooltip controls must appear only in their respective tabs")
+LBISSettings.minimap = { hide = false }
+LBIS.ShowHideMiniMap = function(_, hidden) LBISSettings.minimap.hide = hidden end
+general.showMinimapButton.set(nil, false)
+general.hideObsolete.set(nil, true)
+general.windowScale.set(nil, 1.2)
+assert(not general.showMinimapButton.get() and general.hideObsolete.get() and general.windowScale.get() == 1.2,
+	"general settings must continue updating saved values")
 local raid, preRaid = args.hideGearSet2, args.hideGearSet1
 assert(raid.name == "Raid" and preRaid.name == "PreRaid" and raid.get() and preRaid.get(),
 	"gear sets should be visible by default")
@@ -190,7 +207,7 @@ raid.set(nil, false)
 assert(not raid.get() and preRaid.get(), "unchecking a gear set must hide only that set")
 checkItemTooltip({ "PreRaid BIS" })
 LBIS:RefreshSettings()
-assert(not options.args.hideGearSet2.get(), "hidden gear sets must remain hidden after settings refresh")
+assert(not options.args.tooltip.args.hideGearSet2.get(), "hidden gear sets must remain hidden after settings refresh")
 preRaid.set(nil, false)
 checkItemTooltip({})
 preRaid.set(nil, true)
@@ -206,7 +223,7 @@ assert(raid.get() and LBISSettings.HiddenTooltipGearSets.Raid == nil,
 	"checking a gear set must restore its visibility")
 checkItemTooltip({ "PreRaid BIS; Raid BIS" })
 LBIS:RefreshSettings()
-assert(options.args.hideGearSet2.get(), "visible gear sets must remain visible after settings refresh")
+assert(options.args.tooltip.args.hideGearSet2.get(), "visible gear sets must remain visible after settings refresh")
 activeItem = defaultItem
 issecretvalue = nil
 checkTooltip(nil, 0)

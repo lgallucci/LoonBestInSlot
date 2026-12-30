@@ -9,6 +9,7 @@ StaticPopupDialogs = {}
 
 local modules = {
 	["Settings/SettingsMigration.lua"] = true,
+	["Settings/SettingsTransfer.lua"] = true,
 	["Settings/Settings.lua"] = true,
 	["Core/Common.lua"] = true,
 	["Data/ItemData.lua"] = true,
@@ -21,6 +22,7 @@ local modules = {
 }
 local expectedOrder = {
 	"Settings/SettingsMigration.lua",
+	"Settings/SettingsTransfer.lua",
 	"Settings/Settings.lua",
 	"LoonBestInSlot.lua",
 	"Core/Events.lua",

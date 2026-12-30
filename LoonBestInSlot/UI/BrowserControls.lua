@@ -435,6 +435,10 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
     styleFilterDropdown(window.SpecDropDown);
     bindSelectionTooltip(window.SpecDropDown, function() return LBISSettings.SelectedSpec end);
 
+    function LBIS.BrowserWindow:RefreshSpecList()
+        spec_opts.items = getSpecList();
+    end
+
     LBIS.BrowserWindow.CreateCustomSpecCallback = function(class, specName, gearSetName)
         local existing = LBIS:GetSpecId(class..": "..specName);
         local specId = LBIS:RegisterCustomSpec(class, specName, gearSetName);
