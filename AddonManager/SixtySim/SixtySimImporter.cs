@@ -7,7 +7,7 @@ namespace AddonManager.SixtySim;
 public class SixtySimImporter : WowheadImporter
 {
     public const string BaseUrl = "https://sixtysim.com/guides";
-    public static readonly string[] GearSets = { "Raid" };
+    public static readonly string[] GearSets = { "PreRaid", "Raid" };
 
     private static readonly (string Class, string Spec, string Slug)[] Specs =
     {
@@ -52,5 +52,5 @@ public class SixtySimImporter : WowheadImporter
 
     protected override (Dictionary<int, EnchantSpec>, Dictionary<int, ItemSpec>) ParseGuide(
         ClassGuideMapping classGuide, string gearSet, IHtmlDocument doc, Action<string> logFunc) =>
-        SixtySimGuideParser.Parse(classGuide, doc, logFunc, ItemSourceFileManager.ReadEnchantSources().Values);
+        SixtySimGuideParser.Parse(classGuide, gearSet, doc, logFunc, ItemSourceFileManager.ReadEnchantSources().Values);
 }

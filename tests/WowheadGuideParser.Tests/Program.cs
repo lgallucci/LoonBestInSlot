@@ -315,6 +315,7 @@ var sixtySimGuide = new ClassGuideMapping(
     "https://sixtysim.com/guides/warrior/fury/gear/?fight=bench3&gear=phase1", "Fury", "Warrior");
 var sixtySimLogs = new List<string>();
 const string sixtySimHtml = """
+    <h2 id="phase-1-gear">Phase 1 gear</h2>
     <ol class="gd-gear">
       <li>
         <div class="gd-gear-main">
@@ -341,8 +342,22 @@ const string sixtySimHtml = """
         </div>
       </li>
     </ol>
+    <h2 id="pre-raid">Pre-raid gear</h2>
+    <p>Pre-raid introduction</p>
+    <figure><ol class="gd-gear">
+      <li>
+        <div class="gd-gear-main">
+          <span class="ds-item-slot">Head</span>
+          <a class="ds-item-name" href="https://www.wowhead.com/forever/item=605">Pre-raid Helm</a>
+          <span class="ds-item-enchant">Enchant Ring - Strength</span>
+        </div>
+        <ul class="gd-gear-alts">
+          <li><a class="ds-item-name" href="https://www.wowhead.com/forever/item=606">Pre-raid Alternative</a></li>
+        </ul>
+      </li>
+    </ol></figure>
     """;
-var parsedSixtySim = SixtySimGuideParser.Parse(sixtySimGuide,
+var parsedSixtySim = SixtySimGuideParser.Parse(sixtySimGuide, "Raid",
     new HtmlParser().ParseDocument(sixtySimHtml), sixtySimLogs.Add,
     new[]
     {
@@ -355,11 +370,37 @@ Assert(parsedSixtySim.Item2.Count == 3 &&
     parsedSixtySim.Item2[603].Slot == "Ring" &&
     parsedSixtySim.Item1[604].Slot == "Ring",
     "SixtySim gear pages should import BIS items, alternatives, normalized slots, and enchants.");
+var parsedSixtySimPreRaid = SixtySimGuideParser.Parse(sixtySimGuide, "PreRaid",
+    new HtmlParser().ParseDocument(sixtySimHtml), sixtySimLogs.Add,
+    new[] { new EnchantSource { EnchantId = 604, Name = "Enchant Ring - Strength", TextureId = "texture604" } });
+Assert(parsedSixtySimPreRaid.Item2.Count == 2 &&
+    parsedSixtySimPreRaid.Item2[605].BisStatus == "BIS" &&
+    parsedSixtySimPreRaid.Item2[606].BisStatus == "Alt" &&
+    parsedSixtySimPreRaid.Item1[604].Slot == "Head",
+    "SixtySim PreRaid imports should use the items and enchants under the Pre-raid heading.");
+var missingPreRaidList = new HtmlParser().ParseDocument("""
+    <h2 id="pre-raid">Pre-raid gear</h2><p>No list yet</p>
+    <h2>Other gear</h2><ol class="gd-gear"></ol>
+    """);
+try
+{
+    SixtySimGuideParser.Parse(sixtySimGuide, "PreRaid", missingPreRaidList, sixtySimLogs.Add);
+    throw new Exception("A missing PreRaid list should fail instead of using another section.");
+}
+catch (FormatException ex) when (ex.Message.Contains("PreRaid gear list"))
+{
+}
 var sixtySimMappings = SixtySimImporter.GetMappings("Raid");
+var sixtySimPreRaidMappings = SixtySimImporter.GetMappings("PreRaid");
 Assert(sixtySimMappings.Any(mapping => mapping.ClassName == "Warrior" && mapping.SpecName == "Fury" &&
     mapping.WebAddress == "https://sixtysim.com/guides/warrior/fury/gear/?fight=bench3&gear=phase1"),
     "SixtySim mappings should use the selected fight and Phase 1 gear page.");
-Assert(SixtySimImporter.GearSets.Contains("Raid") && SixtySimImporter.SpecNames.Contains("PriestDiscipline") &&
+Assert(sixtySimPreRaidMappings.Any(mapping => mapping.ClassName == "Warrior" && mapping.SpecName == "Fury" &&
+    mapping.GearSet == "PreRaid" &&
+    mapping.WebAddress == "https://sixtysim.com/guides/warrior/fury/gear/?fight=bench3&gear=phase1"),
+    "SixtySim PreRaid mappings should use the page containing both gear sets.");
+Assert(SixtySimImporter.GearSets.Contains("PreRaid") && SixtySimImporter.GearSets.Contains("Raid") &&
+    SixtySimImporter.SpecNames.Contains("PriestDiscipline") &&
     sixtySimMappings.Any(mapping => mapping.ClassName == "Priest" && mapping.SpecName == "Discipline" &&
         mapping.GearSet == "Raid" &&
         mapping.WebAddress == "https://sixtysim.com/guides/priest/discipline/gear/?fight=bench3&gear=phase1"),
@@ -368,17 +409,28 @@ Console.WriteLine("SixtySim guide parser tests passed.");
 
 if (args.Contains("--sixtysim-live"))
 {
-    var restoration = SixtySimImporter.GetMappings("Raid")
-        .Single(mapping => mapping.ClassName == "Druid" && mapping.SpecName == "Restoration");
-    Dictionary<int, ItemSpec>? liveItems = null;
-    await Common.LoadFromWebPages(new[] { restoration.WebAddress }, (address, doc) =>
+    var liveMappings = SixtySimImporter.GetMappings("Raid")
+        .Where(mapping => (mapping.ClassName == "Druid" && mapping.SpecName == "Restoration") ||
+            (mapping.ClassName == "Priest" && mapping.SpecName == "Discipline") ||
+            (mapping.ClassName == "Shaman" && mapping.SpecName == "Restoration"))
+        .ToDictionary(mapping => mapping.WebAddress);
+    Assert(liveMappings.Count == 3, "All three SixtySim live test mappings should exist.");
+    var loadedAddresses = new HashSet<string>();
+    await Common.LoadFromWebPages(liveMappings.Keys, (address, doc) =>
     {
+        var mapping = liveMappings[address];
         var catalog = ItemSourceFileManager.ReadEnchantSources(Path.Combine(AppContext.BaseDirectory, "EnchantSources.lua"));
-        liveItems = SixtySimGuideParser.Parse(restoration, doc, Console.WriteLine, catalog.Values).Item2;
+        var raid = SixtySimGuideParser.Parse(mapping, "Raid", doc, Console.WriteLine, catalog.Values).Item2;
+        var preRaid = SixtySimGuideParser.Parse(mapping, "PreRaid", doc, Console.WriteLine, catalog.Values).Item2;
+        Assert(raid.Values.Any(item => item.Slot == "Head" && item.BisStatus == "BIS") &&
+            preRaid.Values.Any(item => item.Slot == "Head" && item.BisStatus == "BIS") &&
+            preRaid.Values.Any(item => item.BisStatus == "Alt") &&
+            !raid.Values.Where(item => item.BisStatus == "BIS").Select(item => item.ItemId).ToHashSet()
+                .SetEquals(preRaid.Values.Where(item => item.BisStatus == "BIS").Select(item => item.ItemId)),
+            $"The SixtySim loader should retrieve distinct Raid and PreRaid lists for {mapping.ClassName} {mapping.SpecName}.");
+        loadedAddresses.Add(address);
     }, Console.WriteLine);
-    Assert(liveItems != null && liveItems.Values.Any(item => item.Slot == "Head" && item.BisStatus == "BIS") &&
-        liveItems.Values.Any(item => item.BisStatus == "Alt"),
-        "The SixtySim page loader should retrieve a gear list with BIS and alternative items.");
+    Assert(loadedAddresses.Count == liveMappings.Count, "All SixtySim live pages should load.");
     Console.WriteLine("SixtySim live page loader test passed.");
 }
 

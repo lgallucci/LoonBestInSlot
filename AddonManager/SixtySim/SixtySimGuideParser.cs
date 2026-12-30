@@ -51,11 +51,26 @@ public static class SixtySimGuideParser
     };
 
     public static (Dictionary<int, EnchantSpec>, Dictionary<int, ItemSpec>) Parse(
-        ClassGuideMapping classGuide, IHtmlDocument doc, Action<string> logFunc,
+        ClassGuideMapping classGuide, string gearSet, IHtmlDocument doc, Action<string> logFunc,
         IEnumerable<EnchantSource>? enchantCatalog = null)
     {
-        var gearList = doc.QuerySelector("ol.gd-gear")
-            ?? throw new FormatException($"No SixtySim gear list found for {classGuide.WebAddress}.");
+        var headingId = gearSet switch
+        {
+            "Raid" => "phase-1-gear",
+            "PreRaid" => "pre-raid",
+            _ => throw new ArgumentException($"Unsupported SixtySim gear set '{gearSet}'.", nameof(gearSet))
+        };
+        var heading = doc.QuerySelector($"h2#{headingId}")
+            ?? throw new FormatException($"No SixtySim {gearSet} section found for {classGuide.WebAddress}.");
+        var sectionElement = heading.NextElementSibling;
+        while (sectionElement != null && sectionElement.LocalName != "h2" &&
+            !sectionElement.Matches("ol.gd-gear") && sectionElement.QuerySelector("ol.gd-gear") == null)
+            sectionElement = sectionElement.NextElementSibling;
+
+        var gearList = sectionElement?.LocalName == "h2" ? null :
+            sectionElement?.Matches("ol.gd-gear") == true ? sectionElement : sectionElement?.QuerySelector("ol.gd-gear");
+        if (gearList == null)
+            throw new FormatException($"No SixtySim {gearSet} gear list found for {classGuide.WebAddress}.");
         var items = new Dictionary<int, ItemSpec>();
         var enchants = new Dictionary<int, EnchantSpec>();
         var order = new Dictionary<string, int>();
