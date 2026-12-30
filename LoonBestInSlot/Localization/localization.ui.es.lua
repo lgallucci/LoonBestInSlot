@@ -72,6 +72,7 @@ if locale == "esES" or locale == "esMX" then
     UI.RestoreGuideHelp = "En la pestaña Editar, usa Eliminar especialización para quitar tus cambios y restaurar la guía original.";
     UI.HideObsoleteItems = "Ocultar objetos obsoletos";
     UI.HideGearSetHeader = "Conjuntos de equipo";
+    UI.TooltipSpecsHeader = "Especializaciones";
     UI.HideGearSet = "Ocultar %s en las ventanas emergentes";
     UI.WindowScale = "Escala de la ventana";
     UI.ScaleSmall = "Pequeña";

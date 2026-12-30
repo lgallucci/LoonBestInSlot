@@ -136,7 +136,7 @@ local function CreateGearSetOptions(lbis_options)
 		type = "header",
 		name = LBIS.UIText.HideGearSetHeader,
 		width = "full",
-		order = 200,
+		order = 202,
 	};
 
 	LBISSettings.HiddenTooltipGearSets = LBISSettings.HiddenTooltipGearSets or {};
@@ -147,13 +147,13 @@ local function CreateGearSetOptions(lbis_options)
 		end
 		lbis_options.args["hideGearSet"..index] = {
 			type = "toggle",
-			name = LBIS.UIText.HideGearSet:format(label),
-			desc = LBIS.UIText.HideGearSet:format(label),
+			name = label,
+			desc = label,
 			get = function(info)
-				return LBISSettings.HiddenTooltipGearSets[gearSet] == true;
+				return LBISSettings.HiddenTooltipGearSets[gearSet] ~= true;
 			end,
 			set = function(info, val)
-				LBISSettings.HiddenTooltipGearSets[gearSet] = val or nil;
+				LBISSettings.HiddenTooltipGearSets[gearSet] = val and nil or true;
 			end,
 			width = 1.5,
 			order = 202 + index,
@@ -162,6 +162,12 @@ local function CreateGearSetOptions(lbis_options)
 end
 
 local function CreateClassOptions(lbis_options)
+	lbis_options.args["specHeader"] = {
+		type = "header",
+		name = LBIS.UIText.TooltipSpecsHeader,
+		width = "full",
+		order = 4,
+	};
 	for index, spec in ipairs(Specs) do
 		local key = TooltipKey(spec);
 		local label = LBIS.L[spec.Class]..": "..LBIS.L[spec.Spec];
@@ -182,7 +188,7 @@ local function CreateClassOptions(lbis_options)
 		confirm = false,
 		func = function(info, val) SetAllTooltips(true); end,
 		width = 1.6,
-		order = 201,
+		order = 200,
 	};
 	lbis_options.args["deSelectAll"] = {
 		type = "execute",
@@ -191,7 +197,7 @@ local function CreateClassOptions(lbis_options)
 		confirm = false,
 		func = function(info, val) SetAllTooltips(false); end,
 		width = 1.6,
-		order = 201.5,
+		order = 200.5,
 	};
 end
 

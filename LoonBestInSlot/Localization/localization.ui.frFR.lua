@@ -71,6 +71,7 @@ if GetLocale() == "frFR" then
     UI.RestoreGuideHelp = "Dans l'onglet Modifier, utilisez Supprimer la spécialisation pour retirer vos modifications et restaurer le guide d'origine.";
     UI.HideObsoleteItems = "Masquer les objets obsolètes";
     UI.HideGearSetHeader = "Ensembles d'équipement";
+    UI.TooltipSpecsHeader = "Spécialisations";
     UI.HideGearSet = "Masquer %s dans les infobulles";
     UI.WindowScale = "Taille de la fenêtre";
     UI.ScaleSmall = "Petite";

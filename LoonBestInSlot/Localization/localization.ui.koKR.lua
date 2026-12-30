@@ -71,6 +71,7 @@ if GetLocale() == "koKR" then
     UI.RestoreGuideHelp = "편집 탭에서 사용자 전문화 삭제를 선택하면 변경 사항이 제거되고 원래 가이드가 복원됩니다.";
     UI.HideObsoleteItems = "오래된 아이템 숨기기";
     UI.HideGearSetHeader = "장비 세트";
+    UI.TooltipSpecsHeader = "전문화";
     UI.HideGearSet = "툴팁에서 %s 숨기기";
     UI.WindowScale = "창 크기";
     UI.ScaleSmall = "작게";

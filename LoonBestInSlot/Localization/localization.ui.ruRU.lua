@@ -71,6 +71,7 @@ if GetLocale() == "ruRU" then
     UI.RestoreGuideHelp = "На вкладке «Изменить» выберите удаление своей специализации, чтобы убрать изменения и восстановить исходное руководство.";
     UI.HideObsoleteItems = "Скрыть устаревшие предметы";
     UI.HideGearSetHeader = "Комплекты экипировки";
+    UI.TooltipSpecsHeader = "Специализации";
     UI.HideGearSet = "Скрывать %s во всплывающих подсказках";
     UI.WindowScale = "Масштаб окна";
     UI.ScaleSmall = "Малый";

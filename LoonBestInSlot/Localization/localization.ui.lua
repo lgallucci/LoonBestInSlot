@@ -70,6 +70,7 @@ LBIS.UIText = {
     RestoreGuideHelp = "On the Edit tab, use Delete Custom Spec to remove your changes and restore the original guide.",
     HideObsoleteItems = "Hide Obsolete Items",
     HideGearSetHeader = "Gear Sets",
+    TooltipSpecsHeader = "Specs",
     HideGearSet = "Hide %s in Tooltips",
     WindowScale = "Window Scale",
     ScaleSmall = "Small",

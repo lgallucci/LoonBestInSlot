@@ -71,6 +71,7 @@ if GetLocale() == "deDE" then
     UI.RestoreGuideHelp = "Wähle unter Bearbeiten Eigene Spez. löschen, um deine Änderungen zu entfernen und den ursprünglichen Guide wiederherzustellen.";
     UI.HideObsoleteItems = "Veraltete Gegenstände ausblenden";
     UI.HideGearSetHeader = "Ausrüstungssets";
+    UI.TooltipSpecsHeader = "Spezialisierungen";
     UI.HideGearSet = "%s in Tooltips ausblenden";
     UI.WindowScale = "Fenstergröße";
     UI.ScaleSmall = "Klein";
