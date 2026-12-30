@@ -128,14 +128,6 @@
       "SourceLocation": "Hyjal Summit",
       "SourceFaction": "B"
     },
-    "266436": {
-      "Name": "Undying Leaf",
-      "Source": "Elder Minderel",
-      "SourceType": "Drop",
-      "SourceNumber": "0",
-      "SourceLocation": "Hyjal Summit",
-      "SourceFaction": "B"
-    },
     "269027": {
       "Name": "Sonya's Darkened Glaive",
       "Source": "Sonya Darkhallow",
@@ -1960,6 +1952,14 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278678": {
+      "Name": "Drazhuul, Harvester of Empires",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278685": {
       "Name": "Armplates of Dominion",
       "Source": "Umbrinoth",
@@ -2224,6 +2224,14 @@
       "SourceLocation": "Barrow Deeps",
       "SourceFaction": "B"
     },
+    "278946": {
+      "Name": "Deepburn Mantle",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
     "278947": {
       "Name": "Hands of the Ancestors",
       "Source": "Elder Tangleclaw",
@@ -2442,6 +2450,14 @@
     },
     "278988": {
       "Name": "Legionmaster's Handgrips",
+      "Source": "Umbrinoth",
+      "SourceType": "Drop",
+      "SourceNumber": "0",
+      "SourceLocation": "Barrow Deeps",
+      "SourceFaction": "B"
+    },
+    "278989": {
+      "Name": "Worldbreaker Belt",
       "Source": "Umbrinoth",
       "SourceType": "Drop",
       "SourceNumber": "0",
