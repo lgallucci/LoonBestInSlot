@@ -1,4 +1,5 @@
 function LBIS.BrowserWindow:RefreshCustomSpecButton()
+    if self.RefreshSpecActions then self:RefreshSpecActions() end
     local button = self.Window and self.Window.DeleteCustomSpecButton;
     if not button then return end
     local spec = LBIS.ClassSpec[LBIS:GetSpecId(LBISSettings.SelectedSpec)];
@@ -32,6 +33,30 @@ StaticPopupDialogs["LBIS_CREATE_CUSTOM_SPEC"] = {
             StaticPopup_Show("LBIS_CREATE_CUSTOM_SPEC_GEAR_SET", class..": "..specName, nil, {
                 class = class, spec = specName
             });
+        end
+    end,
+};
+
+StaticPopupDialogs["LBIS_RENAME_SPEC"] = {
+    text = LBIS.UIText.RenameSpecPrompt,
+    button1 = LBIS.UIText.Rename,
+    button2 = LBIS.UIText.Cancel,
+    hasEditBox = true,
+    maxLetters = 40,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    OnShow = function(self, data)
+        self.EditBox:SetText(data.spec.Spec);
+        self.EditBox:SetFocus();
+        self.EditBox:HighlightText();
+    end,
+    OnAccept = function(self, data)
+        if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= data.specId
+            or LBIS.ClassSpec[data.specId] ~= data.spec then
+            LBIS:Error(LBIS.UIText.SelectedSpecChanged);
+        else
+            LBIS.BrowserWindow:RenameSpec(data.specId, self.EditBox:GetText());
         end
     end,
 };
@@ -83,6 +108,32 @@ StaticPopupDialogs["LBIS_CREATE_GEAR_SET"] = {
         if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= specId then
             LBIS:Error(LBIS.UIText.SelectedSpecChanged);
         elseif LBIS.GearSets:CreateGearSet(specId, self.EditBox:GetText()) then
+            LBIS.BrowserWindow:RefreshItems();
+        end
+    end,
+};
+
+StaticPopupDialogs["LBIS_RENAME_GEAR_SET"] = {
+    text = LBIS.UIText.RenameGearSetPrompt,
+    button1 = LBIS.UIText.Rename,
+    button2 = LBIS.UIText.Cancel,
+    hasEditBox = true,
+    maxLetters = 40,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    OnShow = function(self, data)
+        self.EditBox:SetText(data.name);
+        self.EditBox:SetFocus();
+        self.EditBox:HighlightText();
+    end,
+    OnAccept = function(self, data)
+        if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= data.specId
+            or LBISSettings.SelectedEditGearSet ~= data.name
+            or LBIS.GearSets:GetGearSets(data.specId) ~= data.sets or data.sets[data.name] ~= data.set then
+            LBIS:Error(LBIS.UIText.SelectedSpecChanged);
+        elseif LBIS.GearSets:RenameGearSet(data.specId, data.name, self.EditBox:GetText()) then
+            LBIS:RefreshSettings();
             LBIS.BrowserWindow:RefreshItems();
         end
     end,
@@ -414,17 +465,25 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         });
     end
 
+    local createSpecAction = { text = LBIS.UIText.CreateCustomSpec, items = createSpecClasses };
+    local renameSpecAction = {
+        text = LBIS.UIText.RenameSpec,
+        func = function()
+            local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
+            local spec = specId and LBIS.ClassSpec[specId];
+            if spec then
+                StaticPopup_Show("LBIS_RENAME_SPEC", spec.Name, nil, { specId = specId, spec = spec });
+            else
+                LBIS:Error(LBIS.UIText.SelectSpecFirst);
+            end
+        end,
+    };
     local spec_opts = {
         ['name']='spec',
         ['parent']=window,
         ['title']=LBIS.UIText.SpecLabel,
         ['items']= specList,
-        ['actionItems']= {
-            {
-                text = LBIS.UIText.CreateCustomSpec,
-                items = createSpecClasses
-            }
-        },
+        ['actionItems']= { createSpecAction },
         ['defaultVal']=LBISSettings.SelectedSpec,
         ['changeFunc']=function(dropdown_frame, dropdown_val)
             selectSpec(dropdown_val);
@@ -437,6 +496,24 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
 
     function LBIS.BrowserWindow:RefreshSpecList()
         spec_opts.items = getSpecList();
+    end
+
+    function LBIS.BrowserWindow:RefreshSpecActions()
+        local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
+        spec_opts.actionItems = { createSpecAction };
+        if LBISSettings.OpenTab == "CustomEditList" and specId and LBIS.ClassSpec[specId] then
+            table.insert(spec_opts.actionItems, renameSpecAction);
+        end
+    end
+
+    function LBIS.BrowserWindow:RenameSpec(specId, name)
+        local renamedId = LBIS:RenameOrCopySpec(specId, name);
+        if not renamedId then return end
+        local spec = LBIS.ClassSpec[renamedId];
+        ensureSpecCache(spec.Name);
+        self:RefreshSpecList();
+        window.SpecDropDown:SetSelectedValue(spec.Name);
+        self:RefreshItems();
     end
 
     LBIS.BrowserWindow.CreateCustomSpecCallback = function(class, specName, gearSetName)
@@ -539,6 +616,20 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
                     StaticPopup_Show("LBIS_CREATE_GEAR_SET", nil, nil, specId);
                 else
                     LBIS:Error(LBIS.UIText.SelectSpecFirst);
+                end
+            end
+        },
+        {
+            text = LBIS.UIText.RenameGearSet,
+            func = function()
+                local specId, name = LBIS:GetSpecId(LBISSettings.SelectedSpec), LBISSettings.SelectedEditGearSet;
+                local sets = specId and LBIS.GearSets:GetGearSets(specId);
+                if sets and name and sets[name] then
+                    StaticPopup_Show("LBIS_RENAME_GEAR_SET", name, nil, {
+                        specId = specId, name = name, sets = sets, set = sets[name]
+                    });
+                else
+                    LBIS:Error(LBIS.UIText.SelectGearSetFirst);
                 end
             end
         },

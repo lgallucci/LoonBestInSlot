@@ -3,6 +3,7 @@ LBIS.CustomEditList = {
     GetGearSets = LBIS.GearSets.GetGearSets,
     CreateGearSet = LBIS.GearSets.CreateGearSet,
     DeleteGearSet = LBIS.GearSets.DeleteGearSet,
+    RenameGearSet = LBIS.GearSets.RenameGearSet,
 };
 
 function LBIS.CustomEditList:GetItemColumnX(index)

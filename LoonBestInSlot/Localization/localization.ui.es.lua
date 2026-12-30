@@ -4,6 +4,7 @@ if locale == "esES" or locale == "esMX" then
     UI.ChooseSpecName = "Elige un nombre de especialización válido.";
     UI.ChooseGearSetName = "Elige un nombre de conjunto de equipo válido.";
     UI.DuplicateGearSet = "Ya existe un conjunto de equipo con ese nombre.";
+    UI.DuplicateSpec = "Ya existe una especialización con ese nombre.";
     UI.MissingGearSet = "El conjunto de equipo ya no existe.";
     UI.SelectedSpecChanged = "La especialización seleccionada ha cambiado.";
     UI.SelectSpecFirst = "Selecciona primero una especialización.";
@@ -14,6 +15,11 @@ if locale == "esES" or locale == "esMX" then
     UI.DeleteCustomSpecPrompt = "¿Eliminar la especialización personalizada %s? Si existe una guía predeterminada, se restaurará.";
     UI.DeleteGearSetPrompt = "¿Eliminar el conjunto %s y todos sus objetos?";
     UI.DeleteCustomSpec = "Eliminar espec.";
+    UI.Rename = "Renombrar";
+    UI.RenameSpec = "Renombrar / copiar espec.";
+    UI.RenameSpecPrompt = "Nombre para %s (las especializaciones predeterminadas se copian sin encantamientos):";
+    UI.RenameGearSet = "Renombrar conjunto";
+    UI.RenameGearSetPrompt = "Renombrar el conjunto %s:";
     UI.GearSetLabel = "Equipo:";
     UI.CreateGearSet = "Crear conjunto de equipo";
     UI.DeleteGearSet = "Eliminar conjunto de equipo";

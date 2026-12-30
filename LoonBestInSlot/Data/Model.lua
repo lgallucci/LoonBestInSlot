@@ -192,6 +192,42 @@ function LBIS:DeleteCustomSpec(specId)
 	end
 end
 
+function LBIS:RenameOrCopySpec(specId, name)
+	local spec = LBIS.ClassSpec[specId];
+	if not spec then
+		LBIS:Error(LBIS.UIText.SelectedSpecChanged);
+		return nil;
+	end
+	name = strtrim(name);
+	if name == "" then
+		LBIS:Error(LBIS.UIText.ChooseSpecName);
+		return nil;
+	end
+	if name == spec.Spec then return specId end
+	local newId = name..spec.Class;
+	for id, existing in pairs(LBIS.ClassSpec) do
+		if id ~= specId and (id == newId or
+			(existing.Class == spec.Class and existing.Spec:lower() == name:lower())) then
+			LBIS:Error(LBIS.UIText.DuplicateSpec);
+			return nil;
+		end
+	end
+
+	local sets = LBIS:DeepCopy(LBIS.GearSets:GetGearSets(specId));
+	local tooltip = LBISSettings.Tooltip[specId];
+	local class, oldName = spec.Class, spec.Name;
+	if spec.CustomOnly then
+		LBIS:DeleteCustomSpec(specId);
+		LBIS.GearSets:ClearDraft(specId);
+	end
+	local renamed = LBIS:RegisterSpec(class, name);
+	renamed.CustomOnly = true;
+	LBIS:SaveCustomOverride(renamed.Id, sets);
+	LBISSettings.Tooltip[renamed.Id] = tooltip;
+	if LBISSettings.SelectedSpec == oldName then LBISSettings.SelectedSpec = renamed.Name end
+	return renamed.Id;
+end
+
 -- Splits a "Head~Legs" style slot string into a list; custom list entries only carry the string.
 function LBIS:GetSlots(entry)
 	if not entry.Slots then

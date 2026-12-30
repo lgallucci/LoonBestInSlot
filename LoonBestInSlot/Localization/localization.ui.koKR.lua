@@ -3,6 +3,7 @@ if GetLocale() == "koKR" then
     UI.ChooseSpecName = "올바른 전문화 이름을 입력하세요.";
     UI.ChooseGearSetName = "올바른 장비 세트 이름을 입력하세요.";
     UI.DuplicateGearSet = "같은 이름의 장비 세트가 이미 있습니다.";
+    UI.DuplicateSpec = "같은 이름의 전문화가 이미 있습니다.";
     UI.MissingGearSet = "장비 세트가 더 이상 존재하지 않습니다.";
     UI.SelectedSpecChanged = "선택한 전문화가 변경되었습니다.";
     UI.SelectSpecFirst = "먼저 전문화를 선택하세요.";
@@ -13,6 +14,11 @@ if GetLocale() == "koKR" then
     UI.DeleteCustomSpecPrompt = "사용자 지정 전문화 %s을(를) 삭제하시겠습니까? 기본 가이드가 있으면 복원됩니다.";
     UI.DeleteGearSetPrompt = "장비 세트 %s 및 모든 아이템을 삭제하시겠습니까?";
     UI.DeleteCustomSpec = "사용자 전문화 삭제";
+    UI.Rename = "이름 변경";
+    UI.RenameSpec = "전문화 이름 변경 / 복사";
+    UI.RenameSpecPrompt = "%s의 이름 (기본 전문화는 마법부여 없이 복사됩니다):";
+    UI.RenameGearSet = "장비 세트 이름 변경";
+    UI.RenameGearSetPrompt = "장비 세트 %s의 이름 변경:";
     UI.GearSetLabel = "장비 세트:";
     UI.CreateGearSet = "장비 세트 만들기";
     UI.DeleteGearSet = "장비 세트 삭제";

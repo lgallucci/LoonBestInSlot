@@ -3,6 +3,7 @@ if GetLocale() == "frFR" then
     UI.ChooseSpecName = "Choisissez un nom de spécialisation valide.";
     UI.ChooseGearSetName = "Choisissez un nom d'ensemble d'équipement valide.";
     UI.DuplicateGearSet = "Un ensemble d'équipement porte déjà ce nom.";
+    UI.DuplicateSpec = "Une spécialisation porte déjà ce nom.";
     UI.MissingGearSet = "Cet ensemble d'équipement n'existe plus.";
     UI.SelectedSpecChanged = "La spécialisation sélectionnée a changé.";
     UI.SelectSpecFirst = "Sélectionnez d'abord une spécialisation.";
@@ -13,6 +14,11 @@ if GetLocale() == "frFR" then
     UI.DeleteCustomSpecPrompt = "Supprimer la spécialisation personnalisée %s ? Le guide par défaut sera restauré s'il existe.";
     UI.DeleteGearSetPrompt = "Supprimer l'ensemble %s et tous ses objets ?";
     UI.DeleteCustomSpec = "Suppr. spécialisation";
+    UI.Rename = "Renommer";
+    UI.RenameSpec = "Renommer / copier la spécialisation";
+    UI.RenameSpecPrompt = "Nom pour %s (les spécialisations par défaut sont copiées sans enchantements) :";
+    UI.RenameGearSet = "Renommer l'ensemble";
+    UI.RenameGearSetPrompt = "Renommer l'ensemble %s :";
     UI.GearSetLabel = "Équipement :";
     UI.CreateGearSet = "Créer un ensemble";
     UI.DeleteGearSet = "Supprimer l'ensemble";

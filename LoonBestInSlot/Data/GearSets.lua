@@ -62,6 +62,33 @@ function LBIS.GearSets:DeleteGearSet(specId, name)
     return true;
 end
 
+function LBIS.GearSets:RenameGearSet(specId, oldName, newName)
+    local sets = self:GetGearSets(specId);
+    if not LBIS.ClassSpec[specId] or not oldName or not sets[oldName] then
+        LBIS:Error(LBIS.UIText.MissingGearSet);
+        return false;
+    end
+    newName = strtrim(newName);
+    if not LBIS:IsValidGearSetName(newName) then
+        LBIS:Error(LBIS.UIText.ChooseGearSetName);
+        return false;
+    end
+    if oldName == newName then return true end
+    for existing in pairs(sets) do
+        if existing ~= oldName and existing:lower() == newName:lower() then
+            LBIS:Error(LBIS.UIText.DuplicateGearSet);
+            return false;
+        end
+    end
+    sets[newName], sets[oldName] = sets[oldName], nil;
+    LBIS:SaveCustomOverride(specId, sets);
+    if LBIS:GetSpecId(LBISSettings.SelectedSpec) == specId then
+        if LBISSettings.SelectedEditGearSet == oldName then LBISSettings.SelectedEditGearSet = newName end
+        if LBISSettings.SelectedGearSet == oldName then LBISSettings.SelectedGearSet = newName end
+    end
+    return true;
+end
+
 function LBIS.GearSets:EnsureSlots(savedCustomList)
     for slot in pairs(defaultCustomList) do
         if savedCustomList[slot] == nil then

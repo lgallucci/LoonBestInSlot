@@ -3,6 +3,7 @@ if GetLocale() == "zhTW" then
     UI.ChooseSpecName = "請輸入有效的專精名稱。";
     UI.ChooseGearSetName = "請輸入有效的裝備套裝名稱。";
     UI.DuplicateGearSet = "已存在相同名稱的裝備套裝。";
+    UI.DuplicateSpec = "已存在相同名稱的專精。";
     UI.MissingGearSet = "該裝備套裝已不存在。";
     UI.SelectedSpecChanged = "選取的專精已變更。";
     UI.SelectSpecFirst = "請先選取專精。";
@@ -13,6 +14,11 @@ if GetLocale() == "zhTW" then
     UI.DeleteCustomSpecPrompt = "刪除自訂專精%s？若有預設指南，將會還原。";
     UI.DeleteGearSetPrompt = "刪除裝備套裝%s及其中所有物品？";
     UI.DeleteCustomSpec = "刪除自訂專精";
+    UI.Rename = "重新命名";
+    UI.RenameSpec = "重新命名 / 複製專精";
+    UI.RenameSpecPrompt = "為%s命名（預設專精的副本不含附魔）：";
+    UI.RenameGearSet = "重新命名裝備套裝";
+    UI.RenameGearSetPrompt = "重新命名裝備套裝%s：";
     UI.GearSetLabel = "裝備套裝：";
     UI.CreateGearSet = "建立裝備套裝";
     UI.DeleteGearSet = "刪除裝備套裝";

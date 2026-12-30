@@ -232,21 +232,52 @@ assert(gearDropdown.selected == "PreRaid"
 	and deleteButton.points.TOPLEFT[2] + deleteButton:GetWidth() <= 775
 	and deleteButton.points.TOPLEFT[3] == gearDropdown.points.TOPLEFT[3] - 2,
 	"the edit controls must fit in spec, gear set, delete order with aligned backgrounds")
-assert(#gearDropdown.options.actionItems == 2, "the edit menu must offer set creation and deletion")
+assert(#gearDropdown.options.actionItems == 3, "the edit menu must offer set creation, renaming and deletion")
 gearDropdown.options.actionItems[1].func()
 assert(state.popup.name == "LBIS_CREATE_GEAR_SET" and state.popup.data == "FireMage")
 StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = { GetText = function() return "Raid" end } }, state.popup.data)
 LBIS.BrowserWindow:RefreshGearSetDropdown()
 assert(gearDropdown.selected == "Raid" and #gearDropdown.options.items == 2, "created sets must be selectable")
 gearDropdown.options.actionItems[2].func()
-assert(state.popup.name == "LBIS_DELETE_GEAR_SET" and state.popup.text == "Raid")
+assert(state.popup.name == "LBIS_RENAME_GEAR_SET" and state.popup.text == "Raid")
+local renameSetData = state.popup.data
+LBISSettings.SelectedEditGearSet = "PreRaid"
+StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = { GetText = function() return "Other" end } }, renameSetData)
+assert(sets.Raid and state.errors == 1, "stale rename prompts must not rename a set")
+LBISSettings.SelectedEditGearSet = "Raid"
+StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = { GetText = function() return "Other" end } }, renameSetData)
+assert(sets.Other and not sets.Raid and state.settingsRefreshes == 1, "renaming must refresh settings and the browser")
+gearDropdown.options.actionItems[3].func()
+assert(state.popup.name == "LBIS_DELETE_GEAR_SET" and state.popup.text == "Other")
 LBISSettings.SelectedEditGearSet = "PreRaid"
 StaticPopupDialogs[state.popup.name].OnAccept({}, state.popup.data)
-assert(sets.Raid and state.errors == 1, "stale delete confirmations must not remove a set")
-LBISSettings.SelectedEditGearSet = "Raid"
+assert(sets.Other and state.errors == 2, "stale delete confirmations must not remove a set")
+LBISSettings.SelectedEditGearSet = "Other"
 StaticPopupDialogs[state.popup.name].OnAccept({}, state.popup.data)
 LBIS.BrowserWindow:RefreshGearSetDropdown()
-assert(gearDropdown.selected == "PreRaid" and not sets.Raid, "deleting a set must select an available set")
+assert(gearDropdown.selected == "PreRaid" and not sets.Other, "deleting a set must select an available set")
+LBIS.BrowserWindow:RefreshCustomSpecButton()
+assert(dropdowns[1].options.actionItems[2].text == LBIS.UIText.RenameSpec,
+	"the Edit spec menu must offer rename or copy")
+dropdowns[1].options.actionItems[2].func()
+assert(state.popup.name == "LBIS_RENAME_SPEC" and state.popup.text == "Mage: Fire")
+local renameSpecData = state.popup.data
+local editBox = {
+	SetText = function(self, text) self.text = text end,
+	SetFocus = function(self) self.focused = true end,
+	HighlightText = function(self) self.highlighted = true end,
+	GetText = function() return "Copy" end,
+}
+StaticPopupDialogs[state.popup.name].OnShow({ EditBox = editBox }, renameSpecData)
+assert(editBox.text == "Fire" and editBox.focused and editBox.highlighted,
+	"the rename prompt must start with the selected spec name")
+LBISSettings.SelectedSpec = "Mage: Frost"
+StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = editBox }, renameSpecData)
+assert(not LBIS.ClassSpec.CopyMage and state.errors == 3, "stale spec rename prompts must not copy a spec")
+LBISSettings.SelectedSpec = "Mage: Fire"
+StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = editBox }, renameSpecData)
+assert(LBIS.ClassSpec.FireMage and LBIS.ClassSpec.CopyMage and LBISSettings.SelectedSpec == "Mage: Copy"
+	and dropdowns[1].selected == "Mage: Copy", "copying a built-in spec must select its new custom copy")
 LBISSettings.OpenTab = "ItemList"
 LBISSettings.SelectedGearSet = "Raid"
 LBIS.BrowserWindow:RefreshGearSetDropdown()

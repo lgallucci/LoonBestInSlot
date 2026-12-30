@@ -3,6 +3,7 @@ if GetLocale() == "ruRU" then
     UI.ChooseSpecName = "Выберите допустимое название специализации.";
     UI.ChooseGearSetName = "Выберите допустимое название комплекта экипировки.";
     UI.DuplicateGearSet = "Комплект экипировки с таким названием уже существует.";
+    UI.DuplicateSpec = "Специализация с таким названием уже существует.";
     UI.MissingGearSet = "Комплект экипировки больше не существует.";
     UI.SelectedSpecChanged = "Выбранная специализация изменилась.";
     UI.SelectSpecFirst = "Сначала выберите специализацию.";
@@ -13,6 +14,11 @@ if GetLocale() == "ruRU" then
     UI.DeleteCustomSpecPrompt = "Удалить свою специализацию %s? Стандартное руководство будет восстановлено, если оно существует.";
     UI.DeleteGearSetPrompt = "Удалить комплект %s и все его предметы?";
     UI.DeleteCustomSpec = "Удалить спец.";
+    UI.Rename = "Переименовать";
+    UI.RenameSpec = "Переименовать / копировать спец.";
+    UI.RenameSpecPrompt = "Название для %s (стандартные специализации копируются без чар):";
+    UI.RenameGearSet = "Переименовать комплект";
+    UI.RenameGearSetPrompt = "Переименовать комплект %s:";
     UI.GearSetLabel = "Комплект:";
     UI.CreateGearSet = "Создать комплект";
     UI.DeleteGearSet = "Удалить комплект";

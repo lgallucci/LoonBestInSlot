@@ -55,6 +55,15 @@ function LBIS:RegisterCustomSpec(class, spec, gearSet)
 	return spec..class
 end
 function LBIS:DeleteCustomSpec(specId) self.ClassSpec[specId] = nil end
+function LBIS:RenameOrCopySpec(specId, name)
+	local original = self.ClassSpec[specId]
+	local renamed = { Class = original.Class, Spec = name, Name = original.Class..": "..name, Custom = true, CustomOnly = true }
+	self.ClassSpec[name..original.Class] = renamed
+	if original.CustomOnly then self.ClassSpec[specId] = nil end
+	LBISSettings.SelectedSpec = renamed.Name
+	return name..original.Class
+end
+function LBIS:RefreshSettings() state.settingsRefreshes = (state.settingsRefreshes or 0) + 1 end
 function LBIS:Error() state.errors = state.errors + 1 end
 local sets = { PreRaid = {} }
 function LBIS:GetGuideGearSets() return sets end
@@ -72,6 +81,11 @@ function LBIS.GearSets:DeleteGearSet(_, name)
 	LBISSettings.SelectedEditGearSet = nil
 	return true
 end
+function LBIS.GearSets:RenameGearSet(_, oldName, newName)
+	sets[newName], sets[oldName] = sets[oldName], nil
+	LBISSettings.SelectedEditGearSet = newName
+	return true
+end
 StaticPopup_Show = function(name, text, _, data) state.popup = { name = name, text = text, data = data } end
 
 dofile("LoonBestInSlot/UI/CustomEditList.lua")
@@ -82,6 +96,7 @@ LBIS.BrowserWindow.RefreshItems = function(self)
 	state.refreshes = state.refreshes + 1
 	self:LayoutFilters()
 	self:RefreshGearSetDropdown()
+	self:RefreshCustomSpecButton()
 end
 LBIS.BrowserWindow:CreateBrowserWindow()
 state.now, state.widget, state.frames, state.lines = now, widget, frames, lines
