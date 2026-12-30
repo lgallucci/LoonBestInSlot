@@ -153,7 +153,7 @@ local function CreateGearSetOptions(lbis_options)
 				return LBISSettings.HiddenTooltipGearSets[gearSet] ~= true;
 			end,
 			set = function(info, val)
-				LBISSettings.HiddenTooltipGearSets[gearSet] = val and nil or true;
+				LBISSettings.HiddenTooltipGearSets[gearSet] = not val or nil;
 			end,
 			width = 1.5,
 			order = 202 + index,
@@ -168,6 +168,30 @@ local function CreateClassOptions(lbis_options)
 		width = "full",
 		order = 4,
 	};
+	lbis_options.args["specButtonsSpacer"] = {
+		type = "description",
+		name = "",
+		width = "full",
+		order = 199,
+	};
+	lbis_options.args["selectAllSpecs"] = {
+		type = "execute",
+		name = LBIS.UIText.SelectAll,
+		desc = LBIS.UIText.SelectAll,
+		confirm = false,
+		func = function(info, val) SetAllTooltips(true); end,
+		width = 1,
+		order = 200,
+	};
+	lbis_options.args["deSelectAllSpecs"] = {
+		type = "execute",
+		name = LBIS.UIText.DeselectAll,
+		desc = LBIS.UIText.DeselectAll,
+		confirm = false,
+		func = function(info, val) SetAllTooltips(false); end,
+		width = 1,
+		order = 200.5,
+	};
 	for index, spec in ipairs(Specs) do
 		local key = TooltipKey(spec);
 		local label = LBIS.L[spec.Class]..": "..LBIS.L[spec.Spec];
@@ -181,24 +205,6 @@ local function CreateClassOptions(lbis_options)
 			order = 10 + index,
 		};
 	end
-	lbis_options.args["selectAll"] = {
-		type = "execute",
-		name = LBIS.UIText.SelectAll,
-		desc = LBIS.UIText.SelectAll,
-		confirm = false,
-		func = function(info, val) SetAllTooltips(true); end,
-		width = 1.6,
-		order = 200,
-	};
-	lbis_options.args["deSelectAll"] = {
-		type = "execute",
-		name = LBIS.UIText.DeselectAll,
-		desc = LBIS.UIText.DeselectAll,
-		confirm = false,
-		func = function(info, val) SetAllTooltips(false); end,
-		width = 1.6,
-		order = 200.5,
-	};
 end
 
 local function CreateOptions()
