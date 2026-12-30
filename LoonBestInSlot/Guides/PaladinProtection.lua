@@ -12,11 +12,13 @@ function LBIS:LoadPaladinProtection()
     LBIS:AddEnchant(specPreRaid, "1220623", LBIS.L["Off Hand"]) --Enchant Shield - Critical Strike
     LBIS:AddEnchant(specRaid, "22844", LBIS.L["Head"].."~"..LBIS.L["Legs"]) --Arcanum of Focus
     LBIS:AddEnchant(specRaid, "1219587", LBIS.L["Back"]) --Enchant Cloak - Agility
+    LBIS:AddEnchant(specRaid, "20025", LBIS.L["Chest"]) --Enchant Chest - Greater Stats
     LBIS:AddEnchant(specRaid, "1254770", LBIS.L["Chest"].."~"..LBIS.L["Feet"]) --Mystic Rugged Armor Kit
     LBIS:AddEnchant(specRaid, "1220624", LBIS.L["Wrist"]) --Enchant Bracer - Greater Spellpower
     LBIS:AddEnchant(specRaid, "1213622", LBIS.L["Hands"]) --Enchant Gloves - Holy Power
     LBIS:AddEnchant(specRaid, "1249057", LBIS.L["Neck"]) --Enchant Necklace - Spell Power
     LBIS:AddEnchant(specRaid, "1248805", LBIS.L["Main Hand"]) --Enchant Weapon - Revelation
+    LBIS:AddEnchant(specRaid, "20017", LBIS.L["Off Hand"]) --Enchant Shield - Greater Stamina
     LBIS:AddEnchant(specRaid, "1220623", LBIS.L["Off Hand"]) --Enchant Shield - Critical Strike
 
     LBIS:AddItem(specPreRaid, "250599", LBIS.L["Head"], "BIS") --Stalwart Helm

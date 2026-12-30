@@ -17,6 +17,7 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddEnchant(specRaid, "1248599", LBIS.L["Wrist"]) --Enchant Bracer - Superior Agility
     LBIS:AddEnchant(specRaid, "20012", LBIS.L["Hands"]) --Enchant Gloves - Greater Agility
     LBIS:AddEnchant(specRaid, "20023", LBIS.L["Feet"]) --Enchant Boots - Greater Agility
+    LBIS:AddEnchant(specRaid, "1328948", LBIS.L["Feet"]) --Enchant Boots - Speed
     LBIS:AddEnchant(specRaid, "1249059", LBIS.L["Neck"]) --Enchant Necklace - Agility
     LBIS:AddEnchant(specRaid, "27837", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Agility
     LBIS:AddEnchant(specRaid, "1306546", LBIS.L["Ranged"]) --SAF-T Ultra Precision Scope

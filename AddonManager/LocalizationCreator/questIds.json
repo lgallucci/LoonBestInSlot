@@ -93,6 +93,12 @@
       "Name": "Did You Lose This?"
     }
   ],
+  "10455": [
+    {
+      "Id": 3373,
+      "Name": "The Essence of Eranikus"
+    }
+  ],
   "10659": [
     {
       "Id": 2701,
@@ -1133,6 +1139,30 @@
       "Name": "Blackmaw Reclamation"
     }
   ],
+  "260219": [
+    {
+      "Id": 92065,
+      "Name": "Blackmaw Reclamation"
+    }
+  ],
+  "263412": [
+    {
+      "Id": 1527,
+      "Name": "Call of Fire"
+    },
+    {
+      "Id": 94411,
+      "Name": "Meddlesome Mages"
+    },
+    {
+      "Id": 94468,
+      "Name": "Call of Fire"
+    },
+    {
+      "Id": 97257,
+      "Name": "Call of Fire"
+    }
+  ],
   "269741": [
     {
       "Id": 91696,
@@ -1152,6 +1182,16 @@
     }
   ],
   "270124": [
+    {
+      "Id": 7488,
+      "Name": "Lethtendris's Web"
+    },
+    {
+      "Id": 7489,
+      "Name": "Lethtendris's Web"
+    }
+  ],
+  "270125": [
     {
       "Id": 7488,
       "Name": "Lethtendris's Web"
@@ -1273,6 +1313,22 @@
     {
       "Id": 79970,
       "Name": "Aeonas the Vindicated"
+    }
+  ],
+  "279831": [
+    {
+      "Id": 95264,
+      "Name": "Shaw Needs To Know"
+    },
+    {
+      "Id": 95483,
+      "Name": "Thrall Needs to Know"
+    }
+  ],
+  "276786": [
+    { 
+      "Id": 97273,
+      "Name": "The Darkened Glaive"
     }
   ],
   "279833": [

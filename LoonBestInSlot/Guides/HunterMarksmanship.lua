@@ -20,6 +20,7 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddEnchant(specRaid, "20023", LBIS.L["Feet"]) --Enchant Boots - Greater Agility
     LBIS:AddEnchant(specRaid, "1249059", LBIS.L["Neck"]) --Enchant Necklace - Agility
     LBIS:AddEnchant(specRaid, "23800", LBIS.L["Main Hand"]) --Enchant Weapon - Agility
+    LBIS:AddEnchant(specRaid, "27837", LBIS.L["Main Hand"]) --Enchant 2H Weapon - Agility
     LBIS:AddEnchant(specRaid, "23804", LBIS.L["Off Hand"]) --Enchant Weapon - Mighty Intellect
     LBIS:AddEnchant(specRaid, "1306546", LBIS.L["Ranged"]) --SAF-T Ultra Precision Scope
 

@@ -19,6 +19,7 @@ function LBIS:LoadWarriorProtection()
     LBIS:AddEnchant(specRaid, "1254772", LBIS.L["Feet"]) --Forceful Rugged Armor Kit
     LBIS:AddEnchant(specRaid, "1249019", LBIS.L["Neck"]) --Enchant Necklace - Strength
     LBIS:AddEnchant(specRaid, "20034", LBIS.L["Main Hand"]) --Enchant Weapon - Crusader
+    LBIS:AddEnchant(specRaid, "16623", LBIS.L["Off Hand"]) --Thorium Shield Spike
     LBIS:AddEnchant(specRaid, "1220623", LBIS.L["Off Hand"]) --Enchant Shield - Critical Strike
 
     LBIS:AddItem(specPreRaid, "12640", LBIS.L["Head"], "BIS") --Lionheart Helm
