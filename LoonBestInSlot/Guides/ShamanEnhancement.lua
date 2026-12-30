@@ -97,16 +97,16 @@ function LBIS:LoadShamanEnhancement()
     LBIS:AddItem(specPreRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
     LBIS:AddItem(specPreRaid, "19323", LBIS.L["Main Hand"], "BIS") --The Unstoppable Force
     LBIS:AddItem(specPreRaid, "13285", LBIS.L["Main Hand"], "Alt") --The Blackrock Slicer
+    LBIS:AddItem(specPreRaid, "1263", LBIS.L["Main Hand"], "Alt") --Brain Hacker
     LBIS:AddItem(specPreRaid, "2915", LBIS.L["Main Hand"], "Alt") --Taran Icebreaker
     LBIS:AddItem(specPreRaid, "12784", LBIS.L["Main Hand"], "Alt") --Arcanite Reaper
     LBIS:AddItem(specPreRaid, "13372", LBIS.L["Main Hand"], "Alt") --Slavedriver's Cane
-    LBIS:AddItem(specPreRaid, "250617", LBIS.L["Main Hand"], "Alt") --Stormcarver
     LBIS:AddItem(specPreRaid, "23199", LBIS.L["Ranged"], "BIS") --Totem of the Storm
+    LBIS:AddItem(specPreRaid, "272432", LBIS.L["Ranged"], "Alt") --Totem of the Maelstrom
     LBIS:AddItem(specPreRaid, "228176", LBIS.L["Ranged"], "Alt") --Totem of Thunder
     LBIS:AddItem(specPreRaid, "249398", LBIS.L["Ranged"], "Alt") --Polished Driftwood Icon
     LBIS:AddItem(specPreRaid, "249443", LBIS.L["Ranged"], "Alt") --Totem of Ancestral Protection
     LBIS:AddItem(specPreRaid, "272431", LBIS.L["Ranged"], "Alt") --Tidal Totem
-    LBIS:AddItem(specPreRaid, "272433", LBIS.L["Ranged"], "Alt") --Burning Totem
 
     LBIS:AddItem(specRaid, "278488", LBIS.L["Head"], "BIS") --Thaloruun, Crown of the Wild King
     LBIS:AddItem(specRaid, "252605", LBIS.L["Head"], "Alt") --Black Dragonscale Helm

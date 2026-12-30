@@ -108,7 +108,7 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specPreRaid, "11931", LBIS.L["Main Hand"], "Alt") --Dreadforge Retaliator
     LBIS:AddItem(specPreRaid, "22314", LBIS.L["Main Hand"], "Alt") --Huntsman's Harpoon
     LBIS:AddItem(specPreRaid, "280059", LBIS.L["Main Hand"], "Alt") --Tuskblade Halberd
-    LBIS:AddItem(specPreRaid, "13285", LBIS.L["Main Hand"], "Alt") --The Blackrock Slicer
+    LBIS:AddItem(specPreRaid, "1263", LBIS.L["Main Hand"], "Alt") --Brain Hacker
     LBIS:AddItem(specPreRaid, "12651", LBIS.L["Ranged"], "BIS") --Blackcrow
     LBIS:AddItem(specPreRaid, "280020", LBIS.L["Ranged"], "Alt") --Deep Jungle Rifle
     LBIS:AddItem(specPreRaid, "18738", LBIS.L["Ranged"], "Alt") --Carapace Spine Crossbow

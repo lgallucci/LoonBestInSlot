@@ -112,7 +112,7 @@ function LBIS:LoadShamanElemental()
     LBIS:AddItem(specPreRaid, "249398", LBIS.L["Ranged"], "Alt") --Polished Driftwood Icon
     LBIS:AddItem(specPreRaid, "249443", LBIS.L["Ranged"], "Alt") --Totem of Ancestral Protection
     LBIS:AddItem(specPreRaid, "272431", LBIS.L["Ranged"], "Alt") --Tidal Totem
-    LBIS:AddItem(specPreRaid, "272433", LBIS.L["Ranged"], "Alt") --Burning Totem
+    LBIS:AddItem(specPreRaid, "272432", LBIS.L["Ranged"], "Alt") --Totem of the Maelstrom
 
     LBIS:AddItem(specRaid, "278457", LBIS.L["Head"], "BIS") --Starsong Circlet
     LBIS:AddItem(specRaid, "278615", LBIS.L["Head"], "Alt") --Crown of the Hollow Queen

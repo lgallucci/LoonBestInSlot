@@ -18,17 +18,17 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddEnchant(specRaid, "1219579", LBIS.L["Off Hand"]) --Enchant Off-Hand - Wisdom
 
     LBIS:AddItem(specPreRaid, "12960", LBIS.L["Head"], "BIS") --Tribal War Feathers
+    LBIS:AddItem(specPreRaid, "254137", LBIS.L["Head"], "Alt") --Earthenweave Crown
     LBIS:AddItem(specPreRaid, "13102", LBIS.L["Head"], "Alt") --Cassandra's Grace
     LBIS:AddItem(specPreRaid, "18727", LBIS.L["Head"], "Alt") --Crimson Felt Hat
     LBIS:AddItem(specPreRaid, "16693", LBIS.L["Head"], "Alt") --Devout Crown
     LBIS:AddItem(specPreRaid, "9534", LBIS.L["Head"], "Alt") --Engineer's Guild Headpiece
-    LBIS:AddItem(specPreRaid, "18807", LBIS.L["Head"], "Alt") --Helm of Latent Power
     LBIS:AddItem(specPreRaid, "16718", LBIS.L["Shoulder"], "BIS") --Wildheart Spaulders
     LBIS:AddItem(specPreRaid, "272957", LBIS.L["Shoulder"], "Alt") --Theramore Shoulderguards
     LBIS:AddItem(specPreRaid, "272958", LBIS.L["Shoulder"], "Alt") --Darkspear Shoulderguards
     LBIS:AddItem(specPreRaid, "22234", LBIS.L["Shoulder"], "Alt") --Mantle of Lost Hope
     LBIS:AddItem(specPreRaid, "227011", LBIS.L["Shoulder"], "Alt") --Mantle of The Five Thunders
-    LBIS:AddItem(specPreRaid, "14139", LBIS.L["Shoulder"], "Alt") --Mooncloth Shoulders
+    LBIS:AddItem(specPreRaid, "15067", LBIS.L["Shoulder"], "Alt") --Ironfeather Shoulders
     LBIS:AddItem(specPreRaid, "18510", LBIS.L["Back"], "BIS") --Hide of the Wild
     LBIS:AddItem(specPreRaid, "272413", LBIS.L["Back"], "Alt") --Drape of Recovery
     LBIS:AddItem(specPreRaid, "18389", LBIS.L["Back"], "Alt") --Cloak of the Cosmos
@@ -60,16 +60,16 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddItem(specPreRaid, "227010", LBIS.L["Waist"], "Alt") --Sash of The Five Thunders
     LBIS:AddItem(specPreRaid, "11783", LBIS.L["Waist"], "Alt") --Chillsteel Girdle
     LBIS:AddItem(specPreRaid, "18386", LBIS.L["Legs"], "BIS") --Padre's Trousers
+    LBIS:AddItem(specPreRaid, "12945", LBIS.L["Legs"], "Alt") --Legplates of the Chromatic Defier
     LBIS:AddItem(specPreRaid, "12756", LBIS.L["Legs"], "Alt") --Leggings of Arcana
     LBIS:AddItem(specPreRaid, "227012", LBIS.L["Legs"], "Alt") --Leggings of The Five Thunders
     LBIS:AddItem(specPreRaid, "18682", LBIS.L["Legs"], "Alt") --Ghoul Skin Leggings
     LBIS:AddItem(specPreRaid, "16694", LBIS.L["Legs"], "Alt") --Devout Skirt
-    LBIS:AddItem(specPreRaid, "22747", LBIS.L["Legs"], "Alt") --Outrider's Silk Leggings
     LBIS:AddItem(specPreRaid, "18507", LBIS.L["Feet"], "BIS") --Boots of the Full Moon
     LBIS:AddItem(specPreRaid, "13282", LBIS.L["Feet"], "Alt") --Ogreseer Tower Boots
     LBIS:AddItem(specPreRaid, "15802", LBIS.L["Feet"], "Alt") --Mooncloth Boots
-    LBIS:AddItem(specPreRaid, "13954", LBIS.L["Feet"], "Alt") --Verdant Footpads
     LBIS:AddItem(specPreRaid, "22247", LBIS.L["Feet"], "Alt") --Faith Healer's Boots
+    LBIS:AddItem(specPreRaid, "227007", LBIS.L["Feet"], "Alt") --Slippers of The Five Thunders
     LBIS:AddItem(specPreRaid, "227015", LBIS.L["Feet"], "Alt") --Greaves of The Five Thunders
     LBIS:AddItem(specPreRaid, "13141", LBIS.L["Neck"], "BIS") --Tooth of Gnarr
     LBIS:AddItem(specPreRaid, "14558", LBIS.L["Neck"], "Alt") --Lady Maye's Pendant
@@ -79,12 +79,12 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddItem(specPreRaid, "19426", LBIS.L["Neck"], "Alt") --Orb of the Darkmoon
     LBIS:AddItem(specPreRaid, "18395", LBIS.L["Ring"], "BIS") --Emerald Flame Ring
     LBIS:AddItem(specPreRaid, "16058", LBIS.L["Ring"], "BIS") --Fordring's Seal
+    LBIS:AddItem(specPreRaid, "272407", LBIS.L["Ring"], "Alt") --Blessed Band of Light
     LBIS:AddItem(specPreRaid, "13178", LBIS.L["Ring"], "Alt") --Rosewine Circle
     LBIS:AddItem(specPreRaid, "13001", LBIS.L["Ring"], "Alt") --Maiden's Circle
     LBIS:AddItem(specPreRaid, "22257", LBIS.L["Ring"], "Alt") --Bloodclot Band
+    LBIS:AddItem(specPreRaid, "6440", LBIS.L["Ring"], "Alt") --Brainlash
     LBIS:AddItem(specPreRaid, "18022", LBIS.L["Ring"], "Alt") --Royal Seal of Alexis
-    LBIS:AddItem(specPreRaid, "12543", LBIS.L["Ring"], "Alt") --Songstone of Ironforge
-    LBIS:AddItem(specPreRaid, "272407", LBIS.L["Ring"], "Alt") --Blessed Band of Light
     LBIS:AddItem(specPreRaid, "11819", LBIS.L["Trinket"], "BIS") --Second Wind
     LBIS:AddItem(specPreRaid, "272439", LBIS.L["Trinket"], "BIS") --Serenity Field
     LBIS:AddItem(specPreRaid, "11302", LBIS.L["Trinket"], "Alt") --Uther's Strength
@@ -104,6 +104,7 @@ function LBIS:LoadShamanRestoration()
     LBIS:AddItem(specPreRaid, "23199", LBIS.L["Ranged"], "Alt") --Totem of the Storm
     LBIS:AddItem(specPreRaid, "249398", LBIS.L["Ranged"], "Alt") --Polished Driftwood Icon
     LBIS:AddItem(specPreRaid, "249443", LBIS.L["Ranged"], "Alt") --Totem of Ancestral Protection
+    LBIS:AddItem(specPreRaid, "272432", LBIS.L["Ranged"], "Alt") --Totem of the Maelstrom
     LBIS:AddItem(specPreRaid, "272433", LBIS.L["Ranged"], "Alt") --Burning Totem
 
     LBIS:AddItem(specRaid, "278940", LBIS.L["Head"], "BIS") --Circlet of Preserved Moments
