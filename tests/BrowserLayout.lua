@@ -170,6 +170,7 @@ StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = { GetText = function()
 assert(state.registrations == 1 and LBIS.ClassSpec.PersonalMage.InitialSet == " Dungeon "
 	and LBISSettings.SelectedSpec == "Mage: Personal" and LBISSettings.SelectedEditGearSet == "Dungeon",
 	"the named gear set must be passed to the new spec and selected for editing")
+assert(state.settingsRefreshes == 1, "creating a spec must refresh its gear set options")
 assert(LBISSettings.SelectedGearSet == "All" and dropdowns[3].selected == "All",
 	"creating and selecting a spec must reset the gear set filter")
 local rowsCreated = 0
@@ -178,6 +179,7 @@ LBIS.BrowserWindow:CreateItemRow({}, {}, "CustomSpecRow", 0, createRow)
 LBIS.BrowserWindow.CreateCustomSpecCallback("Mage", "Personal")
 LBIS.BrowserWindow:CreateItemRow({}, {}, "CustomSpecRow", 0, createRow)
 assert(rowsCreated == 1, "reselecting a custom spec must preserve its cached rows")
+assert(state.settingsRefreshes == 1, "reselecting an existing spec must not refresh settings")
 local row = frames.CustomSpecRow
 assert(not row.RowHighlight.visible and row.RowHighlight.color[4] > 0 and row.RowHighlight.color[4] <= .1,
 	"rows must start with a subtle hidden highlight")
@@ -218,6 +220,7 @@ assert(LBISSettings.SelectedGearSet == "All", "selecting an existing spec must r
 LBIS.ClassSpec.PersonalMage.Custom = true
 LBISSettings.SelectedSpec, LBISSettings.SelectedGearSet = "Mage: Personal", "PreRaid"
 LBIS.BrowserWindow:DeleteCustomSpec("PersonalMage")
+assert(state.settingsRefreshes == 2, "deleting a custom spec must refresh its gear set options")
 assert(LBISSettings.SelectedSpec == "Mage: Fire" and LBISSettings.SelectedGearSet == "All"
 	and dropdowns[3].selected == "All", "deleting a selected custom spec must reset the replacement's gear set")
 local gearDropdown = dropdowns[3]
@@ -238,24 +241,28 @@ assert(state.popup.name == "LBIS_CREATE_GEAR_SET" and state.popup.data == "FireM
 StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = { GetText = function() return "Raid" end } }, state.popup.data)
 LBIS.BrowserWindow:RefreshGearSetDropdown()
 assert(gearDropdown.selected == "Raid" and #gearDropdown.options.items == 2, "created sets must be selectable")
+assert(state.settingsRefreshes == 3, "creating a gear set must refresh settings")
 gearDropdown.options.actionItems[2].func()
 assert(state.popup.name == "LBIS_RENAME_GEAR_SET" and state.popup.text == "Raid")
 local renameSetData = state.popup.data
 LBISSettings.SelectedEditGearSet = "PreRaid"
 StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = { GetText = function() return "Other" end } }, renameSetData)
-assert(sets.Raid and state.errors == 1, "stale rename prompts must not rename a set")
+assert(sets.Raid and state.errors == 1 and state.settingsRefreshes == 3,
+	"stale rename prompts must not rename a set or refresh settings")
 LBISSettings.SelectedEditGearSet = "Raid"
 StaticPopupDialogs[state.popup.name].OnAccept({ EditBox = { GetText = function() return "Other" end } }, renameSetData)
-assert(sets.Other and not sets.Raid and state.settingsRefreshes == 1, "renaming must refresh settings and the browser")
+assert(sets.Other and not sets.Raid and state.settingsRefreshes == 4, "renaming must refresh settings and the browser")
 gearDropdown.options.actionItems[3].func()
 assert(state.popup.name == "LBIS_DELETE_GEAR_SET" and state.popup.text == "Other")
 LBISSettings.SelectedEditGearSet = "PreRaid"
 StaticPopupDialogs[state.popup.name].OnAccept({}, state.popup.data)
-assert(sets.Other and state.errors == 2, "stale delete confirmations must not remove a set")
+assert(sets.Other and state.errors == 2 and state.settingsRefreshes == 4,
+	"stale delete confirmations must not remove a set or refresh settings")
 LBISSettings.SelectedEditGearSet = "Other"
 StaticPopupDialogs[state.popup.name].OnAccept({}, state.popup.data)
 LBIS.BrowserWindow:RefreshGearSetDropdown()
 assert(gearDropdown.selected == "PreRaid" and not sets.Other, "deleting a set must select an available set")
+assert(state.settingsRefreshes == 5, "deleting a gear set must refresh settings")
 LBIS.BrowserWindow:RefreshCustomSpecButton()
 assert(dropdowns[1].options.actionItems[2].text == LBIS.UIText.RenameSpec,
 	"the Edit spec menu must offer rename or copy")

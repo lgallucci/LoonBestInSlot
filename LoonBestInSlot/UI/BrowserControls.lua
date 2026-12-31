@@ -108,6 +108,7 @@ StaticPopupDialogs["LBIS_CREATE_GEAR_SET"] = {
         if LBISSettings.OpenTab ~= "CustomEditList" or LBIS:GetSpecId(LBISSettings.SelectedSpec) ~= specId then
             LBIS:Error(LBIS.UIText.SelectedSpecChanged);
         elseif LBIS.GearSets:CreateGearSet(specId, self.EditBox:GetText()) then
+            LBIS:RefreshSettings();
             LBIS.BrowserWindow:RefreshItems();
         end
     end,
@@ -152,6 +153,7 @@ StaticPopupDialogs["LBIS_DELETE_GEAR_SET"] = {
             or LBIS.GearSets:GetGearSets(data.specId) ~= data.sets then
             LBIS:Error(LBIS.UIText.SelectedSpecChanged);
         elseif LBIS.GearSets:DeleteGearSet(data.specId, data.name) then
+            LBIS:RefreshSettings();
             LBIS.BrowserWindow:RefreshItems();
         end
     end,
@@ -524,6 +526,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         end
         if not existing then
             LBISSettings.SelectedEditGearSet = strtrim(gearSetName);
+            LBIS:RefreshSettings();
         end
         local spec = LBIS.ClassSpec[specId];
         ensureSpecCache(spec.Name);
@@ -552,6 +555,7 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         local specName, class = spec.Name, spec.Class;
         LBIS:DeleteCustomSpec(specId);
         LBIS.GearSets:ClearDraft(specId);
+        LBIS:RefreshSettings();
         spec_opts.items = getSpecList();
         if LBISSettings.SelectedSpec == specName and not LBIS.ClassSpec[specId] then
             local replacement;

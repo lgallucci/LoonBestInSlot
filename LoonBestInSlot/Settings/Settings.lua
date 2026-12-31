@@ -116,13 +116,15 @@ local function GetTooltipGearSets()
 	end
 
 	for _, spec in pairs(LBIS.ClassSpec or {}) do
-		add(spec.GearSet);
+		if spec.Custom then
+			local sets = LBISServerSettings.CustomGuideSets or {};
+			for name in pairs(sets[spec.Id] or {}) do add(name) end
+		else
+			add(spec.GearSet);
+		end
 		for _, entry in pairs(LBIS.ItemsBySpecAndId[spec.Id] or {}) do
 			add(entry.GearSet);
 		end
-	end
-	for specId, sets in pairs(LBISServerSettings.CustomGuideSets or {}) do
-		for name in pairs(sets) do add(name) end
 	end
 
 	table.sort(names, function(a, b)
@@ -281,4 +283,5 @@ end
 
 function LBIS:RefreshSettings()
 	LibStub("AceConfig-3.0"):RegisterOptionsTable("Loon Best In Slot", CreateOptions(), nil)
+	LibStub("AceConfigRegistry-3.0"):NotifyChange("Loon Best In Slot")
 end

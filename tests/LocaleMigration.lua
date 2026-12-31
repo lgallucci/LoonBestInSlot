@@ -19,6 +19,7 @@ dofile("LoonBestInSlot/Settings/Settings.lua")
 LibStub = function(name)
 	if name == "AceConfig-3.0" then return { RegisterOptionsTable = function() end } end
 	if name == "AceGUI-3.0" then return { GetWidgetVersion = function() return 1 end } end
+	if name == "AceConfigRegistry-3.0" then return { NotifyChange = function() end } end
 	return { AddToBlizOptions = function() return nil, 1 end }
 end
 

@@ -165,17 +165,25 @@ activeItem = defaultItem
 setmetatable(LBIS.L, { __index = function(_, key) return key end })
 LBIS.ClassSpec.test.Id = "test"
 LBIS.ClassSpec.test.GearSet = "Raid"
+LBIS.ClassSpec.test.Custom = true
 LBIS.ItemsBySpecAndId = { test = {} }
-LBISServerSettings = { CustomGuideSets = { test = { PreRaid = {} } } }
-local options
+LBISServerSettings = { CustomGuideSets = { test = { PreRaid = {}, Raid = {} } } }
+local options, notifications = nil, 0
 LibStub = function(name)
 	if name == "AceGUI-3.0" then return { GetWidgetVersion = function() return 1 end } end
+	if name == "AceConfigRegistry-3.0" then
+		return { NotifyChange = function(_, appName)
+			assert(appName == "Loon Best In Slot" and options, "notify after registering the options")
+			notifications = notifications + 1
+		end }
+	end
 	assert(name == "AceConfig-3.0")
 	return { RegisterOptionsTable = function(_, _, value) options = value end }
 end
 dofile("LoonBestInSlot/Settings/SettingsTransfer.lua")
 dofile("LoonBestInSlot/Settings/Settings.lua")
 LBIS:RefreshSettings()
+assert(notifications == 1, "an open settings panel must be notified after the options are rebuilt")
 assert(options.childGroups == "tab" and options.args.general.order < options.args.tooltip.order,
 	"settings must display General and Tooltip tabs in that order")
 local general = options.args.general.args
@@ -224,6 +232,32 @@ assert(raid.get() and LBISSettings.HiddenTooltipGearSets.Raid == nil,
 checkItemTooltip({ "PreRaid BIS; Raid BIS" })
 LBIS:RefreshSettings()
 assert(options.args.tooltip.args.hideGearSet2.get(), "visible gear sets must remain visible after settings refresh")
+
+local function gearSetOptions()
+	local result = {}
+	for key, option in pairs(options.args.tooltip.args) do
+		if key:match("^hideGearSet%d+$") then result[option.name] = option end
+	end
+	return result
+end
+LBISSettings.HiddenTooltipGearSets.Raid = true
+LBISServerSettings.CustomGuideSets.test = { New = {} }
+LBIS:RefreshSettings()
+local gearSets = gearSetOptions()
+assert(gearSets.New and not gearSets.PreRaid and not gearSets.Raid,
+	"empty new sets must appear and overridden default sets must disappear")
+assert(LBISSettings.HiddenTooltipGearSets.Raid, "removing an option must preserve its saved visibility")
+LBIS.ClassSpec.other = { Id = "other", Class = "Mage", Spec = "Frost", GearSet = "Raid" }
+LBIS:RefreshSettings()
+gearSets = gearSetOptions()
+assert(gearSets.Raid and not gearSets.Raid.get(),
+	"a set used by another spec must remain available with its saved visibility")
+LBIS.ClassSpec.other = nil
+LBISServerSettings.CustomGuideSets.test = { Renamed = {} }
+LBIS:RefreshSettings()
+gearSets = gearSetOptions()
+assert(gearSets.Renamed and not gearSets.New and not gearSets.Raid,
+	"renamed and removed sets must update without a reload")
 activeItem = defaultItem
 issecretvalue = nil
 checkTooltip(nil, 0)
