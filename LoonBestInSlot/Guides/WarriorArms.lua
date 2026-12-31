@@ -100,6 +100,11 @@ function LBIS:LoadWarriorArms()
     LBIS:AddItem(specPreRaid, "22255", LBIS.L["Ring"], "Alt") --Magma Forged Band
     LBIS:AddItem(specPreRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specPreRaid, "19289", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Maelstrom
+    LBIS:AddItem(specPreRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
+    LBIS:AddItem(specPreRaid, "11815", LBIS.L["Trinket"], "Alt") --Hand of Justice
+    LBIS:AddItem(specPreRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
+    LBIS:AddItem(specPreRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
+    LBIS:AddItem(specPreRaid, "272437", LBIS.L["Trinket"], "Alt") --Adaptive Combat Assistant
     LBIS:AddItem(specPreRaid, "647", LBIS.L["Main Hand"], "BIS") --Destiny
     LBIS:AddItem(specPreRaid, "12790", LBIS.L["Main Hand"], "Alt") --Arcanite Champion
     LBIS:AddItem(specPreRaid, "13348", LBIS.L["Main Hand"], "Alt") --Demonshear
@@ -119,8 +124,8 @@ function LBIS:LoadWarriorArms()
     LBIS:AddItem(specRaid, "20134", LBIS.L["Head"], "Alt") --Skyfury Helm
     LBIS:AddItem(specRaid, "12587", LBIS.L["Head"], "Alt") --Eye of Rend
     LBIS:AddItem(specRaid, "278915", LBIS.L["Shoulder"], "BIS") --Pauldrons of Shattered Summits
-    LBIS:AddItem(specRaid, "278297", LBIS.L["Shoulder"], "Alt") --Thundercrest Pauldrons
     LBIS:AddItem(specRaid, "278660", LBIS.L["Shoulder"], "Alt") --Twin Fang Mantle
+    LBIS:AddItem(specRaid, "278297", LBIS.L["Shoulder"], "Alt") --Thundercrest Pauldrons
     LBIS:AddItem(specRaid, "278946", LBIS.L["Shoulder"], "Alt") --Deepburn Mantle
     LBIS:AddItem(specRaid, "278410", LBIS.L["Shoulder"], "Alt") --Spaulders of the King's Hunt
     LBIS:AddItem(specRaid, "12927", LBIS.L["Shoulder"], "Alt") --Truestrike Shoulders
@@ -159,7 +164,7 @@ function LBIS:LoadWarriorArms()
     LBIS:AddItem(specRaid, "278294", LBIS.L["Legs"], "Alt") --Dusksong Dungarees
     LBIS:AddItem(specRaid, "22673", LBIS.L["Legs"], "Alt") --Outrider's Chain Leggings
     LBIS:AddItem(specRaid, "22672", LBIS.L["Legs"], "Alt") --Sentinel's Plate Legguards
-    LBIS:AddItem(specRaid, "14554", LBIS.L["Legs"], "Alt") --Cloudkeeper Legplates
+    LBIS:AddItem(specRaid, "280901", LBIS.L["Legs"], "Alt") --Legplates of Glory
     LBIS:AddItem(specRaid, "278459", LBIS.L["Feet"], "BIS") --Direclaw Greaves
     LBIS:AddItem(specRaid, "280900", LBIS.L["Feet"], "Alt") --Greaves of Glory
     LBIS:AddItem(specRaid, "278930", LBIS.L["Feet"], "Alt") --Stillwater Striders
@@ -185,8 +190,8 @@ function LBIS:LoadWarriorArms()
     LBIS:AddItem(specRaid, "19510", LBIS.L["Ring"], "Alt") --Legionnaire's Band
     LBIS:AddItem(specRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specRaid, "19289", LBIS.L["Trinket"], "BIS") --Darkmoon Card: Maelstrom
-    LBIS:AddItem(specRaid, "11815", LBIS.L["Trinket"], "Alt") --Hand of Justice
     LBIS:AddItem(specRaid, "13965", LBIS.L["Trinket"], "Alt") --Blackhand's Breadth
+    LBIS:AddItem(specRaid, "11815", LBIS.L["Trinket"], "Alt") --Hand of Justice
     LBIS:AddItem(specRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
     LBIS:AddItem(specRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
     LBIS:AddItem(specRaid, "278939", LBIS.L["Trinket"], "Alt") --The Hanging Thread

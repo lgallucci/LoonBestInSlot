@@ -3354,6 +3354,7 @@ LBIS.ItemSources =
     [275626] = { Name = "Clutchlord's Support", SourceType = LBIS.L["Profession"], Source = LBIS.L["Blacksmithing (290)"], SourceNumber = "0", SourceLocation = "1297142", SourceFaction = "B" },
     [275627] = { Name = "Clutchlord's Stompers", SourceType = LBIS.L["Profession"], Source = LBIS.L["Blacksmithing (295)"], SourceNumber = "0", SourceLocation = "1297143", SourceFaction = "B" },
     [275685] = { Name = "Stormwind Intelligence Seal", SourceType = LBIS.L["Quest"], Source = LBIS.Q[96676], SourceNumber = "0", SourceLocation = LBIS.Z["Mount Hyjal"], SourceFaction = "A" },
+    [275698] = { Name = "Yaely's Mending Tool", SourceType = LBIS.L["Quest"], Source = LBIS.Q[92329], SourceNumber = "0", SourceLocation = LBIS.Z["Mount Hyjal"], SourceFaction = "B" },
     [275736] = { Name = "Horn of Ve'han", SourceType = LBIS.L["Quest"], Source = LBIS.Q[93848], SourceNumber = "0", SourceLocation = LBIS.Z["Mount Hyjal"], SourceFaction = "B" },
     [275737] = { Name = "Hermit's Pauldron", SourceType = LBIS.L["Quest"], Source = LBIS.Q[93848], SourceNumber = "0", SourceLocation = LBIS.Z["Mount Hyjal"], SourceFaction = "B" },
     [275738] = { Name = "Jereman's Bauble", SourceType = LBIS.L["Quest"], Source = LBIS.Q[99670], SourceNumber = "0", SourceLocation = LBIS.Z["Mount Hyjal"], SourceFaction = "B" },

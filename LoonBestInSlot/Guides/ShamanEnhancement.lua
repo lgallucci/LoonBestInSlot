@@ -197,9 +197,9 @@ function LBIS:LoadShamanEnhancement()
     LBIS:AddItem(specRaid, "19323", LBIS.L["Main Hand"], "Alt") --The Unstoppable Force
     LBIS:AddItem(specRaid, "13285", LBIS.L["Main Hand"], "Alt") --The Blackrock Slicer
     LBIS:AddItem(specRaid, "23199", LBIS.L["Ranged"], "BIS") --Totem of the Storm
+    LBIS:AddItem(specRaid, "272432", LBIS.L["Ranged"], "Alt") --Totem of the Maelstrom
     LBIS:AddItem(specRaid, "228176", LBIS.L["Ranged"], "Alt") --Totem of Thunder
     LBIS:AddItem(specRaid, "249398", LBIS.L["Ranged"], "Alt") --Polished Driftwood Icon
     LBIS:AddItem(specRaid, "249443", LBIS.L["Ranged"], "Alt") --Totem of Ancestral Protection
-    LBIS:AddItem(specRaid, "272431", LBIS.L["Ranged"], "Alt") --Tidal Totem
     LBIS:AddItem(specRaid, "278963", LBIS.L["Ranged"], "Alt") --Totem of Elders
 end

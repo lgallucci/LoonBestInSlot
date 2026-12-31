@@ -215,9 +215,9 @@ function LBIS:LoadHunterMarksmanship()
     LBIS:AddItem(specRaid, "19100", LBIS.L["Off Hand"], "Alt") --Electrified Dagger
     LBIS:AddItem(specRaid, "19542", LBIS.L["Off Hand"], "Alt") --Scout's Blade
     LBIS:AddItem(specRaid, "278219", LBIS.L["Ranged"], "BIS") --Featherstorm Longbow
+    LBIS:AddItem(specRaid, "278957", LBIS.L["Ranged"], "Alt") --Buriza-Do Kyanon
     LBIS:AddItem(specRaid, "278666", LBIS.L["Ranged"], "Alt") --Crystalstring Hornbow
     LBIS:AddItem(specRaid, "18680", LBIS.L["Ranged"], "Alt") --Ancient Bone Bow
     LBIS:AddItem(specRaid, "18755", LBIS.L["Ranged"], "Alt") --Xorothian Firestick
     LBIS:AddItem(specRaid, "280083", LBIS.L["Ranged"], "Alt") --Truesight Rifle
-    LBIS:AddItem(specRaid, "280020", LBIS.L["Ranged"], "Alt") --Deep Jungle Rifle
 end

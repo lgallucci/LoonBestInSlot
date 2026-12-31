@@ -183,9 +183,9 @@ function LBIS:LoadMageArcane()
     LBIS:AddItem(specRaid, "22339", LBIS.L["Ring"], "Alt") --Rune Band of Wizardry
     LBIS:AddItem(specRaid, "12543", LBIS.L["Ring"], "Alt") --Songstone of Ironforge
     LBIS:AddItem(specRaid, "11832", LBIS.L["Trinket"], "BIS") --Burst of Knowledge
-    LBIS:AddItem(specRaid, "18468", LBIS.L["Trinket"], "BIS") --Royal Seal of Eldre'Thalas
+    LBIS:AddItem(specRaid, "12930", LBIS.L["Trinket"], "BIS") --Briarwood Reed
+    LBIS:AddItem(specRaid, "18468", LBIS.L["Trinket"], "Alt") --Royal Seal of Eldre'Thalas
     LBIS:AddItem(specRaid, "19288", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Blue Dragon
-    LBIS:AddItem(specRaid, "18371", LBIS.L["Trinket"], "Alt") --Mindtap Talisman
     LBIS:AddItem(specRaid, "11819", LBIS.L["Trinket"], "Alt") --Second Wind
     LBIS:AddItem(specRaid, "278304", LBIS.L["Trinket"], "Alt") --Prism of Duality
     LBIS:AddItem(specRaid, "280060", LBIS.L["Trinket"], "Alt") --Lucky Shovelnose Tuft

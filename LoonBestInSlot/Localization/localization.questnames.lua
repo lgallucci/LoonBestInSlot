@@ -140,6 +140,7 @@ LBIS.QuestNames = {
     [91611] = "Deadliest Catch",
     [91696] = "Open Season",
     [92065] = "Blackmaw Reclamation",
+    [92329] = "Drum Up Trouble",
     [92446] = "Head Scratcher",
     [92449] = "Blight No More",
     [92959] = "The Dying Ancients",

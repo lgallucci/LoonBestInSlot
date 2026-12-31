@@ -99,11 +99,12 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specPreRaid, "18701", LBIS.L["Ring"], "Alt") --Innervating Band
     LBIS:AddItem(specPreRaid, "22321", LBIS.L["Trinket"], "BIS") --Heart of Wyrmthalak
     LBIS:AddItem(specPreRaid, "13965", LBIS.L["Trinket"], "BIS") --Blackhand's Breadth
-    LBIS:AddItem(specPreRaid, "18371", LBIS.L["Trinket"], "Alt") --Mindtap Talisman
     LBIS:AddItem(specPreRaid, "280065", LBIS.L["Trinket"], "Alt") --Behemoth Bones
     LBIS:AddItem(specPreRaid, "19289", LBIS.L["Trinket"], "Alt") --Darkmoon Card: Maelstrom
     LBIS:AddItem(specPreRaid, "18537", LBIS.L["Trinket"], "Alt") --Counterattack Lodestone
     LBIS:AddItem(specPreRaid, "11832", LBIS.L["Trinket"], "Alt") --Burst of Knowledge
+    LBIS:AddItem(specPreRaid, "18473", LBIS.L["Trinket"], "Alt") --Royal Seal of Eldre'Thalas
+    LBIS:AddItem(specPreRaid, "11815", LBIS.L["Trinket"], "Alt") --Hand of Justice
     LBIS:AddItem(specPreRaid, "12784", LBIS.L["Main Hand"], "BIS") --Arcanite Reaper
     LBIS:AddItem(specPreRaid, "13348", LBIS.L["Main Hand"], "Alt") --Demonshear
     LBIS:AddItem(specPreRaid, "11931", LBIS.L["Main Hand"], "Alt") --Dreadforge Retaliator
@@ -200,9 +201,9 @@ function LBIS:LoadHunterSurvival()
     LBIS:AddItem(specRaid, "278217", LBIS.L["Main Hand"], "Alt") --Wyr'raendor, the Rotcleaver
     LBIS:AddItem(specRaid, "278678", LBIS.L["Main Hand"], "Alt") --Drazhuul, Harvester of Empires
     LBIS:AddItem(specRaid, "278219", LBIS.L["Ranged"], "BIS") --Featherstorm Longbow
+    LBIS:AddItem(specRaid, "278957", LBIS.L["Ranged"], "Alt") --Buriza-Do Kyanon
     LBIS:AddItem(specRaid, "278666", LBIS.L["Ranged"], "Alt") --Crystalstring Hornbow
     LBIS:AddItem(specRaid, "280020", LBIS.L["Ranged"], "Alt") --Deep Jungle Rifle
     LBIS:AddItem(specRaid, "16007", LBIS.L["Ranged"], "Alt") --Flawless Arcanite Rifle
     LBIS:AddItem(specRaid, "13040", LBIS.L["Ranged"], "Alt") --Heartseeking Crossbow
-    LBIS:AddItem(specRaid, "12651", LBIS.L["Ranged"], "Alt") --Blackcrow
 end
