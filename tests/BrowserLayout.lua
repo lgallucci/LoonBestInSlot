@@ -479,7 +479,32 @@ window.ShowUnavailable = function() unavailable = true end
 row:Show()
 LBISSettings.SelectedSpec = ""
 LBIS.BrowserWindow:UpdateItemsForSpec(function() emptyCallbackCalled = true end)
-assert(unavailable and not row.visible and not emptyCallbackCalled,
+assert(unavailable and not row.visible and not emptyCallbackCalled and not window.GuideDivider.visible,
 	"an empty source must hide old rows and show that the guide is unavailable")
+
+local lineCount, divider = #lines, window.GuideDivider
+for _ = 1, 25 do
+	LBISSettings.SelectedSpec = "Mage: Fire"
+	LBIS.BrowserWindow:UpdateItemsForSpec(function() end)
+	assert(divider.visible and window.GuideDivider == divider,
+		"the guide divider must be reused when showing a spec")
+	LBISSettings.SelectedSpec = ""
+	LBIS.BrowserWindow:UpdateItemsForSpec(function() end)
+	assert(not divider.visible, "the guide divider must be hidden when no spec is selected")
+end
+assert(#lines == lineCount, "repeated refreshes must not allocate additional guide dividers")
+
+LBISSettings.SelectedSpec, LBISSettings.OpenTab = "Mage: Fire", "ItemList"
+local sourceRowCreations = 0
+for index = 1, 50 do
+	LBIS.BrowserWindow:InvalidateGuideRows()
+	local name = index % 2 == 0 and "SourceCacheFirst" or "SourceCacheSecond"
+	LBIS.BrowserWindow:CreateItemRow({}, {}, name, 0, function()
+		sourceRowCreations = sourceRowCreations + 1
+		return 20
+	end, function() end)
+end
+assert(sourceRowCreations == 2 and #lines == lineCount + 2,
+	"repeatedly switching between the same guide rows must reuse their frames and dividers")
 
 print("Browser layout regression checks passed")

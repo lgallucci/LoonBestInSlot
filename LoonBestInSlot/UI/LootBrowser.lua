@@ -181,17 +181,13 @@ function LBIS.BrowserWindow:UpdateItemsForSpec(rowFunc)
         LBIS.BrowserWindow.MaxHeight = 0;
         window.ScrollBar:SetMinMaxValues(0, 0);
         window.ScrollBar:Disable();
+        window.GuideDivider:Hide();
         window.ShowUnavailable();
         return;
     end
     
     LBIS.BrowserWindow.MaxHeight = 0;
-    
-    local topl = window.Container:CreateLine();
-    topl:SetColorTexture(1,1,1,0.5);
-    topl:SetThickness(1);
-    topl:SetStartPoint("TOPLEFT",5, 0);
-    topl:SetEndPoint("TOPRIGHT",-5, 0);
+    window.GuideDivider:Show();
     
     failedLoad = false;
 
@@ -314,6 +310,13 @@ function LBIS.BrowserWindow:CreateBrowserWindow()
     topLine:SetThickness(2);
     topLine:SetStartPoint("TOPLEFT",10, -75);
     topLine:SetEndPoint("TOPRIGHT",-25, -75);
+
+    window.GuideDivider = content:CreateLine();
+    window.GuideDivider:SetColorTexture(1,1,1,0.5);
+    window.GuideDivider:SetThickness(1);
+    window.GuideDivider:SetStartPoint("TOPLEFT",5, 0);
+    window.GuideDivider:SetEndPoint("TOPRIGHT",-5, 0);
+    window.GuideDivider:Hide();
 
     scrollframe:SetPoint("TOPLEFT", 10, -76);
     scrollframe:SetPoint("BOTTOMRIGHT", -25, 10);
