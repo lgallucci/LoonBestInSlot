@@ -93,7 +93,7 @@ function LBIS:MigrateLocaleFallback(Specs)
 				LBISSettings.Tooltip[newId] = LBISSettings.Tooltip[oldId];
 			end
 		end
-		for _, field in ipairs({ "SelectedSlot", "SelectedRank", "SelectedSourceType", "SelectedZone", "SelectedZoneNumber" }) do
+		for _, field in ipairs({ "SelectedSlot", "SelectedRank", "SelectedSourceType", "SelectedGuideSource", "SelectedZone", "SelectedZoneNumber" }) do
 			if LBISSettings[field] then LBISSettings[field] = LBIS.L[LBISSettings[field]] end
 		end
 		local selectedSets = selectedId and (LBISServerSettings.CustomGuideSets or {})[selectedId];

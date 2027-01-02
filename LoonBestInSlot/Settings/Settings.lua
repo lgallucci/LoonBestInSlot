@@ -9,6 +9,7 @@ LBISSettingsDefault =
 	SelectedEditGearSet = "",
 	SelectedRank = LBIS.L["All"],
 	SelectedSourceType = LBIS.L["All"],
+	SelectedGuideSource = LBIS.L["All"],
 	SelectedZone = LBIS.L["All"],
 	SelectedZoneNumber = LBIS.L["All"],
 	HideObsolete = false,
@@ -101,6 +102,23 @@ local function CreateAdditionalOptions(lbis_options)
 		set = function(info, val) LBISSettings.WindowScale = val end,
 		width = 1.1,
 		order = 1004,
+	};
+	lbis_options.args["guideSource"] = {
+		type = "select",
+		name = LBIS.UIText.GuideSourceLabel,
+		desc = LBIS.UIText.GuideSourceLabel,
+		values = {
+			[LBIS.L["All"]] = LBIS.L["All"],
+			[LBIS.L["Imported"]] = LBIS.L["Imported"],
+			[LBIS.L["Custom"]] = LBIS.L["Custom"],
+		},
+		get = function(info) return LBISSettings.SelectedGuideSource end,
+		set = function(info, val)
+			LBISSettings.SelectedGuideSource = val;
+			if LBIS.BrowserWindow and LBIS.BrowserWindow.RefreshItems then LBIS.BrowserWindow:RefreshItems() end;
+		end,
+		width = 1.1,
+		order = 1003,
 	};
 end
 

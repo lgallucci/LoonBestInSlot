@@ -748,7 +748,8 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
     clearFilters:SetScript("OnClick", function()
         local all = LBIS.L["All"];
         LBISSettings.SelectedSlot, LBISSettings.SelectedRank = all, all;
-        LBISSettings.SelectedSourceType, LBISSettings.SelectedZone = all, all;
+        LBISSettings.SelectedSourceType, LBISSettings.SelectedGuideSource = all, all;
+        LBISSettings.SelectedZone = all;
         window.SlotDropDown:SetSelectedValue(all);
         window.SourceDropDown:SetSelectedValue(all);
         window.RaidDropDown:SetSelectedValue(all);

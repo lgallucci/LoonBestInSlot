@@ -26,6 +26,7 @@ LBIS.UIText = {
     SlotLabel = "Slot:",
     RankLabel = "Rank:",
     SourceLabel = "Source:",
+    GuideSourceLabel = "Guide Source:",
     ZoneLabel = "Zone:",
     ClearFilters = "Clear filters",
     Filters = "Filters",

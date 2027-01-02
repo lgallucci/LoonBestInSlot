@@ -79,6 +79,7 @@ for _, name in ipairs({
 	"LoadGuides", "ConvertCustomList", "PreCacheItems", "CacheItem", "ReCacheItem",
 	"GetItemInfo", "GetSpellInfo", "GetSourceTypeDisplay", "CreateItemRow",
 	"UpdateItemOwnership", "IsInZone", "IsInSlot", "IsInSource",
+	"IsInGuideSource",
 }) do
 	assert(type(LBIS[name]) == "function", name.." must remain available after loading the modules")
 end

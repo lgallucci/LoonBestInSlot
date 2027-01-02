@@ -46,3 +46,15 @@ function LBIS:IsInSource(specItem)
     return false;
 end
 
+function LBIS:IsInGuideSource(specItem)
+    local selected = LBISSettings.SelectedGuideSource;
+    if not selected or selected == LBIS.L["All"] then
+        return true;
+    elseif selected == LBIS.L["Imported"] then
+        return not specItem.UserCreated;
+    elseif selected == LBIS.L["Custom"] then
+        return specItem.UserCreated == true;
+    end
+    return true;
+end
+

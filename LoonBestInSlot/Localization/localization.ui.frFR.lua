@@ -27,6 +27,7 @@ if GetLocale() == "frFR" then
     UI.SlotLabel = "Emplacement :";
     UI.RankLabel = "Rang :";
     UI.SourceLabel = "Source :";
+    UI.GuideSourceLabel = "Source du guide:";
     UI.ZoneLabel = "Zone :";
     UI.ClearFilters = "Effacer les filtres";
     UI.Filters = "Filtres";
