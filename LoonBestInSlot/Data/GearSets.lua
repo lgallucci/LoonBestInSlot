@@ -23,6 +23,10 @@ function LBIS.GearSets:ClearDraft(specId)
     drafts[specId] = nil;
 end
 
+function LBIS.GearSets:ClearDrafts()
+    drafts = {};
+end
+
 function LBIS.GearSets:GetGearSets(specId)
     local spec = LBIS.ClassSpec[specId];
     if not spec then return {} end

@@ -1,4 +1,4 @@
-function LBIS:LoadGuides()
+function LBIS:LoadLoonGuides()
     LBIS:LoadDruidBalance()
     LBIS:LoadDruidCat()
     LBIS:LoadDruidBear()
@@ -27,6 +27,44 @@ function LBIS:LoadGuides()
     LBIS:LoadRogueAssassination()
     LBIS:LoadRogueCombat()
     LBIS:LoadRogueSubtlety()
+end
+
+LBIS.GuideSourceLoaders = {
+    Loon = function() LBIS:LoadLoonGuides() end,
+};
+
+local loadedImportSource;
+
+local function getGuideSourceLoader(source)
+    local loader = LBIS.GuideSourceLoaders[source];
+    if not loader then error("Unknown guide import source: "..tostring(source)) end
+    return loader;
+end
+
+function LBIS:LoadGuides(source)
+    source = source or (LBISSettings and LBISSettings.SelectedImportSource) or "Loon";
+    local loader = getGuideSourceLoader(source);
+    loader();
+    loadedImportSource = source;
+end
+
+function LBIS:SetImportSource(source)
+    local loader = getGuideSourceLoader(source);
+    if source == loadedImportSource then
+        LBISSettings.SelectedImportSource = source;
+        return;
+    end
+    if LBIS.BrowserWindow and LBIS.BrowserWindow.InvalidateGuideRows then
+        LBIS.BrowserWindow:InvalidateGuideRows();
+    end
+    loadedImportSource = nil;
+    LBIS:ClearGuideData();
+    LBIS.GearSets:ClearDrafts();
+    loader();
+    LBIS:LoadCustomSpecs();
+    loadedImportSource = source;
+    LBISSettings.SelectedImportSource = source;
+    LBIS:RefreshSettings();
 end
 
 function LBIS:ConvertCustomList(list)

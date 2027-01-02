@@ -90,4 +90,10 @@ for filename in manifest:gmatch('<Script file="([^"]+)"') do
 end
 local balanceSets = LBIS:GetGuideGearSets("BalanceDruid")
 assert(balanceSets.PreRaid and balanceSets.Raid, "the imported balance guide must load both gear sets")
+dofile("LoonBestInSlot/Core/Common.lua")
+LBIS:ClearGuideData()
+LBISSettings = { SelectedImportSource = "Loon" }
+LBIS:LoadGuides()
+balanceSets = LBIS:GetGuideGearSets("BalanceDruid")
+assert(balanceSets.PreRaid and balanceSets.Raid, "the Loon source loader must load the bundled guide files")
 print("Guide registration regression checks passed")

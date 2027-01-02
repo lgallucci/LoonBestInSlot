@@ -10,6 +10,7 @@ LBISSettingsDefault =
 	SelectedRank = LBIS.L["All"],
 	SelectedSourceType = LBIS.L["All"],
 	SelectedGuideSource = LBIS.L["All"],
+	SelectedImportSource = "Loon",
 	SelectedZone = LBIS.L["All"],
 	SelectedZoneNumber = LBIS.L["All"],
 	HideObsolete = false,
@@ -119,6 +120,21 @@ local function CreateAdditionalOptions(lbis_options)
 		end,
 		width = 1.1,
 		order = 1003,
+	};
+	lbis_options.args["importSource"] = {
+		type = "select",
+		name = LBIS.UIText.ImportSourceLabel,
+		desc = LBIS.UIText.ImportSourceLabel,
+		values = {
+			["Loon"] = "Loon",
+		},
+		get = function(info) return LBISSettings.SelectedImportSource end,
+		set = function(info, val)
+			LBIS:SetImportSource(val);
+			if LBIS.BrowserWindow and LBIS.BrowserWindow.Window then LBIS.BrowserWindow:RefreshItems() end;
+		end,
+		width = 1.1,
+		order = 1004,
 	};
 end
 

@@ -162,13 +162,18 @@ StaticPopupDialogs["LBIS_DELETE_GEAR_SET"] = {
 local getSpecList = function()
     local classes = {};
     local classList = {};
+    local selectedSource = LBISSettings.SelectedGuideSource or LBIS.L["All"];
     for specId, spec in pairs(LBIS.ClassSpec) do
+        if selectedSource == LBIS.L["All"]
+            or (selectedSource == LBIS.L["Imported"] and not spec.Custom)
+            or (selectedSource == LBIS.L["Custom"] and spec.Custom) then
 
         if not classes[spec.Class] then
             classes[spec.Class] = { name = spec.Class, items = {} };
             table.insert(classList, classes[spec.Class]);
         end
         table.insert(classes[spec.Class].items, { text = strlen(spec.Spec) > 0 and spec.Spec or spec.Class, value = spec.Name });
+        end
     end
 
     table.sort(classList, function(a, b) return a.name < b.name end);
@@ -318,6 +323,7 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
     local all = LBIS.L["All"];
     local active = LBISSettings.SelectedRank == "BIS" and 1 or 0;
     if LBISSettings.SelectedSourceType and LBISSettings.SelectedSourceType ~= all then active = active + 1 end
+    if LBISSettings.SelectedImportSource and LBISSettings.SelectedImportSource ~= "Loon" then active = active + 1 end
     if LBISSettings.SelectedZone and LBISSettings.SelectedZone ~= all then active = active + 1 end
     local count = active > 0 and (" ("..active..")") or "";
     window.FiltersButton:SetText(LBIS.UIText.Filters..count..(expanded and " -" or " +"));
@@ -371,16 +377,18 @@ local function layoutFilters(window, scrollframe, topLine, deleteButton)
     local rankLeft = 15 + (alignFirstInputs and firstColumnLabelWidth - rankLabelWidth or 0);
     nextX = place(window.RankFilter, rankLeft, -64, 6);
     nextX = place(window.SourceDropDown, nextX, -62, 6);
+    nextX = place(window.ImportSourceDropDown, nextX, -62, 6);
     local clearX = scrollframe:GetWidth() - 5 - window.ClearFiltersButton:GetWidth();
     local zoneWidth = clearX - nextX - window.RaidDropDown.Label:GetStringWidth() - 17;
     window.RaidDropDown:SetWidth(math.max(80, math.min(220, zoneWidth)));
     place(window.RaidDropDown, nextX, -62);
     window.ClearFiltersButton:ClearAllPoints();
     window.ClearFiltersButton:SetPoint("TOPLEFT", window, clearX, -64);
-    for _, control in ipairs({ window.RankFilter, window.SourceDropDown, window.RaidDropDown, window.ClearFiltersButton }) do
+    for _, control in ipairs({ window.RankFilter, window.SourceDropDown, window.ImportSourceDropDown, window.RaidDropDown, window.ClearFiltersButton }) do
         if expanded then control:Show() else control:Hide() end
     end
     window.RankFilter:SetSelectedValue(LBISSettings.SelectedRank);
+    window.ImportSourceDropDown:SetSelectedValue(LBISSettings.SelectedImportSource or "Loon");
 
     local lineTop = expanded and -92 or -75;
     topLine:SetStartPoint("TOPLEFT", 10, lineTop);
@@ -456,9 +464,26 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
     end
 
     local specList = getSpecList();
+    local getCreateSpecClasses = function()
+        local classes = {};
+        local seen = {};
+        for _, spec in pairs(LBIS.ClassSpec) do
+            if spec.Class and not seen[spec.Class] then
+                seen[spec.Class] = true;
+                table.insert(classes, {
+                    text = spec.Class,
+                    func = function()
+                        StaticPopup_Show("LBIS_CREATE_CUSTOM_SPEC", spec.Class, nil, spec.Class);
+                    end
+                });
+            end
+        end
+        table.sort(classes, function(a, b) return a.text < b.text end);
+        return classes;
+    end
     local createSpecClasses = {};
-    for _, class in ipairs(specList) do
-        local className = class.name;
+    for _, class in ipairs(getCreateSpecClasses()) do
+        local className = class.text;
         table.insert(createSpecClasses, {
             text = className,
             func = function()
@@ -498,11 +523,29 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
 
     function LBIS.BrowserWindow:RefreshSpecList()
         spec_opts.items = getSpecList();
+        spec_opts.actionItems = {
+            { text = LBIS.UIText.CreateCustomSpec, items = getCreateSpecClasses() }
+        };
+        local selected = LBISSettings.SelectedSpec;
+        local found = false;
+        for _, class in ipairs(spec_opts.items) do
+            for _, item in ipairs(class.items) do
+                if item.value == selected then found = true end
+            end
+        end
+        if not found then
+            selected = spec_opts.items[1] and spec_opts.items[1].items[1]
+                and spec_opts.items[1].items[1].value or "";
+            selectSpec(selected);
+        end
+        window.SpecDropDown:SetSelectedValue(selected);
     end
 
     function LBIS.BrowserWindow:RefreshSpecActions()
         local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
-        spec_opts.actionItems = { createSpecAction };
+        spec_opts.actionItems = {
+            { text = LBIS.UIText.CreateCustomSpec, items = getCreateSpecClasses() }
+        };
         if LBISSettings.OpenTab == "CustomEditList" and specId and LBIS.ClassSpec[specId] then
             table.insert(spec_opts.actionItems, renameSpecAction);
         end
@@ -655,7 +698,18 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
     function LBIS.BrowserWindow:RefreshGearSetDropdown()
         local specId = LBIS:GetSpecId(LBISSettings.SelectedSpec);
         local editing = LBISSettings.OpenTab == "CustomEditList";
-        local sets = editing and LBIS.GearSets:GetGearSets(specId) or LBIS:GetGuideGearSets(specId);
+        local source = LBISSettings.SelectedGuideSource or LBIS.L["All"];
+        local spec = specId and LBIS.ClassSpec[specId];
+        local sets;
+        if editing then
+            sets = LBIS.GearSets:GetGearSets(specId);
+        elseif source == LBIS.L["Imported"] then
+            sets = LBIS:GetImportedGuideGearSets(specId);
+        elseif source == LBIS.L["Custom"] then
+            sets = spec and spec.Custom and LBIS.GearSets:GetGearSets(specId) or {};
+        else
+            sets = editing and LBIS.GearSets:GetGearSets(specId) or LBIS:GetGuideGearSets(specId);
+        end
         local names = {};
         for name in pairs(sets) do table.insert(names, name) end
         table.sort(names);
@@ -720,11 +774,26 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
             LBIS.BrowserWindow:RefreshItems();
         end
     }
-    window.SourceDropDown = LBIS:CreateDropdown(source_opts, 130);
+    window.SourceDropDown = LBIS:CreateDropdown(source_opts, 100);
     styleFilterDropdown(window.SourceDropDown);
     bindSelectionTooltip(window.SourceDropDown, function()
         return LBIS:GetSourceTypeDisplay(LBISSettings.SelectedSourceType);
     end);
+
+    local import_source_opts = {
+        ['name']='importSource',
+        ['parent']=window,
+        ['title']=LBIS.UIText.ImportSourceLabel,
+        ['items']= { "Loon" },
+        ['defaultVal']= LBISSettings.SelectedImportSource or "Loon",
+        ['changeFunc']=function(dropdown_frame, dropdown_val)
+            LBIS:SetImportSource(dropdown_val);
+            LBIS.BrowserWindow:RefreshItems();
+        end
+    }
+    window.ImportSourceDropDown = LBIS:CreateDropdown(import_source_opts, 100);
+    styleFilterDropdown(window.ImportSourceDropDown);
+    bindSelectionTooltip(window.ImportSourceDropDown, function() return LBISSettings.SelectedImportSource or "Loon" end);
 
     local zone_opts = {
         ['name']='zone',
@@ -749,9 +818,11 @@ function LBIS.BrowserWindow:CreateControls(window, scrollframe, topLine, ensureS
         local all = LBIS.L["All"];
         LBISSettings.SelectedSlot, LBISSettings.SelectedRank = all, all;
         LBISSettings.SelectedSourceType, LBISSettings.SelectedGuideSource = all, all;
+        LBIS:SetImportSource("Loon");
         LBISSettings.SelectedZone = all;
         window.SlotDropDown:SetSelectedValue(all);
         window.SourceDropDown:SetSelectedValue(all);
+        window.ImportSourceDropDown:SetSelectedValue("Loon");
         window.RaidDropDown:SetSelectedValue(all);
         rankFilter:SetSelectedValue(all);
         LBIS.BrowserWindow:RefreshItems();

@@ -28,7 +28,7 @@ assert(foundAlcaz and alcazSource.SourceLocation == "Client Alcaz",
 	"item database source locations must use client area names")
 assert(LBIS.ItemSources[279833].SourceLocation == "Client Stormwind & Client Alcaz",
 	"compound item source locations must use both client area names")
-local zoneDropdown = dropdowns[5]
+local zoneDropdown = dropdowns[6]
 zoneDropdown.options.changeFunc(zoneDropdown, "Client Alcaz")
 assert(LBISSettings.SelectedZone == "Client Alcaz" and LBIS:IsInZone(alcazSource)
 	and LBIS:IsInZone(LBIS.ItemSources[279833]),
@@ -146,4 +146,24 @@ assert(fullName and fullSlots and fullName.wordWrap and fullName.nonSpaceWrap
 	and fullSlots.wordWrap and fullSlots.nonSpaceWrap
 	and not rawget(fullName, "height") and not rawget(fullSlots, "height"),
 	"long enchant names and multi-slot labels must retain their text and be able to wrap")
+
+local spellCallback, cachedEnchantRow
+function LBIS:GetSpellInfo(id, callback) spellCallback = callback end
+function LBIS.BrowserWindow:CreateItemRow(item, source, _, point, create, update)
+	if cachedEnchantRow then
+		update(cachedEnchantRow, item, source)
+	else
+		cachedEnchantRow = widget()
+		cachedEnchantRow.SlotText = false
+		create(cachedEnchantRow, item, source)
+	end
+	return point
+end
+LBIS.EnchantsBySpecAndId.FireMage[123] = { Id = 123, Slot = "Head" }
+LBIS.EnchantList:UpdateItems()
+LBIS.EnchantsBySpecAndId.FireMage[123] = { Id = 123, Slot = "Head~Chest" }
+LBIS.EnchantList:UpdateItems()
+spellCallback({ Id = 123, Name = "Spell", Texture = "icon" })
+assert(cachedEnchantRow.SlotText.text == "Head/Chest",
+	"a pending enchant load must display the newly selected guide's slots")
 print("Zone filtering and enchant source checks passed")

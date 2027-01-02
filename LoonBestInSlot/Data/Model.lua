@@ -17,6 +17,18 @@ LBIS.Aliases = {};
 local nextSortOrder = {};
 local defaultGuideItems = {};
 
+function LBIS:ClearGuideData()
+	LBIS.ClassSpec = {};
+	LBIS.NameToSpecId = {};
+	LBIS.ItemsByIdAndSpec = {};
+	LBIS.SpellsByIdAndSpec = {};
+	LBIS.ItemsBySpecAndId = {};
+	LBIS.EnchantsBySpecAndId = {};
+	LBIS.Aliases = {};
+	nextSortOrder = {};
+	defaultGuideItems = {};
+end
+
 function LBIS:RegisterSpec(class, spec, gearSet)
 
 	if not spec then spec = "" end
@@ -155,6 +167,27 @@ function LBIS:GetGuideGearSets(specId)
 	if not spec then return {} end
 	if spec.Custom then return LBISServerSettings.CustomGuideSets[specId] end
 	return LBIS:CreateDefaultGearSets(specId);
+end
+
+function LBIS:GetImportedGuideGearSets(specId)
+	local spec = LBIS.ClassSpec[specId];
+	if not spec then return {} end
+	local entries = defaultGuideItems[specId];
+	if not entries then return LBIS:CreateDefaultGearSets(specId) end
+
+	local sets = {};
+	local ordered = {};
+	for _, entry in pairs(entries) do table.insert(ordered, entry) end
+	table.sort(ordered, function(a, b) return a.SortOrder < b.SortOrder end);
+	for _, entry in ipairs(ordered) do
+		local list = sets[entry.GearSet] or {};
+		sets[entry.GearSet] = list;
+		for _, slot in ipairs(LBIS:GetSlots(entry)) do
+			list[slot] = list[slot] or {};
+			table.insert(list[slot], { Id = entry.Id, Rank = entry.Rank });
+		end
+	end
+	return sets;
 end
 
 function LBIS:SaveCustomOverride(specId, sets)

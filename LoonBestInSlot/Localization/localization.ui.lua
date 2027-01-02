@@ -27,6 +27,7 @@ LBIS.UIText = {
     RankLabel = "Rank:",
     SourceLabel = "Source:",
     GuideSourceLabel = "Guide Source:",
+    ImportSourceLabel = "Import Source:",
     ZoneLabel = "Zone:",
     ClearFilters = "Clear filters",
     Filters = "Filters",

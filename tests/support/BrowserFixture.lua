@@ -19,6 +19,7 @@ CreateFrame = mock.CreateFrame
 LBISSettings = {
 	SelectedSpec = "Mage: Fire", SelectedSlot = "All", SelectedGearSet = "All",
 	SelectedRank = "All", SelectedSourceType = "All", SelectedZone = "All", OpenTab = "ItemList",
+	SelectedGuideSource = "All", SelectedImportSource = "Loon",
 }
 LBIS = {
 	L = setmetatable({}, { __index = function(_, key) return key end }),
@@ -26,7 +27,7 @@ LBIS = {
 		FireMage = { Class = "Mage", Spec = "Fire", Name = "Mage: Fire" },
 		FrostMage = { Class = "Mage", Spec = "Frost", Name = "Mage: Frost" },
 	},
-	SearchFrame = { CreateSearch = function() end },
+	SearchFrame = { CreateSearch = function() end, HideSearchFrame = function() end },
 }
 local clientAreas = dofile("tests/support/LocalizationFixture.lua")
 function LBIS:CreateDropdown(options, width)
@@ -51,7 +52,7 @@ function LBIS:RegisterCustomSpec(class, spec, gearSet)
 	local existing = self:GetSpecId(name)
 	if existing then return existing end
 	state.registrations = state.registrations + 1
-	self.ClassSpec[spec..class] = { Class = class, Spec = spec, Name = name, InitialSet = gearSet }
+	self.ClassSpec[spec..class] = { Class = class, Spec = spec, Name = name, InitialSet = gearSet, Custom = true }
 	return spec..class
 end
 function LBIS:DeleteCustomSpec(specId) self.ClassSpec[specId] = nil end
@@ -64,9 +65,15 @@ function LBIS:RenameOrCopySpec(specId, name)
 	return name..original.Class
 end
 function LBIS:RefreshSettings() state.settingsRefreshes = (state.settingsRefreshes or 0) + 1 end
+function LBIS:SetImportSource(source)
+	state.lastImportSource = source
+	state.importSourceChanges = (state.importSourceChanges or 0) + 1
+	LBISSettings.SelectedImportSource = source
+end
 function LBIS:Error() state.errors = state.errors + 1 end
 local sets = { PreRaid = {} }
 function LBIS:GetGuideGearSets() return sets end
+function LBIS:GetImportedGuideGearSets() return { PreRaid = {} } end
 LBIS.CustomEditList = {}
 LBIS.GearSets = {}
 function LBIS.GearSets:ClearDraft() end

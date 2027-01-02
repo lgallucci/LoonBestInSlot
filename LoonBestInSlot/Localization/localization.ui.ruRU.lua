@@ -28,6 +28,7 @@ if GetLocale() == "ruRU" then
     UI.RankLabel = "Ранг:";
     UI.SourceLabel = "Источник:";
     UI.GuideSourceLabel = "Источник руководства:";
+    UI.ImportSourceLabel = "Источник импорта:";
     UI.ZoneLabel = "Зона:";
     UI.ClearFilters = "Сбросить фильтры";
     UI.Filters = "Фильтры";

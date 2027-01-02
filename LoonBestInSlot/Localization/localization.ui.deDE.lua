@@ -28,6 +28,7 @@ if GetLocale() == "deDE" then
     UI.RankLabel = "Rang:";
     UI.SourceLabel = "Quelle:";
     UI.GuideSourceLabel = "Guide-Quelle:";
+    UI.ImportSourceLabel = "Importquelle:";
     UI.ZoneLabel = "Gebiet:";
     UI.ClearFilters = "Filter zurücksetzen";
     UI.Filters = "Filter";

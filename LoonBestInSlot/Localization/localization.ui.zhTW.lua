@@ -28,6 +28,7 @@ if GetLocale() == "zhTW" then
     UI.RankLabel = "排名：";
     UI.SourceLabel = "來源：";
     UI.GuideSourceLabel = "指南來源：";
+    UI.ImportSourceLabel = "匯入來源：";
     UI.ZoneLabel = "區域：";
     UI.ClearFilters = "清除篩選";
     UI.Filters = "篩選";

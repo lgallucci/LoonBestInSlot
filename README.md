@@ -10,7 +10,8 @@ Loon Best in Slot addon for WOW TBC Classic
 - In Settings > General, export custom specs and edited guides as text to copy to another installation. Paste it into the import box and click the button below it; existing sets are retained and conflicting imported sets are renamed.
 - Fully functional loot browser that allows filtering by class / spec / gearset / slot / source / zone, including dungeons
 - Browser filters and panels use the WoW Forever client UI.
-- Expand Filters to choose rank, source, and zone; the button shows how many of these filters are active when collapsed. The Rank toggle matches the word BIS regardless of case. Clear filters resets slot, rank, source, and zone without changing the spec or gear set.
+- Import Source selects the loaded guide provider (currently Loon). Changing it reloads imported guides and retains saved custom guides and overrides.
+- Expand Filters to choose rank, item source, import source, and zone. The Rank toggle matches the word BIS regardless of case. Clear filters resets those filters and the slot; if the default import source lacks the selected spec or gear set, the selection is reset.
 - Show recommended enchants for your class and spec
 - Create custom specs and name their first gear set from the spec menu, or edit a default spec on the Edit tab. Edit each item's rank; the browser and tooltips show it with the gear set name. Use the Edit tab's gear set menu to create or delete sets for that spec; deleting a set also deletes its items. Deleting an override restores the original guide and its sets.
 - On the Edit tab, use the spec menu to rename custom specs or copy a built-in spec's gear sets to a new custom spec (enchants are not copied). Use the gear set menu to rename a set; tooltip gear-set visibility is configured by name.
@@ -32,6 +33,9 @@ determines their load order.
 Gear-set drafts and editor operations live in [GearSets.lua](LoonBestInSlot/Data/GearSets.lua).
 [Model.lua](LoonBestInSlot/Data/Model.lua) maintains saved overrides and active guide
 indexes; the editor UI remains in [CustomEditList.lua](LoonBestInSlot/UI/CustomEditList.lua).
+Import providers register a loader in `LBIS.GuideSourceLoaders` in
+[Common.lua](LoonBestInSlot/Core/Common.lua). Their guide files must also be loaded
+by the addon manifest, and their source must be added to the import source controls.
 
 ## Lua tests
 

@@ -12,11 +12,17 @@ assert(StaticPopupDialogs.LBIS_CREATE_GEAR_SET.button1 == "Client Create"
 assert(dropdowns[3].options.title == LBIS.UIText.GearSetLabel)
 assert(dropdowns[1].options.title == LBIS.UIText.SpecLabel)
 assert(dropdowns[1].options.actionItems[1].text == LBIS.UIText.CreateCustomSpec)
+local refreshesBeforeSource = state.refreshes
+dropdowns[5].options.changeFunc(dropdowns[5], "Loon")
+assert(state.lastImportSource == "Loon" and state.refreshes == refreshesBeforeSource + 1,
+	"the browser import source dropdown must select through the reload path and refresh")
 
 local window = LBIS.BrowserWindow.Window
 local rankFilter, clearFilters, filtersButton = window.RankFilter, window.ClearFiltersButton, window.FiltersButton
 assert(filtersButton.visible and filtersButton.text == LBIS.UIText.Filters.." +"
 	and not rankFilter.visible and not dropdowns[4].visible and not dropdowns[5].visible
+	and not dropdowns[6].visible
+	and not dropdowns[6].visible
 	and not clearFilters.visible and frames.ScrollFrame.points.TOPLEFT[2] == -91,
 	"the item browser must start with one primary row and collapsed advanced filters")
 local primaryEnd = 0
@@ -32,6 +38,37 @@ assert(dropdowns[1].points.TOPLEFT[3] == -36
 	and filtersButton.points.TOPLEFT[3] == dropdowns[1].points.TOPLEFT[3] - 2
 	and lines[1].start[3] == -75,
 	"the single filter row must have balanced spacing above the column headings")
+
+LBISSettings.SelectedGuideSource = LBIS.L["Custom"]
+LBIS.BrowserWindow:RefreshSpecList()
+LBIS.BrowserWindow:RefreshCustomSpecButton()
+assert(#dropdowns[1].options.items == 0,
+	"Custom guide source must allow an empty spec list")
+assert(#dropdowns[1].options.actionItems == 1
+	and #dropdowns[1].options.actionItems[1].items > 0
+	and dropdowns[1].options.actionItems[1].items[1].text == "Mage",
+	"Create Custom Spec must remain available when no custom specs exist")
+
+LBIS.ClassSpec.PersonalMage = {
+	Class = "Mage", Spec = "Personal", Name = "Mage: Personal", Custom = true,
+}
+LBISSettings.SelectedGuideSource = LBIS.L["Imported"]
+LBIS.BrowserWindow:RefreshSpecList()
+for _, class in ipairs(dropdowns[1].options.items) do
+	for _, item in ipairs(class.items) do
+		assert(item.value ~= "Mage: Personal", "Imported guides must hide custom specs")
+	end
+end
+LBISSettings.SelectedGuideSource = LBIS.L["Custom"]
+LBIS.BrowserWindow:RefreshSpecList()
+assert(#dropdowns[1].options.items == 1
+	and #dropdowns[1].options.items[1].items == 1
+	and dropdowns[1].options.items[1].items[1].value == "Mage: Personal",
+	"Custom guides must show only custom specs")
+LBISSettings.SelectedGuideSource = LBIS.L["All"]
+LBISSettings.SelectedSpec = "Mage: Fire"
+LBIS.BrowserWindow:RefreshSpecList()
+LBIS.ClassSpec.PersonalMage = nil
 assert(filtersButton.backdrop and filtersButton.backdrop.bgFile == "Interface\\Buttons\\WHITE8X8"
 	and not filtersButton.Selected, "filter buttons must use the subdued custom skin")
 for _, dropdown in ipairs(dropdowns) do
@@ -77,7 +114,8 @@ assert(filtersButton.backdropColor[1] == normalColor and not GameTooltip.shown,
 GameTooltip, LBIS.GetSourceTypeDisplay = initialTooltip, originalSourceDisplay
 filtersButton.scripts.OnClick()
 assert(window.AdvancedFiltersExpanded and filtersButton.Selected and filtersButton.text == LBIS.UIText.Filters.." -"
-	and rankFilter.visible and dropdowns[4].visible and dropdowns[5].visible and clearFilters.visible,
+	and rankFilter.visible and dropdowns[4].visible and dropdowns[5].visible
+	and dropdowns[6].visible and clearFilters.visible,
 	"the filters button must expand the advanced controls")
 local scrollTop = frames.ScrollFrame.points.TOPLEFT[2]
 local headers = LBIS.BrowserWindow.Window.ColumnHeaders
@@ -99,7 +137,7 @@ assert(headers.Slot:GetStringWidth() <= 94
 	and headers.Source:GetStringWidth() + headers.Status:GetStringWidth() < 775 * .5 - 4,
 	"translated headings must fit without overlapping")
 for _, row in ipairs({ { dropdowns[1], dropdowns[3], dropdowns[2] },
-	{ rankFilter, dropdowns[4], dropdowns[5] } }) do
+	{ rankFilter, dropdowns[4], dropdowns[5], dropdowns[6] } }) do
 	local previousRight = 0
 	for _, dropdown in ipairs(row) do
 		local x = dropdown.points.TOPLEFT[2]
@@ -109,16 +147,16 @@ for _, row in ipairs({ { dropdowns[1], dropdowns[3], dropdowns[2] },
 	end
 end
 assert(clearFilters.visible and clearFilters.points.TOPLEFT[2] >=
-	dropdowns[5].points.TOPLEFT[2] + dropdowns[5]:GetWidth()
+	dropdowns[6].points.TOPLEFT[2] + dropdowns[6]:GetWidth()
 	and clearFilters.points.TOPLEFT[2] + clearFilters:GetWidth()
 		== filtersButton.points.TOPLEFT[2] + filtersButton:GetWidth(),
 	"clear filters must fit after the zone filter and align with the filters button")
-assert(dropdowns[5]:GetWidth() >= 180 and dropdowns[5]:GetWidth() <= 220,
+assert(dropdowns[6]:GetWidth() >= 80 and dropdowns[6]:GetWidth() <= 220,
 	"the zone filter must use available space for long names")
-local originalRankWidth, originalZoneWidth = rankFilter:GetWidth(), dropdowns[5]:GetWidth()
+local originalRankWidth, originalZoneWidth = rankFilter:GetWidth(), dropdowns[6]:GetWidth()
 rankFilter:SetWidth(originalRankWidth + 40)
 LBIS.BrowserWindow:LayoutFilters()
-assert(dropdowns[5]:GetWidth() <= originalZoneWidth
+assert(dropdowns[6]:GetWidth() <= originalZoneWidth
 	and clearFilters.points.TOPLEFT[2] + clearFilters:GetWidth() <= 775,
 	"longer translated controls must reduce the zone width instead of overlapping")
 rankFilter:SetWidth(originalRankWidth)
@@ -132,7 +170,7 @@ assert(dropdowns[1].points.TOPLEFT[3] == dropdowns[3].points.TOPLEFT[3]
 	and dropdowns[1].points.TOPLEFT[3] == dropdowns[2].points.TOPLEFT[3]
 	and (rankFilter.points.TOPLEFT[2] == dropdowns[1].points.TOPLEFT[2]
 		or rankLabelLeft == specLabelLeft)
-	and rankFilter.points.TOPLEFT[3] == dropdowns[5].points.TOPLEFT[3] - 2
+	and rankFilter.points.TOPLEFT[3] == dropdowns[6].points.TOPLEFT[3] - 2
 	and rankFilter.points.TOPLEFT[3] == clearFilters.points.TOPLEFT[3]
 	and rankFilter.points.TOPLEFT[3] < dropdowns[1].points.TOPLEFT[3],
 	"rank must align beneath spec, and buttons must be vertically centered with dropdowns")
@@ -198,6 +236,14 @@ assert(left and not row.RowHighlight.visible, "leaving a child must retain its h
 row.scripts.OnEnter(row)
 row.scripts.OnHide(row)
 assert(not row.RowHighlight.visible, "hidden cached rows must not retain their highlight")
+row.SpecItem = { Id = 123 }
+LBIS.BrowserWindow:InvalidateGuideRows()
+assert(not row.visible and rawget(row, "SpecItem") == nil, "reloading guides must release and hide cached guide rows")
+local updatedItem = { Id = 456 }
+LBIS.BrowserWindow:CreateItemRow(updatedItem, {}, "CustomSpecRow", 0, createRow, function(frame, item)
+	frame.SpecItem = item
+end)
+assert(row.visible and row.SpecItem == updatedItem, "cached rows must accept entries from the new source")
 local itemDivider = lines[#lines]
 LBISSettings.OpenTab = "EnchantList"
 LBIS.BrowserWindow:CreateItemRow({}, {}, "EnchantColorRow", 0, createRow)
@@ -304,26 +350,30 @@ LBISSettings.SelectedEditGearSet = "Personal set"
 dropdowns[2].options.changeFunc(dropdowns[2], "Head")
 assert(filtersButton.text == LBIS.UIText.Filters.." -", "the visible slot filter must not count as hidden")
 dropdowns[4].options.changeFunc(dropdowns[4], "Quest")
-dropdowns[5].options.changeFunc(dropdowns[5], "A zone")
+dropdowns[6].options.changeFunc(dropdowns[6], "A zone")
 bisButton.scripts.OnClick()
 assert(filtersButton.text == LBIS.UIText.Filters.." (3) -", "active advanced filters must be counted")
 filtersButton.scripts.OnClick()
 assert(not window.AdvancedFiltersExpanded and filtersButton.text == LBIS.UIText.Filters.." (3) +"
 	and not rankFilter.visible and not dropdowns[4].visible and not dropdowns[5].visible
+	and not dropdowns[6].visible
 	and not clearFilters.visible and frames.ScrollFrame.points.TOPLEFT[2] == -91
 	and LBISSettings.SelectedRank == "BIS" and LBISSettings.SelectedSourceType == "Quest"
 	and LBISSettings.SelectedZone == "A zone",
 	"collapsing filters must retain selections and indicate active hidden filters")
 filtersButton.scripts.OnClick()
 local previousRefreshes = state.refreshes
+LBISSettings.SelectedImportSource = "Other"
 clearFilters.scripts.OnClick()
 assert(LBISSettings.SelectedSlot == "All" and LBISSettings.SelectedRank == "All"
 	and LBISSettings.SelectedSourceType == "All" and LBISSettings.SelectedZone == "All"
+	and LBISSettings.SelectedImportSource == "Loon"
 	and dropdowns[2].selected == "All" and dropdowns[4].selected == "All"
-	and dropdowns[5].selected == "All" and allButton.Selected
+	and dropdowns[5].selected == "Loon" and dropdowns[6].selected == "All" and allButton.Selected
 	and not bisButton.Selected and filtersButton.text == LBIS.UIText.Filters.." -"
 	and state.refreshes == previousRefreshes + 1,
 	"clearing filters must reset their values and visible controls with one refresh")
+assert(state.lastImportSource == "Loon", "clearing filters must reload the default import source")
 assert(LBISSettings.SelectedSpec == "Mage: Fire" and LBISSettings.SelectedGearSet == "PreRaid"
 	and LBISSettings.SelectedEditGearSet == "Personal set",
 	"clearing filters must preserve the spec and gear sets")
@@ -421,5 +471,15 @@ for _, fontString in ipairs(fontStrings) do
 	end
 end
 assert(foundHeading and foundInstructions, "the announcement must describe editing guides")
+
+local unavailable, emptyCallbackCalled = false, false
+window.Container.GetNumChildren = function() return 1 end
+window.Container.GetChildren = function() return row end
+window.ShowUnavailable = function() unavailable = true end
+row:Show()
+LBISSettings.SelectedSpec = ""
+LBIS.BrowserWindow:UpdateItemsForSpec(function() emptyCallbackCalled = true end)
+assert(unavailable and not row.visible and not emptyCallbackCalled,
+	"an empty source must hide old rows and show that the guide is unavailable")
 
 print("Browser layout regression checks passed")

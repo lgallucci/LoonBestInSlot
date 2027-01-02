@@ -28,6 +28,7 @@ if GetLocale() == "zhCN" then
     UI.RankLabel = "排名：";
     UI.SourceLabel = "来源：";
     UI.GuideSourceLabel = "指南来源：";
+    UI.ImportSourceLabel = "导入来源：";
     UI.ZoneLabel = "区域：";
     UI.ClearFilters = "清除筛选";
     UI.Filters = "筛选";

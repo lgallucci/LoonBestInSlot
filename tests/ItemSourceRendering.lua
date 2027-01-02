@@ -33,6 +33,16 @@ assert(itemName and not rawget(itemName, "textColor") and sourceType and sourceD
 	"source details must be neutral without overriding item rarity colors")
 LBIS.GetItemInfo = originalGetItemInfo
 
+local delayedItem
+function LBIS:GetItemInfo(id, callback) delayedItem = callback end
+local invalidatedRow = widget()
+LBIS.CreateItemRow(invalidatedRow, { Id = 1, Slot = "Head", Bis = "BIS" },
+	{ SourceType = "Quest", Source = "A quest", SourceNumber = "0", SourceLocation = "A zone" })
+invalidatedRow.SpecItem = false
+delayedItem({ Id = 1, Link = "[Item]", Type = "Armor", Texture = "icon" })
+assert(invalidatedRow.BisText.text == "(BIS)", "pending item loads must survive guide row invalidation")
+LBIS.GetItemInfo = originalGetItemInfo
+
 local sourceTooltips = {}
 function LBIS:SetTooltipOnButton(_, item, isSpell, description)
 	if description then table.insert(sourceTooltips, { id = item.Id, isSpell = isSpell, text = description }) end

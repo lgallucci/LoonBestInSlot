@@ -67,6 +67,8 @@ local function createItemRow(f, specEnchant, specEnchantSource)
         local st = f:CreateFontString(nil, nil,"GameFontNormalSmall");
         st:SetTextColor(1, .73, .4);
         st:SetText(specEnchant.Slot:gsub("~", "/"));
+        f.SlotText = st;
+        if type(f.SpecEnchant) == "table" then st:SetText(f.SpecEnchant.Slot:gsub("~", "/")) end
         st:SetWidth(86);
         st:SetJustifyH("LEFT");
         st:SetWordWrap(true);
@@ -156,7 +158,10 @@ function LBIS.EnchantList:UpdateItems()
                 LBIS:Error(LBIS.UIText.MissingEnchantSource, specEnchant);
             else
                 if LBIS:IsInSlot(specEnchant) then
-                    point = LBIS.BrowserWindow:CreateItemRow(specEnchant, specEnchantSource, LBISSettings.SelectedSpec.."_"..specEnchantSource.Name.."_"..specEnchant.Id, point, createItemRow)
+                    point = LBIS.BrowserWindow:CreateItemRow(specEnchant, specEnchantSource, LBISSettings.SelectedSpec.."_"..specEnchantSource.Name.."_"..specEnchant.Id, point, createItemRow, function(f, updatedEnchant)
+                        f.SpecEnchant = updatedEnchant;
+                        if f.SlotText then f.SlotText:SetText(updatedEnchant.Slot:gsub("~", "/")) end
+                    end)
                 end
             end
         end

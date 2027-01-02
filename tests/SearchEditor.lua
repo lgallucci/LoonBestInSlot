@@ -159,6 +159,7 @@ LBISServerSettings.ItemCache[21] = {
 	Slot = "2H Weapon", Type = "Weapon", SubType = "Two-Handed Swords",
 }
 LBIS.SearchFrame:HideSearchFrame()
+assert(LBIS.SearchFrame.ItemList == nil, "closing the editor must release its guide list")
 LBIS.SearchFrame:ShowSearchFrame("Main Hand", items, function() closes = closes + 1 end, function() saves = saves + 1 end)
 typeSearch("colossal")
 finishSearch()

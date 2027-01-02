@@ -34,6 +34,7 @@ end
 
 function LBIS.BrowserWindow:RefreshItems()    
     self:LayoutFilters();
+    self:RefreshSpecList();
     self:RefreshGearSetDropdown();
     self:RefreshCustomSpecButton();
     if LBISSettings.OpenTab == "ItemList" then
@@ -61,6 +62,19 @@ end
 
 function LBIS.BrowserWindow:EnsureSpecCache(name)
     ensureSpecCache(name);
+end
+
+function LBIS.BrowserWindow:InvalidateGuideRows()
+    if self.Window then LBIS.SearchFrame:HideSearchFrame() end
+    for _, rows in pairs(window_cache) do
+        for _, row in ipairs(rows) do
+            row:Hide();
+            row.SpecItem = nil;
+            row.SpecEnchant = nil;
+            row.ItemList = nil;
+            row.OnChange = nil;
+        end
+    end
 end
 
 function LBIS.BrowserWindow:RefreshItemOwnership()
@@ -93,6 +107,7 @@ function LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, frameName, p
     local spacing = 1;
     local reusing = false;
 
+    ensureSpecCache(LBISSettings.SelectedSpec);
     local f = nil;
     if(next(window_cache[LBISSettings.SelectedSpec]) ~= nil) then
 		for i=1, #window_cache[LBISSettings.SelectedSpec] do			
@@ -147,11 +162,6 @@ function LBIS.BrowserWindow:CreateItemRow(specItem, specItemSource, frameName, p
 end
 
 function LBIS.BrowserWindow:UpdateItemsForSpec(rowFunc)
-            
-    if LBISSettings.SelectedSpec == "" then
-        return;
-    end
-    
     LBIS.SearchFrame:HideSearchFrame();
     LBIS.BrowserWindow.Window.HideUnavailable();
 
@@ -166,6 +176,14 @@ function LBIS.BrowserWindow:UpdateItemsForSpec(rowFunc)
         end
     end
     clear_content(window.Container);
+
+    if LBISSettings.SelectedSpec == "" then
+        LBIS.BrowserWindow.MaxHeight = 0;
+        window.ScrollBar:SetMinMaxValues(0, 0);
+        window.ScrollBar:Disable();
+        window.ShowUnavailable();
+        return;
+    end
     
     LBIS.BrowserWindow.MaxHeight = 0;
     

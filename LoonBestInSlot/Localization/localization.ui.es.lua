@@ -29,6 +29,7 @@ if locale == "esES" or locale == "esMX" then
     UI.RankLabel = "Rango:";
     UI.SourceLabel = "Fuente:";
     UI.GuideSourceLabel = "Fuente de la guía:";
+    UI.ImportSourceLabel = "Fuente de importación:";
     UI.ZoneLabel = "Zona:";
     UI.ClearFilters = "Limpiar filtros";
     UI.Filters = "Filtros";

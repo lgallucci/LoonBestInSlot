@@ -293,6 +293,9 @@ function LBIS.SearchFrame:HideSearchFrame()
     self.Frame.SearchBox:ClearFocus();
     onCloseFunc();
     LBIS.SearchFrame.Frame:Hide();
+    self.ItemList = nil;
+    onCloseFunc = function() end;
+    onChangeFunc = function() end;
 end
 
 function LBIS.SearchFrame:ShowSearchFrame(slot, itemList, onClose, onChange)

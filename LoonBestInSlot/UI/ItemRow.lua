@@ -132,6 +132,7 @@ end
 
 function LBIS.CreateItemRow(f, specItem, specItemSource)
     f.SpecItem = specItem;
+    local itemId = specItem.Id;
     local _, separators = string.gsub(specItemSource.Source, "~", "");
     local sourceLineCount = separators + 1;
     f.OwnershipTexture = f:CreateTexture(nil, "BACKGROUND");
@@ -204,7 +205,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         f.SlotTextButton = bindTextTooltip(f, st, function() return slotText.."\n"..itemType end);
 
         local pt = f:CreateFontString(nil, nil, "GameFontNormalSmall");
-        pt:SetText("("..f.SpecItem.Bis..")");
+        pt:SetText("("..(f.SpecItem or specItem).Bis..")");
         pt:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -4);
         pt:SetWidth(itemTextWidth);
         pt:SetJustifyH("LEFT");
@@ -356,7 +357,7 @@ function LBIS.CreateItemRow(f, specItem, specItemSource)
         renderSource();
         f.WatchQuestSource = function()
             LBIS:WatchQuestSource(specItemSource, f, function()
-                if f.SpecItem.Id == specItem.Id then
+                if f.SpecItem and f.SpecItem.Id == itemId then
                     renderSource();
                 end
             end);
